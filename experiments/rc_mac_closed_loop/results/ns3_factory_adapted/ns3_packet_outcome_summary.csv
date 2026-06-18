@@ -1,2 +1,2 @@
-packet_outcome_available,ns3_replay_executed,runner_candidates,blocker
-False,False,0,No safe runner invocation was selected automatically; adapter scaffold and command template were generated.
+packet_outcome_available,mapping_mode,packet_count,delivered_packets,failed_packets,delivery_ratio,failure_ratio,missing_packet_id_events
+True,packet_id,6,6,0,1.0,0.0,0

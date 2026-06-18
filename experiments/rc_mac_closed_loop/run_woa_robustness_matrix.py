@@ -51,7 +51,7 @@ def run_platform_adapter(platform_config: Path, platform_output: Path) -> bool:
     commands = [
         [sys.executable, str(root / "prepare_woa_case_matrix.py"), "--config", str(platform_config), "--output-dir", str(platform_output)],
         [sys.executable, str(root / "run_bellhop_case_matrix.py"), "--config", str(platform_config), "--output-dir", str(platform_output)],
-        [sys.executable, str(root / "run_ns3_packet_replay_adapter.py"), "--config", str(platform_config), "--output-dir", str(root / "results" / "ns3_factory_adapted")],
+        [sys.executable, str(root / "run_ns3_packet_replay_adapter.py"), "--config", str(platform_config), "--output-dir", str(root / "results" / "ns3_factory_adapted"), "--execute"],
         [
             sys.executable,
             str(root / "map_ns3_packet_events.py"),

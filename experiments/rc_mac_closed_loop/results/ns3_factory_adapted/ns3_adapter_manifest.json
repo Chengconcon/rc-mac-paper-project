@@ -1,9 +1,13 @@
 {
   "experiment": "ns3_packet_replay_adapter",
-  "status": "blocked_no_safe_runner_selected",
-  "execute_requested": false,
-  "ns3_replay_executed": false,
-  "packet_outcome_available": false,
+  "status": "real_run_completed",
+  "execute_requested": true,
+  "ns3_replay_executed": true,
+  "selected_runner": "D:\\Desktop\\NS3_Factory\\build-vs\\bin\\Release\\ns3_factory_demo.exe",
+  "selected_scenario": "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_adapted\\ns3_packet_event_raw\\rc_mac_packet_replay_smoke.json",
+  "returncode": 0,
+  "packet_outcome_available": true,
+  "blocker": "",
   "runner_candidates": [],
   "outputs": [
     "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_adapted\\ns3_packet_event_raw",

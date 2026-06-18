@@ -19,6 +19,15 @@ DEFAULT_OUTPUT = Path(__file__).parent / "results" / "ns3_factory_adapted"
 EVENT_TYPES = {"tx", "rx", "drop", "route_drop", "mac_backoff", "collision", "timeout"}
 
 
+def is_packet_event_file(path: Path) -> bool:
+    name = path.name.lower()
+    if name.endswith("_summary.csv") or name.endswith("_rays.json") or name.endswith(".scenario.json"):
+        return False
+    if name.endswith("_events.json"):
+        return True
+    return "packet_event" in name or "events" in name
+
+
 def iter_events(path: Path) -> list[dict[str, object]]:
     events: list[dict[str, object]] = []
     if path.suffix.lower() == ".json":
@@ -43,8 +52,13 @@ def iter_events(path: Path) -> list[dict[str, object]]:
 
 
 def normalize_event(event: dict[str, object]) -> dict[str, object]:
+    sequence = event.get("sequence", "")
+    tx_node = event.get("tx_node", event.get("tx_id", event.get("src", "")))
+    rx_node = event.get("rx_node", event.get("rx_id", event.get("dst", "")))
     packet_id = event.get("packet_id") or event.get("uid") or event.get("id") or ""
-    event_type = str(event.get("event_type") or event.get("type") or event.get("event") or "").lower()
+    if not packet_id and sequence != "":
+        packet_id = f"{event.get('tx_id', tx_node)}-{event.get('rx_id', rx_node)}-{sequence}"
+    event_type = str(event.get("event_type") or event.get("type") or event.get("event") or event.get("eventCode") or "").lower()
     if event_type not in EVENT_TYPES:
         for candidate in EVENT_TYPES:
             if candidate in event_type:
@@ -55,8 +69,8 @@ def normalize_event(event: dict[str, object]) -> dict[str, object]:
         "time_s": event.get("time_s", event.get("time", "")),
         "packet_id": packet_id,
         "event_type": event_type,
-        "tx_node": event.get("tx_node", event.get("src", "")),
-        "rx_node": event.get("rx_node", event.get("dst", "")),
+        "tx_node": tx_node,
+        "rx_node": rx_node,
         "raw_event": json.dumps(event, ensure_ascii=False),
     }
 
@@ -111,7 +125,7 @@ def main() -> int:
     args.output_dir.mkdir(parents=True, exist_ok=True)
     raw_events: list[dict[str, object]] = []
     for path in sorted(args.input_dir.glob("**/*")):
-        if path.suffix.lower() in {".json", ".csv"}:
+        if path.suffix.lower() in {".json", ".csv"} and is_packet_event_file(path):
             raw_events.extend(iter_events(path))
     normalized = [normalize_event(e) for e in raw_events]
     outputs = [
@@ -126,7 +140,7 @@ def main() -> int:
         {
             "experiment": "packet_outcome_mapping",
             "input_dir": str(args.input_dir),
-            "event_files": [str(p) for p in sorted(args.input_dir.glob("**/*")) if p.suffix.lower() in {".json", ".csv"}],
+            "event_files": [str(p) for p in sorted(args.input_dir.glob("**/*")) if p.suffix.lower() in {".json", ".csv"} and is_packet_event_file(p)],
             "normalized_event_count": len(normalized),
             "traffic_smoke_as_main_result": False,
             "outputs": [str(p) for p in outputs[:-1]],
@@ -138,4 +152,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

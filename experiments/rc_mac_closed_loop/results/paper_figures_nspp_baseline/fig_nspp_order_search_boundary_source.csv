@@ -1,0 +1,3 @@
+figure,scheme,node_count,frame_length_s_mean,empirical_collision_probability_percent,order_count_evaluated_mean,order_strategy
+fig_nspp_order_search_boundary,NSPPChance-OrderSearch-eta093,9.0,3.7055921566026986,7.041666666666667,28.0,bounded_nominal_adjacent_random_order_search
+fig_nspp_order_search_boundary,NSPPChance-OrderSearch-eta093,16.0,7.254206764069137,6.7444444444444445,28.0,bounded_nominal_adjacent_random_order_search

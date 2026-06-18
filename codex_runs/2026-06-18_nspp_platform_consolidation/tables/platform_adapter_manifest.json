@@ -1,0 +1,46 @@
+{
+  "experiment": "woa_bellhop_ns3_platform_adapter",
+  "status": "completed",
+  "commands": [
+    [
+      "C:\\Users\\c'cc\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\prepare_woa_case_matrix.py",
+      "--config",
+      "experiments\\rc_mac_closed_loop\\configs\\woa_bellhop_ns3_case_matrix.yaml",
+      "--output-dir",
+      "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_bellhop_ns3_case_matrix"
+    ],
+    [
+      "C:\\Users\\c'cc\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\run_bellhop_case_matrix.py",
+      "--config",
+      "experiments\\rc_mac_closed_loop\\configs\\woa_bellhop_ns3_case_matrix.yaml",
+      "--output-dir",
+      "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_bellhop_ns3_case_matrix"
+    ],
+    [
+      "C:\\Users\\c'cc\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\run_ns3_packet_replay_adapter.py",
+      "--config",
+      "experiments\\rc_mac_closed_loop\\configs\\woa_bellhop_ns3_case_matrix.yaml",
+      "--output-dir",
+      "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_adapted",
+      "--execute"
+    ],
+    [
+      "C:\\Users\\c'cc\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\map_ns3_packet_events.py",
+      "--input-dir",
+      "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_adapted\\ns3_packet_event_raw",
+      "--output-dir",
+      "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_adapted"
+    ]
+  ],
+  "log": "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_bellhop_ns3_case_matrix\\platform_adapter_run_log.jsonl",
+  "outputs": [
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_bellhop_ns3_case_matrix\\woa_case_manifest.json",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_bellhop_ns3_case_matrix\\bellhop_case_manifest.json",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_adapted\\ns3_adapter_manifest.json",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_adapted\\packet_outcome_mapping_manifest.json"
+  ]
+}

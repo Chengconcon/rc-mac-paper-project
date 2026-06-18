@@ -1,4 +1,8 @@
-Set NS3_FACTORY_ROOT to the external project.
-Generate WOA/Bellhop case files inside this repository.
-Invoke the selected NS3Factory runner with output redirected to experiments/rc_mac_closed_loop/results/ns3_factory_adapted/ns3_packet_event_raw/.
-Do not pass output paths inside NS3_FACTORY_ROOT.
+Selected runner: D:\Desktop\NS3_Factory\build-vs\bin\Release\ns3_factory_demo.exe
+Smoke scenario: D:\Desktop\12.16下载论文\MAC\experiments\rc_mac_closed_loop\results\ns3_factory_adapted\ns3_packet_event_raw\rc_mac_packet_replay_smoke.json
+Smoke scenario path passed to runner: R:\experiments\rc_mac_closed_loop\results\ns3_factory_adapted\ns3_packet_event_raw\rc_mac_packet_replay_smoke.json
+Output directory: D:\Desktop\12.16下载论文\MAC\experiments\rc_mac_closed_loop\results\ns3_factory_adapted\ns3_packet_event_raw
+Output directory path passed to runner: R:\experiments\rc_mac_closed_loop\results\ns3_factory_adapted\ns3_packet_event_raw
+Run command:
+D:\Desktop\NS3_Factory\build-vs\bin\Release\ns3_factory_demo.exe R:\experiments\rc_mac_closed_loop\results\ns3_factory_adapted\ns3_packet_event_raw\rc_mac_packet_replay_smoke.json
+All output paths are redirected to this repository.

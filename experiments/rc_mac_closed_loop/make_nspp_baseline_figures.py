@@ -107,11 +107,13 @@ def eta_tradeoff(rows: list[dict[str, str]], out: Path) -> list[dict[str, object
             continue
         delay = sum(f(r, "mean_end_to_end_latency_s_mean") for r in sr) / len(sr)
         coll = sum(f(r, "collision_probability_mean") * 100.0 for r in sr) / len(sr)
+        analytical = sum(f(r, "analytical_collision_probability_mean") * 100.0 for r in sr) / len(sr)
+        empirical = sum(f(r, "empirical_collision_probability_mean") * 100.0 for r in sr) / len(sr)
         eta = sr[0].get("eta", "")
         xs.append(delay)
         ys.append(coll)
         labels.append(eta)
-        source.append({"figure": "fig_nspp_eta_collision_delay_tradeoff", "scheme": scheme, "eta": eta, "mean_latency_s": delay, "collision_probability_percent": coll})
+        source.append({"figure": "fig_nspp_eta_collision_delay_tradeoff", "scheme": scheme, "eta": eta, "mean_latency_s": delay, "collision_probability_percent": coll, "analytical_collision_probability_percent": analytical, "empirical_collision_probability_percent": empirical})
     ax.plot(xs, ys, marker="o", color=COLORS[0], markerfacecolor="white")
     for x, y, label in zip(xs, ys, labels):
         ax.text(x, y, str(label), fontsize=6.4, ha="left", va="bottom")
@@ -119,6 +121,41 @@ def eta_tradeoff(rows: list[dict[str, str]], out: Path) -> list[dict[str, object
     ax.set_ylabel("collision probability (%)")
     save(fig, out, "fig_nspp_eta_collision_delay_tradeoff")
     u.write_csv(out / "fig_nspp_eta_collision_delay_tradeoff_source.csv", source)
+    return source
+
+
+def order_search(rows: list[dict[str, str]], out: Path) -> list[dict[str, object]]:
+    if not rows:
+        return []
+    fig, ax = plt.subplots(figsize=(3.45, 2.25))
+    source: list[dict[str, object]] = []
+    sr = sorted(rows, key=lambda r: f(r, "node_count"))
+    xs = [f(r, "node_count") for r in sr]
+    frame = [f(r, "frame_length_s_mean") for r in sr]
+    empirical = [f(r, "empirical_collision_probability_mean") * 100.0 for r in sr]
+    ax.plot(xs, frame, marker="o", color=COLORS[0], markerfacecolor="white", label="frame length")
+    ax.set_xlabel("node number")
+    ax.set_ylabel("frame length (s)")
+    ax2 = ax.twinx()
+    ax2.plot(xs, empirical, marker="s", color=COLORS[1], markerfacecolor="white", label="empirical collision")
+    ax2.set_ylabel("collision probability (%)")
+    for row, x, y, e in zip(sr, xs, frame, empirical):
+        source.append(
+            {
+                "figure": "fig_nspp_order_search_boundary",
+                "scheme": row.get("scheme", "NSPPChance-OrderSearch-eta093"),
+                "node_count": x,
+                "frame_length_s_mean": y,
+                "empirical_collision_probability_percent": e,
+                "order_count_evaluated_mean": row.get("order_count_evaluated_mean", ""),
+                "order_strategy": row.get("order_strategy", ""),
+            }
+        )
+    lines, labels = ax.get_legend_handles_labels()
+    lines2, labels2 = ax2.get_legend_handles_labels()
+    ax.legend(lines + lines2, labels + labels2, frameon=True, edgecolor="0.2", fancybox=False, loc="best")
+    save(fig, out, "fig_nspp_order_search_boundary")
+    u.write_csv(out / "fig_nspp_order_search_boundary_source.csv", source)
     return source
 
 
@@ -171,6 +208,7 @@ def main() -> int:
     node_rows = u.read_csv(native / "nspp_node_scale_summary.csv")
     eta_rows = u.read_csv(native / "nspp_eta_sweep_summary.csv")
     duration_rows = u.read_csv(native / "nspp_packet_duration_summary.csv")
+    order_rows = u.read_csv(native / "nspp_order_search_summary.csv") if (native / "nspp_order_search_summary.csv").exists() else []
     unified_rows = u.read_csv(matched / "unified_with_nspp_summary.csv")
     node_schemes = ["Modified-TDMA", "Polling", "NSPPChance-eta092", "NSPPChance-eta093", "NSPPChance-eta099", "Full RC-MAC restricted"]
     generated = {
@@ -179,6 +217,7 @@ def main() -> int:
         "fig_nspp_native_throughput_vs_nodes": len(source_and_plot(node_rows, out, "fig_nspp_native_throughput_vs_nodes", "node_count", "effective_throughput_packets_s_mean", "node number", "throughput (packets/s)", node_schemes)),
         "fig_nspp_eta_collision_delay_tradeoff": len(eta_tradeoff(eta_rows, out)),
         "fig_nspp_packet_duration_throughput": len(source_and_plot(duration_rows, out, "fig_nspp_packet_duration_throughput", "payload_tx_s", "effective_throughput_packets_s_mean", "packet duration (s)", "throughput (packets/s)", ["Modified-TDMA", "NSPPChance-eta093", "Full RC-MAC restricted"])),
+        "fig_nspp_order_search_boundary": len(order_search(order_rows, out)),
         "fig_unified_nspp_vs_rcmac": len(unified_nspp(unified_rows, out)),
     }
     write_manifest(out, generated)
@@ -188,4 +227,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

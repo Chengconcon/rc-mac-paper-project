@@ -1,31 +1,31 @@
 figure,scheme,node_count,effective_throughput_packets_s_mean,payload_tx_s,offered_load_lambda
-fig_nspp_native_throughput_vs_nodes,Modified-TDMA,9,0.08957600351005682,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,Modified-TDMA,16,0.15914048191976637,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,Modified-TDMA,32,0.31843646010616483,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,Modified-TDMA,64,0.6369044534250092,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,Modified-TDMA,128,1.2737871120917372,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,Polling,9,0.08990999999999999,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,Polling,16,0.15984,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,Polling,32,0.31968,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,Polling,64,0.34350454325593066,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,Polling,128,0.3459917381098213,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,NSPPChance-eta092,9,0.08280000000000001,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,NSPPChance-eta092,16,0.14720000000000003,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,NSPPChance-eta092,32,0.2944,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,NSPPChance-eta092,64,0.5888,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,NSPPChance-eta092,128,1.1776,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,NSPPChance-eta093,9,0.0837,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,NSPPChance-eta093,16,0.14880000000000002,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,NSPPChance-eta093,32,0.29760000000000003,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,NSPPChance-eta093,64,0.5952000000000001,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,NSPPChance-eta093,128,1.1904000000000001,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,NSPPChance-eta099,9,0.0891,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,NSPPChance-eta099,16,0.1584,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,NSPPChance-eta099,32,0.3168,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,NSPPChance-eta099,64,0.6336,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,NSPPChance-eta099,128,1.2672,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,Full RC-MAC restricted,9,0.08993981385320371,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,Full RC-MAC restricted,16,0.15989090516025742,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,Full RC-MAC restricted,32,0.31980598055626,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,Full RC-MAC restricted,64,0.6396256315177967,0.5,0.01
-fig_nspp_native_throughput_vs_nodes,Full RC-MAC restricted,128,1.279276547574022,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Modified-TDMA,9,0.04125,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Modified-TDMA,16,0.08177777777777778,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Modified-TDMA,32,0.1665032258064516,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Modified-TDMA,64,0.33012486772486777,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Modified-TDMA,128,0.6596031496062992,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Polling,9,0.09,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Polling,16,0.16,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Polling,32,0.32,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Polling,64,0.34384839164757824,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Polling,128,0.3463380761860073,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta092,9,0.08249999999999999,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta092,16,0.14752,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta092,32,0.29426236559139785,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta092,64,0.5893248677248677,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta092,128,1.1779527559055119,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta093,9,0.08334375,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta093,16,0.14910222222222222,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta093,32,0.2976860215053764,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta093,64,0.5954031746031746,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta093,128,1.1912566929133859,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta099,9,0.08911875,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta099,16,0.15873777777777778,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta099,32,0.316989247311828,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta099,64,0.6335830687830688,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta099,128,1.2673007874015747,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Full RC-MAC restricted,9,0.0899625,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Full RC-MAC restricted,16,0.15991111111111111,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Full RC-MAC restricted,32,0.3198967741935484,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Full RC-MAC restricted,64,0.6396275132275132,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Full RC-MAC restricted,128,1.279277690288714,0.5,0.01

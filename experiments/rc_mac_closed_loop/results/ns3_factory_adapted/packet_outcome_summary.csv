@@ -1,2 +1,2 @@
-packet_outcome_available,mapping_mode,blocker
-False,no_events,No packet event JSON/CSV files found in input directory.
+packet_outcome_available,mapping_mode,packet_count,delivered_packets,failed_packets,delivery_ratio,failure_ratio,missing_packet_id_events
+True,packet_id,6,6,0,1.0,0.0,0

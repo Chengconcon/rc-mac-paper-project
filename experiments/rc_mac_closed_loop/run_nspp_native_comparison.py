@@ -15,6 +15,10 @@ DEFAULT_OUTPUT = Path(__file__).parent / "results" / "nspp_native_comparison"
 
 SUMMARY_METRICS = [
     "collision_probability",
+    "analytical_collision_probability",
+    "empirical_collision_probability",
+    "empirical_any_trial_collision_probability",
+    "collision_probability_gap",
     "average_inter_reception_interval_s",
     "mean_end_to_end_latency_s",
     "effective_throughput_packets_s",
@@ -22,6 +26,8 @@ SUMMARY_METRICS = [
     "update_interval_s",
     "guard_overhead_s",
     "computation_time_ms",
+    "order_count_evaluated",
+    "best_order_objective",
 ]
 
 
@@ -37,6 +43,9 @@ def summarize(rows: list[dict[str, object]], keys: list[str]) -> list[dict[str, 
         row["run_count"] = len(vals)
         row["milp_available"] = nspp.SCIPY_MILP_AVAILABLE
         row["greedy_fallback_count"] = sum(1 for v in vals if "greedy" in str(v.get("solver", "")).lower())
+        for label_key in ("order_strategy", "position_perturbation_mode", "monte_carlo_trials"):
+            labels = sorted({str(v.get(label_key, "")) for v in vals if str(v.get(label_key, "")) != ""})
+            row[label_key] = ";".join(labels)
         for metric in SUMMARY_METRICS:
             series = [float(v[metric]) for v in vals if metric in v and str(v[metric]) != ""]
             row[f"{metric}_mean"] = u.mean(series)
@@ -58,6 +67,8 @@ def eval_row(cfg: dict, *, experiment_group: str, node_count: int, scheme: str, 
         topology_radius_m=float(cfg["topology_radius_m"]),
         position_sigma_m=float(cfg["position_sigma_m"]),
         fixed_guard_s=float(cfg["fixed_guard_s"]),
+        monte_carlo_trials=int(cfg.get("monte_carlo_trials", 200)),
+        position_perturbation_mode=str(cfg.get("position_perturbation_mode", "gaussian_2d")),
     )
     row["experiment_group"] = experiment_group
     return row
@@ -107,6 +118,23 @@ def run_traffic_load_sweep(cfg: dict) -> list[dict[str, object]]:
     return rows
 
 
+def run_order_search_sweep(cfg: dict) -> list[dict[str, object]]:
+    rows: list[dict[str, object]] = []
+    for node_count in cfg.get("order_search_node_scale", [9, 16]):
+        for seed in cfg["seeds"]:
+            rows.append(
+                eval_row(
+                    cfg,
+                    experiment_group="order_search_sweep",
+                    node_count=int(node_count),
+                    scheme="NSPPChance-OrderSearch-eta093",
+                    seed=int(seed),
+                    eta=0.93,
+                )
+            )
+    return rows
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
@@ -120,7 +148,8 @@ def main() -> int:
     eta_rows = run_eta_sweep(cfg)
     duration_rows = run_packet_duration_sweep(cfg)
     traffic_rows = run_traffic_load_sweep(cfg)
-    all_rows = node_rows + eta_rows + duration_rows + traffic_rows
+    order_rows = run_order_search_sweep(cfg)
+    all_rows = node_rows + eta_rows + duration_rows + traffic_rows + order_rows
 
     outputs = [
         args.output_dir / "nspp_native_cycle_metrics.csv",
@@ -128,6 +157,7 @@ def main() -> int:
         args.output_dir / "nspp_eta_sweep_summary.csv",
         args.output_dir / "nspp_packet_duration_summary.csv",
         args.output_dir / "nspp_traffic_load_summary.csv",
+        args.output_dir / "nspp_order_search_summary.csv",
         args.output_dir / "nspp_native_manifest.json",
     ]
     u.write_csv(outputs[0], all_rows)
@@ -135,8 +165,9 @@ def main() -> int:
     u.write_csv(outputs[2], summarize(eta_rows, ["experiment_group", "node_count", "scheme", "eta"]))
     u.write_csv(outputs[3], summarize(duration_rows, ["experiment_group", "node_count", "scheme", "payload_tx_s"]))
     u.write_csv(outputs[4], summarize(traffic_rows, ["experiment_group", "node_count", "scheme", "offered_load_lambda"]))
+    u.write_csv(outputs[5], summarize(order_rows, ["experiment_group", "node_count", "scheme", "eta"]))
     u.write_json(
-        outputs[5],
+        outputs[6],
         u.manifest_payload(
             "nspp_native_comparison",
             args.config,
@@ -144,14 +175,18 @@ def main() -> int:
             "completed",
             [
                 f"scipy_milp_available={nspp.SCIPY_MILP_AVAILABLE}",
+                "optimizer_boundary=scipy.optimize.milp-backed fixed-order chance scheduler; not full ordering MILP",
+                f"monte_carlo_trials={cfg.get('monte_carlo_trials', 200)}",
+                f"position_perturbation_mode={cfg.get('position_perturbation_mode', 'gaussian_2d')}",
                 f"node_scale={cfg['node_scale']}",
                 f"node_scale_deferred={cfg.get('node_scale_deferred', [])}",
+                f"order_search_node_scale={cfg.get('order_search_node_scale', [9, 16])}",
                 "256-node sweep deferred in this first run to avoid long runtime; script/config can enable it.",
                 "Baseline is NSPP-MAC-like chance scheduler, not original NSPP-MAC reproduction.",
             ],
         ),
     )
-    print(f"wrote {outputs[5]}")
+    print(f"wrote {outputs[6]}")
     return 0
 
 

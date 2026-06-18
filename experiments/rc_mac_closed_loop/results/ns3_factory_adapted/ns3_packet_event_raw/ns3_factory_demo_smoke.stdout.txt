@@ -1,0 +1,37 @@
+NS3 Factory bootstrap run
+[loader] scene file: R:\experiments\rc_mac_closed_loop\results\ns3_factory_adapted\ns3_packet_event_raw\rc_mac_packet_replay_smoke.json
+[loader] scenario id: rc_mac_packet_replay_smoke
+[loader] node count: 2
+[assembler] edge count: 1
+[assembler] transmission model: simple
+[assembler] measurement engine: adaptive_ranging_engine
+[assembler] noise model: ambient_constant
+[protocol-stack] per-node configuration:
+  node 12  app=cbr  mac=no_mac  routing=static
+  node 13  app=cbr  mac=no_mac  routing=static
+[link] 12 -> 13
+  delay_s = 2.33158
+  receive_power_db = 113.426
+  multipath_count = 2
+  measurement[first_arrival_delay] = 2.33398 s
+  measurement[multipath_profile] size=2 s
+  measurement[received_level] = 113.366 dB
+  measurement[pseudo_range] = 3493.29 m
+[step] t=0s  edges=1
+[step] t=2s  edges=1
+[step] t=4s  edges=1
+[step] t=6s  edges=1
+[step] t=8s  edges=1
+[step] t=10s  edges=1
+[step] t=12s  edges=1
+[step] t=14s  edges=1
+[step] t=16s  edges=1
+[step] t=18s  edges=1
+[step] t=20s  edges=1
+[step] timestamped CSV written: R:\experiments\rc_mac_closed_loop\results\ns3_factory_adapted\ns3_packet_event_raw\rc_mac_packet_replay_smoke_summary.csv  rows=21
+[trace] events JSON written: R:\experiments\rc_mac_closed_loop\results\ns3_factory_adapted\ns3_packet_event_raw\rc_mac_packet_replay_smoke_summary_events.json  events=12
+[rays] JSON written: R:\experiments\rc_mac_closed_loop\results\ns3_factory_adapted\ns3_packet_event_raw\rc_mac_packet_replay_smoke_summary_rays.json  links=1
+[bootstrap] scenario: RC-MAC packet replay smoke test
+[bootstrap] node count: 2
+[bootstrap] topology: p2p
+[bootstrap] transmission: simple

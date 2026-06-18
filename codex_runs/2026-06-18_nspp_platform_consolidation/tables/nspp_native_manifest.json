@@ -1,0 +1,25 @@
+{
+  "experiment": "nspp_native_comparison",
+  "status": "completed",
+  "config": "experiments\\rc_mac_closed_loop\\configs\\nspp_native_comparison.yaml",
+  "outputs": [
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\nspp_native_comparison\\nspp_native_cycle_metrics.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\nspp_native_comparison\\nspp_node_scale_summary.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\nspp_native_comparison\\nspp_eta_sweep_summary.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\nspp_native_comparison\\nspp_packet_duration_summary.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\nspp_native_comparison\\nspp_traffic_load_summary.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\nspp_native_comparison\\nspp_order_search_summary.csv"
+  ],
+  "notes": [
+    "scipy_milp_available=True",
+    "optimizer_boundary=scipy.optimize.milp-backed fixed-order chance scheduler; not full ordering MILP",
+    "monte_carlo_trials=200",
+    "position_perturbation_mode=gaussian_2d",
+    "node_scale=[9, 16, 32, 64, 128]",
+    "node_scale_deferred=[256]",
+    "order_search_node_scale=[9, 16]",
+    "256-node sweep deferred in this first run to avoid long runtime; script/config can enable it.",
+    "Baseline is NSPP-MAC-like chance scheduler, not original NSPP-MAC reproduction."
+  ],
+  "created_utc_hint": "2026-06-18T07:29:50Z"
+}

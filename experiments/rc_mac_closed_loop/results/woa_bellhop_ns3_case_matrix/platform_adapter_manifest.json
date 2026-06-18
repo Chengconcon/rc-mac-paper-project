@@ -24,7 +24,8 @@
       "--config",
       "experiments\\rc_mac_closed_loop\\configs\\woa_bellhop_ns3_case_matrix.yaml",
       "--output-dir",
-      "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_adapted"
+      "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_adapted",
+      "--execute"
     ],
     [
       "C:\\Users\\c'cc\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",

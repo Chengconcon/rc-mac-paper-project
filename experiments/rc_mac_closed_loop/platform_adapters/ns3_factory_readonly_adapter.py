@@ -79,6 +79,15 @@ class NS3FactoryReadonlyAdapter:
                 return out
         return out
 
+    def find_python_tool(self, name: str) -> Path | None:
+        matches = self.walk_files(suffixes=(".py",), name_contains=(name,), limit=5000)
+        return matches[0] if matches else None
+
+    def find_executables(self, name_contains: tuple[str, ...], limit: int = 100) -> list[Path]:
+        matches = self.walk_files(suffixes=(".exe",), name_contains=name_contains, limit=50000)
+        filtered = [path for path in matches if ".venv" not in path.parts and "node_modules" not in path.parts]
+        return filtered[:limit]
+
     def snapshot(self, sample_hash_count: int = 20) -> dict[str, object]:
         files = self.walk_files(limit=50000)
         latest = 0
@@ -129,3 +138,14 @@ class NS3FactoryReadonlyAdapter:
             raise RuntimeError("external command appears to have modified NS3_FACTORY_ROOT; refusing result")
         return result
 
+    def write_command_artifacts(self, stem: str, result: subprocess.CompletedProcess | None = None, error: str = "") -> dict[str, str]:
+        artifacts: dict[str, str] = {}
+        if result is not None:
+            stdout_path = self.safe_write_text(f"{stem}.stdout.txt", result.stdout or "")
+            stderr_path = self.safe_write_text(f"{stem}.stderr.txt", result.stderr or "")
+            artifacts["stdout"] = str(stdout_path)
+            artifacts["stderr"] = str(stderr_path)
+        if error:
+            error_path = self.safe_write_text(f"{stem}.error.txt", error)
+            artifacts["error"] = str(error_path)
+        return artifacts

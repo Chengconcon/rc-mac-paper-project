@@ -1,0 +1,172 @@
+{
+  "simulation": {
+    "duration": 20,
+    "scheduler": "virtual",
+    "seed": 20260618,
+    "time_step_ms": 1000
+  },
+  "scenario_metadata": {
+    "scenario_id": "rc_mac_packet_replay_smoke",
+    "name": "RC-MAC packet replay smoke test",
+    "version": "1.0.0",
+    "project_tags": [
+      "project_a",
+      "demo"
+    ],
+    "description": "Read-only NS3_Factory smoke run with outputs redirected to rc-mac-paper-project."
+  },
+  "nodes": [
+    {
+      "id": 12,
+      "role": "sink",
+      "position": [
+        6168,
+        5549,
+        841
+      ],
+      "communication_range_m": 10000.0,
+      "tx_power_db": 170,
+      "center_frequency_hz": 12000,
+      "mobility": {
+        "model": "static",
+        "speed_max": 20,
+        "pause_s": 2
+      },
+      "application": {
+        "type": "cbr",
+        "interval_seconds": "2.0",
+        "packet_size": "128",
+        "destination_ids": "13"
+      },
+      "mac": {
+        "protocol": "no_mac"
+      },
+      "routing": {
+        "protocol": "static",
+        "max_hops": "2"
+      }
+    },
+    {
+      "id": 13,
+      "role": "sink",
+      "position": [
+        2722,
+        6146,
+        825
+      ],
+      "communication_range_m": 10000.0,
+      "tx_power_db": 180,
+      "center_frequency_hz": 12000,
+      "mobility": {
+        "model": "static"
+      },
+      "application": {
+        "type": "cbr",
+        "interval_seconds": "2.0",
+        "packet_size": "128",
+        "destination_ids": "12"
+      },
+      "mac": {
+        "protocol": "no_mac"
+      },
+      "routing": {
+        "protocol": "static",
+        "max_hops": "2"
+      }
+    }
+  ],
+  "topology": {
+    "deployment_type": "p2p",
+    "logical_type": "full_mesh",
+    "pairs": [
+      [
+        12,
+        13
+      ]
+    ]
+  },
+  "environment": {
+    "sound_speed_profile": "data/env/profile_demo.json",
+    "boundary": {
+      "surface": "calm",
+      "bottom": "mud"
+    }
+  },
+  "noise": {
+    "composition": [
+      {
+        "type": "ambient_constant",
+        "value_db": 52
+      }
+    ]
+  },
+  "transmission": {
+    "type": "simple",
+    "params": {
+      "sound_speed_mps": "1500",
+      "source_level_db": 185,
+      "spreading_factor": 20,
+      "absorption_db_per_km": 0.2
+    }
+  },
+  "measurement": {
+    "outputs": [
+      "first_arrival_delay",
+      "multipath_profile",
+      "received_level",
+      "pseudo_range"
+    ],
+    "dr_noise_std": 10,
+    "noise_std": 10,
+    "engine_name": "adaptive_ranging_engine"
+  },
+  "output": {
+    "trace": "json",
+    "stats_file": "R:\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_adapted\\ns3_packet_event_raw\\rc_mac_packet_replay_smoke_summary.csv",
+    "archive_experiment": false
+  },
+  "ui": {
+    "theme": "ocean_tech",
+    "enable_3d_view": false,
+    "default_dashboard": "studio",
+    "studio_bindings": {
+      "scene": {
+        "topologyAssetId": "topology-full-mesh",
+        "environmentAssetId": "env-demo",
+        "communicationTechniqueAssetId": "tech-one-to-one",
+        "overridesByAssetId": {
+          "tech-many-to-one": {},
+          "tech-broadcast": {},
+          "env-wenz": {}
+        }
+      },
+      "nodes": {
+        "12": {
+          "nodeId": 12,
+          "nodeTemplateId": "tpl-sensor-periodic",
+          "nodeModelAssetId": "node-sensor-v1",
+          "macProtocolAssetId": "mac-polling",
+          "routingProtocolAssetId": "routing-static",
+          "overridesByAssetId": {},
+          "nodeBaseAssetId": "node-sink-core"
+        },
+        "13": {
+          "nodeId": 13,
+          "nodeTemplateId": "tpl-sink-aggregator",
+          "nodeBaseAssetId": "node-sink-core",
+          "macProtocolAssetId": "mac-polling",
+          "routingProtocolAssetId": "routing-static",
+          "overridesByAssetId": {}
+        }
+      },
+      "edges": {
+        "12-13": {
+          "edgeKey": "12-13",
+          "linkProfileAssetId": "link-bellhop-edge",
+          "overridesByAssetId": {}
+        }
+      }
+    },
+    "playback_speed": 4
+  }
+}

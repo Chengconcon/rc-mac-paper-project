@@ -1,0 +1,7 @@
+[bellhop_env_builder] Generated isovelocity SSP: c0=1500.0 m/s
+[bellhop_env_builder] Wrote .env: D:\Desktop\12.16下载论文\MAC\experiments\rc_mac_closed_loop\results\woa_bellhop_ns3_case_matrix\bellhop_real_run\aligned_real.env
+[bellhop_env_builder] Wrote .ati: D:\Desktop\12.16下载论文\MAC\experiments\rc_mac_closed_loop\results\woa_bellhop_ns3_case_matrix\bellhop_real_run\aligned_real.ati
+[bellhop_env_builder] Wrote .ssp CSV: D:\Desktop\12.16下载论文\MAC\experiments\rc_mac_closed_loop\results\woa_bellhop_ns3_case_matrix\bellhop_real_run\aligned_real_ssp.csv
+
+[bellhop_env_builder] Done. Files generated with prefix: D:\Desktop\12.16下载论文\MAC\experiments\rc_mac_closed_loop\results\woa_bellhop_ns3_case_matrix\bellhop_real_run\aligned_real
+[bellhop_env_builder] Next step: run bellhop.exe D:\Desktop\12.16下载论文\MAC\experiments\rc_mac_closed_loop\results\woa_bellhop_ns3_case_matrix\bellhop_real_run\aligned_real

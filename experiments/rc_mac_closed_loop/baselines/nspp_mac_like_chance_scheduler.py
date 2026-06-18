@@ -36,6 +36,7 @@ ETA_BY_SCHEME = {
     "NSPPChance-eta095": 0.95,
     "NSPPChance-eta099": 0.99,
     "NSPPChance-Greedy-eta093": 0.93,
+    "NSPPChance-OrderSearch-eta093": 0.93,
 }
 
 
@@ -49,6 +50,7 @@ NATIVE_SCHEMES = [
     "NSPPChance-eta093",
     "NSPPChance-eta099",
     "NSPPChance-Greedy-eta093",
+    "NSPPChance-OrderSearch-eta093",
     "Full RC-MAC restricted",
 ]
 
@@ -74,6 +76,10 @@ class ScheduleResult:
     solver: str
     solver_status: str
     computation_time_ms: float
+    order: list[int] | None = None
+    order_strategy: str = "fixed_nominal_delay_order"
+    order_count_evaluated: int = 1
+    best_order_objective: float | None = None
 
 
 def chance_eta_from_scheme(scheme: str, default: float = 0.93) -> float:
@@ -128,9 +134,13 @@ def ordered_guards(nodes: list[StarNode], order: list[int], eta: float, payload_
     return guards
 
 
-def schedule_greedy(nodes: list[StarNode], eta: float, payload_tx_s: float, q_min_s: float = 0.0) -> ScheduleResult:
+def nominal_delay_order(nodes: list[StarNode]) -> list[int]:
+    return [node.node_id for node in sorted(nodes, key=lambda n: (n.nominal_delay_s, n.node_id))]
+
+
+def schedule_greedy(nodes: list[StarNode], eta: float, payload_tx_s: float, q_min_s: float = 0.0, order: list[int] | None = None) -> ScheduleResult:
     t0 = time.perf_counter()
-    order = [node.node_id for node in sorted(nodes, key=lambda n: (n.nominal_delay_s, n.node_id))]
+    order = list(order or nominal_delay_order(nodes))
     by_id = {node.node_id: node for node in nodes}
     arrival_targets: dict[int, float] = {}
     guards = ordered_guards(nodes, order, eta, payload_tx_s, q_min_s)
@@ -147,19 +157,24 @@ def schedule_greedy(nodes: list[StarNode], eta: float, payload_tx_s: float, q_mi
     arrivals = [tx_i + node.nominal_delay_s for tx_i, node in zip(tx, nodes)]
     frame = max((tx_i + payload_tx_s for tx_i in tx), default=0.0)
     elapsed = (time.perf_counter() - t0) * 1000.0
-    return ScheduleResult(tx, arrivals, guards, frame, frame, "greedy", "fallback_or_requested", elapsed)
+    return ScheduleResult(tx, arrivals, guards, frame, frame, "greedy", "fallback_or_requested", elapsed, order, "greedy_fixed_order", 1, frame)
 
 
-def schedule_milp(nodes: list[StarNode], eta: float, payload_tx_s: float, q_min_s: float = 0.0) -> ScheduleResult:
+def schedule_milp(nodes: list[StarNode], eta: float, payload_tx_s: float, q_min_s: float = 0.0, order: list[int] | None = None) -> ScheduleResult:
+    """Run a scipy.optimize.milp-backed fixed-order chance timing optimizer.
+
+    The node ordering is fixed before optimization. This is not a full NSPP-MAC
+    ordering MILP.
+    """
     if not SCIPY_MILP_AVAILABLE:
-        result = schedule_greedy(nodes, eta, payload_tx_s, q_min_s)
+        result = schedule_greedy(nodes, eta, payload_tx_s, q_min_s, order=order)
         result.solver_status = "scipy_milp_unavailable"
         return result
     t0 = time.perf_counter()
     n = len(nodes)
     if n == 0:
-        return ScheduleResult([], [], [], 0.0, 0.0, "milp", "empty", 0.0)
-    order = [node.node_id for node in sorted(nodes, key=lambda item: (item.nominal_delay_s, item.node_id))]
+        return ScheduleResult([], [], [], 0.0, 0.0, "fixed_order_chance_optimizer", "empty", 0.0, [], "fixed_nominal_delay_order", 0, 0.0)
+    order = list(order or nominal_delay_order(nodes))
     index_by_id = {node.node_id: i for i, node in enumerate(nodes)}
     by_id = {node.node_id: node for node in nodes}
     guards = ordered_guards(nodes, order, eta, payload_tx_s, q_min_s)
@@ -195,17 +210,91 @@ def schedule_milp(nodes: list[StarNode], eta: float, payload_tx_s: float, q_min_
             tx = [max(0.0, float(v)) for v in res.x[:n]]
             arrivals = [tx_i + node.nominal_delay_s for tx_i, node in zip(tx, nodes)]
             frame = float(res.x[-1])
-            return ScheduleResult(tx, arrivals, guards, frame, float(res.fun), "scipy.optimize.milp", str(res.message), elapsed)
-        fallback = schedule_greedy(nodes, eta, payload_tx_s, q_min_s)
+            return ScheduleResult(
+                tx,
+                arrivals,
+                guards,
+                frame,
+                float(res.fun),
+                "scipy.optimize.milp fixed-order chance optimizer",
+                str(res.message),
+                elapsed,
+                order,
+                "fixed_nominal_delay_order",
+                1,
+                float(res.fun),
+            )
+        fallback = schedule_greedy(nodes, eta, payload_tx_s, q_min_s, order=order)
         fallback.solver = "greedy"
         fallback.solver_status = f"milp_failed:{getattr(res, 'message', 'unknown')}"
         fallback.computation_time_ms += elapsed
         return fallback
     except Exception as exc:  # pragma: no cover - solver specific
-        fallback = schedule_greedy(nodes, eta, payload_tx_s, q_min_s)
+        fallback = schedule_greedy(nodes, eta, payload_tx_s, q_min_s, order=order)
         fallback.solver = "greedy"
         fallback.solver_status = f"milp_exception:{exc}"
         return fallback
+
+
+def candidate_orders(nodes: list[StarNode], seed: int, max_orders: int = 24) -> list[list[int]]:
+    base = nominal_delay_order(nodes)
+    seen: set[tuple[int, ...]] = set()
+    orders: list[list[int]] = []
+
+    def add(order: list[int]) -> None:
+        key = tuple(order)
+        if key not in seen:
+            seen.add(key)
+            orders.append(order)
+
+    add(base)
+    add(list(reversed(base)))
+    for i in range(max(0, len(base) - 1)):
+        swapped = list(base)
+        swapped[i], swapped[i + 1] = swapped[i + 1], swapped[i]
+        add(swapped)
+        if len(orders) >= max_orders:
+            return orders
+    rng = random.Random(seed + 7919)
+    while len(orders) < max_orders and base:
+        candidate = list(base)
+        swap_count = max(1, min(4, len(base) // 3))
+        for _ in range(swap_count):
+            i = rng.randrange(len(candidate))
+            j = min(len(candidate) - 1, max(0, i + rng.choice([-2, -1, 1, 2])))
+            candidate[i], candidate[j] = candidate[j], candidate[i]
+        add(candidate)
+    return orders
+
+
+def schedule_order_search(
+    nodes: list[StarNode],
+    eta: float,
+    payload_tx_s: float,
+    q_min_s: float = 0.0,
+    seed: int = 0,
+    max_orders: int = 24,
+) -> ScheduleResult:
+    """Evaluate a small set of fixed-order chance schedules and keep the shortest.
+
+    This is a bounded order-search baseline for N<=16 style studies, not a full
+    joint ordering MILP.
+    """
+    t0 = time.perf_counter()
+    orders = candidate_orders(nodes, seed, max_orders=max_orders)
+    best: ScheduleResult | None = None
+    for order in orders:
+        result = schedule_milp(nodes, eta, payload_tx_s, q_min_s, order=order)
+        if best is None or result.frame_length_s < best.frame_length_s:
+            best = result
+    if best is None:
+        best = schedule_greedy(nodes, eta, payload_tx_s, q_min_s)
+    best.solver = f"{best.solver} + bounded order search"
+    best.order_strategy = "bounded_nominal_adjacent_random_order_search"
+    best.order_count_evaluated = len(orders)
+    best.best_order_objective = best.objective_value
+    best.computation_time_ms += (time.perf_counter() - t0) * 1000.0
+    return best
 
 
 def collision_probability_from_guard(guard_s: float, sigma_s: float) -> float:
@@ -213,6 +302,69 @@ def collision_probability_from_guard(guard_s: float, sigma_s: float) -> float:
         return 0.0 if guard_s >= 0.0 else 1.0
     z = guard_s / sigma_s
     return max(0.0, min(1.0, 1.0 - NormalDist().cdf(z)))
+
+
+def simulate_position_perturbation_collisions(
+    nodes: list[StarNode],
+    schedule: ScheduleResult,
+    payload_tx_s: float,
+    trials: int = 200,
+    seed: int = 0,
+    position_perturbation_mode: str = "gaussian_2d",
+) -> dict[str, object]:
+    """Monte Carlo receiver-side overlap validation for one generated schedule."""
+    trials = max(0, int(trials))
+    if trials <= 0 or len(schedule.tx_times_s) != len(nodes):
+        return {
+            "empirical_collision_probability": "",
+            "empirical_any_trial_collision_probability": "",
+            "receiver_overlap_checks": 0,
+            "receiver_overlap_violations": 0,
+            "monte_carlo_trials": trials,
+            "position_perturbation_mode": position_perturbation_mode,
+        }
+    rng = random.Random(seed + 104729)
+    node_by_id = {node.node_id: node for node in nodes}
+    tx_by_id = {node.node_id: schedule.tx_times_s[i] for i, node in enumerate(nodes)}
+    order = list(schedule.order or nominal_delay_order(nodes))
+    pair_checks = 0
+    pair_violations = 0
+    any_trial_violations = 0
+    for _ in range(trials):
+        arrivals: dict[int, float] = {}
+        for node in nodes:
+            if position_perturbation_mode != "gaussian_2d":
+                dx = dy = 0.0
+            else:
+                dx = rng.gauss(0.0, node.position_sigma_m)
+                dy = rng.gauss(0.0, node.position_sigma_m)
+            actual_distance = math.hypot(node.x_m + dx, node.y_m + dy)
+            sound_speed = node.distance_m / node.nominal_delay_s if node.nominal_delay_s > 0.0 else 1500.0
+            actual_delay = actual_distance / sound_speed
+            arrivals[node.node_id] = tx_by_id[node.node_id] + actual_delay
+        trial_violation = False
+        # Scheduled-neighbor validation is directly comparable with the chance guards.
+        for left, right in zip(order, order[1:]):
+            pair_checks += 1
+            if arrivals[right] - arrivals[left] < payload_tx_s:
+                pair_violations += 1
+                trial_violation = True
+        # Receiver-side actual-order overlap catches order inversions as well.
+        actual_order = sorted(order, key=lambda node_id: arrivals[node_id])
+        for left, right in zip(actual_order, actual_order[1:]):
+            if arrivals[right] - arrivals[left] < payload_tx_s:
+                trial_violation = True
+                break
+        if trial_violation:
+            any_trial_violations += 1
+    return {
+        "empirical_collision_probability": pair_violations / pair_checks if pair_checks else 0.0,
+        "empirical_any_trial_collision_probability": any_trial_violations / trials if trials else 0.0,
+        "receiver_overlap_checks": pair_checks,
+        "receiver_overlap_violations": pair_violations,
+        "monte_carlo_trials": trials,
+        "position_perturbation_mode": position_perturbation_mode,
+    }
 
 
 def native_scheme_guard(nodes: list[StarNode], scheme: str, eta: float, payload_tx_s: float, fixed_guard_s: float) -> tuple[float, str]:
@@ -246,6 +398,8 @@ def evaluate_native_star(
     position_sigma_m: float = 8.0,
     fixed_guard_s: float = 0.02,
     request_tx_s: float = 0.08,
+    monte_carlo_trials: int = 200,
+    position_perturbation_mode: str = "gaussian_2d",
 ) -> dict[str, object]:
     nodes = star_nodes(node_count, seed, sound_speed_mps, topology_radius_m, position_sigma_m)
     requested_greedy = scheme.startswith("NSPPChance-Greedy")
@@ -253,7 +407,13 @@ def evaluate_native_star(
     q_min_s = 0.0
     guard_value, guard_type = native_scheme_guard(nodes, scheme, eta, payload_tx_s, fixed_guard_s)
     if scheme.startswith("NSPPChance"):
-        schedule = schedule_greedy(nodes, eta, payload_tx_s, q_min_s) if requested_greedy else schedule_milp(nodes, eta, payload_tx_s, q_min_s)
+        if scheme == "NSPPChance-OrderSearch-eta093":
+            max_orders = 28 if node_count <= 16 else 1
+            schedule = schedule_order_search(nodes, eta, payload_tx_s, q_min_s, seed=seed, max_orders=max_orders)
+        elif requested_greedy:
+            schedule = schedule_greedy(nodes, eta, payload_tx_s, q_min_s)
+        else:
+            schedule = schedule_milp(nodes, eta, payload_tx_s, q_min_s)
         guard_values = schedule.guards_s
         guard_type = "chance_constrained_gaussian_position_perturbation"
     elif scheme in {"Nominal-NonFixed", "Full RC-MAC restricted"}:
@@ -266,25 +426,46 @@ def evaluate_native_star(
         t0 = time.perf_counter()
         mean_delay = u.mean(node.nominal_delay_s for node in nodes)
         frame = node_count * (request_tx_s + payload_tx_s + 2.0 * mean_delay + fixed_guard_s)
-        schedule = ScheduleResult([], [], [fixed_guard_s] * max(0, node_count - 1), frame, frame, "closed_form", "polling_sequential", (time.perf_counter() - t0) * 1000.0)
+        order = [node.node_id for node in nodes]
+        stride = request_tx_s + payload_tx_s + 2.0 * mean_delay + fixed_guard_s
+        tx_by_id = {node_id: i * stride + request_tx_s + mean_delay for i, node_id in enumerate(order)}
+        tx = [tx_by_id[node.node_id] for node in nodes]
+        arrivals = [tx_i + node.nominal_delay_s for tx_i, node in zip(tx, nodes)]
+        schedule = ScheduleResult(tx, arrivals, [fixed_guard_s] * max(0, node_count - 1), frame, frame, "closed_form", "polling_sequential", (time.perf_counter() - t0) * 1000.0, order, "polling_node_id_order", 1, frame)
         guard_values = schedule.guards_s
     else:
         t0 = time.perf_counter()
         slot = payload_tx_s + guard_value
         frame = node_count * slot
-        schedule = ScheduleResult([], [], [guard_value] * max(0, node_count - 1), frame, frame, "closed_form", "fixed_slot", (time.perf_counter() - t0) * 1000.0)
+        order = [node.node_id for node in nodes]
+        tx_by_id = {node_id: i * slot for i, node_id in enumerate(order)}
+        tx = [tx_by_id[node.node_id] for node in nodes]
+        arrivals = [tx_i + node.nominal_delay_s for tx_i, node in zip(tx, nodes)]
+        schedule = ScheduleResult(tx, arrivals, [guard_value] * max(0, node_count - 1), frame, frame, "closed_form", "fixed_slot", (time.perf_counter() - t0) * 1000.0, order, "fixed_slot_node_id_order", 1, frame)
         guard_values = schedule.guards_s
     pair_probs: list[float] = []
-    ordered = sorted(nodes, key=lambda n: (n.nominal_delay_s, n.node_id))
+    by_id = {node.node_id: node for node in nodes}
+    ordered = [by_id[node_id] for node_id in list(schedule.order or nominal_delay_order(nodes)) if node_id in by_id]
     for idx, (a, b) in enumerate(zip(ordered, ordered[1:])):
         sigma = math.sqrt(a.delay_sigma_s**2 + b.delay_sigma_s**2)
         guard = guard_values[idx] if idx < len(guard_values) else guard_value
         # schedule.guards_s includes payload + chance guard for chance modes.
         pure_guard = max(0.0, guard - payload_tx_s) if scheme.startswith("NSPPChance") else max(0.0, guard)
         pair_probs.append(collision_probability_from_guard(pure_guard, sigma))
-    collision_prob = u.mean(pair_probs) if pair_probs else 0.0
+    analytical_collision_prob = u.mean(pair_probs) if pair_probs else 0.0
     if scheme == "Polling":
-        collision_prob = min(collision_prob, 0.001)
+        analytical_collision_prob = min(analytical_collision_prob, 0.001)
+    mc = simulate_position_perturbation_collisions(
+        nodes,
+        schedule,
+        payload_tx_s,
+        trials=monte_carlo_trials,
+        seed=seed,
+        position_perturbation_mode=position_perturbation_mode,
+    )
+    empirical_value = mc.get("empirical_collision_probability", "")
+    empirical_collision_prob = float(empirical_value) if empirical_value != "" else analytical_collision_prob
+    collision_prob = empirical_collision_prob
     frame = max(schedule.frame_length_s, payload_tx_s)
     offered_packets = node_count * offered_load_lambda * simulation_duration_s
     service_capacity_pps = node_count / frame
@@ -309,6 +490,14 @@ def evaluate_native_star(
         "topology_radius_m": topology_radius_m,
         "seed": seed,
         "collision_probability": collision_prob,
+        "analytical_collision_probability": analytical_collision_prob,
+        "empirical_collision_probability": empirical_collision_prob,
+        "empirical_any_trial_collision_probability": mc.get("empirical_any_trial_collision_probability", ""),
+        "collision_probability_gap": empirical_collision_prob - analytical_collision_prob,
+        "monte_carlo_trials": mc.get("monte_carlo_trials", monte_carlo_trials),
+        "position_perturbation_mode": position_perturbation_mode,
+        "receiver_overlap_checks": mc.get("receiver_overlap_checks", ""),
+        "receiver_overlap_violations": mc.get("receiver_overlap_violations", ""),
         "average_inter_reception_interval_s": avg_inter_reception,
         "mean_end_to_end_latency_s": mean_latency,
         "effective_throughput_packets_s": delivered_pps,
@@ -320,6 +509,9 @@ def evaluate_native_star(
         "solver_status": schedule.solver_status,
         "objective_value": schedule.objective_value,
         "computation_time_ms": schedule.computation_time_ms,
+        "order_strategy": schedule.order_strategy,
+        "order_count_evaluated": schedule.order_count_evaluated,
+        "best_order_objective": schedule.best_order_objective if schedule.best_order_objective is not None else schedule.objective_value,
         "offered_packets": offered_packets,
         "baseline_claim": "NSPP-MAC-like chance baseline; not full protocol reproduction",
     }
@@ -421,4 +613,3 @@ def evaluate_peer_adapted(
             }
         )
     return rows
-

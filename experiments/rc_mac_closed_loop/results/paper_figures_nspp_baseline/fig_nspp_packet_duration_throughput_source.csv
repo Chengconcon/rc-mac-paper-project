@@ -1,16 +1,16 @@
 figure,scheme,payload_tx_s,effective_throughput_packets_s_mean,node_count
-fig_nspp_packet_duration_throughput,Modified-TDMA,0.1,0.6369044534250092,64
-fig_nspp_packet_duration_throughput,Modified-TDMA,0.25,0.6369044534250092,64
-fig_nspp_packet_duration_throughput,Modified-TDMA,0.5,0.6369044534250092,64
-fig_nspp_packet_duration_throughput,Modified-TDMA,1.0,0.6369044534250092,64
-fig_nspp_packet_duration_throughput,Modified-TDMA,2.5,0.3949060351097527,64
-fig_nspp_packet_duration_throughput,NSPPChance-eta093,0.1,0.5952,64
-fig_nspp_packet_duration_throughput,NSPPChance-eta093,0.25,0.5952000000000001,64
-fig_nspp_packet_duration_throughput,NSPPChance-eta093,0.5,0.5952000000000001,64
-fig_nspp_packet_duration_throughput,NSPPChance-eta093,1.0,0.5952,64
-fig_nspp_packet_duration_throughput,NSPPChance-eta093,2.5,0.3728076426911862,64
-fig_nspp_packet_duration_throughput,Full RC-MAC restricted,0.1,0.6396256315177967,64
-fig_nspp_packet_duration_throughput,Full RC-MAC restricted,0.25,0.6396256315177967,64
-fig_nspp_packet_duration_throughput,Full RC-MAC restricted,0.5,0.6396256315177967,64
-fig_nspp_packet_duration_throughput,Full RC-MAC restricted,1.0,0.6396256315177967,64
-fig_nspp_packet_duration_throughput,Full RC-MAC restricted,2.5,0.39849196497132733,64
+fig_nspp_packet_duration_throughput,Modified-TDMA,0.1,0.33012486772486777,64
+fig_nspp_packet_duration_throughput,Modified-TDMA,0.25,0.33012486772486777,64
+fig_nspp_packet_duration_throughput,Modified-TDMA,0.5,0.33012486772486777,64
+fig_nspp_packet_duration_throughput,Modified-TDMA,1.0,0.33012486772486777,64
+fig_nspp_packet_duration_throughput,Modified-TDMA,2.5,0.2046905181825817,64
+fig_nspp_packet_duration_throughput,NSPPChance-eta093,0.1,0.5954031746031746,64
+fig_nspp_packet_duration_throughput,NSPPChance-eta093,0.25,0.5954031746031746,64
+fig_nspp_packet_duration_throughput,NSPPChance-eta093,0.5,0.5954031746031746,64
+fig_nspp_packet_duration_throughput,NSPPChance-eta093,1.0,0.5954031746031746,64
+fig_nspp_packet_duration_throughput,NSPPChance-eta093,2.5,0.3729349304860165,64
+fig_nspp_packet_duration_throughput,Full RC-MAC restricted,0.1,0.6396275132275132,64
+fig_nspp_packet_duration_throughput,Full RC-MAC restricted,0.25,0.6396275132275132,64
+fig_nspp_packet_duration_throughput,Full RC-MAC restricted,0.5,0.6396275132275132,64
+fig_nspp_packet_duration_throughput,Full RC-MAC restricted,1.0,0.6396275132275132,64
+fig_nspp_packet_duration_throughput,Full RC-MAC restricted,2.5,0.3984931392712361,64

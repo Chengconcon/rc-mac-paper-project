@@ -1,0 +1,13 @@
+{
+  "experiment": "packet_outcome_mapping",
+  "input_dir": "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_adapted\\ns3_packet_event_raw",
+  "event_files": [
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_adapted\\ns3_packet_event_raw\\rc_mac_packet_replay_smoke_summary_events.json"
+  ],
+  "normalized_event_count": 12,
+  "traffic_smoke_as_main_result": false,
+  "outputs": [
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_adapted\\packet_event_normalized.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_adapted\\packet_outcome_summary.csv"
+  ]
+}

@@ -1,0 +1,5668 @@
+{
+  "format": "arrivals_database_v1",
+  "frequency_hz": 12000.0,
+  "source_level_db": 190.0,
+  "source_depths_m": [
+    50.0
+  ],
+  "receiver_depths_m": [
+    50.0,
+    75.0,
+    100.0
+  ],
+  "ranges_m": [
+    0.0,
+    50.0,
+    100.0,
+    150.0,
+    200.0,
+    250.0,
+    300.0,
+    350.0,
+    400.0,
+    450.0,
+    500.0,
+    550.0,
+    600.0,
+    650.0,
+    700.0,
+    750.0,
+    800.0,
+    850.0,
+    900.0,
+    950.0,
+    1000.0,
+    1050.0,
+    1100.0,
+    1150.0,
+    1200.0,
+    1250.0,
+    1300.0,
+    1350.0,
+    1400.0,
+    1450.0,
+    1500.0,
+    1550.0,
+    1600.0,
+    1650.0,
+    1700.0,
+    1750.0,
+    1800.0,
+    1850.0,
+    1900.0,
+    1950.0,
+    2000.0,
+    2050.0,
+    2100.0,
+    2150.0,
+    2200.0,
+    2250.0,
+    2300.0,
+    2350.0,
+    2400.0,
+    2450.0,
+    2500.0
+  ],
+  "arrivals": [
+    [
+      [
+        [],
+        [
+          {
+            "amp_db": 150.0,
+            "delay_s": 0.03333333,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 50.0
+          },
+          {
+            "amp_db": 150.0,
+            "delay_s": 0.03333333,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 50.0
+          },
+          {
+            "amp_db": 127.71,
+            "delay_s": 0.07453559,
+            "launch_deg": -63.41,
+            "arrival_deg": 63.41,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 111.8
+          },
+          {
+            "amp_db": 148.25,
+            "delay_s": 0.0745356,
+            "launch_deg": -63.44,
+            "arrival_deg": 63.44,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 111.8
+          }
+        ],
+        [
+          {
+            "amp_db": 143.98,
+            "delay_s": 0.06666666,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 100.0
+          },
+          {
+            "amp_db": 143.98,
+            "delay_s": 0.06666666,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 100.0
+          },
+          {
+            "amp_db": 135.97,
+            "delay_s": 0.0942809,
+            "launch_deg": -44.98,
+            "arrival_deg": 44.98,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 141.42
+          },
+          {
+            "amp_db": 144.12,
+            "delay_s": 0.09428091,
+            "launch_deg": -45.01,
+            "arrival_deg": 45.01,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 141.42
+          }
+        ],
+        [
+          {
+            "amp_db": 140.46,
+            "delay_s": 0.09999999,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 150.0
+          },
+          {
+            "amp_db": 140.46,
+            "delay_s": 0.09999999,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 150.0
+          },
+          {
+            "amp_db": 135.33,
+            "delay_s": 0.12018504,
+            "launch_deg": -33.67,
+            "arrival_deg": 33.67,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 180.28
+          },
+          {
+            "amp_db": 141.36,
+            "delay_s": 0.12018504,
+            "launch_deg": -33.7,
+            "arrival_deg": 33.7,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 180.28
+          }
+        ],
+        [
+          {
+            "amp_db": 137.96,
+            "delay_s": 0.13333333,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 200.0
+          },
+          {
+            "amp_db": 137.96,
+            "delay_s": 0.13333333,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 200.0
+          },
+          {
+            "amp_db": 136.57,
+            "delay_s": 0.14907119,
+            "launch_deg": -26.55,
+            "arrival_deg": 26.55,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 223.61
+          },
+          {
+            "amp_db": 137.39,
+            "delay_s": 0.1490712,
+            "launch_deg": -26.58,
+            "arrival_deg": 26.58,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 223.61
+          }
+        ],
+        [
+          {
+            "amp_db": 136.02,
+            "delay_s": 0.16666666,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 250.0
+          },
+          {
+            "amp_db": 136.02,
+            "delay_s": 0.16666666,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 250.0
+          },
+          {
+            "amp_db": 119.82,
+            "delay_s": 0.17950548,
+            "launch_deg": -21.78,
+            "arrival_deg": 21.78,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 269.26
+          },
+          {
+            "amp_db": 140.64,
+            "delay_s": 0.1795055,
+            "launch_deg": -21.8,
+            "arrival_deg": 21.8,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 269.26
+          }
+        ],
+        [
+          {
+            "amp_db": 134.44,
+            "delay_s": 0.19999999,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 300.0
+          },
+          {
+            "amp_db": 134.44,
+            "delay_s": 0.19999999,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 300.0
+          },
+          {
+            "amp_db": 129.68,
+            "delay_s": 0.2108185,
+            "launch_deg": -18.42,
+            "arrival_deg": 18.42,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 316.23
+          },
+          {
+            "amp_db": 136.84,
+            "delay_s": 0.21081851,
+            "launch_deg": -18.44,
+            "arrival_deg": 18.44,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 316.23
+          }
+        ],
+        [
+          {
+            "amp_db": 133.1,
+            "delay_s": 0.23333333,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 350.0
+          },
+          {
+            "amp_db": 133.1,
+            "delay_s": 0.23333333,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 350.0
+          },
+          {
+            "amp_db": 129.73,
+            "delay_s": 0.24267031,
+            "launch_deg": -15.96,
+            "arrival_deg": 15.96,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 364.01
+          },
+          {
+            "amp_db": 135.0,
+            "delay_s": 0.24267033,
+            "launch_deg": -15.94,
+            "arrival_deg": 15.94,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 364.01
+          }
+        ],
+        [
+          {
+            "amp_db": 131.94,
+            "delay_s": 0.26666665,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 400.0
+          },
+          {
+            "amp_db": 131.94,
+            "delay_s": 0.26666665,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 400.0
+          },
+          {
+            "amp_db": 135.44,
+            "delay_s": 0.2748737,
+            "launch_deg": -14.04,
+            "arrival_deg": 14.04,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 412.31
+          },
+          {
+            "amp_db": 124.88,
+            "delay_s": 0.2748737,
+            "launch_deg": -14.02,
+            "arrival_deg": 14.02,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 412.31
+          }
+        ],
+        [
+          {
+            "amp_db": 130.92,
+            "delay_s": 0.29999998,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 450.0
+          },
+          {
+            "amp_db": 130.92,
+            "delay_s": 0.29999998,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 450.0
+          },
+          {
+            "amp_db": 124.75,
+            "delay_s": 0.30731812,
+            "launch_deg": -12.55,
+            "arrival_deg": 12.55,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 460.98
+          },
+          {
+            "amp_db": 134.2,
+            "delay_s": 0.30731815,
+            "launch_deg": -12.52,
+            "arrival_deg": 12.52,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 460.98
+          }
+        ],
+        [
+          {
+            "amp_db": 130.0,
+            "delay_s": 0.33333331,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 500.0
+          },
+          {
+            "amp_db": 130.0,
+            "delay_s": 0.33333331,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 500.0
+          },
+          {
+            "amp_db": 130.69,
+            "delay_s": 0.33993462,
+            "launch_deg": -11.32,
+            "arrival_deg": 11.32,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 509.9
+          },
+          {
+            "amp_db": 128.88,
+            "delay_s": 0.33993462,
+            "launch_deg": -11.3,
+            "arrival_deg": 11.3,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 509.9
+          }
+        ],
+        [
+          {
+            "amp_db": 129.17,
+            "delay_s": 0.36666665,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 550.0
+          },
+          {
+            "amp_db": 129.17,
+            "delay_s": 0.36666665,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 550.0
+          },
+          {
+            "amp_db": 117.51,
+            "delay_s": 0.37267795,
+            "launch_deg": -10.28,
+            "arrival_deg": 10.28,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 559.02
+          },
+          {
+            "amp_db": 133.82,
+            "delay_s": 0.37267798,
+            "launch_deg": -10.31,
+            "arrival_deg": 10.31,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 559.02
+          }
+        ],
+        [
+          {
+            "amp_db": 128.42,
+            "delay_s": 0.39999998,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 600.0
+          },
+          {
+            "amp_db": 128.42,
+            "delay_s": 0.39999998,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 600.0
+          },
+          {
+            "amp_db": 123.2,
+            "delay_s": 0.40551749,
+            "launch_deg": -9.48,
+            "arrival_deg": 9.48,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 608.28
+          },
+          {
+            "amp_db": 131.49,
+            "delay_s": 0.40551749,
+            "launch_deg": -9.45,
+            "arrival_deg": 9.45,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 608.28
+          }
+        ],
+        [
+          {
+            "amp_db": 127.72,
+            "delay_s": 0.43333331,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 650.0
+          },
+          {
+            "amp_db": 127.72,
+            "delay_s": 0.43333331,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 650.0
+          },
+          {
+            "amp_db": 126.24,
+            "delay_s": 0.43843153,
+            "launch_deg": -8.76,
+            "arrival_deg": 8.76,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 657.65
+          },
+          {
+            "amp_db": 128.81,
+            "delay_s": 0.43843153,
+            "launch_deg": -8.73,
+            "arrival_deg": 8.73,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 657.65
+          }
+        ],
+        [
+          {
+            "amp_db": 127.08,
+            "delay_s": 0.46666667,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 700.0
+          },
+          {
+            "amp_db": 127.08,
+            "delay_s": 0.46666667,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 700.0
+          },
+          {
+            "amp_db": 123.33,
+            "delay_s": 0.47140449,
+            "launch_deg": -8.15,
+            "arrival_deg": 8.15,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 707.11
+          },
+          {
+            "amp_db": 129.56,
+            "delay_s": 0.47140452,
+            "launch_deg": -8.12,
+            "arrival_deg": 8.12,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 707.11
+          }
+        ],
+        [
+          {
+            "amp_db": 126.48,
+            "delay_s": 0.5,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 750.0
+          },
+          {
+            "amp_db": 126.48,
+            "delay_s": 0.5,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 750.0
+          },
+          {
+            "amp_db": 120.44,
+            "delay_s": 0.50442481,
+            "launch_deg": -7.61,
+            "arrival_deg": 7.61,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 756.64
+          },
+          {
+            "amp_db": 129.9,
+            "delay_s": 0.50442487,
+            "launch_deg": -7.59,
+            "arrival_deg": 7.59,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 756.64
+          }
+        ],
+        [
+          {
+            "amp_db": 125.92,
+            "delay_s": 0.5333333,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 800.0
+          },
+          {
+            "amp_db": 125.92,
+            "delay_s": 0.5333333,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 800.0
+          },
+          {
+            "amp_db": 122.91,
+            "delay_s": 0.53748381,
+            "launch_deg": -7.11,
+            "arrival_deg": 7.11,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 806.23
+          },
+          {
+            "amp_db": 128.04,
+            "delay_s": 0.53748387,
+            "launch_deg": -7.13,
+            "arrival_deg": 7.13,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 806.23
+          }
+        ],
+        [
+          {
+            "amp_db": 125.39,
+            "delay_s": 0.56666666,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 850.0
+          },
+          {
+            "amp_db": 125.39,
+            "delay_s": 0.56666666,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 850.0
+          },
+          {
+            "amp_db": 109.08,
+            "delay_s": 0.5705747,
+            "launch_deg": -6.73,
+            "arrival_deg": 6.73,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 855.86
+          },
+          {
+            "amp_db": 130.66,
+            "delay_s": 0.57057476,
+            "launch_deg": -6.71,
+            "arrival_deg": 6.71,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 855.86
+          }
+        ],
+        [
+          {
+            "amp_db": 124.89,
+            "delay_s": 0.59999996,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 900.0
+          },
+          {
+            "amp_db": 124.89,
+            "delay_s": 0.59999996,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 900.0
+          },
+          {
+            "amp_db": 117.61,
+            "delay_s": 0.60369229,
+            "launch_deg": -6.36,
+            "arrival_deg": 6.36,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 905.54
+          },
+          {
+            "amp_db": 128.73,
+            "delay_s": 0.60369235,
+            "launch_deg": -6.33,
+            "arrival_deg": 6.33,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 905.54
+          }
+        ],
+        [
+          {
+            "amp_db": 124.42,
+            "delay_s": 0.63333332,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 950.0
+          },
+          {
+            "amp_db": 124.42,
+            "delay_s": 0.63333332,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 950.0
+          },
+          {
+            "amp_db": 128.46,
+            "delay_s": 0.63683242,
+            "launch_deg": -6.01,
+            "arrival_deg": 6.01,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 955.25
+          },
+          {
+            "amp_db": 116.41,
+            "delay_s": 0.63683242,
+            "launch_deg": -5.99,
+            "arrival_deg": 5.99,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 955.25
+          }
+        ],
+        [
+          {
+            "amp_db": 123.98,
+            "delay_s": 0.66666663,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1000.0
+          },
+          {
+            "amp_db": 123.98,
+            "delay_s": 0.66666663,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1000.0
+          },
+          {
+            "amp_db": 125.69,
+            "delay_s": 0.66999167,
+            "launch_deg": -5.72,
+            "arrival_deg": 5.72,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1004.99
+          },
+          {
+            "amp_db": 121.74,
+            "delay_s": 0.66999167,
+            "launch_deg": -5.69,
+            "arrival_deg": 5.69,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1004.99
+          }
+        ],
+        [
+          {
+            "amp_db": 123.56,
+            "delay_s": 0.69999999,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1050.0
+          },
+          {
+            "amp_db": 123.56,
+            "delay_s": 0.69999999,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1050.0
+          },
+          {
+            "amp_db": 123.13,
+            "delay_s": 0.70316744,
+            "launch_deg": -5.45,
+            "arrival_deg": 5.45,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1054.75
+          },
+          {
+            "amp_db": 123.88,
+            "delay_s": 0.70316744,
+            "launch_deg": -5.43,
+            "arrival_deg": 5.43,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1054.75
+          }
+        ],
+        [
+          {
+            "amp_db": 123.15,
+            "delay_s": 0.73333329,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1100.0
+          },
+          {
+            "amp_db": 123.15,
+            "delay_s": 0.73333329,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1100.0
+          },
+          {
+            "amp_db": 117.39,
+            "delay_s": 0.73635733,
+            "launch_deg": -5.21,
+            "arrival_deg": 5.21,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1104.54
+          },
+          {
+            "amp_db": 126.54,
+            "delay_s": 0.73635739,
+            "launch_deg": -5.19,
+            "arrival_deg": 5.19,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1104.54
+          }
+        ],
+        [
+          {
+            "amp_db": 122.77,
+            "delay_s": 0.76666665,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1150.0
+          },
+          {
+            "amp_db": 122.77,
+            "delay_s": 0.76666665,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1150.0
+          },
+          {
+            "amp_db": 113.14,
+            "delay_s": 0.76955968,
+            "launch_deg": -4.95,
+            "arrival_deg": 4.95,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1154.34
+          },
+          {
+            "amp_db": 127.18,
+            "delay_s": 0.76955974,
+            "launch_deg": -4.97,
+            "arrival_deg": 4.97,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1154.34
+          }
+        ],
+        [
+          {
+            "amp_db": 122.4,
+            "delay_s": 0.79999995,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1200.0
+          },
+          {
+            "amp_db": 122.4,
+            "delay_s": 0.79999995,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1200.0
+          },
+          {
+            "amp_db": 108.96,
+            "delay_s": 0.80277288,
+            "launch_deg": -4.79,
+            "arrival_deg": 4.79,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1204.16
+          },
+          {
+            "amp_db": 127.41,
+            "delay_s": 0.802773,
+            "launch_deg": -4.76,
+            "arrival_deg": 4.76,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1204.16
+          }
+        ],
+        [
+          {
+            "amp_db": 122.04,
+            "delay_s": 0.83333331,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1250.0
+          },
+          {
+            "amp_db": 122.04,
+            "delay_s": 0.83333331,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1250.0
+          },
+          {
+            "amp_db": 84.35,
+            "delay_s": 0.83599567,
+            "launch_deg": -4.55,
+            "arrival_deg": 4.55,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1253.99
+          },
+          {
+            "amp_db": 127.98,
+            "delay_s": 0.83599573,
+            "launch_deg": -4.57,
+            "arrival_deg": 4.57,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1253.99
+          }
+        ],
+        [
+          {
+            "amp_db": 121.7,
+            "delay_s": 0.86666661,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1300.0
+          },
+          {
+            "amp_db": 121.7,
+            "delay_s": 0.86666661,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1300.0
+          },
+          {
+            "amp_db": 120.24,
+            "delay_s": 0.86922693,
+            "launch_deg": -4.41,
+            "arrival_deg": 4.41,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1303.84
+          },
+          {
+            "amp_db": 122.9,
+            "delay_s": 0.86922699,
+            "launch_deg": -4.39,
+            "arrival_deg": 4.39,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1303.84
+          }
+        ],
+        [
+          {
+            "amp_db": 121.37,
+            "delay_s": 0.89999998,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1350.0
+          },
+          {
+            "amp_db": 121.37,
+            "delay_s": 0.89999998,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1350.0
+          },
+          {
+            "amp_db": 117.96,
+            "delay_s": 0.9024657,
+            "launch_deg": -4.25,
+            "arrival_deg": 4.25,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1353.7
+          },
+          {
+            "amp_db": 123.78,
+            "delay_s": 0.90246576,
+            "launch_deg": -4.23,
+            "arrival_deg": 4.23,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1353.7
+          }
+        ],
+        [
+          {
+            "amp_db": 121.06,
+            "delay_s": 0.93333334,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1400.0
+          },
+          {
+            "amp_db": 121.06,
+            "delay_s": 0.93333334,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1400.0
+          },
+          {
+            "amp_db": 117.02,
+            "delay_s": 0.93571121,
+            "launch_deg": -4.07,
+            "arrival_deg": 4.07,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1403.57
+          },
+          {
+            "amp_db": 123.77,
+            "delay_s": 0.93571127,
+            "launch_deg": -4.09,
+            "arrival_deg": 4.09,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1403.57
+          }
+        ],
+        [
+          {
+            "amp_db": 120.75,
+            "delay_s": 0.96666664,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1450.0
+          },
+          {
+            "amp_db": 120.75,
+            "delay_s": 0.96666664,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1450.0
+          },
+          {
+            "amp_db": 119.21,
+            "delay_s": 0.96896273,
+            "launch_deg": -3.96,
+            "arrival_deg": 3.96,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1453.44
+          },
+          {
+            "amp_db": 122.02,
+            "delay_s": 0.96896279,
+            "launch_deg": -3.93,
+            "arrival_deg": 3.93,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1453.44
+          }
+        ],
+        [
+          {
+            "amp_db": 120.46,
+            "delay_s": 1.0,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1500.0
+          },
+          {
+            "amp_db": 120.46,
+            "delay_s": 1.0,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1500.0
+          },
+          {
+            "amp_db": 120.51,
+            "delay_s": 1.00221968,
+            "launch_deg": -3.83,
+            "arrival_deg": 3.83,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1503.33
+          },
+          {
+            "amp_db": 120.37,
+            "delay_s": 1.00221968,
+            "launch_deg": -3.8,
+            "arrival_deg": 3.8,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1503.33
+          }
+        ],
+        [
+          {
+            "amp_db": 120.17,
+            "delay_s": 1.0333333,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1550.0
+          },
+          {
+            "amp_db": 120.17,
+            "delay_s": 1.0333333,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1550.0
+          },
+          {
+            "amp_db": 105.83,
+            "delay_s": 1.03548157,
+            "launch_deg": -3.67,
+            "arrival_deg": 3.67,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1553.22
+          },
+          {
+            "amp_db": 125.3,
+            "delay_s": 1.03548169,
+            "launch_deg": -3.69,
+            "arrival_deg": 3.69,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1553.22
+          }
+        ],
+        [
+          {
+            "amp_db": 119.9,
+            "delay_s": 1.0666666,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1600.0
+          },
+          {
+            "amp_db": 119.9,
+            "delay_s": 1.0666666,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1600.0
+          },
+          {
+            "amp_db": 118.15,
+            "delay_s": 1.06874788,
+            "launch_deg": -3.56,
+            "arrival_deg": 3.56,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1603.12
+          },
+          {
+            "amp_db": 121.32,
+            "delay_s": 1.068748,
+            "launch_deg": -3.59,
+            "arrival_deg": 3.59,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1603.12
+          }
+        ],
+        [
+          {
+            "amp_db": 119.63,
+            "delay_s": 1.10000002,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1650.0
+          },
+          {
+            "amp_db": 119.63,
+            "delay_s": 1.10000002,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1650.0
+          },
+          {
+            "amp_db": 120.23,
+            "delay_s": 1.10201836,
+            "launch_deg": -3.48,
+            "arrival_deg": 3.48,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1653.03
+          },
+          {
+            "amp_db": 118.95,
+            "delay_s": 1.10201836,
+            "launch_deg": -3.45,
+            "arrival_deg": 3.45,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1653.03
+          }
+        ],
+        [
+          {
+            "amp_db": 119.37,
+            "delay_s": 1.13333333,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1700.0
+          },
+          {
+            "amp_db": 119.37,
+            "delay_s": 1.13333333,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1700.0
+          },
+          {
+            "amp_db": 122.54,
+            "delay_s": 1.13529241,
+            "launch_deg": -3.37,
+            "arrival_deg": 3.37,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1702.94
+          },
+          {
+            "amp_db": 114.28,
+            "delay_s": 1.13529241,
+            "launch_deg": -3.35,
+            "arrival_deg": 3.35,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1702.94
+          }
+        ],
+        [
+          {
+            "amp_db": 119.12,
+            "delay_s": 1.16666663,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1750.0
+          },
+          {
+            "amp_db": 119.12,
+            "delay_s": 1.16666663,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1750.0
+          },
+          {
+            "amp_db": 106.91,
+            "delay_s": 1.1685698,
+            "launch_deg": -3.29,
+            "arrival_deg": 3.29,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1752.85
+          },
+          {
+            "amp_db": 123.99,
+            "delay_s": 1.16856992,
+            "launch_deg": -3.27,
+            "arrival_deg": 3.27,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1752.85
+          }
+        ],
+        [
+          {
+            "amp_db": 118.87,
+            "delay_s": 1.19999993,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1800.0
+          },
+          {
+            "amp_db": 118.87,
+            "delay_s": 1.19999993,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1800.0
+          },
+          {
+            "amp_db": 122.07,
+            "delay_s": 1.20185041,
+            "launch_deg": -3.19,
+            "arrival_deg": 3.19,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1802.78
+          },
+          {
+            "amp_db": 113.71,
+            "delay_s": 1.20185041,
+            "launch_deg": -3.16,
+            "arrival_deg": 3.16,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1802.78
+          }
+        ],
+        [
+          {
+            "amp_db": 118.64,
+            "delay_s": 1.23333335,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1850.0
+          },
+          {
+            "amp_db": 118.64,
+            "delay_s": 1.23333335,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1850.0
+          },
+          {
+            "amp_db": 118.76,
+            "delay_s": 1.23513377,
+            "launch_deg": -3.11,
+            "arrival_deg": 3.11,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1852.7
+          },
+          {
+            "amp_db": 118.49,
+            "delay_s": 1.23513377,
+            "launch_deg": -3.08,
+            "arrival_deg": 3.08,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1852.7
+          }
+        ],
+        [
+          {
+            "amp_db": 118.4,
+            "delay_s": 1.26666665,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1900.0
+          },
+          {
+            "amp_db": 118.4,
+            "delay_s": 1.26666665,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1900.0
+          },
+          {
+            "amp_db": 117.68,
+            "delay_s": 1.26841974,
+            "launch_deg": -3.03,
+            "arrival_deg": 3.03,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1902.63
+          },
+          {
+            "amp_db": 119.05,
+            "delay_s": 1.26841986,
+            "launch_deg": -3.0,
+            "arrival_deg": 3.0,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1902.63
+          }
+        ],
+        [
+          {
+            "amp_db": 118.18,
+            "delay_s": 1.29999995,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1950.0
+          },
+          {
+            "amp_db": 118.18,
+            "delay_s": 1.29999995,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1950.0
+          },
+          {
+            "amp_db": 119.3,
+            "delay_s": 1.30170822,
+            "launch_deg": -2.95,
+            "arrival_deg": 2.95,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1952.56
+          },
+          {
+            "amp_db": 116.87,
+            "delay_s": 1.30170822,
+            "launch_deg": -2.92,
+            "arrival_deg": 2.92,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1952.56
+          }
+        ],
+        [
+          {
+            "amp_db": 117.96,
+            "delay_s": 1.33333325,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2000.0
+          },
+          {
+            "amp_db": 117.96,
+            "delay_s": 1.33333325,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2000.0
+          },
+          {
+            "amp_db": 108.96,
+            "delay_s": 1.33499885,
+            "launch_deg": -2.84,
+            "arrival_deg": 2.84,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2002.5
+          },
+          {
+            "amp_db": 122.27,
+            "delay_s": 1.33499897,
+            "launch_deg": -2.87,
+            "arrival_deg": 2.87,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2002.5
+          }
+        ],
+        [
+          {
+            "amp_db": 117.74,
+            "delay_s": 1.36666667,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2050.0
+          },
+          {
+            "amp_db": 117.74,
+            "delay_s": 1.36666667,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2050.0
+          },
+          {
+            "amp_db": 110.15,
+            "delay_s": 1.36829162,
+            "launch_deg": -2.81,
+            "arrival_deg": 2.81,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2052.44
+          },
+          {
+            "amp_db": 121.72,
+            "delay_s": 1.36829174,
+            "launch_deg": -2.79,
+            "arrival_deg": 2.79,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2052.44
+          }
+        ],
+        [
+          {
+            "amp_db": 117.54,
+            "delay_s": 1.39999998,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2100.0
+          },
+          {
+            "amp_db": 117.54,
+            "delay_s": 1.39999998,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2100.0
+          },
+          {
+            "amp_db": 112.5,
+            "delay_s": 1.40158629,
+            "launch_deg": -2.71,
+            "arrival_deg": 2.71,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2102.38
+          },
+          {
+            "amp_db": 120.69,
+            "delay_s": 1.40158641,
+            "launch_deg": -2.73,
+            "arrival_deg": 2.73,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2102.38
+          }
+        ],
+        [
+          {
+            "amp_db": 117.33,
+            "delay_s": 1.43333328,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2150.0
+          },
+          {
+            "amp_db": 117.33,
+            "delay_s": 1.43333328,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2150.0
+          },
+          {
+            "amp_db": 114.12,
+            "delay_s": 1.43488276,
+            "launch_deg": -2.68,
+            "arrival_deg": 2.68,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2152.32
+          },
+          {
+            "amp_db": 119.65,
+            "delay_s": 1.43488288,
+            "launch_deg": -2.65,
+            "arrival_deg": 2.65,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2152.32
+          }
+        ],
+        [
+          {
+            "amp_db": 117.13,
+            "delay_s": 1.46666658,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2200.0
+          },
+          {
+            "amp_db": 117.13,
+            "delay_s": 1.46666658,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2200.0
+          },
+          {
+            "amp_db": 101.18,
+            "delay_s": 1.46818089,
+            "launch_deg": -2.63,
+            "arrival_deg": 2.63,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2202.27
+          },
+          {
+            "amp_db": 122.42,
+            "delay_s": 1.46818101,
+            "launch_deg": -2.6,
+            "arrival_deg": 2.6,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2202.27
+          }
+        ],
+        [
+          {
+            "amp_db": 116.94,
+            "delay_s": 1.5,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2250.0
+          },
+          {
+            "amp_db": 116.94,
+            "delay_s": 1.5,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2250.0
+          },
+          {
+            "amp_db": 101.61,
+            "delay_s": 1.50148058,
+            "launch_deg": -2.52,
+            "arrival_deg": 2.52,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2252.22
+          },
+          {
+            "amp_db": 122.17,
+            "delay_s": 1.5014807,
+            "launch_deg": -2.55,
+            "arrival_deg": 2.55,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2252.22
+          }
+        ],
+        [
+          {
+            "amp_db": 116.74,
+            "delay_s": 1.5333333,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2300.0
+          },
+          {
+            "amp_db": 116.74,
+            "delay_s": 1.5333333,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2300.0
+          },
+          {
+            "amp_db": 106.69,
+            "delay_s": 1.53478181,
+            "launch_deg": -2.47,
+            "arrival_deg": 2.47,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2302.17
+          },
+          {
+            "amp_db": 121.27,
+            "delay_s": 1.53478193,
+            "launch_deg": -2.49,
+            "arrival_deg": 2.49,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2302.17
+          }
+        ],
+        [
+          {
+            "amp_db": 116.56,
+            "delay_s": 1.5666666,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2350.0
+          },
+          {
+            "amp_db": 116.56,
+            "delay_s": 1.5666666,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2350.0
+          },
+          {
+            "amp_db": 105.55,
+            "delay_s": 1.56808436,
+            "launch_deg": -2.41,
+            "arrival_deg": 2.41,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2352.13
+          },
+          {
+            "amp_db": 121.25,
+            "delay_s": 1.56808448,
+            "launch_deg": -2.44,
+            "arrival_deg": 2.44,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2352.13
+          }
+        ],
+        [
+          {
+            "amp_db": 116.38,
+            "delay_s": 1.5999999,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2400.0
+          },
+          {
+            "amp_db": 116.38,
+            "delay_s": 1.5999999,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2400.0
+          },
+          {
+            "amp_db": 94.86,
+            "delay_s": 1.6013881,
+            "launch_deg": -2.36,
+            "arrival_deg": 2.36,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2402.08
+          },
+          {
+            "amp_db": 122.02,
+            "delay_s": 1.60138834,
+            "launch_deg": -2.39,
+            "arrival_deg": 2.39,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2402.08
+          }
+        ],
+        [
+          {
+            "amp_db": 116.2,
+            "delay_s": 1.63333333,
+            "launch_deg": -0.01,
+            "arrival_deg": -0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2450.0
+          },
+          {
+            "amp_db": 116.2,
+            "delay_s": 1.63333333,
+            "launch_deg": 0.01,
+            "arrival_deg": 0.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2450.0
+          },
+          {
+            "amp_db": 104.77,
+            "delay_s": 1.63469315,
+            "launch_deg": -2.36,
+            "arrival_deg": 2.36,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2452.04
+          },
+          {
+            "amp_db": 120.96,
+            "delay_s": 1.63469326,
+            "launch_deg": -2.33,
+            "arrival_deg": 2.33,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2452.04
+          }
+        ],
+        []
+      ],
+      [
+        [],
+        [
+          {
+            "amp_db": 148.62,
+            "delay_s": 0.0372678,
+            "launch_deg": 26.55,
+            "arrival_deg": 26.55,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 55.9
+          },
+          {
+            "amp_db": 149.43,
+            "delay_s": 0.0372678,
+            "launch_deg": 26.58,
+            "arrival_deg": 26.58,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 55.9
+          },
+          {
+            "amp_db": 141.75,
+            "delay_s": 0.08975274,
+            "launch_deg": -68.21,
+            "arrival_deg": 68.21,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 134.63
+          },
+          {
+            "amp_db": 141.03,
+            "delay_s": 0.08975274,
+            "launch_deg": -68.18,
+            "arrival_deg": 68.18,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 134.63
+          }
+        ],
+        [
+          {
+            "amp_db": 136.92,
+            "delay_s": 0.06871843,
+            "launch_deg": 14.02,
+            "arrival_deg": 14.02,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 103.08
+          },
+          {
+            "amp_db": 147.48,
+            "delay_s": 0.06871843,
+            "launch_deg": 14.04,
+            "arrival_deg": 14.04,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 103.08
+          },
+          {
+            "amp_db": 138.71,
+            "delay_s": 0.10671873,
+            "launch_deg": -51.36,
+            "arrival_deg": 51.36,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 160.08
+          },
+          {
+            "amp_db": 140.94,
+            "delay_s": 0.10671873,
+            "launch_deg": -51.33,
+            "arrival_deg": 51.33,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 160.08
+          }
+        ],
+        [
+          {
+            "amp_db": 143.53,
+            "delay_s": 0.10137937,
+            "launch_deg": 9.45,
+            "arrival_deg": 9.45,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 152.07
+          },
+          {
+            "amp_db": 135.24,
+            "delay_s": 0.10137937,
+            "launch_deg": 9.48,
+            "arrival_deg": 9.48,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 152.07
+          },
+          {
+            "amp_db": 143.83,
+            "delay_s": 0.13017082,
+            "launch_deg": -39.81,
+            "arrival_deg": 39.81,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 195.26
+          },
+          {
+            "amp_db": 116.2,
+            "delay_s": 0.13017082,
+            "launch_deg": -39.78,
+            "arrival_deg": 39.78,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 195.26
+          }
+        ],
+        [
+          {
+            "amp_db": 134.95,
+            "delay_s": 0.13437095,
+            "launch_deg": 7.11,
+            "arrival_deg": 7.11,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 201.56
+          },
+          {
+            "amp_db": 140.08,
+            "delay_s": 0.13437097,
+            "launch_deg": 7.13,
+            "arrival_deg": 7.13,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 201.56
+          },
+          {
+            "amp_db": 136.56,
+            "delay_s": 0.15723302,
+            "launch_deg": -32.02,
+            "arrival_deg": 32.02,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 235.85
+          },
+          {
+            "amp_db": 136.5,
+            "delay_s": 0.15723302,
+            "launch_deg": -31.99,
+            "arrival_deg": 31.99,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 235.85
+          }
+        ],
+        [
+          {
+            "amp_db": 133.78,
+            "delay_s": 0.16749792,
+            "launch_deg": 5.69,
+            "arrival_deg": 5.69,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 251.25
+          },
+          {
+            "amp_db": 137.73,
+            "delay_s": 0.16749792,
+            "launch_deg": 5.72,
+            "arrival_deg": 5.72,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 251.25
+          },
+          {
+            "amp_db": 135.45,
+            "delay_s": 0.18633899,
+            "launch_deg": -26.58,
+            "arrival_deg": 26.58,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 279.51
+          },
+          {
+            "amp_db": 134.64,
+            "delay_s": 0.18633899,
+            "launch_deg": -26.55,
+            "arrival_deg": 26.55,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 279.51
+          }
+        ],
+        [
+          {
+            "amp_db": 121.0,
+            "delay_s": 0.20069322,
+            "launch_deg": 4.79,
+            "arrival_deg": 4.79,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 301.04
+          },
+          {
+            "amp_db": 139.45,
+            "delay_s": 0.20069325,
+            "launch_deg": 4.76,
+            "arrival_deg": 4.76,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 301.04
+          },
+          {
+            "amp_db": 131.73,
+            "delay_s": 0.21666665,
+            "launch_deg": -22.6,
+            "arrival_deg": 22.6,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 325.0
+          },
+          {
+            "amp_db": 135.38,
+            "delay_s": 0.21666667,
+            "launch_deg": -22.63,
+            "arrival_deg": 22.63,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 325.0
+          }
+        ],
+        [
+          {
+            "amp_db": 129.06,
+            "delay_s": 0.2339278,
+            "launch_deg": 4.07,
+            "arrival_deg": 4.07,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 350.89
+          },
+          {
+            "amp_db": 135.81,
+            "delay_s": 0.23392782,
+            "launch_deg": 4.09,
+            "arrival_deg": 4.09,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 350.89
+          },
+          {
+            "amp_db": 134.22,
+            "delay_s": 0.24776781,
+            "launch_deg": -19.64,
+            "arrival_deg": 19.64,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 371.65
+          },
+          {
+            "amp_db": 130.54,
+            "delay_s": 0.24776781,
+            "launch_deg": -19.67,
+            "arrival_deg": 19.67,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 371.65
+          }
+        ],
+        [
+          {
+            "amp_db": 130.19,
+            "delay_s": 0.26718697,
+            "launch_deg": 3.56,
+            "arrival_deg": 3.56,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 400.78
+          },
+          {
+            "amp_db": 133.36,
+            "delay_s": 0.267187,
+            "launch_deg": 3.59,
+            "arrival_deg": 3.59,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 400.78
+          },
+          {
+            "amp_db": 122.03,
+            "delay_s": 0.27938423,
+            "launch_deg": -17.38,
+            "arrival_deg": 17.38,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 419.08
+          },
+          {
+            "amp_db": 135.96,
+            "delay_s": 0.27938426,
+            "launch_deg": -17.35,
+            "arrival_deg": 17.35,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 419.08
+          }
+        ],
+        [
+          {
+            "amp_db": 125.75,
+            "delay_s": 0.3004626,
+            "launch_deg": 3.16,
+            "arrival_deg": 3.16,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 450.69
+          },
+          {
+            "amp_db": 134.11,
+            "delay_s": 0.3004626,
+            "launch_deg": 3.19,
+            "arrival_deg": 3.19,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 450.69
+          },
+          {
+            "amp_db": 131.53,
+            "delay_s": 0.31135902,
+            "launch_deg": -15.54,
+            "arrival_deg": 15.54,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 467.04
+          },
+          {
+            "amp_db": 129.54,
+            "delay_s": 0.31135902,
+            "launch_deg": -15.51,
+            "arrival_deg": 15.51,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 467.04
+          }
+        ],
+        [
+          {
+            "amp_db": 121.0,
+            "delay_s": 0.33374971,
+            "launch_deg": 2.84,
+            "arrival_deg": 2.84,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 500.62
+          },
+          {
+            "amp_db": 134.31,
+            "delay_s": 0.33374974,
+            "launch_deg": 2.87,
+            "arrival_deg": 2.87,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 500.62
+          },
+          {
+            "amp_db": 122.94,
+            "delay_s": 0.34359211,
+            "launch_deg": -14.02,
+            "arrival_deg": 14.02,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 515.39
+          },
+          {
+            "amp_db": 133.5,
+            "delay_s": 0.34359214,
+            "launch_deg": -14.04,
+            "arrival_deg": 14.04,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 515.39
+          }
+        ],
+        [
+          {
+            "amp_db": 113.23,
+            "delay_s": 0.36704522,
+            "launch_deg": 2.63,
+            "arrival_deg": 2.63,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 550.57
+          },
+          {
+            "amp_db": 134.46,
+            "delay_s": 0.36704525,
+            "launch_deg": 2.6,
+            "arrival_deg": 2.6,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 550.57
+          },
+          {
+            "amp_db": 130.24,
+            "delay_s": 0.37601712,
+            "launch_deg": -12.82,
+            "arrival_deg": 12.82,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 564.03
+          },
+          {
+            "amp_db": 127.44,
+            "delay_s": 0.37601712,
+            "launch_deg": -12.79,
+            "arrival_deg": 12.79,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 564.03
+          }
+        ],
+        [
+          {
+            "amp_db": 106.9,
+            "delay_s": 0.40034702,
+            "launch_deg": 2.36,
+            "arrival_deg": 2.36,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 600.52
+          },
+          {
+            "amp_db": 134.06,
+            "delay_s": 0.40034708,
+            "launch_deg": 2.39,
+            "arrival_deg": 2.39,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 600.52
+          },
+          {
+            "amp_db": 122.64,
+            "delay_s": 0.40858832,
+            "launch_deg": -11.75,
+            "arrival_deg": 11.75,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 612.88
+          },
+          {
+            "amp_db": 131.61,
+            "delay_s": 0.40858835,
+            "launch_deg": -11.78,
+            "arrival_deg": 11.78,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 612.88
+          }
+        ],
+        [
+          {
+            "amp_db": 112.19,
+            "delay_s": 0.43365368,
+            "launch_deg": 2.23,
+            "arrival_deg": 2.23,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 650.48
+          },
+          {
+            "amp_db": 132.98,
+            "delay_s": 0.43365374,
+            "launch_deg": 2.2,
+            "arrival_deg": 2.2,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 650.48
+          },
+          {
+            "amp_db": 129.7,
+            "delay_s": 0.44127339,
+            "launch_deg": -10.9,
+            "arrival_deg": 10.9,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 661.91
+          },
+          {
+            "amp_db": 124.73,
+            "delay_s": 0.44127339,
+            "launch_deg": -10.87,
+            "arrival_deg": 10.87,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 661.91
+          }
+        ],
+        [
+          {
+            "amp_db": 118.67,
+            "delay_s": 0.46696415,
+            "launch_deg": 2.07,
+            "arrival_deg": 2.07,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 700.45
+          },
+          {
+            "amp_db": 131.26,
+            "delay_s": 0.46696418,
+            "launch_deg": 2.04,
+            "arrival_deg": 2.04,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 700.45
+          },
+          {
+            "amp_db": 113.94,
+            "delay_s": 0.4740487,
+            "launch_deg": -10.15,
+            "arrival_deg": 10.15,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 711.07
+          },
+          {
+            "amp_db": 131.93,
+            "delay_s": 0.47404876,
+            "launch_deg": -10.12,
+            "arrival_deg": 10.12,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 711.07
+          }
+        ],
+        [
+          {
+            "amp_db": 110.69,
+            "delay_s": 0.50027764,
+            "launch_deg": 1.93,
+            "arrival_deg": 1.93,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 750.42
+          },
+          {
+            "amp_db": 131.76,
+            "delay_s": 0.5002777,
+            "launch_deg": 1.91,
+            "arrival_deg": 1.91,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 750.42
+          },
+          {
+            "amp_db": 121.26,
+            "delay_s": 0.50689685,
+            "launch_deg": -9.48,
+            "arrival_deg": 9.48,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 760.35
+          },
+          {
+            "amp_db": 129.55,
+            "delay_s": 0.50689685,
+            "launch_deg": -9.45,
+            "arrival_deg": 9.45,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 760.35
+          }
+        ],
+        [
+          {
+            "amp_db": 123.75,
+            "delay_s": 0.53359366,
+            "launch_deg": 1.77,
+            "arrival_deg": 1.77,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 800.39
+          },
+          {
+            "amp_db": 127.65,
+            "delay_s": 0.53359366,
+            "launch_deg": 1.8,
+            "arrival_deg": 1.8,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 800.39
+          },
+          {
+            "amp_db": 125.26,
+            "delay_s": 0.53980446,
+            "launch_deg": -8.89,
+            "arrival_deg": 8.89,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 809.71
+          },
+          {
+            "amp_db": 126.33,
+            "delay_s": 0.53980446,
+            "launch_deg": -8.87,
+            "arrival_deg": 8.87,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 809.71
+          }
+        ],
+        [
+          {
+            "amp_db": 121.91,
+            "delay_s": 0.5669117,
+            "launch_deg": 1.67,
+            "arrival_deg": 1.67,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 850.37
+          },
+          {
+            "amp_db": 127.87,
+            "delay_s": 0.5669117,
+            "launch_deg": 1.69,
+            "arrival_deg": 1.69,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 850.37
+          },
+          {
+            "amp_db": 115.85,
+            "delay_s": 0.5727613,
+            "launch_deg": -8.39,
+            "arrival_deg": 8.39,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 859.14
+          },
+          {
+            "amp_db": 129.72,
+            "delay_s": 0.57276136,
+            "launch_deg": -8.36,
+            "arrival_deg": 8.36,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 859.14
+          }
+        ],
+        [
+          {
+            "amp_db": 129.42,
+            "delay_s": 0.60023141,
+            "launch_deg": 1.59,
+            "arrival_deg": 1.59,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 900.35
+          },
+          {
+            "amp_db": 114.87,
+            "delay_s": 0.60023141,
+            "launch_deg": 1.61,
+            "arrival_deg": 1.61,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 900.35
+          },
+          {
+            "amp_db": 100.61,
+            "delay_s": 0.60575932,
+            "launch_deg": -7.88,
+            "arrival_deg": 7.88,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 908.64
+          },
+          {
+            "amp_db": 130.56,
+            "delay_s": 0.60575938,
+            "launch_deg": -7.91,
+            "arrival_deg": 7.91,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 908.64
+          }
+        ],
+        [
+          {
+            "amp_db": 96.21,
+            "delay_s": 0.63355255,
+            "launch_deg": 1.53,
+            "arrival_deg": 1.53,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 950.33
+          },
+          {
+            "amp_db": 130.27,
+            "delay_s": 0.63355261,
+            "launch_deg": 1.51,
+            "arrival_deg": 1.51,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 950.33
+          },
+          {
+            "amp_db": 123.48,
+            "delay_s": 0.63879222,
+            "launch_deg": -7.48,
+            "arrival_deg": 7.48,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 958.19
+          },
+          {
+            "amp_db": 125.14,
+            "delay_s": 0.63879228,
+            "launch_deg": -7.51,
+            "arrival_deg": 7.51,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 958.19
+          }
+        ],
+        [
+          {
+            "amp_db": 128.12,
+            "delay_s": 0.66687494,
+            "launch_deg": 1.43,
+            "arrival_deg": 1.43,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1000.31
+          },
+          {
+            "amp_db": 115.78,
+            "delay_s": 0.66687494,
+            "launch_deg": 1.45,
+            "arrival_deg": 1.45,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1000.31
+          },
+          {
+            "amp_db": 126.1,
+            "delay_s": 0.67185479,
+            "launch_deg": -7.13,
+            "arrival_deg": 7.13,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1007.78
+          },
+          {
+            "amp_db": 120.97,
+            "delay_s": 0.67185479,
+            "launch_deg": -7.11,
+            "arrival_deg": 7.11,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1007.78
+          }
+        ],
+        [
+          {
+            "amp_db": 120.73,
+            "delay_s": 0.70019835,
+            "launch_deg": 1.35,
+            "arrival_deg": 1.35,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1050.3
+          },
+          {
+            "amp_db": 125.68,
+            "delay_s": 0.70019835,
+            "launch_deg": 1.37,
+            "arrival_deg": 1.37,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1050.3
+          },
+          {
+            "amp_db": 102.41,
+            "delay_s": 0.70494282,
+            "launch_deg": -6.81,
+            "arrival_deg": 6.81,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1057.41
+          },
+          {
+            "amp_db": 129.12,
+            "delay_s": 0.70494288,
+            "launch_deg": -6.79,
+            "arrival_deg": 6.79,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1057.41
+          }
+        ],
+        [
+          {
+            "amp_db": 119.14,
+            "delay_s": 0.73352265,
+            "launch_deg": 1.32,
+            "arrival_deg": 1.32,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1100.28
+          },
+          {
+            "amp_db": 125.88,
+            "delay_s": 0.73352271,
+            "launch_deg": 1.29,
+            "arrival_deg": 1.29,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1100.28
+          },
+          {
+            "amp_db": 121.69,
+            "delay_s": 0.73805296,
+            "launch_deg": -6.47,
+            "arrival_deg": 6.47,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1107.08
+          },
+          {
+            "amp_db": 124.31,
+            "delay_s": 0.73805296,
+            "launch_deg": -6.49,
+            "arrival_deg": 6.49,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1107.08
+          }
+        ],
+        [
+          {
+            "amp_db": 114.51,
+            "delay_s": 0.76684773,
+            "launch_deg": 1.27,
+            "arrival_deg": 1.27,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1150.27
+          },
+          {
+            "amp_db": 126.92,
+            "delay_s": 0.76684779,
+            "launch_deg": 1.24,
+            "arrival_deg": 1.24,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1150.27
+          },
+          {
+            "amp_db": 107.87,
+            "delay_s": 0.7711823,
+            "launch_deg": -6.23,
+            "arrival_deg": 6.23,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1156.77
+          },
+          {
+            "amp_db": 127.91,
+            "delay_s": 0.77118236,
+            "launch_deg": -6.2,
+            "arrival_deg": 6.2,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1156.77
+          }
+        ],
+        [
+          {
+            "amp_db": 116.32,
+            "delay_s": 0.80017352,
+            "launch_deg": 1.21,
+            "arrival_deg": 1.21,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1200.26
+          },
+          {
+            "amp_db": 125.93,
+            "delay_s": 0.80017358,
+            "launch_deg": 1.19,
+            "arrival_deg": 1.19,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1200.26
+          },
+          {
+            "amp_db": 121.81,
+            "delay_s": 0.80432856,
+            "launch_deg": -5.96,
+            "arrival_deg": 5.96,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1206.49
+          },
+          {
+            "amp_db": 122.85,
+            "delay_s": 0.80432856,
+            "launch_deg": -5.93,
+            "arrival_deg": 5.93,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1206.49
+          }
+        ],
+        [
+          {
+            "amp_db": 122.72,
+            "delay_s": 0.83349997,
+            "launch_deg": 1.13,
+            "arrival_deg": 1.13,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1250.25
+          },
+          {
+            "amp_db": 121.3,
+            "delay_s": 0.83349997,
+            "launch_deg": 1.16,
+            "arrival_deg": 1.16,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1250.25
+          },
+          {
+            "amp_db": 123.75,
+            "delay_s": 0.83748961,
+            "launch_deg": -5.72,
+            "arrival_deg": 5.72,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1256.23
+          },
+          {
+            "amp_db": 119.81,
+            "delay_s": 0.83748961,
+            "launch_deg": -5.69,
+            "arrival_deg": 5.69,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1256.23
+          }
+        ],
+        [
+          {
+            "amp_db": 113.43,
+            "delay_s": 0.86682683,
+            "launch_deg": 1.08,
+            "arrival_deg": 1.08,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1300.24
+          },
+          {
+            "amp_db": 125.86,
+            "delay_s": 0.86682689,
+            "launch_deg": 1.11,
+            "arrival_deg": 1.11,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1300.24
+          },
+          {
+            "amp_db": 120.31,
+            "delay_s": 0.87066382,
+            "launch_deg": -5.51,
+            "arrival_deg": 5.51,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1306.0
+          },
+          {
+            "amp_db": 122.83,
+            "delay_s": 0.87066382,
+            "launch_deg": -5.48,
+            "arrival_deg": 5.48,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1306.0
+          }
+        ],
+        [
+          {
+            "amp_db": 116.26,
+            "delay_s": 0.90015423,
+            "launch_deg": 1.08,
+            "arrival_deg": 1.08,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1350.23
+          },
+          {
+            "amp_db": 124.57,
+            "delay_s": 0.90015429,
+            "launch_deg": 1.05,
+            "arrival_deg": 1.05,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1350.23
+          },
+          {
+            "amp_db": 111.16,
+            "delay_s": 0.90384972,
+            "launch_deg": -5.27,
+            "arrival_deg": 5.27,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1355.77
+          },
+          {
+            "amp_db": 125.89,
+            "delay_s": 0.90384978,
+            "launch_deg": -5.29,
+            "arrival_deg": 5.29,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1355.77
+          }
+        ],
+        [
+          {
+            "amp_db": 110.17,
+            "delay_s": 0.93348205,
+            "launch_deg": 1.0,
+            "arrival_deg": 1.0,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1400.22
+          },
+          {
+            "amp_db": 125.74,
+            "delay_s": 0.93348211,
+            "launch_deg": 1.03,
+            "arrival_deg": 1.03,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1400.22
+          },
+          {
+            "amp_db": 113.09,
+            "delay_s": 0.93704611,
+            "launch_deg": -5.08,
+            "arrival_deg": 5.08,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1405.57
+          },
+          {
+            "amp_db": 125.1,
+            "delay_s": 0.93704617,
+            "launch_deg": -5.11,
+            "arrival_deg": 5.11,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1405.57
+          }
+        ],
+        [
+          {
+            "amp_db": 120.12,
+            "delay_s": 0.96681029,
+            "launch_deg": 0.97,
+            "arrival_deg": 0.97,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1450.22
+          },
+          {
+            "amp_db": 121.34,
+            "delay_s": 0.96681029,
+            "launch_deg": 1.0,
+            "arrival_deg": 1.0,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1450.22
+          },
+          {
+            "amp_db": 114.19,
+            "delay_s": 0.97025192,
+            "launch_deg": -4.95,
+            "arrival_deg": 4.95,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1455.38
+          },
+          {
+            "amp_db": 124.4,
+            "delay_s": 0.97025198,
+            "launch_deg": -4.92,
+            "arrival_deg": 4.92,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1455.38
+          }
+        ],
+        [
+          {
+            "amp_db": 123.37,
+            "delay_s": 1.00013888,
+            "launch_deg": 0.95,
+            "arrival_deg": 0.95,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1500.21
+          },
+          {
+            "amp_db": 116.04,
+            "delay_s": 1.00013888,
+            "launch_deg": 0.97,
+            "arrival_deg": 0.97,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1500.21
+          },
+          {
+            "amp_db": 107.02,
+            "delay_s": 1.00346613,
+            "launch_deg": -4.79,
+            "arrival_deg": 4.79,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1505.2
+          },
+          {
+            "amp_db": 125.47,
+            "delay_s": 1.00346625,
+            "launch_deg": -4.76,
+            "arrival_deg": 4.76,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1505.2
+          }
+        ],
+        [
+          {
+            "amp_db": 109.47,
+            "delay_s": 1.03346765,
+            "launch_deg": 0.95,
+            "arrival_deg": 0.95,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1550.2
+          },
+          {
+            "amp_db": 124.82,
+            "delay_s": 1.03346777,
+            "launch_deg": 0.92,
+            "arrival_deg": 0.92,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1550.2
+          },
+          {
+            "amp_db": 117.54,
+            "delay_s": 1.03668809,
+            "launch_deg": -4.63,
+            "arrival_deg": 4.63,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1555.03
+          },
+          {
+            "amp_db": 122.14,
+            "delay_s": 1.03668809,
+            "launch_deg": -4.6,
+            "arrival_deg": 4.6,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1555.03
+          }
+        ],
+        [
+          {
+            "amp_db": 101.96,
+            "delay_s": 1.06679678,
+            "launch_deg": 0.92,
+            "arrival_deg": 0.92,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1600.2
+          },
+          {
+            "amp_db": 125.35,
+            "delay_s": 1.0667969,
+            "launch_deg": 0.89,
+            "arrival_deg": 0.89,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1600.2
+          },
+          {
+            "amp_db": 85.4,
+            "delay_s": 1.06991684,
+            "launch_deg": -4.44,
+            "arrival_deg": 4.44,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1604.88
+          },
+          {
+            "amp_db": 125.81,
+            "delay_s": 1.06991696,
+            "launch_deg": -4.47,
+            "arrival_deg": 4.47,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1604.88
+          }
+        ],
+        [
+          {
+            "amp_db": 99.0,
+            "delay_s": 1.10012615,
+            "launch_deg": 0.89,
+            "arrival_deg": 0.89,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1650.19
+          },
+          {
+            "amp_db": 125.24,
+            "delay_s": 1.10012627,
+            "launch_deg": 0.87,
+            "arrival_deg": 0.87,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1650.19
+          },
+          {
+            "amp_db": 101.92,
+            "delay_s": 1.10315192,
+            "launch_deg": -4.31,
+            "arrival_deg": 4.31,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1654.73
+          },
+          {
+            "amp_db": 125.04,
+            "delay_s": 1.10315204,
+            "launch_deg": -4.33,
+            "arrival_deg": 4.33,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1654.73
+          }
+        ],
+        [
+          {
+            "amp_db": 104.42,
+            "delay_s": 1.13345575,
+            "launch_deg": 0.87,
+            "arrival_deg": 0.87,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1700.18
+          },
+          {
+            "amp_db": 124.58,
+            "delay_s": 1.13345587,
+            "launch_deg": 0.84,
+            "arrival_deg": 0.84,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1700.18
+          },
+          {
+            "amp_db": 110.21,
+            "delay_s": 1.13639283,
+            "launch_deg": -4.23,
+            "arrival_deg": 4.23,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1704.59
+          },
+          {
+            "amp_db": 123.7,
+            "delay_s": 1.13639295,
+            "launch_deg": -4.2,
+            "arrival_deg": 4.2,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1704.59
+          }
+        ],
+        [
+          {
+            "amp_db": 110.57,
+            "delay_s": 1.1667856,
+            "launch_deg": 0.84,
+            "arrival_deg": 0.84,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1750.18
+          },
+          {
+            "amp_db": 123.34,
+            "delay_s": 1.16678572,
+            "launch_deg": 0.81,
+            "arrival_deg": 0.81,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1750.18
+          },
+          {
+            "amp_db": 115.08,
+            "delay_s": 1.16963899,
+            "launch_deg": -4.07,
+            "arrival_deg": 4.07,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1754.46
+          },
+          {
+            "amp_db": 121.83,
+            "delay_s": 1.16963911,
+            "launch_deg": -4.09,
+            "arrival_deg": 4.09,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1754.46
+          }
+        ],
+        [
+          {
+            "amp_db": 121.35,
+            "delay_s": 1.20011568,
+            "launch_deg": 0.79,
+            "arrival_deg": 0.79,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1800.17
+          },
+          {
+            "amp_db": 115.39,
+            "delay_s": 1.20011568,
+            "launch_deg": 0.81,
+            "arrival_deg": 0.81,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1800.17
+          },
+          {
+            "amp_db": 117.82,
+            "delay_s": 1.20289004,
+            "launch_deg": -3.99,
+            "arrival_deg": 3.99,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1804.34
+          },
+          {
+            "amp_db": 119.78,
+            "delay_s": 1.20289004,
+            "launch_deg": -3.96,
+            "arrival_deg": 3.96,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1804.34
+          }
+        ],
+        [
+          {
+            "amp_db": 118.13,
+            "delay_s": 1.23344588,
+            "launch_deg": 0.76,
+            "arrival_deg": 0.76,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1850.17
+          },
+          {
+            "amp_db": 119.12,
+            "delay_s": 1.23344588,
+            "launch_deg": 0.79,
+            "arrival_deg": 0.79,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1850.17
+          },
+          {
+            "amp_db": 119.74,
+            "delay_s": 1.23614538,
+            "launch_deg": -3.85,
+            "arrival_deg": 3.85,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1854.22
+          },
+          {
+            "amp_db": 117.32,
+            "delay_s": 1.23614538,
+            "launch_deg": -3.88,
+            "arrival_deg": 3.88,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1854.22
+          }
+        ],
+        [
+          {
+            "amp_db": 111.86,
+            "delay_s": 1.2667762,
+            "launch_deg": 0.73,
+            "arrival_deg": 0.73,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1900.16
+          },
+          {
+            "amp_db": 122.09,
+            "delay_s": 1.26677632,
+            "launch_deg": 0.76,
+            "arrival_deg": 0.76,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1900.16
+          },
+          {
+            "amp_db": 115.82,
+            "delay_s": 1.26940489,
+            "launch_deg": -3.75,
+            "arrival_deg": 3.75,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1904.11
+          },
+          {
+            "amp_db": 120.36,
+            "delay_s": 1.26940489,
+            "launch_deg": -3.77,
+            "arrival_deg": 3.77,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1904.11
+          }
+        ],
+        [
+          {
+            "amp_db": 96.23,
+            "delay_s": 1.30010664,
+            "launch_deg": 0.76,
+            "arrival_deg": 0.76,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1950.16
+          },
+          {
+            "amp_db": 123.84,
+            "delay_s": 1.30010688,
+            "launch_deg": 0.73,
+            "arrival_deg": 0.73,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1950.16
+          },
+          {
+            "amp_db": 89.81,
+            "delay_s": 1.30266809,
+            "launch_deg": -3.69,
+            "arrival_deg": 3.69,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1954.0
+          },
+          {
+            "amp_db": 124.01,
+            "delay_s": 1.30266821,
+            "launch_deg": -3.67,
+            "arrival_deg": 3.67,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1954.0
+          }
+        ],
+        [
+          {
+            "amp_db": 120.22,
+            "delay_s": 1.33343744,
+            "launch_deg": 0.71,
+            "arrival_deg": 0.71,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2000.16
+          },
+          {
+            "amp_db": 114.9,
+            "delay_s": 1.33343744,
+            "launch_deg": 0.73,
+            "arrival_deg": 0.73,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2000.16
+          },
+          {
+            "amp_db": 116.21,
+            "delay_s": 1.33593488,
+            "launch_deg": -3.56,
+            "arrival_deg": 3.56,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2003.9
+          },
+          {
+            "amp_db": 119.38,
+            "delay_s": 1.335935,
+            "launch_deg": -3.59,
+            "arrival_deg": 3.59,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2003.9
+          }
+        ],
+        [
+          {
+            "amp_db": 113.4,
+            "delay_s": 1.36676824,
+            "launch_deg": 0.68,
+            "arrival_deg": 0.68,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2050.15
+          },
+          {
+            "amp_db": 120.62,
+            "delay_s": 1.36676824,
+            "launch_deg": 0.71,
+            "arrival_deg": 0.71,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2050.15
+          },
+          {
+            "amp_db": 114.06,
+            "delay_s": 1.36920488,
+            "launch_deg": -3.51,
+            "arrival_deg": 3.51,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2053.81
+          },
+          {
+            "amp_db": 120.3,
+            "delay_s": 1.369205,
+            "launch_deg": -3.48,
+            "arrival_deg": 3.48,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2053.81
+          }
+        ],
+        [
+          {
+            "amp_db": 100.82,
+            "delay_s": 1.40009904,
+            "launch_deg": 0.71,
+            "arrival_deg": 0.71,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2100.15
+          },
+          {
+            "amp_db": 122.9,
+            "delay_s": 1.40009916,
+            "launch_deg": 0.68,
+            "arrival_deg": 0.68,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2100.15
+          },
+          {
+            "amp_db": 110.4,
+            "delay_s": 1.40247786,
+            "launch_deg": -3.43,
+            "arrival_deg": 3.43,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2103.72
+          },
+          {
+            "amp_db": 121.38,
+            "delay_s": 1.40247798,
+            "launch_deg": -3.4,
+            "arrival_deg": 3.4,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2103.72
+          }
+        ],
+        [
+          {
+            "amp_db": 117.7,
+            "delay_s": 1.43343019,
+            "launch_deg": 0.65,
+            "arrival_deg": 0.65,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2150.15
+          },
+          {
+            "amp_db": 116.95,
+            "delay_s": 1.43343019,
+            "launch_deg": 0.68,
+            "arrival_deg": 0.68,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2150.15
+          },
+          {
+            "amp_db": 111.53,
+            "delay_s": 1.4357537,
+            "launch_deg": -3.35,
+            "arrival_deg": 3.35,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2153.63
+          },
+          {
+            "amp_db": 120.76,
+            "delay_s": 1.4357537,
+            "launch_deg": -3.32,
+            "arrival_deg": 3.32,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2153.63
+          }
+        ],
+        [
+          {
+            "amp_db": 102.17,
+            "delay_s": 1.46676123,
+            "launch_deg": 0.63,
+            "arrival_deg": 0.63,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2200.14
+          },
+          {
+            "amp_db": 122.34,
+            "delay_s": 1.46676135,
+            "launch_deg": 0.65,
+            "arrival_deg": 0.65,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2200.14
+          },
+          {
+            "amp_db": 115.76,
+            "delay_s": 1.46903217,
+            "launch_deg": -3.27,
+            "arrival_deg": 3.27,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2203.55
+          },
+          {
+            "amp_db": 118.29,
+            "delay_s": 1.46903217,
+            "launch_deg": -3.24,
+            "arrival_deg": 3.24,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2203.55
+          }
+        ],
+        [
+          {
+            "amp_db": 114.28,
+            "delay_s": 1.50009251,
+            "launch_deg": 0.65,
+            "arrival_deg": 0.65,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2250.14
+          },
+          {
+            "amp_db": 118.97,
+            "delay_s": 1.50009263,
+            "launch_deg": 0.63,
+            "arrival_deg": 0.63,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2250.14
+          },
+          {
+            "amp_db": 111.77,
+            "delay_s": 1.5023129,
+            "launch_deg": -3.16,
+            "arrival_deg": 3.16,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2253.47
+          },
+          {
+            "amp_db": 120.13,
+            "delay_s": 1.50231302,
+            "launch_deg": -3.19,
+            "arrival_deg": 3.19,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2253.47
+          }
+        ],
+        [
+          {
+            "amp_db": 106.32,
+            "delay_s": 1.53342378,
+            "launch_deg": 0.6,
+            "arrival_deg": 0.6,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2300.14
+          },
+          {
+            "amp_db": 121.35,
+            "delay_s": 1.5334239,
+            "launch_deg": 0.63,
+            "arrival_deg": 0.63,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2300.14
+          },
+          {
+            "amp_db": 105.49,
+            "delay_s": 1.53559601,
+            "launch_deg": -3.13,
+            "arrival_deg": 3.13,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2303.39
+          },
+          {
+            "amp_db": 121.47,
+            "delay_s": 1.53559613,
+            "launch_deg": -3.11,
+            "arrival_deg": 3.11,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2303.39
+          }
+        ],
+        [
+          {
+            "amp_db": 118.8,
+            "delay_s": 1.56675529,
+            "launch_deg": 0.6,
+            "arrival_deg": 0.6,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2350.13
+          },
+          {
+            "amp_db": 113.53,
+            "delay_s": 1.56675529,
+            "launch_deg": 0.63,
+            "arrival_deg": 0.63,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2350.13
+          },
+          {
+            "amp_db": 118.96,
+            "delay_s": 1.56888139,
+            "launch_deg": -3.05,
+            "arrival_deg": 3.05,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2353.32
+          },
+          {
+            "amp_db": 113.19,
+            "delay_s": 1.56888139,
+            "launch_deg": -3.03,
+            "arrival_deg": 3.03,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2353.32
+          }
+        ],
+        [
+          {
+            "amp_db": 104.22,
+            "delay_s": 1.60008669,
+            "launch_deg": 0.57,
+            "arrival_deg": 0.57,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2400.13
+          },
+          {
+            "amp_db": 121.25,
+            "delay_s": 1.60008681,
+            "launch_deg": 0.6,
+            "arrival_deg": 0.6,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2400.13
+          },
+          {
+            "amp_db": 111.52,
+            "delay_s": 1.60216856,
+            "launch_deg": -3.0,
+            "arrival_deg": 3.0,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2403.25
+          },
+          {
+            "amp_db": 119.46,
+            "delay_s": 1.60216868,
+            "launch_deg": -2.97,
+            "arrival_deg": 2.97,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2403.25
+          }
+        ],
+        [
+          {
+            "amp_db": 117.48,
+            "delay_s": 1.63341832,
+            "launch_deg": 0.57,
+            "arrival_deg": 0.57,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2450.13
+          },
+          {
+            "amp_db": 114.68,
+            "delay_s": 1.63341832,
+            "launch_deg": 0.6,
+            "arrival_deg": 0.6,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2450.13
+          },
+          {
+            "amp_db": 81.1,
+            "delay_s": 1.63545763,
+            "launch_deg": -2.95,
+            "arrival_deg": 2.95,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2453.19
+          },
+          {
+            "amp_db": 122.13,
+            "delay_s": 1.63545775,
+            "launch_deg": -2.92,
+            "arrival_deg": 2.92,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2453.19
+          }
+        ],
+        []
+      ],
+      [
+        [],
+        [
+          {
+            "amp_db": 141.99,
+            "delay_s": 0.04714045,
+            "launch_deg": 44.98,
+            "arrival_deg": 44.98,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 70.71
+          },
+          {
+            "amp_db": 150.14,
+            "delay_s": 0.04714045,
+            "launch_deg": 45.01,
+            "arrival_deg": 45.01,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 70.71
+          },
+          {
+            "amp_db": 134.25,
+            "delay_s": 0.10540925,
+            "launch_deg": -71.55,
+            "arrival_deg": 71.55,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 158.11
+          },
+          {
+            "amp_db": 143.43,
+            "delay_s": 0.10540926,
+            "launch_deg": -71.57,
+            "arrival_deg": 71.57,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 158.11
+          }
+        ],
+        [
+          {
+            "amp_db": 142.59,
+            "delay_s": 0.07453559,
+            "launch_deg": 26.55,
+            "arrival_deg": 26.55,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 111.8
+          },
+          {
+            "amp_db": 143.41,
+            "delay_s": 0.0745356,
+            "launch_deg": 26.58,
+            "arrival_deg": 26.58,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 111.8
+          },
+          {
+            "amp_db": 132.1,
+            "delay_s": 0.12018503,
+            "launch_deg": -56.29,
+            "arrival_deg": 56.29,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 180.28
+          },
+          {
+            "amp_db": 142.62,
+            "delay_s": 0.12018504,
+            "launch_deg": -56.32,
+            "arrival_deg": 56.32,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 180.28
+          }
+        ],
+        [
+          {
+            "amp_db": 135.7,
+            "delay_s": 0.10540925,
+            "launch_deg": 18.42,
+            "arrival_deg": 18.42,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 158.11
+          },
+          {
+            "amp_db": 142.86,
+            "delay_s": 0.10540926,
+            "launch_deg": 18.44,
+            "arrival_deg": 18.44,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 158.11
+          },
+          {
+            "amp_db": 140.6,
+            "delay_s": 0.14142135,
+            "launch_deg": -45.01,
+            "arrival_deg": 45.01,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 212.13
+          },
+          {
+            "amp_db": 132.45,
+            "delay_s": 0.14142135,
+            "launch_deg": -44.98,
+            "arrival_deg": 44.98,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 212.13
+          }
+        ],
+        [
+          {
+            "amp_db": 130.9,
+            "delay_s": 0.13743685,
+            "launch_deg": 14.02,
+            "arrival_deg": 14.02,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 206.16
+          },
+          {
+            "amp_db": 141.46,
+            "delay_s": 0.13743685,
+            "launch_deg": 14.04,
+            "arrival_deg": 14.04,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 206.16
+          },
+          {
+            "amp_db": 122.81,
+            "delay_s": 0.16666666,
+            "launch_deg": -36.85,
+            "arrival_deg": 36.85,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 250.0
+          },
+          {
+            "amp_db": 141.04,
+            "delay_s": 0.16666667,
+            "launch_deg": -36.87,
+            "arrival_deg": 36.87,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 250.0
+          }
+        ],
+        [
+          {
+            "amp_db": 134.9,
+            "delay_s": 0.16996731,
+            "launch_deg": 11.3,
+            "arrival_deg": 11.3,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 254.95
+          },
+          {
+            "amp_db": 136.71,
+            "delay_s": 0.16996731,
+            "launch_deg": 11.32,
+            "arrival_deg": 11.32,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 254.95
+          },
+          {
+            "amp_db": 133.72,
+            "delay_s": 0.19436505,
+            "launch_deg": -30.98,
+            "arrival_deg": 30.98,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 291.55
+          },
+          {
+            "amp_db": 135.56,
+            "delay_s": 0.19436505,
+            "launch_deg": -30.95,
+            "arrival_deg": 30.95,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 291.55
+          }
+        ],
+        [
+          {
+            "amp_db": 137.51,
+            "delay_s": 0.20275874,
+            "launch_deg": 9.45,
+            "arrival_deg": 9.45,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 304.14
+          },
+          {
+            "amp_db": 129.22,
+            "delay_s": 0.20275874,
+            "launch_deg": 9.48,
+            "arrival_deg": 9.48,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 304.14
+          },
+          {
+            "amp_db": 133.86,
+            "delay_s": 0.22360679,
+            "launch_deg": -26.58,
+            "arrival_deg": 26.58,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 335.41
+          },
+          {
+            "amp_db": 133.05,
+            "delay_s": 0.22360679,
+            "launch_deg": -26.55,
+            "arrival_deg": 26.55,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 335.41
+          }
+        ],
+        [
+          {
+            "amp_db": 129.35,
+            "delay_s": 0.23570225,
+            "launch_deg": 8.15,
+            "arrival_deg": 8.15,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 353.55
+          },
+          {
+            "amp_db": 135.58,
+            "delay_s": 0.23570226,
+            "launch_deg": 8.12,
+            "arrival_deg": 8.12,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 353.55
+          },
+          {
+            "amp_db": 135.26,
+            "delay_s": 0.2538591,
+            "launch_deg": -23.19,
+            "arrival_deg": 23.19,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 380.79
+          },
+          {
+            "amp_db": 127.99,
+            "delay_s": 0.2538591,
+            "launch_deg": -23.22,
+            "arrival_deg": 23.22,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 380.79
+          }
+        ],
+        [
+          {
+            "amp_db": 128.93,
+            "delay_s": 0.26874191,
+            "launch_deg": 7.11,
+            "arrival_deg": 7.11,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 403.11
+          },
+          {
+            "amp_db": 134.06,
+            "delay_s": 0.26874193,
+            "launch_deg": 7.13,
+            "arrival_deg": 7.13,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 403.11
+          },
+          {
+            "amp_db": 124.36,
+            "delay_s": 0.28480011,
+            "launch_deg": -20.58,
+            "arrival_deg": 20.58,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 427.2
+          },
+          {
+            "amp_db": 135.19,
+            "delay_s": 0.28480011,
+            "launch_deg": -20.55,
+            "arrival_deg": 20.55,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 427.2
+          }
+        ],
+        [
+          {
+            "amp_db": 123.63,
+            "delay_s": 0.30184615,
+            "launch_deg": 6.36,
+            "arrival_deg": 6.36,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 452.77
+          },
+          {
+            "amp_db": 134.75,
+            "delay_s": 0.30184618,
+            "launch_deg": 6.33,
+            "arrival_deg": 6.33,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 452.77
+          },
+          {
+            "amp_db": 133.32,
+            "delay_s": 0.31622776,
+            "launch_deg": -18.44,
+            "arrival_deg": 18.44,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 474.34
+          },
+          {
+            "amp_db": 126.15,
+            "delay_s": 0.31622776,
+            "launch_deg": -18.42,
+            "arrival_deg": 18.42,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 474.34
+          }
+        ],
+        [
+          {
+            "amp_db": 127.76,
+            "delay_s": 0.33499584,
+            "launch_deg": 5.69,
+            "arrival_deg": 5.69,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 502.49
+          },
+          {
+            "amp_db": 131.71,
+            "delay_s": 0.33499584,
+            "launch_deg": 5.72,
+            "arrival_deg": 5.72,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 502.49
+          },
+          {
+            "amp_db": 131.46,
+            "delay_s": 0.34801021,
+            "launch_deg": -16.71,
+            "arrival_deg": 16.71,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 522.02
+          },
+          {
+            "amp_db": 127.3,
+            "delay_s": 0.34801021,
+            "launch_deg": -16.68,
+            "arrival_deg": 16.68,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 522.02
+          }
+        ],
+        [
+          {
+            "amp_db": 123.41,
+            "delay_s": 0.36817867,
+            "launch_deg": 5.21,
+            "arrival_deg": 5.21,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 552.27
+          },
+          {
+            "amp_db": 132.56,
+            "delay_s": 0.3681787,
+            "launch_deg": 5.19,
+            "arrival_deg": 5.19,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 552.27
+          },
+          {
+            "amp_db": 128.35,
+            "delay_s": 0.38005847,
+            "launch_deg": -15.27,
+            "arrival_deg": 15.27,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 570.09
+          },
+          {
+            "amp_db": 129.34,
+            "delay_s": 0.38005847,
+            "launch_deg": -15.24,
+            "arrival_deg": 15.24,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 570.09
+          }
+        ],
+        [
+          {
+            "amp_db": 114.98,
+            "delay_s": 0.40138644,
+            "launch_deg": 4.79,
+            "arrival_deg": 4.79,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 602.08
+          },
+          {
+            "amp_db": 133.43,
+            "delay_s": 0.4013865,
+            "launch_deg": 4.76,
+            "arrival_deg": 4.76,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 602.08
+          },
+          {
+            "amp_db": 121.36,
+            "delay_s": 0.41231054,
+            "launch_deg": -14.02,
+            "arrival_deg": 14.02,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 618.47
+          },
+          {
+            "amp_db": 131.92,
+            "delay_s": 0.41231057,
+            "launch_deg": -14.04,
+            "arrival_deg": 14.04,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 618.47
+          }
+        ],
+        [
+          {
+            "amp_db": 126.26,
+            "delay_s": 0.43461347,
+            "launch_deg": 4.41,
+            "arrival_deg": 4.41,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 651.92
+          },
+          {
+            "amp_db": 128.93,
+            "delay_s": 0.4346135,
+            "launch_deg": 4.39,
+            "arrival_deg": 4.39,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 651.92
+          },
+          {
+            "amp_db": 122.56,
+            "delay_s": 0.44472212,
+            "launch_deg": -12.98,
+            "arrival_deg": 12.98,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 667.08
+          },
+          {
+            "amp_db": 130.63,
+            "delay_s": 0.44472215,
+            "launch_deg": -13.0,
+            "arrival_deg": 13.0,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 667.08
+          }
+        ],
+        [
+          {
+            "amp_db": 123.04,
+            "delay_s": 0.4678556,
+            "launch_deg": 4.07,
+            "arrival_deg": 4.07,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 701.78
+          },
+          {
+            "amp_db": 129.79,
+            "delay_s": 0.46785563,
+            "launch_deg": 4.09,
+            "arrival_deg": 4.09,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 701.78
+          },
+          {
+            "amp_db": 99.83,
+            "delay_s": 0.47726065,
+            "launch_deg": -12.07,
+            "arrival_deg": 12.07,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 715.89
+          },
+          {
+            "amp_db": 132.71,
+            "delay_s": 0.47726071,
+            "launch_deg": -12.1,
+            "arrival_deg": 12.1,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 715.89
+          }
+        ],
+        [
+          {
+            "amp_db": 126.39,
+            "delay_s": 0.50110984,
+            "launch_deg": 3.8,
+            "arrival_deg": 3.8,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 751.66
+          },
+          {
+            "amp_db": 126.53,
+            "delay_s": 0.50110984,
+            "launch_deg": 3.83,
+            "arrival_deg": 3.83,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 751.66
+          },
+          {
+            "amp_db": 127.16,
+            "delay_s": 0.50990194,
+            "launch_deg": -11.32,
+            "arrival_deg": 11.32,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 764.85
+          },
+          {
+            "amp_db": 125.36,
+            "delay_s": 0.50990194,
+            "launch_deg": -11.3,
+            "arrival_deg": 11.3,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 764.85
+          }
+        ],
+        [
+          {
+            "amp_db": 124.17,
+            "delay_s": 0.53437394,
+            "launch_deg": 3.56,
+            "arrival_deg": 3.56,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 801.56
+          },
+          {
+            "amp_db": 127.34,
+            "delay_s": 0.534374,
+            "launch_deg": 3.59,
+            "arrival_deg": 3.59,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 801.56
+          },
+          {
+            "amp_db": 122.14,
+            "delay_s": 0.54262734,
+            "launch_deg": -10.6,
+            "arrival_deg": 10.6,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 813.94
+          },
+          {
+            "amp_db": 128.32,
+            "delay_s": 0.54262734,
+            "launch_deg": -10.63,
+            "arrival_deg": 10.63,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 813.94
+          }
+        ],
+        [
+          {
+            "amp_db": 120.3,
+            "delay_s": 0.5676462,
+            "launch_deg": 3.35,
+            "arrival_deg": 3.35,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 851.47
+          },
+          {
+            "amp_db": 128.56,
+            "delay_s": 0.5676462,
+            "launch_deg": 3.37,
+            "arrival_deg": 3.37,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 851.47
+          },
+          {
+            "amp_db": 128.62,
+            "delay_s": 0.57542253,
+            "launch_deg": -10.02,
+            "arrival_deg": 10.02,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 863.13
+          },
+          {
+            "amp_db": 119.69,
+            "delay_s": 0.57542253,
+            "launch_deg": -9.99,
+            "arrival_deg": 9.99,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 863.13
+          }
+        ],
+        [
+          {
+            "amp_db": 119.73,
+            "delay_s": 0.60092521,
+            "launch_deg": 3.16,
+            "arrival_deg": 3.16,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 901.39
+          },
+          {
+            "amp_db": 128.09,
+            "delay_s": 0.60092521,
+            "launch_deg": 3.19,
+            "arrival_deg": 3.19,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 901.39
+          },
+          {
+            "amp_db": 119.68,
+            "delay_s": 0.60827625,
+            "launch_deg": -9.48,
+            "arrival_deg": 9.48,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 912.41
+          },
+          {
+            "amp_db": 127.97,
+            "delay_s": 0.60827625,
+            "launch_deg": -9.45,
+            "arrival_deg": 9.45,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 912.41
+          }
+        ],
+        [
+          {
+            "amp_db": 123.7,
+            "delay_s": 0.63420987,
+            "launch_deg": 3.03,
+            "arrival_deg": 3.03,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 951.31
+          },
+          {
+            "amp_db": 125.07,
+            "delay_s": 0.63420993,
+            "launch_deg": 3.0,
+            "arrival_deg": 3.0,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 951.31
+          },
+          {
+            "amp_db": 108.68,
+            "delay_s": 0.64117938,
+            "launch_deg": -8.95,
+            "arrival_deg": 8.95,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 961.77
+          },
+          {
+            "amp_db": 129.59,
+            "delay_s": 0.64117944,
+            "launch_deg": -8.97,
+            "arrival_deg": 8.97,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 961.77
+          }
+        ],
+        [
+          {
+            "amp_db": 114.98,
+            "delay_s": 0.66749942,
+            "launch_deg": 2.84,
+            "arrival_deg": 2.84,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1001.25
+          },
+          {
+            "amp_db": 128.29,
+            "delay_s": 0.66749948,
+            "launch_deg": 2.87,
+            "arrival_deg": 2.87,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1001.25
+          },
+          {
+            "amp_db": 120.79,
+            "delay_s": 0.6741249,
+            "launch_deg": -8.55,
+            "arrival_deg": 8.55,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1011.19
+          },
+          {
+            "amp_db": 126.16,
+            "delay_s": 0.67412496,
+            "launch_deg": -8.52,
+            "arrival_deg": 8.52,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1011.19
+          }
+        ],
+        [
+          {
+            "amp_db": 118.52,
+            "delay_s": 0.70079315,
+            "launch_deg": 2.71,
+            "arrival_deg": 2.71,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1051.19
+          },
+          {
+            "amp_db": 126.71,
+            "delay_s": 0.70079321,
+            "launch_deg": 2.73,
+            "arrival_deg": 2.73,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1051.19
+          },
+          {
+            "amp_db": 119.81,
+            "delay_s": 0.70710677,
+            "launch_deg": -8.15,
+            "arrival_deg": 8.15,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1060.66
+          },
+          {
+            "amp_db": 126.04,
+            "delay_s": 0.70710677,
+            "launch_deg": -8.12,
+            "arrival_deg": 8.12,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1060.66
+          }
+        ],
+        [
+          {
+            "amp_db": 107.2,
+            "delay_s": 0.73409045,
+            "launch_deg": 2.63,
+            "arrival_deg": 2.63,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1101.14
+          },
+          {
+            "amp_db": 128.44,
+            "delay_s": 0.73409051,
+            "launch_deg": 2.6,
+            "arrival_deg": 2.6,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1101.14
+          },
+          {
+            "amp_db": 120.09,
+            "delay_s": 0.74012005,
+            "launch_deg": -7.75,
+            "arrival_deg": 7.75,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1110.18
+          },
+          {
+            "amp_db": 125.29,
+            "delay_s": 0.74012011,
+            "launch_deg": -7.77,
+            "arrival_deg": 7.77,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1110.18
+          }
+        ],
+        [
+          {
+            "amp_db": 112.71,
+            "delay_s": 0.76739091,
+            "launch_deg": 2.47,
+            "arrival_deg": 2.47,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1151.09
+          },
+          {
+            "amp_db": 127.29,
+            "delay_s": 0.76739097,
+            "launch_deg": 2.49,
+            "arrival_deg": 2.49,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1151.09
+          },
+          {
+            "amp_db": 111.08,
+            "delay_s": 0.77316082,
+            "launch_deg": -7.45,
+            "arrival_deg": 7.45,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1159.74
+          },
+          {
+            "amp_db": 127.49,
+            "delay_s": 0.77316087,
+            "launch_deg": -7.43,
+            "arrival_deg": 7.43,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1159.74
+          }
+        ],
+        [
+          {
+            "amp_db": 100.88,
+            "delay_s": 0.80069405,
+            "launch_deg": 2.36,
+            "arrival_deg": 2.36,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1201.04
+          },
+          {
+            "amp_db": 128.04,
+            "delay_s": 0.80069417,
+            "launch_deg": 2.39,
+            "arrival_deg": 2.39,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1201.04
+          },
+          {
+            "amp_db": 119.39,
+            "delay_s": 0.80622572,
+            "launch_deg": -7.11,
+            "arrival_deg": 7.11,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1209.34
+          },
+          {
+            "amp_db": 124.52,
+            "delay_s": 0.80622578,
+            "launch_deg": -7.13,
+            "arrival_deg": 7.13,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1209.34
+          }
+        ],
+        [
+          {
+            "amp_db": 123.85,
+            "delay_s": 0.83399969,
+            "launch_deg": 2.28,
+            "arrival_deg": 2.28,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1251.0
+          },
+          {
+            "amp_db": 119.73,
+            "delay_s": 0.83399969,
+            "launch_deg": 2.31,
+            "arrival_deg": 2.31,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1251.0
+          },
+          {
+            "amp_db": 103.74,
+            "delay_s": 0.83931178,
+            "launch_deg": -6.87,
+            "arrival_deg": 6.87,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1258.97
+          },
+          {
+            "amp_db": 127.45,
+            "delay_s": 0.8393119,
+            "launch_deg": -6.84,
+            "arrival_deg": 6.84,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1258.97
+          }
+        ],
+        [
+          {
+            "amp_db": 106.17,
+            "delay_s": 0.86730737,
+            "launch_deg": 2.23,
+            "arrival_deg": 2.23,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1300.96
+          },
+          {
+            "amp_db": 126.96,
+            "delay_s": 0.86730748,
+            "launch_deg": 2.2,
+            "arrival_deg": 2.2,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1300.96
+          },
+          {
+            "amp_db": 116.66,
+            "delay_s": 0.87241679,
+            "launch_deg": -6.6,
+            "arrival_deg": 6.6,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1308.63
+          },
+          {
+            "amp_db": 124.79,
+            "delay_s": 0.87241679,
+            "launch_deg": -6.57,
+            "arrival_deg": 6.57,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1308.63
+          }
+        ],
+        [
+          {
+            "amp_db": 96.29,
+            "delay_s": 0.900617,
+            "launch_deg": 2.15,
+            "arrival_deg": 2.15,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1350.93
+          },
+          {
+            "amp_db": 127.14,
+            "delay_s": 0.90061706,
+            "launch_deg": 2.12,
+            "arrival_deg": 2.12,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1350.93
+          },
+          {
+            "amp_db": 114.09,
+            "delay_s": 0.90553844,
+            "launch_deg": -6.36,
+            "arrival_deg": 6.36,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1358.31
+          },
+          {
+            "amp_db": 125.21,
+            "delay_s": 0.9055385,
+            "launch_deg": -6.33,
+            "arrival_deg": 6.33,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1358.31
+          }
+        ],
+        [
+          {
+            "amp_db": 112.65,
+            "delay_s": 0.93392831,
+            "launch_deg": 2.07,
+            "arrival_deg": 2.07,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1400.89
+          },
+          {
+            "amp_db": 125.24,
+            "delay_s": 0.93392837,
+            "launch_deg": 2.04,
+            "arrival_deg": 2.04,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1400.89
+          },
+          {
+            "amp_db": 113.34,
+            "delay_s": 0.93867511,
+            "launch_deg": -6.09,
+            "arrival_deg": 6.09,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1408.01
+          },
+          {
+            "amp_db": 125.02,
+            "delay_s": 0.93867517,
+            "launch_deg": -6.12,
+            "arrival_deg": 6.12,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1408.01
+          }
+        ],
+        [
+          {
+            "amp_db": 119.88,
+            "delay_s": 0.96724117,
+            "launch_deg": 1.96,
+            "arrival_deg": 1.96,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1450.86
+          },
+          {
+            "amp_db": 121.54,
+            "delay_s": 0.96724117,
+            "launch_deg": 1.99,
+            "arrival_deg": 1.99,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1450.86
+          },
+          {
+            "amp_db": 101.79,
+            "delay_s": 0.97182524,
+            "launch_deg": -5.88,
+            "arrival_deg": 5.88,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1457.74
+          },
+          {
+            "amp_db": 126.22,
+            "delay_s": 0.9718253,
+            "launch_deg": -5.91,
+            "arrival_deg": 5.91,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1457.74
+          }
+        ],
+        [
+          {
+            "amp_db": 104.67,
+            "delay_s": 1.00055528,
+            "launch_deg": 1.93,
+            "arrival_deg": 1.93,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1500.83
+          },
+          {
+            "amp_db": 125.74,
+            "delay_s": 1.0005554,
+            "launch_deg": 1.91,
+            "arrival_deg": 1.91,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1500.83
+          },
+          {
+            "amp_db": 118.22,
+            "delay_s": 1.00498748,
+            "launch_deg": -5.69,
+            "arrival_deg": 5.69,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1507.48
+          },
+          {
+            "amp_db": 122.16,
+            "delay_s": 1.0049876,
+            "launch_deg": -5.72,
+            "arrival_deg": 5.72,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1507.48
+          }
+        ],
+        [
+          {
+            "amp_db": 113.28,
+            "delay_s": 1.03387082,
+            "launch_deg": 1.83,
+            "arrival_deg": 1.83,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1550.81
+          },
+          {
+            "amp_db": 123.96,
+            "delay_s": 1.03387082,
+            "launch_deg": 1.85,
+            "arrival_deg": 1.85,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1550.81
+          },
+          {
+            "amp_db": 114.17,
+            "delay_s": 1.03816068,
+            "launch_deg": -5.51,
+            "arrival_deg": 5.51,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1557.24
+          },
+          {
+            "amp_db": 123.63,
+            "delay_s": 1.0381608,
+            "launch_deg": -5.53,
+            "arrival_deg": 5.53,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1557.24
+          }
+        ],
+        [
+          {
+            "amp_db": 117.72,
+            "delay_s": 1.06718731,
+            "launch_deg": 1.77,
+            "arrival_deg": 1.77,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1600.78
+          },
+          {
+            "amp_db": 121.63,
+            "delay_s": 1.06718731,
+            "launch_deg": 1.8,
+            "arrival_deg": 1.8,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1600.78
+          },
+          {
+            "amp_db": 122.66,
+            "delay_s": 1.0713439,
+            "launch_deg": -5.35,
+            "arrival_deg": 5.35,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1607.02
+          },
+          {
+            "amp_db": 115.71,
+            "delay_s": 1.0713439,
+            "launch_deg": -5.37,
+            "arrival_deg": 5.37,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1607.02
+          }
+        ],
+        [
+          {
+            "amp_db": 118.15,
+            "delay_s": 1.10050488,
+            "launch_deg": 1.72,
+            "arrival_deg": 1.72,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1650.76
+          },
+          {
+            "amp_db": 120.89,
+            "delay_s": 1.10050488,
+            "launch_deg": 1.75,
+            "arrival_deg": 1.75,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1650.76
+          },
+          {
+            "amp_db": 113.87,
+            "delay_s": 1.10453606,
+            "launch_deg": -5.21,
+            "arrival_deg": 5.21,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1656.8
+          },
+          {
+            "amp_db": 123.02,
+            "delay_s": 1.10453606,
+            "launch_deg": -5.19,
+            "arrival_deg": 5.19,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1656.8
+          }
+        ],
+        [
+          {
+            "amp_db": 115.88,
+            "delay_s": 1.13382339,
+            "launch_deg": 1.67,
+            "arrival_deg": 1.67,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1700.74
+          },
+          {
+            "amp_db": 121.85,
+            "delay_s": 1.13382339,
+            "launch_deg": 1.69,
+            "arrival_deg": 1.69,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1700.74
+          },
+          {
+            "amp_db": 120.33,
+            "delay_s": 1.13773656,
+            "launch_deg": -5.05,
+            "arrival_deg": 5.05,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1706.6
+          },
+          {
+            "amp_db": 118.22,
+            "delay_s": 1.13773656,
+            "launch_deg": -5.03,
+            "arrival_deg": 5.03,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1706.6
+          }
+        ],
+        [
+          {
+            "amp_db": 107.97,
+            "delay_s": 1.16714263,
+            "launch_deg": 1.61,
+            "arrival_deg": 1.61,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1750.71
+          },
+          {
+            "amp_db": 123.84,
+            "delay_s": 1.16714275,
+            "launch_deg": 1.64,
+            "arrival_deg": 1.64,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1750.71
+          },
+          {
+            "amp_db": 110.47,
+            "delay_s": 1.17094445,
+            "launch_deg": -4.92,
+            "arrival_deg": 4.92,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1756.42
+          },
+          {
+            "amp_db": 123.33,
+            "delay_s": 1.17094457,
+            "launch_deg": -4.89,
+            "arrival_deg": 4.89,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1756.42
+          }
+        ],
+        [
+          {
+            "amp_db": 123.4,
+            "delay_s": 1.20046282,
+            "launch_deg": 1.59,
+            "arrival_deg": 1.59,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1800.69
+          },
+          {
+            "amp_db": 108.85,
+            "delay_s": 1.20046282,
+            "launch_deg": 1.61,
+            "arrival_deg": 1.61,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1800.69
+          },
+          {
+            "amp_db": 105.44,
+            "delay_s": 1.20415938,
+            "launch_deg": -4.79,
+            "arrival_deg": 4.79,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1806.24
+          },
+          {
+            "amp_db": 123.88,
+            "delay_s": 1.2041595,
+            "launch_deg": -4.76,
+            "arrival_deg": 4.76,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1806.24
+          }
+        ],
+        [
+          {
+            "amp_db": 117.79,
+            "delay_s": 1.2337836,
+            "launch_deg": 1.53,
+            "arrival_deg": 1.53,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1850.68
+          },
+          {
+            "amp_db": 119.4,
+            "delay_s": 1.23378372,
+            "launch_deg": 1.56,
+            "arrival_deg": 1.56,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1850.68
+          },
+          {
+            "amp_db": 114.2,
+            "delay_s": 1.23738062,
+            "launch_deg": -4.65,
+            "arrival_deg": 4.65,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1856.07
+          },
+          {
+            "amp_db": 121.52,
+            "delay_s": 1.23738074,
+            "launch_deg": -4.63,
+            "arrival_deg": 4.63,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1856.07
+          }
+        ],
+        [
+          {
+            "amp_db": 90.19,
+            "delay_s": 1.2671051,
+            "launch_deg": 1.53,
+            "arrival_deg": 1.53,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1900.66
+          },
+          {
+            "amp_db": 124.25,
+            "delay_s": 1.26710522,
+            "launch_deg": 1.51,
+            "arrival_deg": 1.51,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1900.66
+          },
+          {
+            "amp_db": 112.48,
+            "delay_s": 1.27060783,
+            "launch_deg": -4.49,
+            "arrival_deg": 4.49,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1905.91
+          },
+          {
+            "amp_db": 121.86,
+            "delay_s": 1.27060795,
+            "launch_deg": -4.52,
+            "arrival_deg": 4.52,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1905.91
+          }
+        ],
+        [
+          {
+            "amp_db": 116.85,
+            "delay_s": 1.3004272,
+            "launch_deg": 1.45,
+            "arrival_deg": 1.45,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1950.64
+          },
+          {
+            "amp_db": 119.33,
+            "delay_s": 1.3004272,
+            "launch_deg": 1.48,
+            "arrival_deg": 1.48,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 1950.64
+          },
+          {
+            "amp_db": 119.38,
+            "delay_s": 1.3038404,
+            "launch_deg": -4.39,
+            "arrival_deg": 4.39,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1955.76
+          },
+          {
+            "amp_db": 116.72,
+            "delay_s": 1.3038404,
+            "launch_deg": -4.41,
+            "arrival_deg": 4.41,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 1955.76
+          }
+        ],
+        [
+          {
+            "amp_db": 122.1,
+            "delay_s": 1.33374989,
+            "launch_deg": 1.43,
+            "arrival_deg": 1.43,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2000.62
+          },
+          {
+            "amp_db": 109.76,
+            "delay_s": 1.33374989,
+            "launch_deg": 1.45,
+            "arrival_deg": 1.45,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2000.62
+          },
+          {
+            "amp_db": 113.96,
+            "delay_s": 1.33707798,
+            "launch_deg": -4.31,
+            "arrival_deg": 4.31,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2005.62
+          },
+          {
+            "amp_db": 120.65,
+            "delay_s": 1.33707809,
+            "launch_deg": -4.28,
+            "arrival_deg": 4.28,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2005.62
+          }
+        ],
+        [
+          {
+            "amp_db": 104.93,
+            "delay_s": 1.36707294,
+            "launch_deg": 1.37,
+            "arrival_deg": 1.37,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2050.61
+          },
+          {
+            "amp_db": 122.71,
+            "delay_s": 1.36707306,
+            "launch_deg": 1.4,
+            "arrival_deg": 1.4,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2050.61
+          },
+          {
+            "amp_db": 115.96,
+            "delay_s": 1.37032032,
+            "launch_deg": -4.2,
+            "arrival_deg": 4.2,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2055.48
+          },
+          {
+            "amp_db": 119.19,
+            "delay_s": 1.37032032,
+            "launch_deg": -4.17,
+            "arrival_deg": 4.17,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2055.48
+          }
+        ],
+        [
+          {
+            "amp_db": 114.71,
+            "delay_s": 1.4003967,
+            "launch_deg": 1.35,
+            "arrival_deg": 1.35,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2100.6
+          },
+          {
+            "amp_db": 119.66,
+            "delay_s": 1.4003967,
+            "launch_deg": 1.37,
+            "arrival_deg": 1.37,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2100.6
+          },
+          {
+            "amp_db": 120.25,
+            "delay_s": 1.40356684,
+            "launch_deg": -4.09,
+            "arrival_deg": 4.09,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2105.35
+          },
+          {
+            "amp_db": 113.5,
+            "delay_s": 1.40356684,
+            "launch_deg": -4.07,
+            "arrival_deg": 4.07,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2105.35
+          }
+        ],
+        [
+          {
+            "amp_db": 118.16,
+            "delay_s": 1.43372083,
+            "launch_deg": 1.32,
+            "arrival_deg": 1.32,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2150.58
+          },
+          {
+            "amp_db": 116.41,
+            "delay_s": 1.43372083,
+            "launch_deg": 1.35,
+            "arrival_deg": 1.35,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2150.58
+          },
+          {
+            "amp_db": 105.89,
+            "delay_s": 1.43681741,
+            "launch_deg": -4.01,
+            "arrival_deg": 4.01,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2155.23
+          },
+          {
+            "amp_db": 122.08,
+            "delay_s": 1.43681753,
+            "launch_deg": -3.99,
+            "arrival_deg": 3.99,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2155.23
+          }
+        ],
+        [
+          {
+            "amp_db": 113.12,
+            "delay_s": 1.46704531,
+            "launch_deg": 1.32,
+            "arrival_deg": 1.32,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2200.57
+          },
+          {
+            "amp_db": 119.86,
+            "delay_s": 1.46704543,
+            "launch_deg": 1.29,
+            "arrival_deg": 1.29,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2200.57
+          },
+          {
+            "amp_db": 111.29,
+            "delay_s": 1.47007167,
+            "launch_deg": -3.88,
+            "arrival_deg": 3.88,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2205.11
+          },
+          {
+            "amp_db": 120.56,
+            "delay_s": 1.47007179,
+            "launch_deg": -3.91,
+            "arrival_deg": 3.91,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2205.11
+          }
+        ],
+        [
+          {
+            "amp_db": 120.68,
+            "delay_s": 1.50037026,
+            "launch_deg": 1.27,
+            "arrival_deg": 1.27,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2250.56
+          },
+          {
+            "amp_db": 110.21,
+            "delay_s": 1.50037026,
+            "launch_deg": 1.29,
+            "arrival_deg": 1.29,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2250.56
+          },
+          {
+            "amp_db": 116.99,
+            "delay_s": 1.50332963,
+            "launch_deg": -3.83,
+            "arrival_deg": 3.83,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2254.99
+          },
+          {
+            "amp_db": 116.85,
+            "delay_s": 1.50332963,
+            "launch_deg": -3.8,
+            "arrival_deg": 3.8,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2254.99
+          }
+        ],
+        [
+          {
+            "amp_db": 108.49,
+            "delay_s": 1.53369546,
+            "launch_deg": 1.27,
+            "arrival_deg": 1.27,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2300.54
+          },
+          {
+            "amp_db": 120.9,
+            "delay_s": 1.53369558,
+            "launch_deg": 1.24,
+            "arrival_deg": 1.24,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2300.54
+          },
+          {
+            "amp_db": 114.88,
+            "delay_s": 1.5365907,
+            "launch_deg": -3.75,
+            "arrival_deg": 3.75,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2304.89
+          },
+          {
+            "amp_db": 118.25,
+            "delay_s": 1.5365907,
+            "launch_deg": -3.72,
+            "arrival_deg": 3.72,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2304.89
+          }
+        ],
+        [
+          {
+            "amp_db": 108.61,
+            "delay_s": 1.56702113,
+            "launch_deg": 1.24,
+            "arrival_deg": 1.24,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2350.53
+          },
+          {
+            "amp_db": 120.64,
+            "delay_s": 1.56702125,
+            "launch_deg": 1.21,
+            "arrival_deg": 1.21,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2350.53
+          },
+          {
+            "amp_db": 115.34,
+            "delay_s": 1.56985486,
+            "launch_deg": -3.67,
+            "arrival_deg": 3.67,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2354.78
+          },
+          {
+            "amp_db": 117.59,
+            "delay_s": 1.56985486,
+            "launch_deg": -3.64,
+            "arrival_deg": 3.64,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2354.78
+          }
+        ],
+        [
+          {
+            "amp_db": 110.3,
+            "delay_s": 1.60034704,
+            "launch_deg": 1.21,
+            "arrival_deg": 1.21,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2400.52
+          },
+          {
+            "amp_db": 119.91,
+            "delay_s": 1.60034716,
+            "launch_deg": 1.19,
+            "arrival_deg": 1.19,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2400.52
+          },
+          {
+            "amp_db": 117.8,
+            "delay_s": 1.60312188,
+            "launch_deg": -3.59,
+            "arrival_deg": 3.59,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2404.68
+          },
+          {
+            "amp_db": 114.63,
+            "delay_s": 1.60312188,
+            "launch_deg": -3.56,
+            "arrival_deg": 3.56,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2404.68
+          }
+        ],
+        [
+          {
+            "amp_db": 112.73,
+            "delay_s": 1.63367331,
+            "launch_deg": 1.19,
+            "arrival_deg": 1.19,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2450.51
+          },
+          {
+            "amp_db": 118.67,
+            "delay_s": 1.63367343,
+            "launch_deg": 1.16,
+            "arrival_deg": 1.16,
+            "sb": 0,
+            "bb": 0,
+            "path_m": 2450.51
+          },
+          {
+            "amp_db": 105.09,
+            "delay_s": 1.63639152,
+            "launch_deg": -3.48,
+            "arrival_deg": 3.48,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2454.59
+          },
+          {
+            "amp_db": 120.9,
+            "delay_s": 1.63639164,
+            "launch_deg": -3.51,
+            "arrival_deg": 3.51,
+            "sb": 1,
+            "bb": 0,
+            "path_m": 2454.59
+          }
+        ],
+        []
+      ]
+    ]
+  ]
+}

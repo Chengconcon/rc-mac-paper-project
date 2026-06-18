@@ -5,6 +5,7 @@
   "cases": ["aligned", "seasonal_mismatch", "spatial_mismatch", "compound_mismatch"],
   "topologies": ["chain", "mesh", "local_cluster"],
   "traffic_load": "medium",
+  "bellhop_real_run_cases": 1,
   "execute_bellhop": false,
   "execute_ns3": false,
   "notes": [
@@ -12,4 +13,3 @@
     "NS3_Factory is treated as read-only."
   ]
 }
-

@@ -1,10 +1,31 @@
 {
   "experiment": "bellhop_case_matrix",
-  "status": "metadata_scaffold_completed",
-  "engine_executed": false,
+  "status": "real_run_completed",
+  "engine_executed": true,
+  "real_run_rows": [
+    {
+      "case": "aligned",
+      "topology": "chain",
+      "engine_executed": true,
+      "bellhop_exe": "D:\\Desktop\\NS3_Factory\\third_party\\bellhopcuda\\bin\\Release\\bellhopcxx.exe",
+      "builder": "D:\\Desktop\\NS3_Factory\\tools\\bellhop_env_builder.py",
+      "runner": "D:\\Desktop\\NS3_Factory\\tools\\bellhop_runner.py",
+      "status": "completed",
+      "arrival_json": "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_bellhop_ns3_case_matrix\\bellhop_real_run\\aligned_real_arrivals.json",
+      "grid_json": "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_bellhop_ns3_case_matrix\\bellhop_real_run\\aligned_real_grid.json",
+      "arr_file": "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_bellhop_ns3_case_matrix\\bellhop_real_run\\aligned_real.arr",
+      "arrival_component_count": 588,
+      "ray_delay_spread_s": 1.60305831,
+      "env_file": "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_bellhop_ns3_case_matrix\\bellhop_real_run\\aligned_real.env",
+      "bty_file": "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_bellhop_ns3_case_matrix\\bellhop_real_run\\aligned_real.bty",
+      "ssp_file": "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_bellhop_ns3_case_matrix\\bellhop_real_run\\aligned_real.ssp",
+      "flp_file": "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_bellhop_ns3_case_matrix\\bellhop_real_run\\aligned_real.flp"
+    }
+  ],
   "outputs": [
     "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_bellhop_ns3_case_matrix\\bellhop_arrival_summary.csv",
-    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_bellhop_ns3_case_matrix\\bellhop_tl_summary.csv"
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_bellhop_ns3_case_matrix\\bellhop_tl_summary.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_bellhop_ns3_case_matrix\\bellhop_real_run_summary.csv"
   ],
   "arrivals_found": 10,
   "tl_found": 0,

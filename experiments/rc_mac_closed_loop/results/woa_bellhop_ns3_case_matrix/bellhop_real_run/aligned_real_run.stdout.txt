@@ -1,0 +1,18 @@
+[bellhop_runner] Running: D:\Desktop\NS3_Factory\third_party\bellhopcuda\bin\Release\bellhopcxx.exe D:\Desktop\12.16下载论文\MAC\experiments\rc_mac_closed_loop\results\woa_bellhop_ns3_case_matrix\bellhop_real_run\aligned_real
+[bellhop_runner] Working directory: D:\Desktop\12.16下载论文\MAC\experiments\rc_mac_closed_loop\results\woa_bellhop_ns3_case_matrix\bellhop_real_run
+[bellhop_runner] Bellhop completed successfully
+[bellhop_runner] Parsed modern header: freq=12000.0 Hz, NSD=1, NRD=3, NRR=51
+[bellhop_runner] Source depths: [50.0]
+[bellhop_runner] Receiver depths: [50.0, 75.0, 100.0]
+[bellhop_runner] Range: 0 ~ 2500 m
+[bellhop_runner] Max arrivals per source: [4]
+[bellhop_runner] Total arrival components: 588
+[bellhop_runner] Wrote arrivals database: D:\Desktop\12.16下载论文\MAC\experiments\rc_mac_closed_loop\results\woa_bellhop_ns3_case_matrix\bellhop_real_run\aligned_real_arrivals.json
+[bellhop_runner] Wrote TL/delay grid: D:\Desktop\12.16下载论文\MAC\experiments\rc_mac_closed_loop\results\woa_bellhop_ns3_case_matrix\bellhop_real_run\aligned_real_grid.json
+
+[bellhop_runner] Pipeline complete.
+  Arrivals DB : D:\Desktop\12.16下载论文\MAC\experiments\rc_mac_closed_loop\results\woa_bellhop_ns3_case_matrix\bellhop_real_run\aligned_real_arrivals.json
+  TL/delay grid: D:\Desktop\12.16下载论文\MAC\experiments\rc_mac_closed_loop\results\woa_bellhop_ns3_case_matrix\bellhop_real_run\aligned_real_grid.json
+
+[bellhop_runner] To use in scenario JSON:
+  "arr_json_file": "D:\Desktop\12.16下载论文\MAC\experiments\rc_mac_closed_loop\results\woa_bellhop_ns3_case_matrix\bellhop_real_run\aligned_real_arrivals.json"
