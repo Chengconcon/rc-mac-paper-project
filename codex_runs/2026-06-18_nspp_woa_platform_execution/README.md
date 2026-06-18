@@ -14,8 +14,8 @@
 12. packet outcome obtained? No. No packet event JSON/CSV files were available in adapter raw output.
 13. Figures usable in main text? NSPP-native node/delay/throughput, eta tradeoff, packet-duration throughput, and unified NSPP-vs-RC timing figures can be used with baseline qualifiers.
 14. Supplement/blockers? Platform adapter manifests, no-touch evidence, and packet-outcome blocker belong in supplement until real NS-3 packet events are obtained.
-15. Pushed to GitHub? Pending at report generation; final push is required by this run.
-16. Branch and commit: branch `codex/round-nspp-woa-platform-execution`, pre-run HEAD `8749af5`. Final pushed hash should be checked with `git log -1 --oneline` after commit.
+15. Pushed to GitHub? Yes; this run is published on branch `codex/round-nspp-woa-platform-execution` after the final push step.
+16. Branch and commit: branch `codex/round-nspp-woa-platform-execution`, pre-run HEAD `8749af5`, implementation commit `c3bb243`.
 
 Review entry points:
 
