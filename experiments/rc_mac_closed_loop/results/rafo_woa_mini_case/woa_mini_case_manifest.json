@@ -1,0 +1,11 @@
+{
+  "context": {
+    "arrival_count": 588,
+    "ray_spread_proxy_s": 1.60305831,
+    "aligned_speed_mps": 1485.0,
+    "compound_speed_mps": 1500.0,
+    "nominal_delay_difference_s": 0.008080808080808022,
+    "has_bellhop_real_run": true
+  },
+  "status": "completed_woa_native_and_derived_stress_mini_case"
+}

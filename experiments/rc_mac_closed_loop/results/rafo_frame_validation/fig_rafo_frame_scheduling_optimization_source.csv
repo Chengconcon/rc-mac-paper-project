@@ -1,0 +1,9 @@
+scheme,short_label,frame_length_s_mean,timing_collision_rate_mean,reuse_ratio_mean,stable_B_route_ratio,selected_route_tags_mode
+ShortestPath-Serial-TDMA,SP-Serial,0.2010000000000001,0.034999999999999996,0.0,0.0,"S:A,D:A"
+BestNominalDelay-RouteThenSchedule,Nominal,0.25600000000000006,0.245,0.25,0.0,"S:A,D:A"
+RouteThen-RCGuard,RT-RC,0.2308637683819562,0.0075,0.0,0.0,"S:A,D:A"
+GraphReuse-NoResidual,Reuse-NoR,0.25600000000000006,0.245,0.25,0.0,"S:A,D:A"
+GraphReuse-FixedGuard,Reuse-Fixed,0.26800000000000007,0.07,0.25,0.0,"S:A,D:A"
+ResidualAware-Sequence,RA-Seq,0.28846674442201287,0.0075,0.25,0.0,"S:A,D:A"
+ResidualAware-RouteSchedule,RA-Route,0.1979385987979375,0.0,0.25,1.0,"S:B,D:B"
+Full-RAFO,Full-RAFO,0.1929364032097815,0.0025,0.25,1.0,"S:B,D:B"
