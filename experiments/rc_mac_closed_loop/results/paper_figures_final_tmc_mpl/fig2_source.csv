@@ -1,0 +1,9 @@
+panel,mismatch_label,abs_residual_p95_ms,nlos_percent,ray_spread_p95_s,residual_model,differential_residual_p95_ms,pairwise_correlation
+replay_residual,aligned,2.614129999999993,0.5354168319187753,0.517177,,,
+replay_residual,seasonal,2.6138250000000087,2.128731901080596,0.38323850000000004,,,
+replay_residual,spatial,2.6119299999998855,1.7569604188149441,0.28708999999999996,,,
+replay_residual,compound,2.615750000000023,3.9396773872065376,0.29015300000000005,,,
+controlled_differential_tail,,,,,independent_gaussian,14.4059925052502,-0.013853963090270437
+controlled_differential_tail,,,,,positively_correlated,4.714268941096509,0.827714084507364
+controlled_differential_tail,,,,,bursty_positive,7.433488494983503,0.821387253603382
+controlled_differential_tail,,,,,heavy_tailed,15.873541910855492,-0.006053963763283321

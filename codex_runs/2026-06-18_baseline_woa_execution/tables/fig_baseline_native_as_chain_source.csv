@@ -1,0 +1,41 @@
+figure,panel,scheme,residual_model,timing_collision_rate_mean,comparison,mean_packet_delay_s_mean
+fig_baseline_native_as_chain,(a) Timing collisions,ASSeq-Nominal,independent_gaussian,33.24388789505069,full_scheduler,
+fig_baseline_native_as_chain,(a) Timing collisions,ASSeq-Nominal,positively_correlated,8.974358974358974,full_scheduler,
+fig_baseline_native_as_chain,(a) Timing collisions,ASSeq-Nominal,bursty_positive,18.6046511627907,full_scheduler,
+fig_baseline_native_as_chain,(a) Timing collisions,ASSeq-Nominal,heavy_tailed,29.964221824686945,full_scheduler,
+fig_baseline_native_as_chain,(a) Timing collisions,ASSeq-Fixed,independent_gaussian,0.5366726296958856,full_scheduler,
+fig_baseline_native_as_chain,(a) Timing collisions,ASSeq-Fixed,positively_correlated,0.0,full_scheduler,
+fig_baseline_native_as_chain,(a) Timing collisions,ASSeq-Fixed,bursty_positive,0.0,full_scheduler,
+fig_baseline_native_as_chain,(a) Timing collisions,ASSeq-Fixed,heavy_tailed,0.7751937984496124,full_scheduler,
+fig_baseline_native_as_chain,(a) Timing collisions,ASSeq-Link,independent_gaussian,0.9540846750149077,full_scheduler,
+fig_baseline_native_as_chain,(a) Timing collisions,ASSeq-Link,positively_correlated,0.0,full_scheduler,
+fig_baseline_native_as_chain,(a) Timing collisions,ASSeq-Link,bursty_positive,0.11926058437686346,full_scheduler,
+fig_baseline_native_as_chain,(a) Timing collisions,ASSeq-Link,heavy_tailed,1.8783542039355994,full_scheduler,
+fig_baseline_native_as_chain,(a) Timing collisions,ASSeq-RCGuard,independent_gaussian,3.6672629695885512,full_scheduler,
+fig_baseline_native_as_chain,(a) Timing collisions,ASSeq-RCGuard,positively_correlated,0.23852116875372692,full_scheduler,
+fig_baseline_native_as_chain,(a) Timing collisions,ASSeq-RCGuard,bursty_positive,0.7453786523553966,full_scheduler,
+fig_baseline_native_as_chain,(a) Timing collisions,ASSeq-RCGuard,heavy_tailed,3.5778175313059037,full_scheduler,
+fig_baseline_native_as_chain,(a) Timing collisions,Full RC-MAC restricted,independent_gaussian,3.6672629695885512,full_scheduler,
+fig_baseline_native_as_chain,(a) Timing collisions,Full RC-MAC restricted,positively_correlated,0.23852116875372692,full_scheduler,
+fig_baseline_native_as_chain,(a) Timing collisions,Full RC-MAC restricted,bursty_positive,0.7453786523553966,full_scheduler,
+fig_baseline_native_as_chain,(a) Timing collisions,Full RC-MAC restricted,heavy_tailed,3.5778175313059037,full_scheduler,
+fig_baseline_native_as_chain,(b) Packet delay,ASSeq-Nominal,independent_gaussian,,full_scheduler,4.088627757901015
+fig_baseline_native_as_chain,(b) Packet delay,ASSeq-Nominal,positively_correlated,,full_scheduler,3.6032371794871803
+fig_baseline_native_as_chain,(b) Packet delay,ASSeq-Nominal,bursty_positive,,full_scheduler,3.7958430232558147
+fig_baseline_native_as_chain,(b) Packet delay,ASSeq-Nominal,heavy_tailed,,full_scheduler,4.02303443649374
+fig_baseline_native_as_chain,(b) Packet delay,ASSeq-Fixed,independent_gaussian,,full_scheduler,3.534858452593918
+fig_baseline_native_as_chain,(b) Packet delay,ASSeq-Fixed,positively_correlated,,full_scheduler,3.5241250000000006
+fig_baseline_native_as_chain,(b) Packet delay,ASSeq-Fixed,bursty_positive,,full_scheduler,3.5241250000000006
+fig_baseline_native_as_chain,(b) Packet delay,ASSeq-Fixed,heavy_tailed,,full_scheduler,3.539628875968993
+fig_baseline_native_as_chain,(b) Packet delay,ASSeq-Link,independent_gaussian,,full_scheduler,3.510892960315757
+fig_baseline_native_as_chain,(b) Packet delay,ASSeq-Link,positively_correlated,,full_scheduler,3.481767328291316
+fig_baseline_native_as_chain,(b) Packet delay,ASSeq-Link,bursty_positive,,full_scheduler,3.496789534842364
+fig_baseline_native_as_chain,(b) Packet delay,ASSeq-Link,heavy_tailed,,full_scheduler,3.529027632470027
+fig_baseline_native_as_chain,(b) Packet delay,ASSeq-RCGuard,independent_gaussian,,full_scheduler,3.3962552934873855
+fig_baseline_native_as_chain,(b) Packet delay,ASSeq-RCGuard,positively_correlated,,full_scheduler,3.3116059919108607
+fig_baseline_native_as_chain,(b) Packet delay,ASSeq-RCGuard,bursty_positive,,full_scheduler,3.3257435919944394
+fig_baseline_native_as_chain,(b) Packet delay,ASSeq-RCGuard,heavy_tailed,,full_scheduler,3.39402372600383
+fig_baseline_native_as_chain,(b) Packet delay,Full RC-MAC restricted,independent_gaussian,,full_scheduler,2.8462552934873853
+fig_baseline_native_as_chain,(b) Packet delay,Full RC-MAC restricted,positively_correlated,,full_scheduler,2.7616059919108604
+fig_baseline_native_as_chain,(b) Packet delay,Full RC-MAC restricted,bursty_positive,,full_scheduler,2.775743591994439
+fig_baseline_native_as_chain,(b) Packet delay,Full RC-MAC restricted,heavy_tailed,,full_scheduler,2.84402372600383

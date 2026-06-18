@@ -1,0 +1,31 @@
+figure,panel,scheme,topology,timing_collision_rate_mean,comparison,mean_packet_delay_s_mean
+fig_baseline_unified_peer_mobile,(a) Timing collisions,Nominal,chain,24.103682170542633,full_scheduler,
+fig_baseline_unified_peer_mobile,(a) Timing collisions,Nominal,mesh,24.16943521594684,full_scheduler,
+fig_baseline_unified_peer_mobile,(a) Timing collisions,Nominal,local_cluster,23.82751937984496,full_scheduler,
+fig_baseline_unified_peer_mobile,(a) Timing collisions,Fixed,chain,0.436046511627907,full_scheduler,
+fig_baseline_unified_peer_mobile,(a) Timing collisions,Fixed,mesh,0.4263565891472868,full_scheduler,
+fig_baseline_unified_peer_mobile,(a) Timing collisions,Fixed,local_cluster,0.37790697674418605,full_scheduler,
+fig_baseline_unified_peer_mobile,(a) Timing collisions,Link-level,chain,0.8236434108527132,full_scheduler,
+fig_baseline_unified_peer_mobile,(a) Timing collisions,Link-level,mesh,1.0188261351052048,full_scheduler,
+fig_baseline_unified_peer_mobile,(a) Timing collisions,Link-level,local_cluster,1.0852713178294573,full_scheduler,
+fig_baseline_unified_peer_mobile,(a) Timing collisions,Gaussian-2sigma,chain,1.2839147286821706,full_scheduler,
+fig_baseline_unified_peer_mobile,(a) Timing collisions,Gaussian-2sigma,mesh,1.3122923588039868,full_scheduler,
+fig_baseline_unified_peer_mobile,(a) Timing collisions,Gaussian-2sigma,local_cluster,1.4389534883720931,full_scheduler,
+fig_baseline_unified_peer_mobile,(a) Timing collisions,Full RC-MAC,chain,2.3013565891472867,full_scheduler,
+fig_baseline_unified_peer_mobile,(a) Timing collisions,Full RC-MAC,mesh,2.668881506090808,full_scheduler,
+fig_baseline_unified_peer_mobile,(a) Timing collisions,Full RC-MAC,local_cluster,2.669573643410853,full_scheduler,
+fig_baseline_unified_peer_mobile,(b) Packet delay,Nominal,chain,,full_scheduler,1.9189486434108531
+fig_baseline_unified_peer_mobile,(b) Packet delay,Nominal,mesh,,full_scheduler,3.9318887043189372
+fig_baseline_unified_peer_mobile,(b) Packet delay,Nominal,local_cluster,,full_scheduler,4.4998003875969
+fig_baseline_unified_peer_mobile,(b) Packet delay,Fixed,chain,,full_scheduler,1.4875334302325585
+fig_baseline_unified_peer_mobile,(b) Packet delay,Fixed,mesh,,full_scheduler,3.583747131782946
+fig_baseline_unified_peer_mobile,(b) Packet delay,Fixed,local_cluster,,full_scheduler,4.1772731395348845
+fig_baseline_unified_peer_mobile,(b) Packet delay,Link-level,chain,,full_scheduler,1.4796447001994584
+fig_baseline_unified_peer_mobile,(b) Packet delay,Link-level,mesh,,full_scheduler,3.5556668044523705
+fig_baseline_unified_peer_mobile,(b) Packet delay,Link-level,local_cluster,,full_scheduler,4.144233243478266
+fig_baseline_unified_peer_mobile,(b) Packet delay,Gaussian-2sigma,chain,,full_scheduler,1.4369831470352736
+fig_baseline_unified_peer_mobile,(b) Packet delay,Gaussian-2sigma,mesh,,full_scheduler,3.4308357267718836
+fig_baseline_unified_peer_mobile,(b) Packet delay,Gaussian-2sigma,local_cluster,,full_scheduler,3.9999492511568073
+fig_baseline_unified_peer_mobile,(b) Packet delay,Full RC-MAC,chain,,full_scheduler,1.4252111046202542
+fig_baseline_unified_peer_mobile,(b) Packet delay,Full RC-MAC,mesh,,full_scheduler,3.3773345330315045
+fig_baseline_unified_peer_mobile,(b) Packet delay,Full RC-MAC,local_cluster,,full_scheduler,3.930471763072229

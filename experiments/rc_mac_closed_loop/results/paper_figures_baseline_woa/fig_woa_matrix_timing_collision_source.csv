@@ -1,0 +1,21 @@
+figure,scheme,mismatch_label,timing_collision_rate_mean,comparison,timing_replay_only
+fig_woa_matrix_timing_collision,Nominal,aligned,2.857142857142857,full_scheduler,True
+fig_woa_matrix_timing_collision,Nominal,seasonal,2.616071428571429,full_scheduler,True
+fig_woa_matrix_timing_collision,Nominal,spatial,2.910714285714286,full_scheduler,True
+fig_woa_matrix_timing_collision,Nominal,compound,2.772321428571429,full_scheduler,True
+fig_woa_matrix_timing_collision,Fixed,aligned,0.0,full_scheduler,True
+fig_woa_matrix_timing_collision,Fixed,seasonal,0.0,full_scheduler,True
+fig_woa_matrix_timing_collision,Fixed,spatial,0.0,full_scheduler,True
+fig_woa_matrix_timing_collision,Fixed,compound,0.0,full_scheduler,True
+fig_woa_matrix_timing_collision,Link-level,aligned,0.008928571428571428,full_scheduler,True
+fig_woa_matrix_timing_collision,Link-level,seasonal,0.0,full_scheduler,True
+fig_woa_matrix_timing_collision,Link-level,spatial,0.0,full_scheduler,True
+fig_woa_matrix_timing_collision,Link-level,compound,0.0,full_scheduler,True
+fig_woa_matrix_timing_collision,Gaussian-2sigma,aligned,0.017857142857142856,full_scheduler,True
+fig_woa_matrix_timing_collision,Gaussian-2sigma,seasonal,0.008928571428571428,full_scheduler,True
+fig_woa_matrix_timing_collision,Gaussian-2sigma,spatial,0.0,full_scheduler,True
+fig_woa_matrix_timing_collision,Gaussian-2sigma,compound,0.0,full_scheduler,True
+fig_woa_matrix_timing_collision,Full RC-MAC,aligned,0.017857142857142856,full_scheduler,True
+fig_woa_matrix_timing_collision,Full RC-MAC,seasonal,0.013392857142857142,full_scheduler,True
+fig_woa_matrix_timing_collision,Full RC-MAC,spatial,0.0,full_scheduler,True
+fig_woa_matrix_timing_collision,Full RC-MAC,compound,0.017857142857142856,full_scheduler,True

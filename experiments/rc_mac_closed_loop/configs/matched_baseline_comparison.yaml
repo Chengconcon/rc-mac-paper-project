@@ -1,0 +1,27 @@
+{
+  "experiment": "matched_baseline_comparison",
+  "seed": 2026061801,
+  "seeds": [2026061801, 2026061802, 2026061803],
+  "cycles": 48,
+  "window": 5,
+  "node_count": 6,
+  "candidate_count": 8,
+  "traffic_load": "medium",
+  "topologies": ["chain", "mesh", "local_cluster"],
+  "residual_models": [
+    "independent_gaussian",
+    "positively_correlated",
+    "bursty_positive",
+    "heavy_tailed"
+  ],
+  "comparisons": ["same_frame", "full_scheduler"],
+  "q_min_s": 0.002,
+  "gamma": 1.2,
+  "rho": 1.0,
+  "fixed_guard_s": 0.02,
+  "base_margin_s": 0.004,
+  "control_overhead_s": 1.0,
+  "slot_duration_s": 0.95,
+  "payload_tx_s": 1.03
+}
+

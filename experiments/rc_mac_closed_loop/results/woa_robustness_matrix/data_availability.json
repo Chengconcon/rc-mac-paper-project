@@ -1,0 +1,139 @@
+{
+  "scanned_roots": {
+    "D:\\Desktop\\NS3_Factory": {
+      "exists": true,
+      "visited_files_limited": 4531
+    },
+    "D:\\Desktop\\12.16下载论文\\SSP+TOA+WSL": {
+      "exists": true,
+      "visited_files_limited": 660
+    },
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_replay": {
+      "exists": true,
+      "visited_files_limited": 19
+    }
+  },
+  "categories": {
+    "woa_netcdf": {
+      "available": true,
+      "count_recorded": 3,
+      "examples": [
+        "D:\\Desktop\\NS3_Factory\\data\\woss_cache\\_remote\\woa23\\woa23_decav_s04_01.nc",
+        "D:\\Desktop\\NS3_Factory\\data\\woss_cache\\_remote\\woa23\\woa23_decav_t04_01.nc",
+        "D:\\Desktop\\NS3_Factory\\data\\woss_cache\\_remote\\woa23\\woa23_decav_t09_01.nc"
+      ]
+    },
+    "annual_fields": {
+      "available": false,
+      "count_recorded": 0,
+      "examples": []
+    },
+    "seasonal_fields": {
+      "available": false,
+      "count_recorded": 0,
+      "examples": []
+    },
+    "monthly_fields": {
+      "available": true,
+      "count_recorded": 30,
+      "examples": [
+        "D:\\Desktop\\NS3_Factory\\data\\bathymetry\\0414-2_source_month-04_n18p000_e114p000.json",
+        "D:\\Desktop\\NS3_Factory\\data\\bathymetry\\0414-2_source_month-04_n18p000_e160p000.json",
+        "D:\\Desktop\\NS3_Factory\\data\\bathymetry\\0414-3_source_month-04_n18p000_e110p000.json",
+        "D:\\Desktop\\NS3_Factory\\data\\bathymetry\\0414-3_source_month-04_n18p000_e114p000.json",
+        "D:\\Desktop\\NS3_Factory\\data\\bathymetry\\0414-3_source_month-04_n18p000_e125p000.json",
+        "D:\\Desktop\\NS3_Factory\\data\\bathymetry\\0414-3_source_month-04_n18p000_e130p000.json",
+        "D:\\Desktop\\NS3_Factory\\data\\bathymetry\\0414-3_source_month-04_n18p000_e140p000.json",
+        "D:\\Desktop\\NS3_Factory\\data\\bathymetry\\0414-3_source_month-04_n18p000_e150p000.json",
+        "D:\\Desktop\\NS3_Factory\\data\\bathymetry\\ceshi0414_source_month-04_n18p000_e120p000.json",
+        "D:\\Desktop\\NS3_Factory\\data\\bathymetry\\ceshi0414_source_month-04_n18p000_e125p000.json"
+      ]
+    },
+    "grid_metadata": {
+      "available": true,
+      "count_recorded": 6,
+      "examples": [
+        "D:\\Desktop\\NS3_Factory\\data\\bellhop\\ceshi0414_grid.json",
+        "D:\\Desktop\\NS3_Factory\\data\\bellhop\\dimension5_18n150e_deep_env_grid.json",
+        "D:\\Desktop\\NS3_Factory\\data\\bellhop\\dimension5_18n150e_deep_grid.json",
+        "D:\\Desktop\\NS3_Factory\\data\\bellhop\\dimension5_18n150e_shallow_grid.json",
+        "D:\\Desktop\\NS3_Factory\\data\\bellhop\\star_monitoring_demo_simple_env_grid.json",
+        "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_replay\\bellhop_dimension5_deep_env_grid_reparsed.json"
+      ]
+    },
+    "bellhop_arrivals": {
+      "available": true,
+      "count_recorded": 40,
+      "examples": [
+        "D:\\Desktop\\NS3_Factory\\data\\bellhop\\ceshi0414.arr",
+        "D:\\Desktop\\NS3_Factory\\data\\bellhop\\ceshi0414_arrivals.json",
+        "D:\\Desktop\\NS3_Factory\\data\\bellhop\\dimension5_18n150e_deep.arr",
+        "D:\\Desktop\\NS3_Factory\\data\\bellhop\\dimension5_18n150e_deep_arrivals.json",
+        "D:\\Desktop\\NS3_Factory\\data\\bellhop\\dimension5_18n150e_deep_env.arr",
+        "D:\\Desktop\\NS3_Factory\\data\\bellhop\\dimension5_18n150e_deep_env_arrivals.json",
+        "D:\\Desktop\\NS3_Factory\\data\\bellhop\\dimension5_18n150e_shallow.arr",
+        "D:\\Desktop\\NS3_Factory\\data\\bellhop\\dimension5_18n150e_shallow_arrivals.json",
+        "D:\\Desktop\\NS3_Factory\\data\\bellhop\\star_monitoring_demo_simple_env.arr",
+        "D:\\Desktop\\NS3_Factory\\data\\bellhop\\star_monitoring_demo_simple_env_arrivals.json"
+      ]
+    },
+    "transmission_loss": {
+      "available": true,
+      "count_recorded": 40,
+      "examples": [
+        "D:\\Desktop\\NS3_Factory\\third_party\\bellhopcuda\\tl_long.txt",
+        "D:\\Desktop\\NS3_Factory\\third_party\\bellhopcuda\\tl_match.txt",
+        "D:\\Desktop\\NS3_Factory\\third_party\\bellhopcuda\\tl_multiproblems.txt",
+        "D:\\Desktop\\NS3_Factory\\third_party\\bellhopcuda\\tl_Nx2D_bothfail.txt",
+        "D:\\Desktop\\NS3_Factory\\third_party\\bellhopcuda\\tl_Nx2D_match.txt",
+        "D:\\Desktop\\NS3_Factory\\third_party\\bellhopcuda\\tl_Nx2D_nomatch.txt",
+        "D:\\Desktop\\NS3_Factory\\third_party\\bellhopcuda\\build-cpu-vs\\config\\cxx\\bellhopcxxobjlib.dir\\Release\\field_2D_TL_CERVENY_CART_ANALYTIC.obj",
+        "D:\\Desktop\\NS3_Factory\\third_party\\bellhopcuda\\build-cpu-vs\\config\\cxx\\bellhopcxxobjlib.dir\\Release\\field_2D_TL_CERVENY_CART_CLINEAR.obj",
+        "D:\\Desktop\\NS3_Factory\\third_party\\bellhopcuda\\build-cpu-vs\\config\\cxx\\bellhopcxxobjlib.dir\\Release\\field_2D_TL_CERVENY_CART_CUBIC.obj",
+        "D:\\Desktop\\NS3_Factory\\third_party\\bellhopcuda\\build-cpu-vs\\config\\cxx\\bellhopcxxobjlib.dir\\Release\\field_2D_TL_CERVENY_CART_N2LINEAR.obj"
+      ]
+    },
+    "ns3_packet_outcomes": {
+      "available": false,
+      "count_recorded": 0,
+      "examples": []
+    },
+    "packet_events": {
+      "available": true,
+      "count_recorded": 40,
+      "examples": [
+        "D:\\Desktop\\NS3_Factory\\frontend\\results\\hil_loopback_summary_events.json",
+        "D:\\Desktop\\NS3_Factory\\results\\dimension5_native_replay_deep_120_summary_events.json",
+        "D:\\Desktop\\NS3_Factory\\results\\dimension5_native_replay_deep_summary_events.json",
+        "D:\\Desktop\\NS3_Factory\\results\\fractional_period_validation_summary_events.json",
+        "D:\\Desktop\\NS3_Factory\\results\\hil_serial_bridge_demo_events.json",
+        "D:\\Desktop\\NS3_Factory\\results\\hil_udp_bridge_regression_events.json",
+        "D:\\Desktop\\NS3_Factory\\results\\mobility_regression_constant_velocity_summary_events.json",
+        "D:\\Desktop\\NS3_Factory\\results\\p2pl_socp_mhe_woss_test_summary_events.json",
+        "D:\\Desktop\\NS3_Factory\\results\\protocol_regression_aloha_contention_summary_events.json",
+        "D:\\Desktop\\NS3_Factory\\results\\protocol_regression_csma_busy_summary_events.json"
+      ]
+    },
+    "existing_timing_replay_samples": {
+      "available": true,
+      "count_recorded": 1,
+      "examples": [
+        "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_replay\\ns3_factory_replay_samples.csv"
+      ]
+    }
+  },
+  "full_matrix_ready": false,
+  "timing_replay_available": true,
+  "traffic_smoke_packet_events_are_formal_packet_outcomes": false,
+  "required_for_full_matrix": [
+    "woa_netcdf",
+    "annual_fields",
+    "seasonal_fields",
+    "monthly_fields",
+    "grid_metadata",
+    "bellhop_arrivals",
+    "transmission_loss",
+    "ns3_packet_outcomes"
+  ],
+  "execution_mode": "timing_replay_only"
+}

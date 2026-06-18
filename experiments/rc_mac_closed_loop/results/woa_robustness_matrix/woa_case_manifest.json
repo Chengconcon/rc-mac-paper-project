@@ -1,0 +1,22 @@
+{
+  "experiment": "woa_robustness_matrix",
+  "timing_replay_only": true,
+  "full_matrix_completed": false,
+  "packet_outcome_available": false,
+  "scenarios": 30,
+  "cycle_metric_rows": 16800,
+  "scheduler_summary_rows": 60,
+  "schemes": [
+    "Nominal",
+    "Fixed",
+    "Link-level",
+    "Gaussian-2sigma",
+    "Full RC-MAC"
+  ],
+  "comparisons": [
+    "same_frame",
+    "full_scheduler"
+  ],
+  "availability_file": "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_robustness_matrix\\data_availability.json",
+  "limitations": "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_robustness_matrix\\woa_robustness_limitations.md"
+}

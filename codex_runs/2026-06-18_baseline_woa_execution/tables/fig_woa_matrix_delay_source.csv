@@ -1,0 +1,21 @@
+figure,scheme,mismatch_label,mean_packet_delay_s_mean,comparison,timing_replay_only
+fig_woa_matrix_delay,Nominal,aligned,8.103642857142859,full_scheduler,True
+fig_woa_matrix_delay,Nominal,seasonal,7.81144642857143,full_scheduler,True
+fig_woa_matrix_delay,Nominal,spatial,8.104714285714287,full_scheduler,True
+fig_woa_matrix_delay,Nominal,compound,8.10194642857143,full_scheduler,True
+fig_woa_matrix_delay,Fixed,aligned,8.273430000000001,full_scheduler,True
+fig_woa_matrix_delay,Fixed,seasonal,7.980307500000001,full_scheduler,True
+fig_woa_matrix_delay,Fixed,spatial,8.273430000000001,full_scheduler,True
+fig_woa_matrix_delay,Fixed,compound,8.273430000000001,full_scheduler,True
+fig_woa_matrix_delay,Link-level,aligned,8.146271749532144,full_scheduler,True
+fig_woa_matrix_delay,Link-level,seasonal,7.855491096467144,full_scheduler,True
+fig_woa_matrix_delay,Link-level,spatial,8.14588334640143,full_scheduler,True
+fig_woa_matrix_delay,Link-level,compound,8.14591188872018,full_scheduler,True
+fig_woa_matrix_delay,Gaussian-2sigma,aligned,7.87212095955667,full_scheduler,True
+fig_woa_matrix_delay,Gaussian-2sigma,seasonal,7.591311957092631,full_scheduler,True
+fig_woa_matrix_delay,Gaussian-2sigma,spatial,7.871771987066746,full_scheduler,True
+fig_woa_matrix_delay,Gaussian-2sigma,compound,7.871797111340291,full_scheduler,True
+fig_woa_matrix_delay,Full RC-MAC,aligned,7.700208570163307,full_scheduler,True
+fig_woa_matrix_delay,Full RC-MAC,seasonal,7.425557357576208,full_scheduler,True
+fig_woa_matrix_delay,Full RC-MAC,spatial,7.699781158218802,full_scheduler,True
+fig_woa_matrix_delay,Full RC-MAC,compound,7.700175596820328,full_scheduler,True

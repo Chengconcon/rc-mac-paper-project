@@ -1,0 +1,41 @@
+figure,panel,scheme,residual_model,timing_collision_rate_mean,comparison,mean_packet_delay_s_mean
+fig_baseline_native_ab_formation,(a) Timing collisions,ABVar-Nominal,independent_gaussian,33.48837209302326,full_scheduler,
+fig_baseline_native_ab_formation,(a) Timing collisions,ABVar-Nominal,positively_correlated,9.593023255813954,full_scheduler,
+fig_baseline_native_ab_formation,(a) Timing collisions,ABVar-Nominal,bursty_positive,20.07751937984496,full_scheduler,
+fig_baseline_native_ab_formation,(a) Timing collisions,ABVar-Nominal,heavy_tailed,32.151162790697676,full_scheduler,
+fig_baseline_native_ab_formation,(a) Timing collisions,ABVar-Fixed,independent_gaussian,0.4844961240310077,full_scheduler,
+fig_baseline_native_ab_formation,(a) Timing collisions,ABVar-Fixed,positively_correlated,0.0,full_scheduler,
+fig_baseline_native_ab_formation,(a) Timing collisions,ABVar-Fixed,bursty_positive,0.0,full_scheduler,
+fig_baseline_native_ab_formation,(a) Timing collisions,ABVar-Fixed,heavy_tailed,1.0271317829457365,full_scheduler,
+fig_baseline_native_ab_formation,(a) Timing collisions,ABVar-Link,independent_gaussian,1.317829457364341,full_scheduler,
+fig_baseline_native_ab_formation,(a) Timing collisions,ABVar-Link,positively_correlated,0.0,full_scheduler,
+fig_baseline_native_ab_formation,(a) Timing collisions,ABVar-Link,bursty_positive,0.2713178294573643,full_scheduler,
+fig_baseline_native_ab_formation,(a) Timing collisions,ABVar-Link,heavy_tailed,2.751937984496124,full_scheduler,
+fig_baseline_native_ab_formation,(a) Timing collisions,ABVar-RCGuard,independent_gaussian,3.934108527131783,full_scheduler,
+fig_baseline_native_ab_formation,(a) Timing collisions,ABVar-RCGuard,positively_correlated,0.23255813953488372,full_scheduler,
+fig_baseline_native_ab_formation,(a) Timing collisions,ABVar-RCGuard,bursty_positive,1.2015503875968991,full_scheduler,
+fig_baseline_native_ab_formation,(a) Timing collisions,ABVar-RCGuard,heavy_tailed,5.3100775193798455,full_scheduler,
+fig_baseline_native_ab_formation,(a) Timing collisions,Full RC-MAC restricted,independent_gaussian,3.934108527131783,full_scheduler,
+fig_baseline_native_ab_formation,(a) Timing collisions,Full RC-MAC restricted,positively_correlated,0.23255813953488372,full_scheduler,
+fig_baseline_native_ab_formation,(a) Timing collisions,Full RC-MAC restricted,bursty_positive,1.2015503875968991,full_scheduler,
+fig_baseline_native_ab_formation,(a) Timing collisions,Full RC-MAC restricted,heavy_tailed,5.3100775193798455,full_scheduler,
+fig_baseline_native_ab_formation,(b) Packet delay,ABVar-Nominal,independent_gaussian,,full_scheduler,4.646087267441861
+fig_baseline_native_ab_formation,(b) Packet delay,ABVar-Nominal,positively_correlated,,full_scheduler,4.172959360465117
+fig_baseline_native_ab_formation,(b) Packet delay,ABVar-Nominal,bursty_positive,,full_scheduler,4.380552383720931
+fig_baseline_native_ab_formation,(b) Packet delay,ABVar-Nominal,heavy_tailed,,full_scheduler,4.6196105232558144
+fig_baseline_native_ab_formation,(b) Packet delay,ABVar-Fixed,independent_gaussian,,full_scheduler,4.137610873255815
+fig_baseline_native_ab_formation,(b) Packet delay,ABVar-Fixed,positively_correlated,,full_scheduler,4.128017850000001
+fig_baseline_native_ab_formation,(b) Packet delay,ABVar-Fixed,bursty_positive,,full_scheduler,4.128017850000001
+fig_baseline_native_ab_formation,(b) Packet delay,ABVar-Fixed,heavy_tailed,,full_scheduler,4.148355059302326
+fig_baseline_native_ab_formation,(b) Packet delay,ABVar-Link,independent_gaussian,,full_scheduler,4.110414912478338
+fig_baseline_native_ab_formation,(b) Packet delay,ABVar-Link,positively_correlated,,full_scheduler,4.069118016808644
+fig_baseline_native_ab_formation,(b) Packet delay,ABVar-Link,bursty_positive,,full_scheduler,4.0926787541022875
+fig_baseline_native_ab_formation,(b) Packet delay,ABVar-Link,heavy_tailed,,full_scheduler,4.138951960784661
+fig_baseline_native_ab_formation,(b) Packet delay,ABVar-RCGuard,independent_gaussian,,full_scheduler,3.9272234872459664
+fig_baseline_native_ab_formation,(b) Packet delay,ABVar-RCGuard,positively_correlated,,full_scheduler,3.8279245056323767
+fig_baseline_native_ab_formation,(b) Packet delay,ABVar-RCGuard,bursty_positive,,full_scheduler,3.8541080690671796
+fig_baseline_native_ab_formation,(b) Packet delay,ABVar-RCGuard,heavy_tailed,,full_scheduler,3.955412119820504
+fig_baseline_native_ab_formation,(b) Packet delay,Full RC-MAC restricted,independent_gaussian,,full_scheduler,3.966892411359562
+fig_baseline_native_ab_formation,(b) Packet delay,Full RC-MAC restricted,positively_correlated,,full_scheduler,3.8665904097296733
+fig_baseline_native_ab_formation,(b) Packet delay,Full RC-MAC restricted,bursty_positive,,full_scheduler,3.8930384536032117
+fig_baseline_native_ab_formation,(b) Packet delay,Full RC-MAC restricted,heavy_tailed,,full_scheduler,3.9953657775964686

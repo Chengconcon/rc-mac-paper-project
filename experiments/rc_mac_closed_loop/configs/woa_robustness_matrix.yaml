@@ -1,0 +1,24 @@
+{
+  "experiment": "woa_robustness_matrix",
+  "external_roots": [
+    "D:/Desktop/NS3_Factory",
+    "D:/Desktop/12.16下载论文/SSP+TOA+WSL"
+  ],
+  "timing_replay_samples": "experiments/rc_mac_closed_loop/results/ns3_factory_replay/ns3_factory_replay_samples.csv",
+  "cycle_stride_s": 30,
+  "max_cycles_per_scenario": 61,
+  "window": 5,
+  "candidate_count": 8,
+  "traffic_load": "medium",
+  "schemes": ["Nominal", "Fixed", "Link-level", "Gaussian-2sigma", "Full RC-MAC"],
+  "comparisons": ["same_frame", "full_scheduler"],
+  "q_min_s": 0.002,
+  "gamma": 1.2,
+  "rho": 1.0,
+  "fixed_guard_s": 0.02,
+  "base_margin_s": 0.004,
+  "control_overhead_s": 1.0,
+  "slot_duration_s": 0.95,
+  "payload_tx_s": 1.03
+}
+
