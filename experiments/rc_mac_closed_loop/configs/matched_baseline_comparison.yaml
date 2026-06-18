@@ -15,6 +15,15 @@
     "heavy_tailed"
   ],
   "comparisons": ["same_frame", "full_scheduler"],
+  "nspp_chance_schemes": [
+    "NSPPChance-eta092",
+    "NSPPChance-eta093",
+    "NSPPChance-eta099"
+  ],
+  "nspp_adaptation_modes": [
+    "star_restricted",
+    "pairwise_conflict_adapted"
+  ],
   "q_min_s": 0.002,
   "gamma": 1.2,
   "rho": 1.0,
@@ -24,4 +33,3 @@
   "slot_duration_s": 0.95,
   "payload_tx_s": 1.03
 }
-

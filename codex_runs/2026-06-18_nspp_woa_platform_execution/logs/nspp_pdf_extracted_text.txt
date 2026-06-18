@@ -1,0 +1,588 @@
+IEEE WIRELESS COMMUNICATIONS LETTERS 1
+A Robust Underwater Scheduled MAC Protocol Against Node
+Position Perturbation
+Mengqi Yu, Yong Jin∗, Qian Wei, Chengbing He, and Jing Han
+Abstract—In Underwater Acoustic Sensor Networks (UASNs),
+designing an efficient Medium Access Control (MAC) protocol is
+severely hindered by long propagation delays and unpredictable
+node positional perturbations caused by dynamic marine environ-
+ments. Traditional scheduled MAC protocols rely on rigid, fixed-
+length time slots and pessimistic guard intervals to avoid colli-
+sions, which inevitably leads to substantial channel resource waste
+and underutilization. To address these challenges, given that node
+perturbations follow a Gaussian distribution, we embed prior sta-
+tistical knowledge of these perturbations into the MAC scheduling
+model, and propose a chance-constrained Mixed-Integer Linear
+Programming algorithm to solve it, leading to the Non-Fixed
+Slot-Positional Perturbation Medium Access Control (NSPP-
+MAC) protocol. Because it models the MAC scheduling problem
+by integrating key information related to collision-free packet
+reception—including data propagation delays, packet lengths,
+and node perturbations—the proposed NSPP-MAC can dynam-
+ically allocate transmission moments without packet reception
+collisions. Extensive simulations demonstrate that NSPP-MAC
+comprehensively outperforms conventional modified TDMA and
+Polling protocols. It significantly reduces average end-to-end
+latency and packet inter-reception intervals while maximizing
+effective network throughput, providing a highly robust, scalable,
+and efficient solution for complex Underwater Internet of Things
+(IoUT) applications.
+Index T erms—Underwater acoustic sensor networks (UASNs),
+Medium Access Control (MAC), TDMA, heuristic scheduling.
+I. Introduction
+A
+S the extension of the conventional “Internet of Things”
+paradigm into the marine domain, the Underwater In-
+ternet of Things (IoUT) is composed of underwater sensor
+nodes that enable continuous, real-time, and wide-area sens-
+ing of critical marine parameters, such as seafloor pressure,
+temperature, salinity, and ocean currents [1] [2]. To transmit
+this sensed data to surface or nearshore platforms (e.g., buoys
+or ships) for comprehensive data processing [3], we must resort
+to Underwater Acoustic Sensor Networks (UASNs), which
+employ the underwater acoustic channel as the communication
+medium to connect sensor nodes together.
+As a key technology, the MAC protocol is essential for
+the routine operation of UASNs [4] [5]. Due to the inherent
+characteristics of the underwater acoustic channel—including
+This work was supported in part by the National Natural Science Foundation
+of China (NSFC) under Grants 62171384 and 62571446, and in part by
+the Henan Province Key Research and Development Program under Grant
+231111212500.
+Mengqi Yu, Yong Jin, and Qian Wei are with the School of Artificial
+Intelligence, Henan University, Zhengzhou 450046, China (e-mail:{yumengqi,
+jy, weiqian}@henu.edu.cn).
+Chengbing He and Jing Han are with the School of Marine Science and
+Technology, Northwestern Polytechnical University, Xi’an 710072, China (e-
+mail: {hcb, hanj}@nwpu.edu.cn).
+∗Corresponding author: Yong Jin (e-mail: jy@henu.edu.cn).
+low bandwidth, slow data rates, and extremely long prop-
+agation delays resulting from the slow speed of sound in
+water—conventional MAC protocols based on carrier sensing
+and handshaking mechanisms typically exhibit low efficiency,
+high collision rates, or channel idling.
+Scheduled MAC protocols based on the concept of spatial
+reuse seem to be another way to handle the aforementioned
+problem. Ideally, by pre-allocating channel resources (e.g.,
+time slots) to support the routine operation of UASNs accord-
+ing to prior knowledge of node locations (i.e., propagation
+delays), these protocols can substantially enhance channel
+utilization efficiency [6]. It is clear that the performance of
+these MAC protocols is critically dependent on the accuracy of
+node localization [7]. However, winds, waves, and ocean cur-
+rents in real-world underwater scenarios may introduce node
+positional perturbations, leading to node localization errors
+[8]. Thus, data collisions are inevitable if a scheduled MAC
+protocol is designed according to nominal node positions only.
+Inserting a guard interval between two transmission packets
+seems to be an option to avoid data collisions; however, de-
+termining the appropriate length of the guard interval remains
+a difficult issue [9]. Employing the maximum transmission
+delay error—induced by node localization inaccuracies—as
+the length of the guard interval is an option to achieve “zero
+data collisions,” of course. However, this overly conservative
+approach leads to a severe waste of precious channel resources,
+especially in UASNs with high node densities.
+Leveraging prior information related to node positional per-
+turbations to design a MAC protocol may be an option to solve
+the aforementioned problem. Inspired by this intuition, we
+propose the Non-Fixed Slot-Positional Perturbation Medium
+Access Control (NSPP-MAC) protocol to integrate an anti-
+positional perturbation mechanism into the MAC scheduling.
+Moreover, prior knowledge of data packet lengths is also
+employed to dynamically assign data transmission moments.
+Thus, continuous packet reception can be achieved at the re-
+ceiver, leading to enhanced transmission efficiency for UASNs.
+The main contributions of this work are summarized as
+follows:
+• We exploit prior information regarding positional perturba-
+tions to introduce dynamic transmission time scheduling,
+thereby ensuring the collision-free utilization of channel
+resources.
+• We propose a chance-constrained Mixed-Integer Linear
+Programming algorithm to solve the aforementioned MAC
+scheduling problem, achieving a solution with a low
+computational burden.
+IEEE WIRELESS COMMUNICATIONS LETTERS 2
+II. System Model and Protocol Description
+Consider a star-topology underwater wireless sensor network
+(UWSN) with one Sink and 𝑁 static sensor nodes, denoted
+by 𝑛𝑖 (𝑖 ∈ {1, 2,...,𝑁 }), which are uniformly distributed in
+a three-dimensional monitoring region. Assuming that each
+sensor node has a unique identifier and is time-synchronized, it
+can periodically sense marine environmental data at a constant
+sampling rate and then transmit this sensed data to the Sink node
+in half-duplex mode.
+Let𝑝𝑖 =(𝑥𝑖,𝑦𝑖,𝑧𝑖) and𝑝𝑠 =(𝑥𝑠,𝑦𝑠,𝑧𝑠) represent the spatial
+coordinates of node 𝑛𝑖 and the Sink, respectively. The network
+topology of the UWSN can be characterized by an 𝑁× 1
+distance vector𝐷=[𝑑1,𝑑 2,...,𝑑 𝑁], where𝑑𝑖 =∥𝑝𝑖−𝑝𝑠∥2 is
+the Euclidean distance between node 𝑛𝑖 and the Sink. Thus,
+assuming an ideal isotropic scene, the one-way propagation
+delay between node𝑛𝑖 and the Sink can be obtained as𝜏𝑖 =𝑑𝑖/𝑣,
+where𝑣 is the underwater acoustic propagation velocity. Indeed,
+traditional spatiotemporally coupled MAC protocols can exploit
+this delay to enhance the network capacity of the UWSN.
+Naturally, strictly following this 𝜏𝑖 = 𝑑𝑖/𝑣 assumption when
+designing a MAC protocol can theoretically achieve the highest
+network capacity. However, due to uncontrollable positional
+perturbations of the nodes and the Sink induced by the dynamic
+marine environment (Fig. 1(a)), the real propagation delay
+and the nominal propagation delay tend to differ slightly. This
+discrepancy may introduce data collisions at the Sink, leading
+to frequent retransmissions that, in turn, deteriorate the network
+capacity. To address the aforementioned problem, one can first
+Figure 1. Schematic framework of the proposed heuristic scheduling algorithm.
+divide the time-domain channel into fixed-length time slots and
+then add a guard interval,𝑡tag, to each time slot. It is reasonable
+that𝑡tag should equal the maximum propagation time disturbance
+induced by the positional perturbations of all nodes and the Sink.
+Thus, the slot duration can be described as 𝑡𝑓+𝑡tag, where 𝑡𝑓
+represents the standard packet transmission duration. Therefore,
+the transmission time scheduling 𝑡𝑖 (𝑖∈ {1, 2,...,𝑁 }) of all
+nodes based on spatiotemporal coupling with tolerance against
+node positional perturbations can be described as:
+P0 min : max
+𝑛=1...𝑁
+
+𝑡𝑛+ 𝑑𝑛
+𝑣
+
+s.t.: C1 :
+𝑡𝑖−𝑡𝑗+ 𝑑𝑖−𝑑𝑗
+𝑣
+≥𝑡𝑓+𝑡tag,
+∀𝑖,𝑗 ∈{ 1,...,𝑁 },𝑖 ≠ 𝑗
+C2 :𝑡𝑖≥ 0
+(1)
+Although it eliminates data collisions and enhances the
+network capacity of the UWSN compared to MAC protocols
+that do not consider node positional perturbations, the MAC
+protocol described in (1) still suffers from the underutilization of
+channel resources. This occurs because the fixed guard interval
+𝑡tag is strictly greater than or equal to the real propagation time
+disturbance of all nodes. As depicted in Fig. 1(c1), similar to
+existing time-slotted MAC protocols, data transmissions in the
+MAC protocol described in (1) occur strictly at the beginning
+of each slot. Consequently, the time gaps between 𝑡tag and the
+real propagation delay of node 𝑛𝑖 to the Sink cannot be fully
+exploited.
+Fully exploiting prior information related to node perturba-
+tions to design the MAC protocol presents a reasonable approach
+to tackle the aforementioned problem. Assuming that node
+perturbations follow a normal distribution, one can reformulate
+P0 as follows:
+P1 min
+𝑡𝑛
+max
+𝑛=1...𝑁
+
+𝑡𝑛+ 𝑑𝑛
+𝑣
+
+s.t.: C1 :
+𝑡𝑖−𝑡𝑗+ 𝑑𝑖−𝑑𝑗
+𝑣 +𝛿𝑖−𝛿𝑗
+≥𝑡𝑓,
+∀𝑖≠ 𝑗
+C2 :𝑡𝑛≥ 0, ∀𝑛∈{ 1,...,𝑁 }
+(2)
+where 𝛿𝑖 ∼ N(0,𝜎 2
+𝑖) is the propagation time disturbance
+between node 𝑖 and the Sink. Compared to constraint C1 of
+P0, constraint C1 of P1 incorporates a random variable to
+describe the inherent uncertainties of the underwater acoustic
+environment. Thus, the solution to P1 is robust against the
+positional perturbations of nodes.
+To establish a more compact and computationally efficient
+model, we transform the scalar constraints in (2) into a unified
+matrix representation. By introducing a difference matrix and
+a distance vector, we encapsulate all 𝐾 = 𝑁(𝑁− 1) potential
+collision conditions within a matrix framework. Furthermore, a
+𝐾-dimensional all-ones column vector,1𝐾, is utilized to resolve
+dimensionality mismatches between constraints. Consequently,
+the robust MAC scheduling optimization problem with posi-
+tional perturbation constraints is reformulated as P2:
+P2 min
+t
+: max
+𝑛=1...𝑁
+
+𝑡𝑛+ 𝑑𝑛
+𝑣
+
+s.t.: C1 :|At+ D+ 𝜺|⪰𝑡𝑓· 1𝐾
+C2 : t⪰ 0
+(3)
+where A∈ R𝐾×𝑁 is defined as the transmission timing differ-
+ence matrix, with elements drawn from{0, 1,−1}. This matrix
+is designed to extract the transmission time differentials for any
+node pair(𝑖,𝑗) via the linear transformation At. Furthermore,
+D∈ R𝐾 represents the nominal propagation delay difference
+vector derived from measured distances, while 𝜺∼N( 0, 𝚺),
+where 𝜀𝑘 = 𝛿𝑖−𝛿𝑗 (∀𝑖 ≠ 𝑗,𝑘 = 𝑖∗ 𝑗). This holds because
+the linear combination of Gaussian random variables is also
+IEEE WIRELESS COMMUNICATIONS LETTERS 3
+Gaussian. Clearly, 𝜺 denotes the propagation time disturbance
+associated with the node pair(𝑖,𝑗) and the Sink.
+To eliminate the non-convexity induced by the absolute value
+constraints of C1, similar to the work in [10], we introduce binary
+auxiliary variables and employ the Big-M strategy to linearize
+the disjunctive logic of the original problem. Consequently,
+the complex non-convex optimization problem is reformulated
+into an efficiently solvable Mixed-Integer Linear Programming
+(MILP) model, denoted as P3:
+P3 min
+t,b
+max
+𝑛=1...𝑁
+
+𝑡𝑛+ 𝑑𝑛
+𝑣
+
+s.t.: C1 : At+ D+ 𝜺+M b⪰𝑡𝑓· 1𝐾
+C2 : At+ D+ 𝜺−M( 1𝐾− b)⪯− 𝑡𝑓· 1𝐾
+C3 : t⪰ 0, b∈{ 0, 1}𝐾
+(4)
+Due to the properties of the Gaussian distribution, an exact
+solution to P3 is unattainable; however, we can relax C1 and
+C2 by introducing chance constraints. Specifically, C1 and
+C2 can be satisfied with an extremely high probability. Thus,
+these deterministic constraints can be replaced by the chance-
+constrained inequalities (5) and (6), respectively.
+Pr
+
+At+( D+ 𝜺)+M b⪰𝑡𝑓· 1𝐾
+	
+≥𝜂 (5)
+Pr
+
+At+( D+ 𝜺)−M( 1𝐾− b)⪯− 𝑡𝑓· 1𝐾
+	
+≥𝜂 (6)
+Specifically, constraints (5) and (6) guarantee collision-free
+transmissions under uncertain propagation delays. Here, the
+operator Pr{·} denotes the probability measure, and𝜂 represents
+the predefined confidence level. Together, they ensure that the
+arrival time interval between any two packets strictly exceeds the
+frame duration𝑡𝑓 , providing robust scheduling against random
+delay perturbations 𝜺.
+By leveraging the properties of the Gaussian distribution,
+the aforementioned probabilistic constraints are transformed
+into their deterministic equivalents. Consequently, the chance-
+constrained optimization problem P3 is reformulated into the
+following standard Mixed-Integer Linear Programming (MILP)
+problem P4 (refer to Appendix A for the detailed derivation):
+P4 min
+t,b
+max
+𝑛=1...𝑁
+
+𝑡𝑛+ 𝑑𝑛
+𝑣
+
+s.t. At+ D+M b⪰𝑡𝑓· 1𝐾+Φ−1(𝜂)· diag(𝚺)1/2
+At+ D+M( 1𝐾− b)⪯− 𝑡𝑓· 1𝐾−Φ−1(𝜂)· diag(𝚺)1/2
+t⪰ 0, b∈{ 0, 1}𝐾
+(7)
+Specifically, the term Φ−1(𝜂)· diag(𝚺)1/2 constitutes the
+safety boundary of this chance constraint. In this context,Φ−1(·)
+denotes the inverse cumulative distribution function (CDF)
+of the standard normal distribution. Furthermore, diag (𝚺)1/2
+extracts the standard deviation components from the covariance
+matrix 𝚺. This margin design effectively mitigates system un-
+certainties, ensuring that the constraint remains strictly satisfied
+with a probability of at least 𝜂. In practice, to ensure both
+constraint validity and the numerical stability of the MILP
+solver,M is strictly defined as a tight, problem-specific upper
+bound:M = 𝑁·( 𝑡𝑓+𝑡tag)+ 2·( 𝑑max/𝑣), with 𝑑max denoting
+the maximum inter-node distance [11].
+Inspired by the work in [10], we can employ a geometric
+boundary determination framework to solve P4 with manage-
+able computational complexity.
+Algorithm 1 Time Scheduling Algorithm for a Packet Group
+Input: A packet group𝐺={𝑝1,𝑝 2,...,𝑝 |𝐺|}, distance matrix
+𝐷, packet transmission time𝑡𝑓 , acoustic propagation speed
+𝑣, perturbation parameters 𝜂, covariance matrix Σ, offset
+time𝑡offset
+Output: (𝑇′,𝑃𝑒′,𝑡 end): transmission schedule, scheduled pack-
+ets, and last packet receive time
+1: 𝑇′←∅
+2: 𝑃𝑒′←𝐺
+3: 𝑇′(𝑝1)← 𝑡offset
+4: for each packet𝑝𝑖∈𝐺\{ 𝑝1} do
+5: 𝑇′(𝑝𝑖)← 𝑇′(𝑝𝑖−1)+ 𝐷𝑖−1−𝐷𝑖
+𝑣 +𝑡𝑓+Φ−1(𝜂)· diag(𝚺)1/2
+6: end for
+7: 𝑡end←𝑇′(𝑝|𝐺|)+ 𝐷|𝐺|
+𝑣 +𝑡𝑓
+8: return(𝑇′,𝑃𝑒′,𝑡 end)
+As delineated in Algorithm 1, this mechanism employs a
+recursive approach to precisely calculate the transmission time,
+𝑇′(𝑝𝑖), for each packet𝑝𝑖 within a packet group𝐺. Specifically,
+for each packet 𝑝𝑖 ∈ 𝐺\{ 𝑝1}, its transmission time, as
+described in (8), can be obtained by considering node location
+uncertainties and packet transmission durations.
+𝑇′(𝑝𝑖)=𝑇′(𝑝𝑖−1)+ 𝐷𝑖−1−𝐷𝑖
+𝑣 +𝑡𝑓+Φ−1(𝜂)· diag(𝚺)1/2 (8)
+Note that the first three terms of (8) are based on the naive
+receiver alignment method. Assuming fixed node locations, one
+can determine the transmission time of packet 𝑝𝑖 using the
+known transmission time of packet𝑝𝑖−1, the packet transmission
+duration, and the difference in propagation delays from the node
+pair(𝑖− 1,𝑖) to the Sink. In contrast, the fourth term of (8) is
+derived using prior information related to node perturbations,
+which can be used to tolerate the uncertain transmission delays
+induced by these perturbations. Thus, it can be concluded that
+the proposed algorithm introduces a probability distribution-
+based robustness protection term, Φ−1(𝜂)· diag(𝚺)1/2, at the
+end of the formula, facilitating a paradigm shift from “rigid
+alignment” to “adaptive robust alignment.”
+III. Performance Evaluation
+To evaluate the performance of the proposed scheduling
+strategy, comparative experiments with Fixed-Slot TDMA and
+Polling protocols are conducted. The parameter configurations
+for these experiments are detailed in Table II, while the specific
+evaluation metrics—including collision probability ( 𝑃𝑐𝑜𝑙𝑙 ),
+average guard interval (𝐺𝑎𝑣𝑔 ), mean end-to-end delay (𝐷𝑎𝑣𝑔 )
+and effective system throughput (𝑇ℎ )—are defined in Table I.
+Simulations were conducted in Python, utilizing SciPy’s
+HiGHS solver for the MILP problem and a custom vectorized
+discrete-event framework for physical-layer stochastic colli-
+sions. All MAC scheduling computations, including Section
+III’s MILP solution, are assumed to be executed exclusively at
+the Sink node due to its sufficient computational resources.
+Fig. 2 compares the average packet inter-reception interval
+across varying network scales ( 𝑁). Clearly, the 𝐺𝑎𝑣𝑔 of all
+protocols tends to increase as the number of nodes increases.
+IEEE WIRELESS COMMUNICATIONS LETTERS 4
+Table I
+Performance Metrics and Definitions
+Mathematical Formula Parameter Definitions
+𝑃𝑐𝑜𝑙𝑙 = 𝑁𝑐𝑜𝑙𝑙𝑖𝑠𝑖𝑜𝑛
+𝑀
+𝐺𝑎𝑣𝑔 = 1
+𝑁
+𝑁∑︁
+𝑖=1
+ (𝑇𝑖+1−𝑇𝑖)− 𝑡𝑓
+
+𝐷𝑎𝑣𝑔 = 1
+𝑁
+𝑁∑︁
+𝑖=1
+
+𝑡𝑖+ 𝑑𝑖
+𝑣
+
+𝑇ℎ = 𝑁𝑠𝐿𝑅
+𝑡𝑟𝑢𝑛
+𝑁𝑐𝑜𝑙𝑙𝑖𝑠𝑖𝑜𝑛 : Collision pairs
+𝑀: Total transmitted packets
+𝑇𝑖: Arrival time of packet𝑖
+𝑁𝑠: Success packets
+𝐿: Payload size
+𝑅: Data transmission rate
+𝑡𝑟𝑢𝑛 : Simulation duration
+Table II
+Experimental Parameters
+Parameter Value
+Side Length of Sub-squares (𝑑0) 0.2 km
+Number of Nodes (𝑁) 4 – 561
+Offered Traffic Load (𝜆) 0.005 – 0.05 pkts/s
+Packet Transmission Duration (𝑡𝑓 ) 0.1 s – 2.5 s
+Sound Wave Speed (𝑣) 1500 m/s
+Confidence Probability (𝜂) 0.92, 0.93, 0.99
+TDMA Guard Time (𝑇𝑔) 0 .1𝜏max
+Slot Length of TDMA 𝑡𝑓+𝑇𝑔
+Channel Bandwidth (𝐵) 10 kHz
+Simulation Time (𝑡𝑟𝑢𝑛 ) 8000 s
+Number of Experiments 200
+Figure 2. Guard interval versus network scale.
+ Figure 3. Comparison of collision probability.
+ Figure 4. Comparison of average end-to-end latency
+versus network scale.
+Figure 5. Throughput performance versus network
+scale (𝑁).
+Figure 6. Throughput performance versus packet
+length (𝑡𝑓 ).
+Table III
+A vg. Interval and Latency under V arying
+Scales
+Scale𝑁 Metric Mod.PollingNSPP NSPP NSPP
+TDMA (0.92) (0.93) (0.99)
+9
+𝐺𝑎𝑣𝑔(ms) 40.5 257.9 11.9 12.5 19.7
+𝐷𝑎𝑣𝑔(s) 2.18 2.88 2.03 2.04 2.06
+𝑇ℎ(kbps) 4.16 2.48 4.40 4.39 4.32
+64
+𝐺𝑎𝑣𝑔(ms) 73.8 687.1 32.1 35.3 73.8
+𝐷𝑎𝑣𝑔(s) 18.09 34.44 16.56 16.60 17.09
+𝑇ℎ(kbps) 3.54 1.71 3.81 3.80 3.65
+256
+𝐺𝑎𝑣𝑔(ms) 147.7 1527.9 72.2 79.4 125.2
+𝐷𝑎𝑣𝑔(s) 82.64 215.09 71.23 71.60 76.13
+𝑇ℎ(kbps) 3.09 0.99 3.50 3.48 3.21
+However, the Polling protocol exhibits the most severe per-
+formance degradation (1527.9 ms at N = 256) due to its
+substantial node-by-node inquiry overhead. In contrast, modified
+TDMA achieves a𝐺𝑎𝑣𝑔 of 147.7 ms, while the proposed NSPP
+algorithm achieves a lower𝐺𝑎𝑣𝑔 than that of modified TDMA
+due to its ability to dynamically schedule transmission gaps.
+Specifically, for𝜂 = 0.93, NSPP dramatically reduces the𝐺𝑎𝑣𝑔
+to merely 12.5 ms, 35.5 ms, and 79.4 ms for N = 9, 64, and 256,
+respectively, yielding a maximum improvement of 51% over
+modified TDMA and an order-of-magnitude enhancement over
+Polling.
+Fig. 4 evaluates the 𝐷𝑎𝑣𝑔 of all methods. Polling performs
+the worst as well, with its 𝐷𝑎𝑣𝑔 exhibiting exponential growth
+with network scale (215.09 s at N = 256). The𝐷𝑎𝑣𝑔 of modified
+TDMA also increases significantly to 82.64 s. Conversely, NSPP
+consistently maintains the lowest𝐷𝑎𝑣𝑔 across all scales. At N =
+256 and𝜂 = 0.93, NSPP’s𝐷𝑎𝑣𝑔 is merely 71.60 s, representing
+reductions of 13.4% and 66.7% compared to modified TDMA
+and Polling, respectively. Furthermore, cross-referencing with
+Fig. 3 reveals a key reliability-latency trade-off. Specifically,
+increasing 𝜂 (e.g., from 0.92 to 0.99) incurs a marginal
+latency penalty (to 76.13 s) but effectively suppresses 𝑃𝑐𝑜𝑙𝑙 ,
+thereby exchanging a slight delay for substantially enhanced
+transmission reliability.
+Fig. 5 and 6 evaluate the effective system throughput ( 𝑇ℎ )
+with respect to network scalability (𝑁) and packet length (𝑡𝑓 ).
+In Fig. 5, as 𝑁 expands, accumulating overheads cause a
+precipitous decline in the𝑇ℎ of Polling and a marked decay in
+modified TDMA. Thanks to its dynamic time-slot compression,
+NSPP exhibits exceptional scalability, sustaining 3.51 kbps at
+N = 256—outperforming TDMA and Polling by factors of 1.13
+and 3.54, respectively.
+IEEE WIRELESS COMMUNICATIONS LETTERS 5
+Fig. 6 demonstrates that while increasing 𝑡𝑓 improves effec-
+tive payload ratios and𝑇ℎ across all protocols, NSPP maintains
+a consistent lead. This advantage is particularly prominent
+in high-overhead short-packet scenarios ( 𝑡𝑓 = 0.1 s), where
+NSPP achieves 2.13 kbps, marking a 40.4% improvement over
+modified TDMA (1.52 kbps). Adjusting𝜂 further enables NSPP
+to flexibly balance maximum throughput against collision risks
+based on traffic dynamics.
+The specific performance values and a comprehensive com-
+parison among the evaluated protocols are detailed in Table III
+and summarized in Table IV. Overall, these results validate that
+NSPP maintains superior communication efficiency and robust
+throughput across diverse network scales, effectively overcom-
+ing the spatiotemporal uncertainties and dynamic constraints of
+underwater environments.
+Table IV
+Performance Metric Evaluation Summary
+Performance Metric Mod. TDMA Polling NSPP (Proposed)
+Guard Overhead Moderate High Low
+𝐷𝑎𝑣𝑔 Moderate High Low
+𝑃𝑐𝑜𝑙𝑙 0 0 Low (Dep. on 𝜂)
+𝑇ℎ Moderate Low High
+Scalability Moderate Poor Excellent
+IV . Conclusion
+This paper proposes the NSPP MAC protocol to tackle severe
+spatiotemporal uncertainties in underwater communications.
+Integrating a probabilistic safety margin based on node per-
+turbation statistics into the NSPP MAC schedule effectively
+mitigates collision risks caused by node drift and environmental
+variations, thereby avoiding the severe channel waste associated
+with traditional fixed guard intervals. Extensive simulations
+demonstrate that the NSPP protocol is highly suitable for com-
+plex underwater environments and large-scale, low-power IoUT
+applications. Moving forward, while the current framework is
+designed for single-hop star topologies, extending this robust
+scheduling concept to multi-hop networks—addressing inter-
+tier spatiotemporal coupling and cumulative delays—remains a
+compelling direction for future research.
+Appendix A
+Deterministic Transformation of Probabilistic
+Constraints
+Leveraging the properties of Gaussian distributions, we
+can transform the probabilistic constraints (5) and (6) into
+deterministic forms. Taking constraint (5) as an illustrative
+example, let us define the random variable u as:
+u= At+ D+ 𝜺−M( 1𝐾− b)+ 𝑡𝑓· 1𝐾 (A.1)
+The requirement is to satisfy the condition Pr{u⪯ 0}≥ 𝜂.
+Given that the positional error vector follows a multivariate
+normal distribution 𝜺∼N( 0, 𝚺), the variable u consequently
+follows a normal distribution with a mean vector ¯u given by:
+¯u= At+ D−M( 1𝐾− b)+ 𝑡𝑓· 1𝐾 (A.2)
+By standardizing the variables, the probabilistic constraint
+can be reformulated in terms of the Cumulative Distribution
+Function (CDF) of the standard normal distribution, denoted as
+Φ(·):
+Pr
+ u− ¯u
+diag(𝚺)1/2≺ 0− ¯u
+diag(𝚺)1/2
+
+=Φ
+ −¯u
+diag(𝚺)1/2
+
+⪰𝜂
+(A.3)
+Based on the monotonicity of the function Φ(·) and the
+property that Φ−1(𝜂) > 0 for a reliability threshold 𝜂≥ 0.9,
+the aforementioned inequality is equivalent to:
+−¯u
+diag(𝚺)1/2⪰Φ−1(𝜂) =⇒ ¯u+Φ−1(𝜂)· diag(𝚺)1/2⪯ 0 (A.4)
+Substituting the expression for ¯u into the inequality and rear-
+ranging the terms yields the deterministic linear representation
+of constraint (6):
+At+ D⪯−𝑡𝑓· 1𝐾−Φ−1(𝜂)· diag(𝚺)1/2+M( 1𝐾− b) (A.5)
+Similarly, a parallel derivation for constraint (5) leads to:
+At+ D⪰𝑡𝑓· 1𝐾+Φ−1(𝜂)· diag(𝚺)1/2−M b (A.6)
+Synthesizing these results, the original optimization problem
+is ultimately reformulated as a standard Mixed-Integer Linear
+Programming (MILP) problem, denoted as P4:
+P4 min
+t,b
+max
+𝑛=1...𝑁
+
+𝑡𝑛+ 𝑑𝑛
+𝑣
+
+s.t. At+ D+M b⪰𝑡𝑓· 1𝐾+Φ−1(𝜂)· diag(𝚺)1/2
+At+ D+M( 1𝐾− b)⪯− 𝑡𝑓· 1𝐾−Φ−1(𝜂)· diag(𝚺)1/2
+t⪰ 0, b∈{ 0, 1}𝐾
+(A.7)
+References
+[1] T. Qiu, Z. Zhao, T. Zhang, C. Chen, and C. L. P. Chen, “Underwater
+internet of things in smart ocean: System architecture and open issues,”
+IEEE Transactions on Industrial Informatics , vol. 16, no. 7, pp. 4297–
+4307, 2020.
+[2] M. Jahanbakht, W. Xiang, L. Hanzo, and M. Rahimi Azghadi, “Internet
+of underwater things and big marine data analytics—a comprehensive
+survey,” IEEE Communications Surveys & Tutorials , vol. 23, no. 2, pp.
+904–956, 2021.
+[3] M. C. Domingo, “An overview of the internet of underwater things,”
+Journal of Network and Computer Applications , vol. 35, no. 6, pp. 1879–
+1890, 2012.
+[4] J. Partan, J. Kurose, and B. N. Levine, “A survey of practical issues
+in underwater networks,” SIGMOBILE Mob. Comput. Commun. Rev. ,
+vol. 11, no. 4, p. 23–33, Oct. 2007.
+[5] J. Luo, Y. Chen, M. Wu, and Y. Yang, “A survey of routing protocols for
+underwater wireless sensor networks,”IEEE Communications Surveys &
+Tutorials, vol. 23, no. 1, pp. 137–160, 2021.
+[6] M. Liu, X. Zhuo, Y. Wei, Y. Wu, and F. Qu, “Packet-level slot scheduling
+mac protocol in underwater acoustic sensor networks,” IEEE Internet of
+Things Journal , vol. 8, no. 11, pp. 8990–9004, 2021.
+[7] W. Xie, X. Shen, L. Sun, C. Wang, Y. Yan, and H. Wang, “Adaptive mac
+scheduling strategy based on channel sensing and reinforcement decision
+in distributed internet of underwater things,” IEEE Internet of Things
+Journal, vol. 13, no. 5, pp. 9032–9044, 2026.
+[8] X. Zhuo, F. Qu, H. Yang, Y. Wei, Y. Wu, and J. Li, “Delay and queue
+aware adaptive scheduling- based mac protocol for underwater acoustic
+sensor networks,” IEEE Access , vol. 7, pp. 56 263–56 275, 2019.
+[9] W. Xie, X. Shen, L. Sun, C. Wang, Y. Yan, and H. Wang, “Dynamic
+optimization of slot management mac protocol for large-scale iout based
+on pomdp,” IEEE Internet of Things Journal , vol. 12, no. 15, pp. 29 784–
+29 796, 2025.
+[10] W. Chen, Q. Guan, H. Yu, F. Ji, and F. Chen, “Medium access control under
+space-time coupling in underwater acoustic networks,” IEEE Internet of
+Things Journal , vol. 8, no. 15, pp. 12 398–12 409, 2021.
+[11] J. Cho and A. Papavasiliou, “Exact mixed-integer programming approach
+for chance-constrained multi-area reserve sizing,” IEEE Transactions on
+Power Systems, vol. 39, no. 2, pp. 3310–3323, 2024.

@@ -1,0 +1,214 @@
+{
+  "experiment": "woa_case_matrix_prepare",
+  "status": "completed",
+  "outputs": [
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_bellhop_ns3_case_matrix\\woa_ssp_profiles.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_bellhop_ns3_case_matrix\\woa_case_pairs.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_bellhop_ns3_case_matrix\\woa_case_limitations.md"
+  ],
+  "woa_netcdf_examples": [
+    "D:\\Desktop\\NS3_Factory\\data\\woss_cache\\_remote\\woa23\\woa23_decav_s04_01.nc",
+    "D:\\Desktop\\NS3_Factory\\data\\woss_cache\\_remote\\woa23\\woa23_decav_t04_01.nc",
+    "D:\\Desktop\\NS3_Factory\\data\\woss_cache\\_remote\\woa23\\woa23_decav_t09_01.nc"
+  ],
+  "monthly_proxy_examples": [
+    "D:\\Desktop\\NS3_Factory\\data\\bathymetry\\0414-2_source_month-04_n18p000_e114p000.json",
+    "D:\\Desktop\\NS3_Factory\\data\\bathymetry\\0414-2_source_month-04_n18p000_e160p000.json",
+    "D:\\Desktop\\NS3_Factory\\data\\bathymetry\\0414-3_source_month-04_n18p000_e110p000.json",
+    "D:\\Desktop\\NS3_Factory\\data\\bathymetry\\0414-3_source_month-04_n18p000_e114p000.json",
+    "D:\\Desktop\\NS3_Factory\\data\\bathymetry\\0414-3_source_month-04_n18p000_e125p000.json",
+    "D:\\Desktop\\NS3_Factory\\data\\bathymetry\\0414-3_source_month-04_n18p000_e130p000.json",
+    "D:\\Desktop\\NS3_Factory\\data\\bathymetry\\0414-3_source_month-04_n18p000_e140p000.json",
+    "D:\\Desktop\\NS3_Factory\\data\\bathymetry\\0414-3_source_month-04_n18p000_e150p000.json",
+    "D:\\Desktop\\NS3_Factory\\data\\bathymetry\\ceshi0414_source_month-04_n18p000_e120p000.json",
+    "D:\\Desktop\\NS3_Factory\\data\\bathymetry\\ceshi0414_source_month-04_n18p000_e125p000.json"
+  ],
+  "grid_examples": [
+    "D:\\Desktop\\NS3_Factory\\data\\bellhop\\ceshi0414_grid.json",
+    "D:\\Desktop\\NS3_Factory\\data\\bellhop\\dimension5_18n150e_deep_env_grid.json",
+    "D:\\Desktop\\NS3_Factory\\data\\bellhop\\dimension5_18n150e_deep_grid.json",
+    "D:\\Desktop\\NS3_Factory\\data\\bellhop\\dimension5_18n150e_shallow_grid.json",
+    "D:\\Desktop\\NS3_Factory\\data\\bellhop\\star_monitoring_demo_simple_env_grid.json"
+  ],
+  "ns3_factory_snapshot_before": {
+    "root": "D:\\Desktop\\NS3_Factory",
+    "exists": true,
+    "file_count_limited": 3874,
+    "total_size_limited": 2272731115,
+    "latest_mtime_ns_limited": 1781678437233419900,
+    "sample_hashes": [
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\.gitignore",
+        "sha256": "52b3390859eaf94a81895ea5aa3d0ff278931d3eda38087cad7689460e694036"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\BELLHOP集成方案.md",
+        "sha256": "29c8dd25fb7e5c983afff4624eda19e544b2e13c6f5e60db2798d59c6dbbaf78"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\CMakeLists.txt",
+        "sha256": "a6b7d56be8d376ead6fcdbfee37b4a172da51da8bbfcbd465caed1263950a328"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\README.en.md",
+        "sha256": "513386968c383f023ce3c2e85e7f3842415261cef7ef0d355baeac0ffc200902"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\README.md",
+        "sha256": "418929884abc312398f75588c34ca24736d3820573e812de6f1e24f72885dbfa"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\Revised_Section_III_IV_v3.md",
+        "sha256": "a5b3cd6042960c02b0c7de851f869008942ce3b6845bdbb10c61e2fc854db6a8"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\start.bat",
+        "sha256": "1d7ee647143856ec72ce6478676f203c5075a04f17f0c1f203d57f2f1609a5df"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\start_backend.bat",
+        "sha256": "8cf5233c6683dd2fa95d966c23813bdbe01fd4b067da3c762db3fb027ec58c2a"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\start_documind.bat",
+        "sha256": "db87712d853775c96cb057edc93edf1e762b8858bd60cfc214f90c73eaff8261"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\start_frontend.bat",
+        "sha256": "6b391f6741e3c3879f8be078bc59e1adfe08f92109f7d71a9f86c08ff0d434cf"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\test_sse.py",
+        "sha256": "fdbad01e6a632ca47e9ec8fd39a06a1681b687486031e1c0585609ed230bd8b6"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\开发文档.md",
+        "sha256": "1621a322857274ada350d6aeabd14595ff62573f2da3d2290f72a01806b7b167"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\需求文档.md",
+        "sha256": "b77338938815fb2d3d05da9f7fa7bde730732e26b3585b748a389c98d10d7656"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\.gitee\\ISSUE_TEMPLATE.zh-CN.md",
+        "sha256": "345f2b97d00dd94ca9bea4b2a87d4270a4489cacfb9e91d0d2e5a4918d291a74"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\.gitee\\PULL_REQUEST_TEMPLATE.zh-CN.md",
+        "sha256": "cac05187b1f3f23e4033e9c195f7f5f050c6c1c4e5db9c748e14a62bfbcf969e"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\.github\\copilot-instructions.md",
+        "sha256": "4a522a4aa6f1437eb0a0096385d219e55f341b372f806f6daa184ee04aba2f57"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\.github\\skills\\documind\\SKILL.md",
+        "sha256": "bd304b15d7dd0e07a656ceac4ca7a53bd3b3ec59d0c9980a51ece9e7a4280d57"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\.vscode\\settings.json",
+        "sha256": "5e3db17203c0f635365732b1a2c9d33210da7185afd1f323cf853de959dc3e00"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\backend\\main.py",
+        "sha256": "a8f1a84a1bc0a076579930425e29021f20b93e621451144fbaaec6a6928616be"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\backend\\requirements.txt",
+        "sha256": "373cb6457855272c97b84417106399321e08f3f3104eaab3969a6a72e00d3a72"
+      }
+    ],
+    "created_utc_hint": "2026-06-18T06:13:20Z"
+  },
+  "ns3_factory_snapshot_after": {
+    "root": "D:\\Desktop\\NS3_Factory",
+    "exists": true,
+    "file_count_limited": 3874,
+    "total_size_limited": 2272731115,
+    "latest_mtime_ns_limited": 1781678437233419900,
+    "sample_hashes": [
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\.gitignore",
+        "sha256": "52b3390859eaf94a81895ea5aa3d0ff278931d3eda38087cad7689460e694036"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\BELLHOP集成方案.md",
+        "sha256": "29c8dd25fb7e5c983afff4624eda19e544b2e13c6f5e60db2798d59c6dbbaf78"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\CMakeLists.txt",
+        "sha256": "a6b7d56be8d376ead6fcdbfee37b4a172da51da8bbfcbd465caed1263950a328"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\README.en.md",
+        "sha256": "513386968c383f023ce3c2e85e7f3842415261cef7ef0d355baeac0ffc200902"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\README.md",
+        "sha256": "418929884abc312398f75588c34ca24736d3820573e812de6f1e24f72885dbfa"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\Revised_Section_III_IV_v3.md",
+        "sha256": "a5b3cd6042960c02b0c7de851f869008942ce3b6845bdbb10c61e2fc854db6a8"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\start.bat",
+        "sha256": "1d7ee647143856ec72ce6478676f203c5075a04f17f0c1f203d57f2f1609a5df"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\start_backend.bat",
+        "sha256": "8cf5233c6683dd2fa95d966c23813bdbe01fd4b067da3c762db3fb027ec58c2a"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\start_documind.bat",
+        "sha256": "db87712d853775c96cb057edc93edf1e762b8858bd60cfc214f90c73eaff8261"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\start_frontend.bat",
+        "sha256": "6b391f6741e3c3879f8be078bc59e1adfe08f92109f7d71a9f86c08ff0d434cf"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\test_sse.py",
+        "sha256": "fdbad01e6a632ca47e9ec8fd39a06a1681b687486031e1c0585609ed230bd8b6"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\开发文档.md",
+        "sha256": "1621a322857274ada350d6aeabd14595ff62573f2da3d2290f72a01806b7b167"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\需求文档.md",
+        "sha256": "b77338938815fb2d3d05da9f7fa7bde730732e26b3585b748a389c98d10d7656"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\.gitee\\ISSUE_TEMPLATE.zh-CN.md",
+        "sha256": "345f2b97d00dd94ca9bea4b2a87d4270a4489cacfb9e91d0d2e5a4918d291a74"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\.gitee\\PULL_REQUEST_TEMPLATE.zh-CN.md",
+        "sha256": "cac05187b1f3f23e4033e9c195f7f5f050c6c1c4e5db9c748e14a62bfbcf969e"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\.github\\copilot-instructions.md",
+        "sha256": "4a522a4aa6f1437eb0a0096385d219e55f341b372f806f6daa184ee04aba2f57"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\.github\\skills\\documind\\SKILL.md",
+        "sha256": "bd304b15d7dd0e07a656ceac4ca7a53bd3b3ec59d0c9980a51ece9e7a4280d57"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\.vscode\\settings.json",
+        "sha256": "5e3db17203c0f635365732b1a2c9d33210da7185afd1f323cf853de959dc3e00"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\backend\\main.py",
+        "sha256": "a8f1a84a1bc0a076579930425e29021f20b93e621451144fbaaec6a6928616be"
+      },
+      {
+        "path": "D:\\Desktop\\NS3_Factory\\backend\\requirements.txt",
+        "sha256": "373cb6457855272c97b84417106399321e08f3f3104eaab3969a6a72e00d3a72"
+      }
+    ],
+    "created_utc_hint": "2026-06-18T06:13:21Z"
+  },
+  "no_touch_verified_limited_snapshot": true
+}

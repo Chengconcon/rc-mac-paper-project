@@ -1,0 +1,2 @@
+{"command": ["bellhop", "<case.env>"], "cwd": "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_bellhop_ns3_case_matrix", "executed": false, "returncode": null, "note": "command template only; execute_bellhop=false", "time_utc_hint": "2026-06-18T06:12:18Z"}
+{"command": ["bellhop", "<case.env>"], "cwd": "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_bellhop_ns3_case_matrix", "executed": false, "returncode": null, "note": "command template only; execute_bellhop=false", "time_utc_hint": "2026-06-18T06:13:21Z"}

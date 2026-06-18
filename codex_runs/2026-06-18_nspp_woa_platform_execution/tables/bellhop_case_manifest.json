@@ -1,0 +1,12 @@
+{
+  "experiment": "bellhop_case_matrix",
+  "status": "metadata_scaffold_completed",
+  "engine_executed": false,
+  "outputs": [
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_bellhop_ns3_case_matrix\\bellhop_arrival_summary.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_bellhop_ns3_case_matrix\\bellhop_tl_summary.csv"
+  ],
+  "arrivals_found": 10,
+  "tl_found": 0,
+  "no_touch_verified_limited_snapshot": true
+}

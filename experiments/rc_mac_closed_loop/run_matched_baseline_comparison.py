@@ -10,6 +10,7 @@ import utils_metrics as u
 from baselines import ab_mac_like_adaptive_variable_slot as abvar
 from baselines import as_mac_like_sequence_slot as asseq
 from baselines import nspp_like_gaussian_guard as gaussian
+from baselines import nspp_mac_like_chance_scheduler as nspp_chance
 
 
 DEFAULT_CONFIG = Path(__file__).parent / "configs" / "matched_baseline_comparison.yaml"
@@ -326,6 +327,67 @@ def run_unified(cfg: dict) -> list[dict[str, object]]:
     return rows
 
 
+def run_unified_with_nspp(cfg: dict) -> list[dict[str, object]]:
+    rows: list[dict[str, object]] = []
+    node_count = int(cfg["node_count"])
+    schemes = cfg.get("nspp_chance_schemes", ["NSPPChance-eta092", "NSPPChance-eta093", "NSPPChance-eta099"])
+    modes = cfg.get("nspp_adaptation_modes", ["star_restricted", "pairwise_conflict_adapted"])
+    for topology in cfg["topologies"]:
+        for residual in cfg["residual_models"]:
+            for seed in cfg["seeds"]:
+                links, samples = u.generate_residual_samples(topology, node_count, residual, int(cfg["cycles"]), int(seed))
+                for comparison in cfg["comparisons"]:
+                    rows.extend(
+                        annotate(
+                            rename_standard(
+                                u.evaluate_closed_loop(
+                                    samples,
+                                    links,
+                                    topology,
+                                    node_count,
+                                    residual,
+                                    "full_rc_mac_max_tail",
+                                    comparison,
+                                    int(cfg["window"]),
+                                    cfg,
+                                    candidate_count=int(cfg["candidate_count"]),
+                                    traffic_load=str(cfg["traffic_load"]),
+                                ),
+                                "Full RC-MAC",
+                                "RC-MAC",
+                            ),
+                            experiment="unified_with_nspp",
+                            scenario_family="unified_peer_mobile",
+                            adaptation_mode="native_rc_mac",
+                            seed=seed,
+                        )
+                    )
+                    for scheme in schemes:
+                        for mode in modes:
+                            rows.extend(
+                                annotate(
+                                    nspp_chance.evaluate_peer_adapted(
+                                        samples,
+                                        links,
+                                        topology,
+                                        node_count,
+                                        residual,
+                                        str(scheme),
+                                        comparison,
+                                        int(cfg["window"]),
+                                        cfg,
+                                        adaptation_mode=str(mode),
+                                        candidate_count=int(cfg["candidate_count"]),
+                                        traffic_load=str(cfg["traffic_load"]),
+                                    ),
+                                    experiment="unified_with_nspp",
+                                    scenario_family="unified_peer_mobile",
+                                    seed=seed,
+                                )
+                            )
+    return rows
+
+
 def run_stress_transfer(cfg: dict) -> list[dict[str, object]]:
     rows: list[dict[str, object]] = []
     node_count = int(cfg["node_count"])
@@ -378,16 +440,19 @@ def main() -> int:
     native_as_rows = run_native_as(cfg)
     native_ab_rows = run_native_ab(cfg)
     unified_rows = run_unified(cfg)
+    unified_nspp_rows = run_unified_with_nspp(cfg)
     stress_rows = run_stress_transfer(cfg)
 
     native_group = ["experiment", "scenario_family", "topology", "node_count", "residual_model", "scheme", "comparison", "traffic_load", "candidate_count", "window"]
     unified_group = native_group
+    unified_nspp_group = ["experiment", "scenario_family", "adaptation_mode", "topology", "node_count", "residual_model", "scheme", "comparison", "traffic_load", "candidate_count", "window"]
     stress_group = ["experiment", "scenario_family", "transfer_context", "topology", "node_count", "residual_model", "scheme", "comparison", "traffic_load", "candidate_count", "window"]
 
     outputs = [
         args.output_dir / "native_asmac_style_summary.csv",
         args.output_dir / "native_abmac_style_summary.csv",
         args.output_dir / "unified_peer_mobile_summary.csv",
+        args.output_dir / "unified_with_nspp_summary.csv",
         args.output_dir / "stress_transfer_summary.csv",
         args.output_dir / "matched_baseline_cycle_metrics.csv",
         args.output_dir / "matched_baseline_manifest.json",
@@ -395,10 +460,11 @@ def main() -> int:
     u.write_csv(outputs[0], summarize(native_as_rows, native_group))
     u.write_csv(outputs[1], summarize(native_ab_rows, native_group))
     u.write_csv(outputs[2], summarize(unified_rows, unified_group))
-    u.write_csv(outputs[3], summarize(stress_rows, stress_group))
-    u.write_csv(outputs[4], native_as_rows + native_ab_rows + unified_rows + stress_rows)
+    u.write_csv(outputs[3], summarize(unified_nspp_rows, unified_nspp_group))
+    u.write_csv(outputs[4], summarize(stress_rows, stress_group))
+    u.write_csv(outputs[5], native_as_rows + native_ab_rows + unified_rows + unified_nspp_rows + stress_rows)
     u.write_json(
-        outputs[5],
+        outputs[6],
         u.manifest_payload(
             "matched_baseline_comparison",
             args.config,
@@ -408,15 +474,15 @@ def main() -> int:
                 "ASSeq baselines are AS-MAC-like sequence-slot timing models, not full AS-MAC reproductions.",
                 "ABVar baselines are AB-MAC-like deterministic variable-slot timing models, not full AB-MAC reproductions.",
                 "Gaussian baseline shares candidate frame, traffic, and residual traces with RC-MAC.",
+                "NSPPChance rows include star_restricted and pairwise_conflict_adapted modes; neither is an original NSPP-MAC reproduction.",
                 f"seeds={cfg['seeds']}",
                 f"residual_models={cfg['residual_models']}",
             ],
         ),
     )
-    print(f"wrote {outputs[5]}")
+    print(f"wrote {outputs[6]}")
     return 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

@@ -1,0 +1,6 @@
+figure,scheme,eta,mean_latency_s,collision_probability_percent
+fig_nspp_eta_collision_delay_tradeoff,NSPPChance-eta090,0.9,16.280391668200647,10.0
+fig_nspp_eta_collision_delay_tradeoff,NSPPChance-eta092,0.92,16.309833494387046,8.000000000000004
+fig_nspp_eta_collision_delay_tradeoff,NSPPChance-eta093,0.93,16.32668995786869,6.999999999999998
+fig_nspp_eta_collision_delay_tradeoff,NSPPChance-eta095,0.95,16.36698717175009,5.000000000000014
+fig_nspp_eta_collision_delay_tradeoff,NSPPChance-eta099,0.99,16.529425934866993,1.0000000000000007

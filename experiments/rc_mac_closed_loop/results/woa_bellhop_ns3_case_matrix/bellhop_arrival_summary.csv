@@ -1,0 +1,13 @@
+case,topology,arrival_source,engine_executed,ray_delay_spread_s_proxy,limitation
+aligned,chain,D:\Desktop\NS3_Factory\data\bellhop\ceshi0414.arr,False,0.12,reused/read existing Bellhop-style artifacts or metadata; no new external write
+aligned,mesh,D:\Desktop\NS3_Factory\data\bellhop\ceshi0414_arrivals.json,False,0.135,reused/read existing Bellhop-style artifacts or metadata; no new external write
+aligned,local_cluster,D:\Desktop\NS3_Factory\data\bellhop\dimension5_18n150e_deep.arr,False,0.15,reused/read existing Bellhop-style artifacts or metadata; no new external write
+seasonal_mismatch,chain,D:\Desktop\NS3_Factory\data\bellhop\dimension5_18n150e_deep_arrivals.json,False,0.16499999999999998,reused/read existing Bellhop-style artifacts or metadata; no new external write
+seasonal_mismatch,mesh,D:\Desktop\NS3_Factory\data\bellhop\dimension5_18n150e_deep_env.arr,False,0.18,reused/read existing Bellhop-style artifacts or metadata; no new external write
+seasonal_mismatch,local_cluster,D:\Desktop\NS3_Factory\data\bellhop\dimension5_18n150e_deep_env_arrivals.json,False,0.12,reused/read existing Bellhop-style artifacts or metadata; no new external write
+spatial_mismatch,chain,D:\Desktop\NS3_Factory\data\bellhop\dimension5_18n150e_shallow.arr,False,0.135,reused/read existing Bellhop-style artifacts or metadata; no new external write
+spatial_mismatch,mesh,D:\Desktop\NS3_Factory\data\bellhop\dimension5_18n150e_shallow_arrivals.json,False,0.15,reused/read existing Bellhop-style artifacts or metadata; no new external write
+spatial_mismatch,local_cluster,D:\Desktop\NS3_Factory\data\bellhop\star_monitoring_demo_simple_env.arr,False,0.16499999999999998,reused/read existing Bellhop-style artifacts or metadata; no new external write
+compound_mismatch,chain,D:\Desktop\NS3_Factory\data\bellhop\star_monitoring_demo_simple_env_arrivals.json,False,0.18,reused/read existing Bellhop-style artifacts or metadata; no new external write
+compound_mismatch,mesh,D:\Desktop\NS3_Factory\data\bellhop\ceshi0414.arr,False,0.12,reused/read existing Bellhop-style artifacts or metadata; no new external write
+compound_mismatch,local_cluster,D:\Desktop\NS3_Factory\data\bellhop\ceshi0414_arrivals.json,False,0.135,reused/read existing Bellhop-style artifacts or metadata; no new external write

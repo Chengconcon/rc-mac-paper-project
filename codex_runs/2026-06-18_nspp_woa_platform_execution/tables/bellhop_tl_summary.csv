@@ -1,0 +1,13 @@
+case,topology,tl_source,engine_executed,transmission_loss_db_proxy
+aligned,chain,,False,62.0
+aligned,mesh,,False,63.0
+aligned,local_cluster,,False,64.0
+seasonal_mismatch,chain,,False,65.0
+seasonal_mismatch,mesh,,False,66.0
+seasonal_mismatch,local_cluster,,False,67.0
+spatial_mismatch,chain,,False,68.0
+spatial_mismatch,mesh,,False,62.0
+spatial_mismatch,local_cluster,,False,63.0
+compound_mismatch,chain,,False,64.0
+compound_mismatch,mesh,,False,65.0
+compound_mismatch,local_cluster,,False,66.0

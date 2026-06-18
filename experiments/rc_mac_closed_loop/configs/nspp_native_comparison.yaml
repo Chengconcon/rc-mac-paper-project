@@ -1,0 +1,29 @@
+{
+  "experiment": "nspp_native_comparison",
+  "seed": 2026061802,
+  "seeds": [2026061802, 2026061803, 2026061804],
+  "node_scale": [9, 16, 32, 64, 128],
+  "node_scale_deferred": [256],
+  "node_scale_schemes": [
+    "Modified-TDMA",
+    "Polling",
+    "NSPPChance-eta092",
+    "NSPPChance-eta093",
+    "NSPPChance-eta099",
+    "Full RC-MAC restricted"
+  ],
+  "eta_sweep": [0.90, 0.92, 0.93, 0.95, 0.99],
+  "eta_node_count": 64,
+  "packet_duration_sweep": [0.1, 0.25, 0.5, 1.0, 2.5],
+  "packet_duration_node_count": 64,
+  "traffic_load_sweep": [0.005, 0.01, 0.02, 0.05],
+  "traffic_load_node_count": 64,
+  "payload_tx_s": 0.5,
+  "offered_load_lambda": 0.01,
+  "simulation_duration_s": 1200.0,
+  "sound_speed_mps": 1500.0,
+  "topology_radius_m": 2500.0,
+  "position_sigma_m": 8.0,
+  "fixed_guard_s": 0.02
+}
+

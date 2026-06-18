@@ -1,0 +1,4 @@
+Set NS3_FACTORY_ROOT to the external project.
+Generate WOA/Bellhop case files inside this repository.
+Invoke the selected NS3Factory runner with output redirected to experiments/rc_mac_closed_loop/results/ns3_factory_adapted/ns3_packet_event_raw/.
+Do not pass output paths inside NS3_FACTORY_ROOT.

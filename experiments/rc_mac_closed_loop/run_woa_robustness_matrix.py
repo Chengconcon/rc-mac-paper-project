@@ -5,8 +5,11 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import os
 import re
+import subprocess
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -16,6 +19,8 @@ from baselines import nspp_like_gaussian_guard as gaussian
 
 DEFAULT_CONFIG = Path(__file__).parent / "configs" / "woa_robustness_matrix.yaml"
 DEFAULT_OUTPUT = Path(__file__).parent / "results" / "woa_robustness_matrix"
+DEFAULT_PLATFORM_CONFIG = Path(__file__).parent / "configs" / "woa_bellhop_ns3_case_matrix.yaml"
+DEFAULT_PLATFORM_OUTPUT = Path(__file__).parent / "results" / "woa_bellhop_ns3_case_matrix"
 
 SCHEME_MAP = {
     "Nominal": "nominal",
@@ -38,6 +43,60 @@ METRICS = [
     "infeasible_frame",
     "computation_time_ms",
 ]
+
+
+def run_platform_adapter(platform_config: Path, platform_output: Path) -> bool:
+    root = Path(__file__).parent
+    platform_output.mkdir(parents=True, exist_ok=True)
+    commands = [
+        [sys.executable, str(root / "prepare_woa_case_matrix.py"), "--config", str(platform_config), "--output-dir", str(platform_output)],
+        [sys.executable, str(root / "run_bellhop_case_matrix.py"), "--config", str(platform_config), "--output-dir", str(platform_output)],
+        [sys.executable, str(root / "run_ns3_packet_replay_adapter.py"), "--config", str(platform_config), "--output-dir", str(root / "results" / "ns3_factory_adapted")],
+        [
+            sys.executable,
+            str(root / "map_ns3_packet_events.py"),
+            "--input-dir",
+            str(root / "results" / "ns3_factory_adapted" / "ns3_packet_event_raw"),
+            "--output-dir",
+            str(root / "results" / "ns3_factory_adapted"),
+        ],
+    ]
+    log_path = platform_output / "platform_adapter_run_log.jsonl"
+    ok = True
+    with log_path.open("w", encoding="utf-8") as log:
+        for command in commands:
+            result = subprocess.run(command, cwd=str(root.parents[1]), text=True, capture_output=True)
+            log.write(
+                json.dumps(
+                    {
+                        "command": command,
+                        "returncode": result.returncode,
+                        "stdout": result.stdout[-2000:],
+                        "stderr": result.stderr[-2000:],
+                    },
+                    ensure_ascii=False,
+                )
+                + "\n"
+            )
+            if result.returncode != 0:
+                ok = False
+                break
+    u.write_json(
+        platform_output / "platform_adapter_manifest.json",
+        {
+            "experiment": "woa_bellhop_ns3_platform_adapter",
+            "status": "completed" if ok else "failed_downgrade_to_timing_replay_required",
+            "commands": commands,
+            "log": str(log_path),
+            "outputs": [
+                str(platform_output / "woa_case_manifest.json"),
+                str(platform_output / "bellhop_case_manifest.json"),
+                str(root / "results" / "ns3_factory_adapted" / "ns3_adapter_manifest.json"),
+                str(root / "results" / "ns3_factory_adapted" / "packet_outcome_mapping_manifest.json"),
+            ],
+        },
+    )
+    return ok
 
 
 def repo_root() -> Path:
@@ -326,9 +385,19 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--mode", choices=["timing-replay", "platform-adapter"], default="timing-replay")
+    parser.add_argument("--platform-config", type=Path, default=DEFAULT_PLATFORM_CONFIG)
+    parser.add_argument("--platform-output-dir", type=Path, default=DEFAULT_PLATFORM_OUTPUT)
     args = parser.parse_args()
 
     cfg = u.read_config(args.config)
+    if args.mode == "platform-adapter":
+        ok = run_platform_adapter(args.platform_config, args.platform_output_dir)
+        if ok:
+            print(f"wrote {args.platform_output_dir / 'platform_adapter_manifest.json'}")
+            return 0
+        print("platform adapter failed; downgrading to timing replay")
+
     args.output_dir.mkdir(parents=True, exist_ok=True)
     timing_replay = normalize_path(cfg["timing_replay_samples"])
     roots = [Path(p) for p in cfg.get("external_roots", [])] + [Path(__file__).parent / "results" / "ns3_factory_replay"]
@@ -399,4 +468,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

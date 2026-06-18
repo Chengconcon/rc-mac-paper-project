@@ -1,0 +1,31 @@
+figure,scheme,node_count,collision_probability_mean,metric_scale,payload_tx_s,offered_load_lambda
+fig_nspp_native_collision_vs_nodes,Modified-TDMA,9,0.004711072110479701,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,Modified-TDMA,16,0.005371988001460168,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,Modified-TDMA,32,0.004886062168234914,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,Modified-TDMA,64,0.004836791523423203,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,Modified-TDMA,128,0.004853818678330425,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,Polling,9,0.001,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,Polling,16,0.001,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,Polling,32,0.001,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,Polling,64,0.001,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,Polling,128,0.001,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,NSPPChance-eta092,9,0.07999999999999992,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,NSPPChance-eta092,16,0.07999999999999988,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,NSPPChance-eta092,32,0.08,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,NSPPChance-eta092,64,0.08000000000000003,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,NSPPChance-eta092,128,0.08,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,NSPPChance-eta093,9,0.07000000000000013,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,NSPPChance-eta093,16,0.06999999999999997,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,NSPPChance-eta093,32,0.06999999999999997,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,NSPPChance-eta093,64,0.06999999999999998,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,NSPPChance-eta093,128,0.06999999999999999,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,NSPPChance-eta099,9,0.010000000000000014,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,NSPPChance-eta099,16,0.010000000000000004,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,NSPPChance-eta099,32,0.010000000000000007,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,NSPPChance-eta099,64,0.010000000000000007,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,NSPPChance-eta099,128,0.009999999999999992,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,Full RC-MAC restricted,9,0.0006687349644031679,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,Full RC-MAC restricted,16,0.0006818427483912259,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,Full RC-MAC restricted,32,0.0006063107616873965,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,Full RC-MAC restricted,64,0.0005849507534427172,fraction,0.5,0.01
+fig_nspp_native_collision_vs_nodes,Full RC-MAC restricted,128,0.0005651972077953272,fraction,0.5,0.01

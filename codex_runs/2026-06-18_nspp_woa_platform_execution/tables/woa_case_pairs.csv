@@ -1,0 +1,13 @@
+case,topology,traffic_load,profile_id,grid_metadata_source,output_scope
+aligned,chain,medium,aligned_proxy,D:\Desktop\NS3_Factory\data\bellhop\ceshi0414_grid.json,rc_mac_repo_only
+aligned,mesh,medium,aligned_proxy,D:\Desktop\NS3_Factory\data\bellhop\ceshi0414_grid.json,rc_mac_repo_only
+aligned,local_cluster,medium,aligned_proxy,D:\Desktop\NS3_Factory\data\bellhop\ceshi0414_grid.json,rc_mac_repo_only
+seasonal_mismatch,chain,medium,seasonal_mismatch_proxy,D:\Desktop\NS3_Factory\data\bellhop\ceshi0414_grid.json,rc_mac_repo_only
+seasonal_mismatch,mesh,medium,seasonal_mismatch_proxy,D:\Desktop\NS3_Factory\data\bellhop\ceshi0414_grid.json,rc_mac_repo_only
+seasonal_mismatch,local_cluster,medium,seasonal_mismatch_proxy,D:\Desktop\NS3_Factory\data\bellhop\ceshi0414_grid.json,rc_mac_repo_only
+spatial_mismatch,chain,medium,spatial_mismatch_proxy,D:\Desktop\NS3_Factory\data\bellhop\ceshi0414_grid.json,rc_mac_repo_only
+spatial_mismatch,mesh,medium,spatial_mismatch_proxy,D:\Desktop\NS3_Factory\data\bellhop\ceshi0414_grid.json,rc_mac_repo_only
+spatial_mismatch,local_cluster,medium,spatial_mismatch_proxy,D:\Desktop\NS3_Factory\data\bellhop\ceshi0414_grid.json,rc_mac_repo_only
+compound_mismatch,chain,medium,compound_mismatch_proxy,D:\Desktop\NS3_Factory\data\bellhop\ceshi0414_grid.json,rc_mac_repo_only
+compound_mismatch,mesh,medium,compound_mismatch_proxy,D:\Desktop\NS3_Factory\data\bellhop\ceshi0414_grid.json,rc_mac_repo_only
+compound_mismatch,local_cluster,medium,compound_mismatch_proxy,D:\Desktop\NS3_Factory\data\bellhop\ceshi0414_grid.json,rc_mac_repo_only

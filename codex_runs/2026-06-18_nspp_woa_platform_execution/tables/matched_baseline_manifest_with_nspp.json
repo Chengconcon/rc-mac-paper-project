@@ -1,0 +1,22 @@
+{
+  "experiment": "matched_baseline_comparison",
+  "status": "completed",
+  "config": "experiments\\rc_mac_closed_loop\\configs\\matched_baseline_comparison.yaml",
+  "outputs": [
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\matched_baseline_comparison\\native_asmac_style_summary.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\matched_baseline_comparison\\native_abmac_style_summary.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\matched_baseline_comparison\\unified_peer_mobile_summary.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\matched_baseline_comparison\\unified_with_nspp_summary.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\matched_baseline_comparison\\stress_transfer_summary.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\matched_baseline_comparison\\matched_baseline_cycle_metrics.csv"
+  ],
+  "notes": [
+    "ASSeq baselines are AS-MAC-like sequence-slot timing models, not full AS-MAC reproductions.",
+    "ABVar baselines are AB-MAC-like deterministic variable-slot timing models, not full AB-MAC reproductions.",
+    "Gaussian baseline shares candidate frame, traffic, and residual traces with RC-MAC.",
+    "NSPPChance rows include star_restricted and pairwise_conflict_adapted modes; neither is an original NSPP-MAC reproduction.",
+    "seeds=[2026061801, 2026061802, 2026061803]",
+    "residual_models=['independent_gaussian', 'positively_correlated', 'bursty_positive', 'heavy_tailed']"
+  ],
+  "created_utc_hint": "2026-06-18T06:08:31Z"
+}

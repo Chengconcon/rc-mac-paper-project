@@ -1,0 +1,14 @@
+{
+  "experiment": "ns3_packet_replay_adapter",
+  "status": "blocked_no_safe_runner_selected",
+  "execute_requested": false,
+  "ns3_replay_executed": false,
+  "packet_outcome_available": false,
+  "runner_candidates": [],
+  "outputs": [
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_adapted\\ns3_packet_event_raw",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_adapted\\ns3_packet_event_normalized.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_adapted\\ns3_packet_outcome_summary.csv"
+  ],
+  "no_touch_verified_limited_snapshot": true
+}

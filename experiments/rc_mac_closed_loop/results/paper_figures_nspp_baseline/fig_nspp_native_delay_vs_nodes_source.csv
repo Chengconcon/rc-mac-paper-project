@@ -1,0 +1,31 @@
+figure,scheme,node_count,mean_end_to_end_latency_s_mean,payload_tx_s,offered_load_lambda
+fig_nspp_native_delay_vs_nodes,Modified-TDMA,9,2.84,0.5,0.01
+fig_nspp_native_delay_vs_nodes,Modified-TDMA,16,4.66,0.5,0.01
+fig_nspp_native_delay_vs_nodes,Modified-TDMA,32,8.82,0.5,0.01
+fig_nspp_native_delay_vs_nodes,Modified-TDMA,64,17.14,0.5,0.01
+fig_nspp_native_delay_vs_nodes,Modified-TDMA,128,33.78,0.5,0.01
+fig_nspp_native_delay_vs_nodes,Polling,9,16.928469092745065,0.5,0.01
+fig_nspp_native_delay_vs_nodes,Polling,16,30.065740500102642,0.5,0.01
+fig_nspp_native_delay_vs_nodes,Polling,32,59.960484253054155,0.5,0.01
+fig_nspp_native_delay_vs_nodes,Polling,64,121.00609351571416,0.5,0.01
+fig_nspp_native_delay_vs_nodes,Polling,128,240.27928444953886,0.5,0.01
+fig_nspp_native_delay_vs_nodes,NSPPChance-eta092,9,2.3507463441812226,0.5,0.01
+fig_nspp_native_delay_vs_nodes,NSPPChance-eta092,16,4.1231815945077726,0.5,0.01
+fig_nspp_native_delay_vs_nodes,NSPPChance-eta092,32,8.158918632041049,0.5,0.01
+fig_nspp_native_delay_vs_nodes,NSPPChance-eta092,64,16.309833494387046,0.5,0.01
+fig_nspp_native_delay_vs_nodes,NSPPChance-eta092,128,32.64579035416178,0.5,0.01
+fig_nspp_native_delay_vs_nodes,NSPPChance-eta093,9,2.352865683008856,0.5,0.01
+fig_nspp_native_delay_vs_nodes,NSPPChance-eta093,16,4.127230075741725,0.5,0.01
+fig_nspp_native_delay_vs_nodes,NSPPChance-eta093,32,8.167232285586813,0.5,0.01
+fig_nspp_native_delay_vs_nodes,NSPPChance-eta093,64,16.32668995786869,0.5,0.01
+fig_nspp_native_delay_vs_nodes,NSPPChance-eta093,128,32.679763532141884,0.5,0.01
+fig_nspp_native_delay_vs_nodes,NSPPChance-eta099,9,2.3783553848243355,0.5,0.01
+fig_nspp_native_delay_vs_nodes,NSPPChance-eta099,16,4.175921949883556,0.5,0.01
+fig_nspp_native_delay_vs_nodes,NSPPChance-eta099,32,8.267222219766113,0.5,0.01
+fig_nspp_native_delay_vs_nodes,NSPPChance-eta099,64,16.529425934866993,0.5,0.01
+fig_nspp_native_delay_vs_nodes,NSPPChance-eta099,128,33.08836557592373,0.5,0.01
+fig_nspp_native_delay_vs_nodes,Full RC-MAC restricted,9,2.4060410006161694,0.5,0.01
+fig_nspp_native_delay_vs_nodes,Full RC-MAC restricted,16,4.22826498840648,0.5,0.01
+fig_nspp_native_delay_vs_nodes,Full RC-MAC restricted,32,8.377509864444626,0.5,0.01
+fig_nspp_native_delay_vs_nodes,Full RC-MAC restricted,64,16.755776051330677,0.5,0.01
+fig_nspp_native_delay_vs_nodes,Full RC-MAC restricted,128,33.550508917935815,0.5,0.01

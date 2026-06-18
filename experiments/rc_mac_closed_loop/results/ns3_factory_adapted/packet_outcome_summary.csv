@@ -1,0 +1,2 @@
+packet_outcome_available,mapping_mode,blocker
+False,no_events,No packet event JSON/CSV files found in input directory.

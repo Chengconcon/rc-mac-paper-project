@@ -1,0 +1,31 @@
+figure,scheme,node_count,effective_throughput_packets_s_mean,payload_tx_s,offered_load_lambda
+fig_nspp_native_throughput_vs_nodes,Modified-TDMA,9,0.08957600351005682,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Modified-TDMA,16,0.15914048191976637,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Modified-TDMA,32,0.31843646010616483,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Modified-TDMA,64,0.6369044534250092,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Modified-TDMA,128,1.2737871120917372,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Polling,9,0.08990999999999999,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Polling,16,0.15984,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Polling,32,0.31968,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Polling,64,0.34350454325593066,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Polling,128,0.3459917381098213,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta092,9,0.08280000000000001,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta092,16,0.14720000000000003,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta092,32,0.2944,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta092,64,0.5888,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta092,128,1.1776,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta093,9,0.0837,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta093,16,0.14880000000000002,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta093,32,0.29760000000000003,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta093,64,0.5952000000000001,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta093,128,1.1904000000000001,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta099,9,0.0891,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta099,16,0.1584,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta099,32,0.3168,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta099,64,0.6336,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,NSPPChance-eta099,128,1.2672,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Full RC-MAC restricted,9,0.08993981385320371,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Full RC-MAC restricted,16,0.15989090516025742,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Full RC-MAC restricted,32,0.31980598055626,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Full RC-MAC restricted,64,0.6396256315177967,0.5,0.01
+fig_nspp_native_throughput_vs_nodes,Full RC-MAC restricted,128,1.279276547574022,0.5,0.01

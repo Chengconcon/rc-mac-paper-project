@@ -1,0 +1,15 @@
+{
+  "experiment": "woa_bellhop_ns3_case_matrix",
+  "ns3_factory_root_env": "NS3_FACTORY_ROOT",
+  "default_ns3_factory_root": "D:/Desktop/NS3_Factory",
+  "cases": ["aligned", "seasonal_mismatch", "spatial_mismatch", "compound_mismatch"],
+  "topologies": ["chain", "mesh", "local_cluster"],
+  "traffic_load": "medium",
+  "execute_bellhop": false,
+  "execute_ns3": false,
+  "notes": [
+    "All generated files must stay inside experiments/rc_mac_closed_loop/results.",
+    "NS3_Factory is treated as read-only."
+  ]
+}
+
