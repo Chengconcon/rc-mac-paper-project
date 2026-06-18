@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="850" viewBox="0 0 1600 850" role="img" aria-labelledby="title desc">
+  <title id="title">High-Fidelity Evaluation Workflow for Residual-Calibrated Variable-Slot MAC</title>
+  <desc id="desc">A left-to-right workflow from experimental inputs to cascaded acoustic-network replay, RC-MAC scheduling, and evaluation outputs, with feedback from observed residuals to the next communication cycle.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#2d3748"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 28px; font-weight: 700; fill: #111827; }
+      .subtitle { font-family: Arial, Helvetica, sans-serif; font-size: 17px; fill: #4b5563; }
+      .lane-title { font-family: Arial, Helvetica, sans-serif; font-size: 20px; font-weight: 700; fill: #111827; }
+      .box-title { font-family: Arial, Helvetica, sans-serif; font-size: 17px; font-weight: 700; fill: #111827; }
+      .box-text { font-family: Arial, Helvetica, sans-serif; font-size: 14px; fill: #374151; }
+      .small { font-family: Arial, Helvetica, sans-serif; font-size: 13px; fill: #374151; }
+      .tiny { font-family: Arial, Helvetica, sans-serif; font-size: 12px; fill: #4b5563; }
+      .lane { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; }
+      .input { fill: #eef6ff; stroke: #2b6cb0; stroke-width: 1.6; rx: 10; }
+      .replay { fill: #eefaf3; stroke: #2f855a; stroke-width: 1.6; rx: 10; }
+      .mac { fill: #fff7ed; stroke: #c2410c; stroke-width: 1.6; rx: 10; }
+      .output { fill: #f5f3ff; stroke: #6d28d9; stroke-width: 1.6; rx: 10; }
+      .arrow { stroke: #2d3748; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .feedback { stroke: #2563eb; stroke-width: 2.4; fill: none; marker-end: url(#arrowBlue); stroke-dasharray: 8 6; }
+      .note { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; rx: 9; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="850" fill="#ffffff"/>
+  <text x="800" y="42" text-anchor="middle" class="title">High-Fidelity Evaluation Workflow for Residual-Calibrated Variable-Slot MAC</text>
+  <text x="800" y="70" text-anchor="middle" class="subtitle">WOA-driven acoustic replay generates residual observations for the next communication cycle</text>
+
+  <rect x="45" y="105" width="335" height="600" class="lane"/>
+  <rect x="425" y="105" width="335" height="600" class="lane"/>
+  <rect x="805" y="105" width="375" height="600" class="lane"/>
+  <rect x="1225" y="105" width="330" height="600" class="lane"/>
+
+  <text x="212.5" y="140" text-anchor="middle" class="lane-title">Experimental Inputs</text>
+  <text x="592.5" y="132" text-anchor="middle" class="lane-title">Cascaded Acoustic-Network</text>
+  <text x="592.5" y="155" text-anchor="middle" class="lane-title">Replay</text>
+  <text x="992.5" y="140" text-anchor="middle" class="lane-title">RC-MAC Scheduling Layer</text>
+  <text x="1390" y="140" text-anchor="middle" class="lane-title">Evaluation Outputs</text>
+
+  <rect x="80" y="175" width="265" height="70" class="input"/>
+  <text x="212.5" y="204" text-anchor="middle" class="box-title">Peer Graph and Traffic</text>
+  <text x="212.5" y="228" text-anchor="middle" class="box-text">nodes, links, packets, priorities</text>
+
+  <rect x="80" y="270" width="265" height="70" class="input"/>
+  <text x="212.5" y="299" text-anchor="middle" class="box-title">Candidate Frames</text>
+  <text x="212.5" y="323" text-anchor="middle" class="box-text">reusable variable-slot TDMA</text>
+
+  <rect x="80" y="365" width="265" height="70" class="input"/>
+  <text x="212.5" y="394" text-anchor="middle" class="box-title">WOA Temperature / Salinity</text>
+  <text x="212.5" y="418" text-anchor="middle" class="box-text">environment selections for replay</text>
+
+  <rect x="80" y="460" width="265" height="70" class="input"/>
+  <text x="212.5" y="489" text-anchor="middle" class="box-title">Nominal Delay Model</text>
+  <text x="212.5" y="513" text-anchor="middle" class="box-text">scheduler-side propagation estimate</text>
+
+  <rect x="460" y="175" width="265" height="70" class="replay"/>
+  <text x="592.5" y="204" text-anchor="middle" class="box-title">SSP Construction</text>
+  <text x="592.5" y="228" text-anchor="middle" class="box-text">WOA fields to sound-speed profiles</text>
+
+  <rect x="460" y="270" width="265" height="70" class="replay"/>
+  <text x="592.5" y="299" text-anchor="middle" class="box-title">Bellhop Propagation</text>
+  <text x="592.5" y="323" text-anchor="middle" class="box-text">arrivals and transmission loss</text>
+
+  <rect x="460" y="365" width="265" height="70" class="replay"/>
+  <text x="592.5" y="394" text-anchor="middle" class="box-title">NS-3 Packet Replay</text>
+  <text x="592.5" y="418" text-anchor="middle" class="box-text">packet-level acoustic events</text>
+
+  <rect x="460" y="460" width="265" height="88" class="replay"/>
+  <text x="592.5" y="493" text-anchor="middle" class="box-title">Timing Observation and Outcome</text>
+  <text x="592.5" y="517" text-anchor="middle" class="box-text">first-arrival delay, success, SNR</text>
+
+  <rect x="835" y="165" width="155" height="68" class="mac"/>
+  <text x="912.5" y="194" text-anchor="middle" class="box-title">Residual</text>
+  <text x="912.5" y="216" text-anchor="middle" class="box-text">extraction</text>
+
+  <rect x="1010" y="165" width="140" height="68" class="mac"/>
+  <text x="1080" y="194" text-anchor="middle" class="box-title">Residual</text>
+  <text x="1080" y="216" text-anchor="middle" class="box-text">window update</text>
+
+  <rect x="835" y="270" width="155" height="68" class="mac"/>
+  <text x="912.5" y="299" text-anchor="middle" class="box-title">Guard</text>
+  <text x="912.5" y="321" text-anchor="middle" class="box-text">construction</text>
+
+  <rect x="1010" y="270" width="140" height="68" class="mac"/>
+  <text x="1080" y="299" text-anchor="middle" class="box-title">RC-FTM</text>
+  <text x="1080" y="321" text-anchor="middle" class="box-text">timing feasibility</text>
+
+  <rect x="835" y="375" width="155" height="68" class="mac"/>
+  <text x="912.5" y="404" text-anchor="middle" class="box-title">RC-PDM</text>
+  <text x="912.5" y="426" text-anchor="middle" class="box-text">packet delay</text>
+
+  <rect x="1010" y="375" width="140" height="68" class="mac"/>
+  <text x="1080" y="404" text-anchor="middle" class="box-title">Frame</text>
+  <text x="1080" y="426" text-anchor="middle" class="box-text">selection</text>
+
+  <rect x="895" y="490" width="195" height="72" class="mac"/>
+  <text x="992.5" y="520" text-anchor="middle" class="box-title">Schedule Execution</text>
+  <text x="992.5" y="544" text-anchor="middle" class="box-text">after control overhead Tctrl,k</text>
+
+  <rect x="1260" y="175" width="260" height="70" class="output"/>
+  <text x="1390" y="204" text-anchor="middle" class="box-title">Collision Rate</text>
+  <text x="1390" y="228" text-anchor="middle" class="box-text">including cross-frame collisions</text>
+
+  <rect x="1260" y="270" width="260" height="70" class="output"/>
+  <text x="1390" y="295" text-anchor="middle" class="box-title">Frame Length</text>
+  <text x="1390" y="316" text-anchor="middle" class="box-title">and Update Interval</text>
+  <text x="1390" y="334" text-anchor="middle" class="tiny">Fπ and Tctrl,k + Fπ</text>
+
+  <rect x="1260" y="365" width="260" height="70" class="output"/>
+  <text x="1390" y="394" text-anchor="middle" class="box-title">Packet Delay</text>
+  <text x="1390" y="418" text-anchor="middle" class="box-text">weighted and maximum delay</text>
+
+  <rect x="1260" y="460" width="260" height="70" class="output"/>
+  <text x="1390" y="489" text-anchor="middle" class="box-title">Guard Overhead and Utilization</text>
+  <text x="1390" y="513" text-anchor="middle" class="box-text">reuse efficiency and protection cost</text>
+
+  <rect x="1260" y="555" width="260" height="70" class="output"/>
+  <text x="1390" y="584" text-anchor="middle" class="box-title">Sensitivity Analysis</text>
+  <text x="1390" y="608" text-anchor="middle" class="box-text">window, tail, and conflict graph</text>
+
+  <path d="M 345 210 L 460 210" class="arrow"/>
+  <path d="M 345 400 L 460 210" class="arrow"/>
+  <path d="M 345 495 L 460 495" class="arrow"/>
+  <path d="M 592.5 245 L 592.5 270" class="arrow"/>
+  <path d="M 592.5 340 L 592.5 365" class="arrow"/>
+  <path d="M 592.5 435 L 592.5 460" class="arrow"/>
+  <path d="M 725 504 L 835 199" class="arrow"/>
+  <path d="M 990 199 L 1010 199" class="arrow"/>
+  <path d="M 912.5 233 L 912.5 270" class="arrow"/>
+  <path d="M 990 304 L 1010 304" class="arrow"/>
+  <path d="M 1080 338 L 1080 375" class="arrow"/>
+  <path d="M 1010 409 L 990 409" class="arrow"/>
+  <path d="M 990 409 L 1010 409" class="arrow"/>
+  <path d="M 1080 443 L 1020 490" class="arrow"/>
+  <path d="M 1090 526 L 1260 210" class="arrow"/>
+  <path d="M 1090 526 L 1260 305" class="arrow"/>
+  <path d="M 1090 526 L 1260 400" class="arrow"/>
+  <path d="M 1090 526 L 1260 495" class="arrow"/>
+  <path d="M 1090 526 L 1260 590" class="arrow"/>
+
+  <rect x="560" y="620" width="505" height="58" class="note"/>
+  <text x="812.5" y="643" text-anchor="middle" class="small">Residual trace: r<tspan baseline-shift="sub">e,k</tspan> = d<tspan baseline-shift="super">act</tspan><tspan baseline-shift="sub">e,k</tspan> - d<tspan baseline-shift="sub">e,k</tspan></text>
+  <text x="812.5" y="665" text-anchor="middle" class="tiny">Observed residuals update the next-cycle residual window and guard construction.</text>
+
+  <path d="M 730 525 C 685 640, 705 745, 912 745 C 1090 745, 1090 635, 1080 233" class="feedback"/>
+  <text x="908" y="775" text-anchor="middle" class="small" fill="#2563eb">feedback to next communication cycle</text>
+</svg>

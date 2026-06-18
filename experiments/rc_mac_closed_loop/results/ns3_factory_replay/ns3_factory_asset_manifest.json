@@ -1,0 +1,38 @@
+{
+  "ns3_root": "D:\\Desktop\\NS3_Factory",
+  "out_dir": "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_replay",
+  "ns3_executable": "D:\\Desktop\\NS3_Factory\\build-vs\\bin\\Release\\ns3_factory_demo.exe",
+  "ns3_executable_exists": true,
+  "woa23_file_count": 3,
+  "woa23_files": [
+    "D:\\Desktop\\NS3_Factory\\data\\woss_cache\\_remote\\woa23\\woa23_decav_s04_01.nc",
+    "D:\\Desktop\\NS3_Factory\\data\\woss_cache\\_remote\\woa23\\woa23_decav_t04_01.nc",
+    "D:\\Desktop\\NS3_Factory\\data\\woss_cache\\_remote\\woa23\\woa23_decav_t09_01.nc"
+  ],
+  "bellhop_arr_count": 5,
+  "bellhop_arr_files": [
+    "D:\\Desktop\\NS3_Factory\\data\\bellhop\\ceshi0414.arr",
+    "D:\\Desktop\\NS3_Factory\\data\\bellhop\\dimension5_18n150e_deep.arr",
+    "D:\\Desktop\\NS3_Factory\\data\\bellhop\\dimension5_18n150e_deep_env.arr",
+    "D:\\Desktop\\NS3_Factory\\data\\bellhop\\dimension5_18n150e_shallow.arr",
+    "D:\\Desktop\\NS3_Factory\\data\\bellhop\\star_monitoring_demo_simple_env.arr"
+  ],
+  "bellhop_arrivals_json_count": 5,
+  "bellhop_arrivals_json_files": [
+    "D:\\Desktop\\NS3_Factory\\data\\bellhop\\ceshi0414_arrivals.json",
+    "D:\\Desktop\\NS3_Factory\\data\\bellhop\\dimension5_18n150e_deep_arrivals.json",
+    "D:\\Desktop\\NS3_Factory\\data\\bellhop\\dimension5_18n150e_deep_env_arrivals.json",
+    "D:\\Desktop\\NS3_Factory\\data\\bellhop\\dimension5_18n150e_shallow_arrivals.json",
+    "D:\\Desktop\\NS3_Factory\\data\\bellhop\\star_monitoring_demo_simple_env_arrivals.json"
+  ],
+  "bellhop_grid_count": 5,
+  "bellhop_grid_files": [
+    "D:\\Desktop\\NS3_Factory\\data\\bellhop\\ceshi0414_grid.json",
+    "D:\\Desktop\\NS3_Factory\\data\\bellhop\\dimension5_18n150e_deep_env_grid.json",
+    "D:\\Desktop\\NS3_Factory\\data\\bellhop\\dimension5_18n150e_deep_grid.json",
+    "D:\\Desktop\\NS3_Factory\\data\\bellhop\\dimension5_18n150e_shallow_grid.json",
+    "D:\\Desktop\\NS3_Factory\\data\\bellhop\\star_monitoring_demo_simple_env_grid.json"
+  ],
+  "imported_scenario_count": 30,
+  "imported_sample_count": 1494830
+}

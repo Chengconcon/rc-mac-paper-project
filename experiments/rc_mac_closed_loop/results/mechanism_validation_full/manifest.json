@@ -1,0 +1,17 @@
+{
+  "experiment": "mechanism_validation",
+  "status": "completed",
+  "config": "experiments\\rc_mac_closed_loop\\configs\\mechanism_validation.yaml",
+  "outputs": [
+    "experiments\\rc_mac_closed_loop\\results\\mechanism_validation_full\\residual_samples.csv",
+    "experiments\\rc_mac_closed_loop\\results\\mechanism_validation_full\\cycle_metrics.csv",
+    "experiments\\rc_mac_closed_loop\\results\\mechanism_validation_full\\summary.csv",
+    "experiments\\rc_mac_closed_loop\\results\\mechanism_validation_full\\residual_characteristics.csv"
+  ],
+  "notes": [
+    "Controlled residual diagnostics; no WOA/Bellhop/NS-3 claim.",
+    "cycle k guards use only residual observations from t < k.",
+    "rows: residual_samples=8680, cycle_metrics=11760, summary=336"
+  ],
+  "created_utc_hint": "2026-06-17T09:51:19Z"
+}

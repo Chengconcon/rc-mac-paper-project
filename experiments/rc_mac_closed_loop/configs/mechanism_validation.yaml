@@ -1,0 +1,40 @@
+{
+  "experiment": "mechanism_validation",
+  "seed": 2026061701,
+  "cycles": 40,
+  "smoke_cycles": 18,
+  "window": 5,
+  "topologies": [
+    {"name": "chain", "node_count": 6},
+    {"name": "mesh", "node_count": 6},
+    {"name": "local_cluster", "node_count": 6}
+  ],
+  "residual_models": [
+    "zero",
+    "independent_gaussian",
+    "positively_correlated",
+    "negatively_correlated",
+    "bursty_positive",
+    "single_outlier",
+    "heavy_tailed"
+  ],
+  "schemes": [
+    "nominal",
+    "fixed_guard",
+    "link_level",
+    "tail_only",
+    "covariance_only",
+    "full_rc_mac_max_tail",
+    "full_rc_mac_percentile_tail",
+    "full_rc_mac_hybrid_tail"
+  ],
+  "comparisons": ["same_frame", "full_scheduler"],
+  "q_min_s": 0.002,
+  "gamma": 1.2,
+  "rho": 1.0,
+  "fixed_guard_s": 0.02,
+  "base_margin_s": 0.004,
+  "control_overhead_s": 1.0,
+  "slot_duration_s": 0.95,
+  "payload_tx_s": 1.03
+}

@@ -1,0 +1,32 @@
+{
+  "ns3_root": "D:\\Desktop\\NS3_Factory",
+  "source_scenario": "D:\\Desktop\\NS3_Factory\\scenarios\\rc_mac_validation\\rcmac_val_01_seed_2026061801.json",
+  "stage_dir": "D:\\Desktop\\rcmac_ns3_traffic_smoke",
+  "copied_scene": "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_replay\\traffic_smoke\\rcmac_val_01_seed_2026061801_traffic_smoke.json",
+  "duration_s": 120.0,
+  "period_s": 20.0,
+  "packet_size": 256,
+  "mac": "aloha",
+  "returncode": 0,
+  "stats_file": "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_replay\\traffic_smoke\\rcmac_val_01_seed_2026061801_traffic_smoke_summary.csv",
+  "events_file": "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_replay\\traffic_smoke\\rcmac_val_01_seed_2026061801_traffic_smoke_summary_events.json",
+  "rays_file": "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_replay\\traffic_smoke\\rcmac_val_01_seed_2026061801_traffic_smoke_summary_rays.json",
+  "event_count": 644,
+  "event_code_counts": {
+    "mac_backoff": 28,
+    "route_drop": 272,
+    "rx": 172,
+    "tx": 172
+  },
+  "reason_counts": {
+    "aloha_contention": 28,
+    "cbr": 172,
+    "no_route": 272,
+    "received": 172
+  },
+  "rx_count": 172,
+  "drop_count": 0,
+  "tx_count": 172,
+  "mac_backoff_count": 28,
+  "route_drop_count": 272
+}

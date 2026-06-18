@@ -1,0 +1,12 @@
+{
+  "ns3_root": "D:\\Desktop\\NS3_Factory",
+  "source_scenario": "D:\\Desktop\\NS3_Factory\\scenarios\\rc_mac_validation\\rcmac_val_01_seed_2026061801.json",
+  "stage_dir": "D:\\Desktop\\rcmac_ns3_smoke",
+  "copied_scene": "D:\\Desktop\\rcmac_ns3_smoke\\rcmac_val_01_seed_2026061801_smoke_scene.json",
+  "duration_s": 120.0,
+  "returncode": 0,
+  "stats_file": "D:\\Desktop\\rcmac_ns3_smoke\\rcmac_val_01_seed_2026061801_smoke_summary.csv",
+  "copied_stats_file": "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_replay\\smoke_run\\rcmac_val_01_seed_2026061801_smoke_summary.csv",
+  "stdout_log": "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_replay\\smoke_run\\ns3_factory_smoke_stdout.log",
+  "stderr_log": "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_replay\\smoke_run\\ns3_factory_smoke_stderr.log"
+}

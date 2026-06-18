@@ -1,0 +1,23 @@
+{
+  "experiment": "woa_replay_validation",
+  "seed": 2026061702,
+  "cycles": 24,
+  "smoke_cycles": 12,
+  "window": 5,
+  "dependency_expectations": {
+    "woa_fields": "external WOA annual/seasonal/monthly/grid-cell temperature and salinity fields",
+    "bellhop": "Bellhop propagation runner or precomputed arrivals",
+    "ns3": "NS-3 packet replay or exported packet outcomes"
+  },
+  "trace_groups": [
+    "aligned_woa_replay",
+    "seasonal_ssp_mismatch",
+    "spatial_ssp_mismatch",
+    "compound_acoustic_mismatch"
+  ],
+  "topologies": [
+    {"name": "mesh", "node_count": 6},
+    {"name": "local_cluster", "node_count": 6}
+  ],
+  "smoke_proxy_note": "Synthetic smoke traces validate the pipeline only and are not WOA/Bellhop/NS-3 evidence."
+}

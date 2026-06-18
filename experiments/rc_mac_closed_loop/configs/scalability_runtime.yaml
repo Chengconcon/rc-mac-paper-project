@@ -1,0 +1,20 @@
+{
+  "experiment": "scalability_runtime",
+  "seed": 2026061704,
+  "cycles": 24,
+  "smoke_cycles": 10,
+  "window_values": [3, 5, 8],
+  "node_counts": [4, 6, 8, 12],
+  "topology_names": ["chain", "mesh", "local_cluster"],
+  "traffic_loads": ["low", "medium", "high"],
+  "candidate_counts": [4, 8, 16],
+  "control_overheads_s": [0.5, 1.0, 2.0],
+  "residual_model": "positively_correlated",
+  "q_min_s": 0.002,
+  "gamma": 1.2,
+  "rho": 1.0,
+  "fixed_guard_s": 0.02,
+  "base_margin_s": 0.004,
+  "slot_duration_s": 0.95,
+  "payload_tx_s": 1.03
+}

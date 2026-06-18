@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="320" viewBox="0 0 420 320">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="62.0" y="20.0" width="330.0" height="220.0" fill="none" stroke="#333333" stroke-width="0.85"/>
+<line x1="58.0" y1="240.0" x2="62.0" y2="240.0" stroke="#333333" stroke-width="0.75"/>
+<line x1="392.0" y1="240.0" x2="396.0" y2="240.0" stroke="#333333" stroke-width="0.75"/>
+<text x="54.0" y="243.2" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="8" font-weight="normal" fill="#111111">0</text>
+<line x1="58.0" y1="196.0" x2="62.0" y2="196.0" stroke="#333333" stroke-width="0.75"/>
+<line x1="392.0" y1="196.0" x2="396.0" y2="196.0" stroke="#333333" stroke-width="0.75"/>
+<text x="54.0" y="199.2" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="8" font-weight="normal" fill="#111111">2</text>
+<line x1="58.0" y1="152.0" x2="62.0" y2="152.0" stroke="#333333" stroke-width="0.75"/>
+<line x1="392.0" y1="152.0" x2="396.0" y2="152.0" stroke="#333333" stroke-width="0.75"/>
+<text x="54.0" y="155.2" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="8" font-weight="normal" fill="#111111">4</text>
+<line x1="58.0" y1="108.0" x2="62.0" y2="108.0" stroke="#333333" stroke-width="0.75"/>
+<line x1="392.0" y1="108.0" x2="396.0" y2="108.0" stroke="#333333" stroke-width="0.75"/>
+<text x="54.0" y="111.2" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="8" font-weight="normal" fill="#111111">6</text>
+<line x1="58.0" y1="64.0" x2="62.0" y2="64.0" stroke="#333333" stroke-width="0.75"/>
+<line x1="392.0" y1="64.0" x2="396.0" y2="64.0" stroke="#333333" stroke-width="0.75"/>
+<text x="54.0" y="67.2" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="8" font-weight="normal" fill="#111111">8</text>
+<line x1="58.0" y1="20.0" x2="62.0" y2="20.0" stroke="#333333" stroke-width="0.75"/>
+<line x1="392.0" y1="20.0" x2="396.0" y2="20.0" stroke="#333333" stroke-width="0.75"/>
+<text x="54.0" y="23.2" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="8" font-weight="normal" fill="#111111">10</text>
+<line x1="62.0" y1="240.0" x2="62.0" y2="244.0" stroke="#333333" stroke-width="0.75"/>
+<line x1="62.0" y1="20.0" x2="62.0" y2="16.0" stroke="#333333" stroke-width="0.75"/>
+<text x="62.0" y="257.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="9" font-weight="normal" fill="#111111">VAL-01</text>
+<line x1="128.0" y1="240.0" x2="128.0" y2="244.0" stroke="#333333" stroke-width="0.75"/>
+<line x1="128.0" y1="20.0" x2="128.0" y2="16.0" stroke="#333333" stroke-width="0.75"/>
+<text x="128.0" y="257.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="9" font-weight="normal" fill="#111111">VAL-02</text>
+<line x1="194.0" y1="240.0" x2="194.0" y2="244.0" stroke="#333333" stroke-width="0.75"/>
+<line x1="194.0" y1="20.0" x2="194.0" y2="16.0" stroke="#333333" stroke-width="0.75"/>
+<text x="194.0" y="257.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="9" font-weight="normal" fill="#111111">VAL-03</text>
+<line x1="260.0" y1="240.0" x2="260.0" y2="244.0" stroke="#333333" stroke-width="0.75"/>
+<line x1="260.0" y1="20.0" x2="260.0" y2="16.0" stroke="#333333" stroke-width="0.75"/>
+<text x="260.0" y="257.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="9" font-weight="normal" fill="#111111">VAL-04</text>
+<line x1="326.0" y1="240.0" x2="326.0" y2="244.0" stroke="#333333" stroke-width="0.75"/>
+<line x1="326.0" y1="20.0" x2="326.0" y2="16.0" stroke="#333333" stroke-width="0.75"/>
+<text x="326.0" y="257.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="9" font-weight="normal" fill="#111111">VAL-05</text>
+<line x1="392.0" y1="240.0" x2="392.0" y2="244.0" stroke="#333333" stroke-width="0.75"/>
+<line x1="392.0" y1="20.0" x2="392.0" y2="16.0" stroke="#333333" stroke-width="0.75"/>
+<text x="392.0" y="257.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="9" font-weight="normal" fill="#111111">VAL-06</text>
+<text x="20.0" y="130.0" transform="rotate(-90 20.0 130.0)" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="10" fill="#111111">Average Delay (s)</text>
+<text x="227.0" y="279.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="10" font-weight="normal" fill="#111111">Validation Case</text>
+<polyline points="62.0,61.7 128.0,61.9 194.0,61.7 260.0,49.0 326.0,74.4 392.0,74.5" fill="none" stroke="#0072BD" stroke-width="1.7"/>
+<path d="M 62.0 57.7 L 66.0 61.7 L 62.0 65.7 L 58.0 61.7 Z" fill="#0072BD" stroke="#0072BD" stroke-width="0.8"/>
+<path d="M 128.0 57.9 L 132.0 61.9 L 128.0 65.9 L 124.0 61.9 Z" fill="#0072BD" stroke="#0072BD" stroke-width="0.8"/>
+<path d="M 194.0 57.7 L 198.0 61.7 L 194.0 65.7 L 190.0 61.7 Z" fill="#0072BD" stroke="#0072BD" stroke-width="0.8"/>
+<path d="M 260.0 45.0 L 264.0 49.0 L 260.0 53.0 L 256.0 49.0 Z" fill="#0072BD" stroke="#0072BD" stroke-width="0.8"/>
+<path d="M 326.0 70.4 L 330.0 74.4 L 326.0 78.4 L 322.0 74.4 Z" fill="#0072BD" stroke="#0072BD" stroke-width="0.8"/>
+<path d="M 392.0 70.5 L 396.0 74.5 L 392.0 78.5 L 388.0 74.5 Z" fill="#0072BD" stroke="#0072BD" stroke-width="0.8"/>
+<polyline points="62.0,58.0 128.0,58.0 194.0,58.0 260.0,45.1 326.0,70.9 392.0,70.9" fill="none" stroke="#7E2F8E" stroke-width="1.7" stroke-dasharray="6 4"/>
+<circle cx="62.0" cy="58.0" r="3.3" fill="#7E2F8E" stroke="#7E2F8E" stroke-width="0.8"/>
+<circle cx="128.0" cy="58.0" r="3.3" fill="#7E2F8E" stroke="#7E2F8E" stroke-width="0.8"/>
+<circle cx="194.0" cy="58.0" r="3.3" fill="#7E2F8E" stroke="#7E2F8E" stroke-width="0.8"/>
+<circle cx="260.0" cy="45.1" r="3.3" fill="#7E2F8E" stroke="#7E2F8E" stroke-width="0.8"/>
+<circle cx="326.0" cy="70.9" r="3.3" fill="#7E2F8E" stroke="#7E2F8E" stroke-width="0.8"/>
+<circle cx="392.0" cy="70.9" r="3.3" fill="#7E2F8E" stroke="#7E2F8E" stroke-width="0.8"/>
+<polyline points="62.0,65.3 128.0,65.3 194.0,65.3 260.0,52.8 326.0,77.7 392.0,77.7" fill="none" stroke="#D95319" stroke-width="1.7"/>
+<path d="M 62.0 61.6 L 58.3 68.3 L 65.7 68.3 Z" fill="#D95319" stroke="#D95319" stroke-width="0.8"/>
+<path d="M 128.0 61.6 L 124.3 68.3 L 131.7 68.3 Z" fill="#D95319" stroke="#D95319" stroke-width="0.8"/>
+<path d="M 194.0 61.6 L 190.3 68.3 L 197.7 68.3 Z" fill="#D95319" stroke="#D95319" stroke-width="0.8"/>
+<path d="M 260.0 49.1 L 256.3 55.8 L 263.7 55.8 Z" fill="#D95319" stroke="#D95319" stroke-width="0.8"/>
+<path d="M 326.0 74.0 L 322.3 80.7 L 329.7 80.7 Z" fill="#D95319" stroke="#D95319" stroke-width="0.8"/>
+<path d="M 392.0 74.0 L 388.3 80.7 L 395.7 80.7 Z" fill="#D95319" stroke="#D95319" stroke-width="0.8"/>
+<polyline points="62.0,65.3 128.0,65.4 194.0,65.4 260.0,52.9 326.0,77.8 392.0,77.8" fill="none" stroke="#77AC30" stroke-width="1.7" stroke-dasharray="6 4"/>
+<rect x="59.0" y="62.3" width="6" height="6" fill="#77AC30" stroke="#77AC30" stroke-width="0.8"/>
+<rect x="125.0" y="62.4" width="6" height="6" fill="#77AC30" stroke="#77AC30" stroke-width="0.8"/>
+<rect x="191.0" y="62.4" width="6" height="6" fill="#77AC30" stroke="#77AC30" stroke-width="0.8"/>
+<rect x="257.0" y="49.9" width="6" height="6" fill="#77AC30" stroke="#77AC30" stroke-width="0.8"/>
+<rect x="323.0" y="74.8" width="6" height="6" fill="#77AC30" stroke="#77AC30" stroke-width="0.8"/>
+<rect x="389.0" y="74.8" width="6" height="6" fill="#77AC30" stroke="#77AC30" stroke-width="0.8"/>
+<polyline points="62.0,70.6 128.0,70.6 194.0,70.6 260.0,58.5 326.0,82.7 392.0,82.7" fill="none" stroke="#4DBEEE" stroke-width="1.7"/>
+<path d="M 62.0 74.3 L 58.3 67.6 L 65.7 67.6 Z" fill="#4DBEEE" stroke="#4DBEEE" stroke-width="0.8"/>
+<path d="M 128.0 74.3 L 124.3 67.6 L 131.7 67.6 Z" fill="#4DBEEE" stroke="#4DBEEE" stroke-width="0.8"/>
+<path d="M 194.0 74.3 L 190.3 67.6 L 197.7 67.6 Z" fill="#4DBEEE" stroke="#4DBEEE" stroke-width="0.8"/>
+<path d="M 260.0 62.2 L 256.3 55.5 L 263.7 55.5 Z" fill="#4DBEEE" stroke="#4DBEEE" stroke-width="0.8"/>
+<path d="M 326.0 86.4 L 322.3 79.7 L 329.7 79.7 Z" fill="#4DBEEE" stroke="#4DBEEE" stroke-width="0.8"/>
+<path d="M 392.0 86.4 L 388.3 79.7 L 395.7 79.7 Z" fill="#4DBEEE" stroke="#4DBEEE" stroke-width="0.8"/>
+<rect x="116.0" y="36.0" width="208.0" height="50.0" fill="#ffffff" stroke="#666666" stroke-width="0.75"/>
+<line x1="124.0" y1="43.0" x2="144.0" y2="43.0" stroke="#0072BD" stroke-width="1.5"/>
+<path d="M 134.0 39.0 L 138.0 43.0 L 134.0 47.0 L 130.0 43.0 Z" fill="#0072BD" stroke="#0072BD" stroke-width="0.8"/>
+<text x="149.0" y="46.0" text-anchor="start" font-family="Times New Roman, Times, serif" font-size="8" font-weight="normal" fill="#111111">Nominal</text>
+<line x1="224.0" y1="43.0" x2="244.0" y2="43.0" stroke="#7E2F8E" stroke-width="1.5" stroke-dasharray="6 4"/>
+<circle cx="234.0" cy="43.0" r="3.3" fill="#7E2F8E" stroke="#7E2F8E" stroke-width="0.8"/>
+<text x="249.0" y="46.0" text-anchor="start" font-family="Times New Roman, Times, serif" font-size="8" font-weight="normal" fill="#111111">Fixed-MAC</text>
+<line x1="124.0" y1="57.0" x2="144.0" y2="57.0" stroke="#D95319" stroke-width="1.5"/>
+<path d="M 134.0 53.3 L 130.3 60.0 L 137.7 60.0 Z" fill="#D95319" stroke="#D95319" stroke-width="0.8"/>
+<text x="149.0" y="60.0" text-anchor="start" font-family="Times New Roman, Times, serif" font-size="8" font-weight="normal" fill="#111111">Tail</text>
+<line x1="224.0" y1="57.0" x2="244.0" y2="57.0" stroke="#77AC30" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="231.0" y="54.0" width="6" height="6" fill="#77AC30" stroke="#77AC30" stroke-width="0.8"/>
+<text x="249.0" y="60.0" text-anchor="start" font-family="Times New Roman, Times, serif" font-size="8" font-weight="normal" fill="#111111">Cov.</text>
+<line x1="124.0" y1="71.0" x2="144.0" y2="71.0" stroke="#4DBEEE" stroke-width="1.5"/>
+<path d="M 134.0 74.7 L 130.3 68.0 L 137.7 68.0 Z" fill="#4DBEEE" stroke="#4DBEEE" stroke-width="0.8"/>
+<text x="149.0" y="74.0" text-anchor="start" font-family="Times New Roman, Times, serif" font-size="8" font-weight="normal" fill="#111111">RC-MAC</text>
+</svg>

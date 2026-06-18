@@ -1,0 +1,14 @@
+{
+  "experiment": "structure_ablation",
+  "status": "completed",
+  "config": "experiments\\rc_mac_closed_loop\\configs\\structure_ablation.yaml",
+  "outputs": [
+    "experiments\\rc_mac_closed_loop\\results\\structure_ablation_full\\cycle_metrics.csv",
+    "experiments\\rc_mac_closed_loop\\results\\structure_ablation_full\\summary.csv",
+    "experiments\\rc_mac_closed_loop\\results\\structure_ablation_full\\residual_samples.csv"
+  ],
+  "notes": [
+    "Controlled residual structure ablation scaffold."
+  ],
+  "created_utc_hint": "2026-06-17T09:50:53Z"
+}

@@ -1,0 +1,22 @@
+{
+  "experiment": "ns3_factory_replay_scheduler_comparison",
+  "status": "completed",
+  "config": "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\configs\\mechanism_validation.yaml",
+  "outputs": [
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_replay_scheduler_comparison\\replay_samples_downsampled.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_replay_scheduler_comparison\\cycle_metrics.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_replay_scheduler_comparison\\summary.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_replay_scheduler_comparison\\residual_characteristics_by_case.csv"
+  ],
+  "notes": [
+    "input=D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_replay\\ns3_factory_replay_samples.csv",
+    "cycle_stride_s=30",
+    "max_cycles_per_scenario=61",
+    "scenarios=30",
+    "downsampled_samples=50630",
+    "cycle_metrics=16800",
+    "Uses real WOA/Bellhop/NS-3 timing residuals.",
+    "NS3Factory event traces are empty; packet delivery/failure outcome is not claimed."
+  ],
+  "created_utc_hint": "2026-06-18T02:16:33Z"
+}

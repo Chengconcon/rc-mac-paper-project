@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="255" viewBox="0 0 470 255">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="58.00" y="24.00" width="148.00" height="154.00" fill="none" stroke="#111111" stroke-width="0.8"/>
+<line x1="54.50" y1="178.00" x2="58.00" y2="178.00" stroke="#111111" stroke-width="0.65"/>
+<line x1="58.00" y1="178.00" x2="206.00" y2="178.00" stroke="#eeeeee" stroke-width="0.45"/>
+<text x="52.00" y="180.80" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">0</text>
+<line x1="54.50" y1="139.50" x2="58.00" y2="139.50" stroke="#111111" stroke-width="0.65"/>
+<line x1="58.00" y1="139.50" x2="206.00" y2="139.50" stroke="#eeeeee" stroke-width="0.45"/>
+<text x="52.00" y="142.30" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">5</text>
+<line x1="54.50" y1="101.00" x2="58.00" y2="101.00" stroke="#111111" stroke-width="0.65"/>
+<line x1="58.00" y1="101.00" x2="206.00" y2="101.00" stroke="#eeeeee" stroke-width="0.45"/>
+<text x="52.00" y="103.80" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">10</text>
+<line x1="54.50" y1="62.50" x2="58.00" y2="62.50" stroke="#111111" stroke-width="0.65"/>
+<line x1="58.00" y1="62.50" x2="206.00" y2="62.50" stroke="#eeeeee" stroke-width="0.45"/>
+<text x="52.00" y="65.30" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">15</text>
+<line x1="54.50" y1="24.00" x2="58.00" y2="24.00" stroke="#111111" stroke-width="0.65"/>
+<line x1="58.00" y1="24.00" x2="206.00" y2="24.00" stroke="#eeeeee" stroke-width="0.45"/>
+<text x="52.00" y="26.80" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">20</text>
+<text x="19.00" y="101.00" transform="rotate(-90 19.00 101.00)" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="8.6" fill="#111111">time (s)</text>
+<rect x="63.33" y="125.70" width="8.29" height="52.30" fill="#ffffff" stroke="#1f5a8a" stroke-width="0.95"/>
+<rect x="71.62" y="146.90" width="8.29" height="31.10" fill="#ffffff" stroke="#a43a32" stroke-width="0.95"/>
+<text x="71.62" y="189.00" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7" font-weight="normal" fill="#111111">Nom.</text>
+<rect x="92.93" y="123.79" width="8.29" height="54.21" fill="#ffffff" stroke="#1f5a8a" stroke-width="0.95"/>
+<rect x="101.22" y="148.18" width="8.29" height="29.82" fill="#ffffff" stroke="#a43a32" stroke-width="0.95"/>
+<text x="101.22" y="189.00" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7" font-weight="normal" fill="#111111">Fixed</text>
+<rect x="122.53" y="127.75" width="8.29" height="50.25" fill="#ffffff" stroke="#1f5a8a" stroke-width="0.95"/>
+<rect x="130.82" y="150.25" width="8.29" height="27.75" fill="#ffffff" stroke="#a43a32" stroke-width="0.95"/>
+<text x="130.82" y="189.00" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7" font-weight="normal" fill="#111111">Full</text>
+<rect x="152.13" y="70.49" width="8.29" height="107.51" fill="#ffffff" stroke="#1f5a8a" stroke-width="0.95"/>
+<rect x="160.42" y="118.76" width="8.29" height="59.24" fill="#ffffff" stroke="#a43a32" stroke-width="0.95"/>
+<text x="160.42" y="189.00" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7" font-weight="normal" fill="#111111">Equal</text>
+<rect x="181.73" y="95.87" width="8.29" height="82.13" fill="#ffffff" stroke="#1f5a8a" stroke-width="0.95"/>
+<rect x="190.02" y="132.72" width="8.29" height="45.28" fill="#ffffff" stroke="#a43a32" stroke-width="0.95"/>
+<text x="190.02" y="189.00" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7" font-weight="normal" fill="#111111">One</text>
+<text x="58.00" y="16.00" text-anchor="start" font-family="Times New Roman, Times, serif" font-size="8.4" font-weight="bold" fill="#111111">(a) Frame and delay</text>
+<rect x="286.00" y="24.00" width="126.00" height="154.00" fill="none" stroke="#111111" stroke-width="0.8"/>
+<line x1="282.50" y1="178.00" x2="286.00" y2="178.00" stroke="#111111" stroke-width="0.65"/>
+<line x1="286.00" y1="178.00" x2="412.00" y2="178.00" stroke="#eeeeee" stroke-width="0.45"/>
+<text x="280.00" y="180.80" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">0</text>
+<line x1="282.50" y1="147.20" x2="286.00" y2="147.20" stroke="#111111" stroke-width="0.65"/>
+<line x1="286.00" y1="147.20" x2="412.00" y2="147.20" stroke="#eeeeee" stroke-width="0.45"/>
+<text x="280.00" y="150.00" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">5</text>
+<line x1="282.50" y1="116.40" x2="286.00" y2="116.40" stroke="#111111" stroke-width="0.65"/>
+<line x1="286.00" y1="116.40" x2="412.00" y2="116.40" stroke="#eeeeee" stroke-width="0.45"/>
+<text x="280.00" y="119.20" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">10</text>
+<line x1="282.50" y1="85.60" x2="286.00" y2="85.60" stroke="#111111" stroke-width="0.65"/>
+<line x1="286.00" y1="85.60" x2="412.00" y2="85.60" stroke="#eeeeee" stroke-width="0.45"/>
+<text x="280.00" y="88.40" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">15</text>
+<line x1="282.50" y1="54.80" x2="286.00" y2="54.80" stroke="#111111" stroke-width="0.65"/>
+<line x1="286.00" y1="54.80" x2="412.00" y2="54.80" stroke="#eeeeee" stroke-width="0.45"/>
+<text x="280.00" y="57.60" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">20</text>
+<line x1="282.50" y1="24.00" x2="286.00" y2="24.00" stroke="#111111" stroke-width="0.65"/>
+<line x1="286.00" y1="24.00" x2="412.00" y2="24.00" stroke="#eeeeee" stroke-width="0.45"/>
+<text x="280.00" y="26.80" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">25</text>
+<text x="247.00" y="101.00" transform="rotate(-90 247.00 101.00)" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="8.6" fill="#111111">collision rate (%)</text>
+<rect x="292.55" y="84.57" width="12.10" height="93.43" fill="#ffffff" stroke="#3f6b3a" stroke-width="0.95"/>
+<text x="298.60" y="189.00" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7" font-weight="normal" fill="#111111">Nom.</text>
+<rect x="317.75" y="178.00" width="12.10" height="0.00" fill="#ffffff" stroke="#3f6b3a" stroke-width="0.95"/>
+<text x="323.80" y="189.00" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7" font-weight="normal" fill="#111111">Fixed</text>
+<rect x="342.95" y="173.58" width="12.10" height="4.42" fill="#ffffff" stroke="#3f6b3a" stroke-width="0.95"/>
+<text x="349.00" y="189.00" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7" font-weight="normal" fill="#111111">Full</text>
+<rect x="368.15" y="173.58" width="12.10" height="4.42" fill="#ffffff" stroke="#3f6b3a" stroke-width="0.95"/>
+<text x="374.20" y="189.00" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7" font-weight="normal" fill="#111111">Equal</text>
+<rect x="393.35" y="173.58" width="12.10" height="4.42" fill="#ffffff" stroke="#3f6b3a" stroke-width="0.95"/>
+<text x="399.40" y="189.00" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7" font-weight="normal" fill="#111111">One</text>
+<text x="286.00" y="16.00" text-anchor="start" font-family="Times New Roman, Times, serif" font-size="8.4" font-weight="bold" fill="#111111">(b) Timing collisions</text>
+<rect x="128.00" y="214.00" width="10.00" height="10.00" fill="#ffffff" stroke="#1f5a8a" stroke-width="0.95"/>
+<text x="144.00" y="223.00" text-anchor="start" font-family="Times New Roman, Times, serif" font-size="7.4" font-weight="normal" fill="#111111">frame</text>
+<rect x="204.00" y="214.00" width="10.00" height="10.00" fill="#ffffff" stroke="#a43a32" stroke-width="0.95"/>
+<text x="220.00" y="223.00" text-anchor="start" font-family="Times New Roman, Times, serif" font-size="7.4" font-weight="normal" fill="#111111">delay</text>
+<rect x="278.00" y="214.00" width="10.00" height="10.00" fill="#ffffff" stroke="#3f6b3a" stroke-width="0.95"/>
+<text x="294.00" y="223.00" text-anchor="start" font-family="Times New Roman, Times, serif" font-size="7.4" font-weight="normal" fill="#111111">collision</text>
+</svg>

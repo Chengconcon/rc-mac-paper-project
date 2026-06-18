@@ -1,0 +1,15 @@
+{
+  "experiment": "woa_replay_validation",
+  "status": "synthetic_smoke_completed_real_replay_blocked",
+  "config": "experiments\\rc_mac_closed_loop\\configs\\woa_replay_validation.yaml",
+  "outputs": [
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_replay_validation\\synthetic_woa_proxy_residual_samples.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_replay_validation\\synthetic_woa_proxy_residual_characteristics.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\woa_replay_validation\\dependency_status.json"
+  ],
+  "notes": [
+    "True WOA replay requires WOA fields, Bellhop arrivals, and NS-3 packet outcomes.",
+    "Synthetic smoke proxy is not WOA/Bellhop/NS-3 evidence."
+  ],
+  "created_utc_hint": "2026-06-17T09:19:51Z"
+}

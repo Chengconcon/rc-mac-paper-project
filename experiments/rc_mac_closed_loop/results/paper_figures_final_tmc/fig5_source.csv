@@ -1,0 +1,16 @@
+panel,scheme,metric,value
+frame_delay,nominal,frame,6.7925
+frame_delay,nominal,delay,4.039216013824886
+frame_delay,fixed_guard,frame,7.040850000000001
+frame_delay,fixed_guard,delay,3.872467500000001
+frame_delay,full_rc_mac_max_tail,frame,6.525974580962025
+frame_delay,full_rc_mac_max_tail,delay,3.6036293375014643
+frame_delay,equal_slot_constrained,frame,13.962787080962023
+frame_delay,equal_slot_constrained,delay,7.693876212501465
+frame_delay,one_opportunity_constrained,frame,10.665987080962026
+frame_delay,one_opportunity_constrained,delay,5.880636212501464
+collision,nominal,timing_collision_percent,15.167050691244238
+collision,fixed_guard,timing_collision_percent,0.0
+collision,full_rc_mac_max_tail,timing_collision_percent,0.7171658986175116
+collision,equal_slot_constrained,timing_collision_percent,0.7171658986175116
+collision,one_opportunity_constrained,timing_collision_percent,0.7171658986175116

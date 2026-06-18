@@ -1,0 +1,14 @@
+{
+  "experiment": "structure_ablation",
+  "status": "smoke_completed",
+  "config": "experiments\\rc_mac_closed_loop\\configs\\structure_ablation.yaml",
+  "outputs": [
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\structure_ablation\\cycle_metrics.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\structure_ablation\\summary.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\structure_ablation\\residual_samples.csv"
+  ],
+  "notes": [
+    "Controlled residual structure ablation scaffold."
+  ],
+  "created_utc_hint": "2026-06-17T09:19:51Z"
+}

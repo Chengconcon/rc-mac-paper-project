@@ -1,0 +1,157 @@
+figure,panel,series,x,value
+scalability,(a) Average runtime by node number,Chain,4,0.33590000001774906
+scalability,(a) Average runtime by node number,Chain,6,0.8417947365638898
+scalability,(a) Average runtime by node number,Chain,8,1.411973684298573
+scalability,(a) Average runtime by node number,Chain,12,2.9278368419909384
+scalability,(a) Average runtime by node number,Cluster,4,1.8749631582115973
+scalability,(a) Average runtime by node number,Cluster,6,4.347373684140621
+scalability,(a) Average runtime by node number,Cluster,8,4.403547368909992
+scalability,(a) Average runtime by node number,Cluster,12,4.291663158495028
+scalability,(a) Average runtime by node number,Mesh,4,2.107400000233228
+scalability,(a) Average runtime by node number,Mesh,6,3.7090736843406615
+scalability,(a) Average runtime by node number,Mesh,8,4.385742105736618
+scalability,(a) Average runtime by node number,Mesh,12,4.24868421128179
+scalability,(b) Average frame length by node number,Chain,4,1.5000023658276318
+scalability,(b) Average frame length by node number,Chain,6,2.501913764229306
+scalability,(b) Average frame length by node number,Chain,8,3.504417337147043
+scalability,(b) Average frame length by node number,Chain,12,5.515583277148481
+scalability,(b) Average frame length by node number,Cluster,4,4.008193437103126
+scalability,(b) Average frame length by node number,Cluster,6,7.020473484977838
+scalability,(b) Average frame length by node number,Cluster,8,10.014031881561593
+scalability,(b) Average frame length by node number,Cluster,12,16.00459858800695
+scalability,(b) Average frame length by node number,Mesh,4,4.008750248733256
+scalability,(b) Average frame length by node number,Mesh,6,6.017422140343934
+scalability,(b) Average frame length by node number,Mesh,8,8.018100443914006
+scalability,(b) Average frame length by node number,Mesh,12,12.011393558214046
+scalability,(c) Average packet delay by node number,Chain,4,0.8250013012051975
+scalability,(c) Average packet delay by node number,Chain,6,1.3760525703261184
+scalability,(c) Average packet delay by node number,Chain,8,1.927429535430874
+scalability,(c) Average packet delay by node number,Chain,12,3.053063979819579
+scalability,(c) Average packet delay by node number,Cluster,4,2.2045063904067193
+scalability,(c) Average packet delay by node number,Cluster,6,3.86389199568518
+scalability,(c) Average packet delay by node number,Cluster,8,5.507717534858877
+scalability,(c) Average packet delay by node number,Cluster,12,8.810423960245929
+scalability,(c) Average packet delay by node number,Mesh,4,2.2048126368032914
+scalability,(c) Average packet delay by node number,Mesh,6,3.3125896959861563
+scalability,(c) Average packet delay by node number,Mesh,8,4.41521840204744
+scalability,(c) Average packet delay by node number,Mesh,12,6.608898035965095
+scalability,(d) Runtime by candidate count,Chain,4,1.3918052632346332
+scalability,(d) Runtime by candidate count,Chain,8,1.411973684298573
+scalability,(d) Runtime by candidate count,Chain,16,1.3757473685760295
+scalability,(d) Runtime by candidate count,Cluster,4,4.269073684362842
+scalability,(d) Runtime by candidate count,Cluster,8,4.403547368909992
+scalability,(d) Runtime by candidate count,Cluster,16,4.235447368716306
+scalability,(d) Runtime by candidate count,Mesh,4,4.283273684115174
+scalability,(d) Runtime by candidate count,Mesh,8,4.385742105736618
+scalability,(d) Runtime by candidate count,Mesh,16,4.48024210517791
+scalability,(e) Frame length by candidate count,Chain,4,3.5051944804492874
+scalability,(e) Frame length by candidate count,Chain,8,3.504417337147043
+scalability,(e) Frame length by candidate count,Chain,16,3.503964980593374
+scalability,(e) Frame length by candidate count,Cluster,4,10.014575670867728
+scalability,(e) Frame length by candidate count,Cluster,8,10.014031881561593
+scalability,(e) Frame length by candidate count,Cluster,16,10.014653965837772
+scalability,(e) Frame length by candidate count,Mesh,4,8.02116829215537
+scalability,(e) Frame length by candidate count,Mesh,8,8.018100443914006
+scalability,(e) Frame length by candidate count,Mesh,16,8.018554471599607
+scalability,(f) Packet delay by candidate count,Chain,4,1.9278569642471082
+scalability,(f) Packet delay by candidate count,Chain,8,1.927429535430874
+scalability,(f) Packet delay by candidate count,Chain,16,1.9271807393263558
+scalability,(f) Packet delay by candidate count,Cluster,4,5.513279776871988
+scalability,(f) Packet delay by candidate count,Cluster,8,5.507717534858877
+scalability,(f) Packet delay by candidate count,Cluster,16,5.513322839105511
+scalability,(f) Packet delay by candidate count,Mesh,4,4.416905718580191
+scalability,(f) Packet delay by candidate count,Mesh,8,4.41521840204744
+scalability,(f) Packet delay by candidate count,Mesh,16,4.410204959379785
+mechanism,(a) Timing collision probability,Nominal,Zero,0.0
+mechanism,(a) Timing collision probability,Nominal,Ind.,34.49659863945578
+mechanism,(a) Timing collision probability,Nominal,Pos.,9.299319727891156
+mechanism,(a) Timing collision probability,Nominal,Burst,21.26530612244898
+mechanism,(a) Timing collision probability,Nominal,Heavy,32.904761904761905
+mechanism,(a) Timing collision probability,Fixed-MAC,Zero,0.0
+mechanism,(a) Timing collision probability,Fixed-MAC,Ind.,0.2619047619047619
+mechanism,(a) Timing collision probability,Fixed-MAC,Pos.,0.0
+mechanism,(a) Timing collision probability,Fixed-MAC,Burst,0.0
+mechanism,(a) Timing collision probability,Fixed-MAC,Heavy,1.4319727891156462
+mechanism,(a) Timing collision probability,Tail,Zero,0.0
+mechanism,(a) Timing collision probability,Tail,Ind.,4.312925170068027
+mechanism,(a) Timing collision probability,Tail,Pos.,0.0510204081632653
+mechanism,(a) Timing collision probability,Tail,Burst,1.08843537414966
+mechanism,(a) Timing collision probability,Tail,Heavy,5.846938775510204
+mechanism,(a) Timing collision probability,Cov.,Zero,0.0
+mechanism,(a) Timing collision probability,Cov.,Ind.,8.064625850340136
+mechanism,(a) Timing collision probability,Cov.,Pos.,0.17006802721088435
+mechanism,(a) Timing collision probability,Cov.,Burst,2.2959183673469385
+mechanism,(a) Timing collision probability,Cov.,Heavy,8.170068027210885
+mechanism,(a) Timing collision probability,RC-MAC,Zero,0.0
+mechanism,(a) Timing collision probability,RC-MAC,Ind.,4.285714285714286
+mechanism,(a) Timing collision probability,RC-MAC,Pos.,0.0510204081632653
+mechanism,(a) Timing collision probability,RC-MAC,Burst,1.08843537414966
+mechanism,(a) Timing collision probability,RC-MAC,Heavy,5.775510204081632
+mechanism,(b) Frame duration,Nominal,Zero,5.399166666666667
+mechanism,(b) Frame duration,Nominal,Ind.,5.399166666666667
+mechanism,(b) Frame duration,Nominal,Pos.,5.399166666666667
+mechanism,(b) Frame duration,Nominal,Burst,5.399166666666667
+mechanism,(b) Frame duration,Nominal,Heavy,5.399166666666667
+mechanism,(b) Frame duration,Fixed-MAC,Zero,5.59015
+mechanism,(b) Frame duration,Fixed-MAC,Ind.,5.59015
+mechanism,(b) Frame duration,Fixed-MAC,Pos.,5.59015
+mechanism,(b) Frame duration,Fixed-MAC,Burst,5.59015
+mechanism,(b) Frame duration,Fixed-MAC,Heavy,5.59015
+mechanism,(b) Frame duration,Tail,Zero,5.326479166666667
+mechanism,(b) Frame duration,Tail,Ind.,5.37523443183885
+mechanism,(b) Frame duration,Tail,Pos.,5.34319022509751
+mechanism,(b) Frame duration,Tail,Burst,5.35261227280649
+mechanism,(b) Frame duration,Tail,Heavy,5.3789374981023315
+mechanism,(b) Frame duration,Cov.,Zero,5.326479166666667
+mechanism,(b) Frame duration,Cov.,Ind.,5.359277364186953
+mechanism,(b) Frame duration,Cov.,Pos.,5.337701162978444
+mechanism,(b) Frame duration,Cov.,Burst,5.3441061464066895
+mechanism,(b) Frame duration,Cov.,Heavy,5.361531936885034
+mechanism,(b) Frame duration,RC-MAC,Zero,5.164504166666666
+mechanism,(b) Frame duration,RC-MAC,Ind.,5.213444613058149
+mechanism,(b) Frame duration,RC-MAC,Pos.,5.18129718450195
+mechanism,(b) Frame duration,RC-MAC,Burst,5.190769970556153
+mechanism,(b) Frame duration,RC-MAC,Heavy,5.21723175332689
+mechanism,(c) Mean packet delay,Nominal,Zero,2.969541666666667
+mechanism,(c) Mean packet delay,Nominal,Ind.,3.6594736394557827
+mechanism,(c) Mean packet delay,Nominal,Pos.,3.1555280612244903
+mechanism,(c) Mean packet delay,Nominal,Burst,3.3948477891156466
+mechanism,(c) Mean packet delay,Nominal,Heavy,3.6276369047619053
+mechanism,(c) Mean packet delay,Fixed-MAC,Zero,3.0745825000000004
+mechanism,(c) Mean packet delay,Fixed-MAC,Ind.,3.079820595238096
+mechanism,(c) Mean packet delay,Fixed-MAC,Pos.,3.0745825000000004
+mechanism,(c) Mean packet delay,Fixed-MAC,Burst,3.0745825000000004
+mechanism,(c) Mean packet delay,Fixed-MAC,Heavy,3.1032219557823133
+mechanism,(c) Mean packet delay,Tail,Zero,2.929563541666667
+mechanism,(c) Mean packet delay,Tail,Ind.,3.0426374409127286
+mechanism,(c) Mean packet delay,Tail,Pos.,2.9397750319668963
+mechanism,(c) Mean packet delay,Tail,Burst,2.9657054575265627
+mechanism,(c) Mean packet delay,Tail,Heavy,3.0753543994664865
+mechanism,(c) Mean packet delay,Cov.,Zero,2.929563541666667
+mechanism,(c) Mean packet delay,Cov.,Ind.,3.108895067309627
+mechanism,(c) Mean packet delay,Cov.,Pos.,2.9391370001823622
+mechanism,(c) Mean packet delay,Cov.,Burst,2.9851767478706184
+mechanism,(c) Mean packet delay,Cov.,Heavy,3.1122439258309864
+mechanism,(c) Mean packet delay,RC-MAC,Zero,2.8404772916666667
+mechanism,(c) Mean packet delay,RC-MAC,Ind.,2.953108822896268
+mechanism,(c) Mean packet delay,RC-MAC,Pos.,2.8507338596393383
+mechanism,(c) Mean packet delay,RC-MAC,Burst,2.8766921912888774
+mechanism,(c) Mean packet delay,RC-MAC,Heavy,2.9849876684114225
+ns3_replay,(a) ToA residual tail,Replay,VAL-01,2.614129999999993
+ns3_replay,(a) ToA residual tail,Replay,VAL-02,2.6156500000000027
+ns3_replay,(a) ToA residual tail,Replay,VAL-03,2.6119299999998855
+ns3_replay,(a) ToA residual tail,Replay,VAL-04,2.619999999999968
+ns3_replay,(a) ToA residual tail,Replay,VAL-05,2.6120000000000143
+ns3_replay,(a) ToA residual tail,Replay,VAL-06,2.6115000000000776
+ns3_replay,(b) Mean received SNR,Replay,VAL-01,74.61924978940272
+ns3_replay,(b) Mean received SNR,Replay,VAL-02,74.55162855120172
+ns3_replay,(b) Mean received SNR,Replay,VAL-03,72.15997846910446
+ns3_replay,(b) Mean received SNR,Replay,VAL-04,75.19147953951509
+ns3_replay,(b) Mean received SNR,Replay,VAL-05,72.59755906248665
+ns3_replay,(b) Mean received SNR,Replay,VAL-06,68.73129381412036
+ns3_replay,(c) Multipath delay spread,Replay,VAL-01,0.517177
+ns3_replay,(c) Multipath delay spread,Replay,VAL-02,0.517177
+ns3_replay,(c) Multipath delay spread,Replay,VAL-03,0.28708999999999996
+ns3_replay,(c) Multipath delay spread,Replay,VAL-04,0.4824559999999999
+ns3_replay,(c) Multipath delay spread,Replay,VAL-05,0.24930000000000008
+ns3_replay,(c) Multipath delay spread,Replay,VAL-06,0.09785000000000021

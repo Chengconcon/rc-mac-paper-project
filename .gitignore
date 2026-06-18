@@ -1,0 +1,25 @@
+# Local Python environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local session logs and machine-specific state
+archived_sessions/
+.DS_Store
+Thumbs.db
+
+# Local writing-skill copies, not part of the MAC experiment repository
+.github/skills/
+skill-thesis-writer-master/
+
+# Third-party papers / extracted screenshots that should not be republished
+inferpaper/*文章*.pdf
+inferpaper/*文章*.docx
+inferpaper/image/
+
+# Very large raw replay data; summaries and figure-ready CSVs are tracked
+experiments/rc_mac_closed_loop/results/ns3_factory_replay/ns3_factory_replay_samples.csv
+
+# Generated transient browser wrappers, if any
+*.html

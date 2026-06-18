@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "bellhop_executable": "",
+    "ns3_executable": "",
+    "woa_data_dir": ""
+  },
+  "expectations": {
+    "woa_fields": "external WOA annual/seasonal/monthly/grid-cell temperature and salinity fields",
+    "bellhop": "Bellhop propagation runner or precomputed arrivals",
+    "ns3": "NS-3 packet replay or exported packet outcomes"
+  }
+}

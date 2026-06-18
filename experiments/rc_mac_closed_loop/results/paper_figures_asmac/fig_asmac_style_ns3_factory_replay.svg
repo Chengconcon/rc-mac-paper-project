@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="348" viewBox="0 0 960 348">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="76.0" y="42.0" width="224.0" height="168.0" fill="none" stroke="#333333" stroke-width="0.85"/>
+<line x1="76.0" y1="210.0" x2="300.0" y2="210.0" stroke="#d7d7d7" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="73.0" y1="210.0" x2="76.0" y2="210.0" stroke="#333333" stroke-width="0.75"/>
+<text x="70.0" y="212.7" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.2" font-weight="normal" fill="#111111">10^0</text>
+<line x1="76.0" y1="42.0" x2="300.0" y2="42.0" stroke="#d7d7d7" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="73.0" y1="42.0" x2="76.0" y2="42.0" stroke="#333333" stroke-width="0.75"/>
+<text x="70.0" y="44.7" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.2" font-weight="normal" fill="#111111">10^1</text>
+<line x1="94.7" y1="210.0" x2="94.7" y2="213.2" stroke="#333333" stroke-width="0.75"/>
+<text x="94.7" y="223.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.8" font-weight="normal" fill="#111111">VAL-01</text>
+<line x1="132.0" y1="210.0" x2="132.0" y2="213.2" stroke="#333333" stroke-width="0.75"/>
+<text x="132.0" y="223.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.8" font-weight="normal" fill="#111111">VAL-02</text>
+<line x1="169.3" y1="210.0" x2="169.3" y2="213.2" stroke="#333333" stroke-width="0.75"/>
+<text x="169.3" y="223.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.8" font-weight="normal" fill="#111111">VAL-03</text>
+<line x1="206.7" y1="210.0" x2="206.7" y2="213.2" stroke="#333333" stroke-width="0.75"/>
+<text x="206.7" y="223.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.8" font-weight="normal" fill="#111111">VAL-04</text>
+<line x1="244.0" y1="210.0" x2="244.0" y2="213.2" stroke="#333333" stroke-width="0.75"/>
+<text x="244.0" y="223.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.8" font-weight="normal" fill="#111111">VAL-05</text>
+<line x1="281.3" y1="210.0" x2="281.3" y2="213.2" stroke="#333333" stroke-width="0.75"/>
+<text x="281.3" y="223.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.8" font-weight="normal" fill="#111111">VAL-06</text>
+<text x="33.0" y="126.0" transform="rotate(-90 33.0 126.0)" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="8.5" font-weight="bold" fill="#111111">Residual p95 (ms)</text>
+<text x="188.0" y="239.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="8.2" font-weight="bold" fill="#111111">Validation case</text>
+<rect x="88.7" y="139.9" width="10.6" height="70.1" fill="#4F81BD" stroke="#333333" stroke-width="0.45"/>
+<rect x="126.0" y="139.8" width="10.6" height="70.2" fill="#4F81BD" stroke="#333333" stroke-width="0.45"/>
+<rect x="163.3" y="140.0" width="10.6" height="70.0" fill="#4F81BD" stroke="#333333" stroke-width="0.45"/>
+<rect x="200.7" y="139.7" width="10.6" height="70.3" fill="#4F81BD" stroke="#333333" stroke-width="0.45"/>
+<rect x="238.0" y="139.9" width="10.6" height="70.1" fill="#4F81BD" stroke="#333333" stroke-width="0.45"/>
+<rect x="275.3" y="140.0" width="10.6" height="70.0" fill="#4F81BD" stroke="#333333" stroke-width="0.45"/>
+<rect x="82.0" y="47.0" width="85.0" height="18.0" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<rect x="89.0" y="49.0" width="12.0" height="7.0" fill="#4F81BD" stroke="#333333" stroke-width="0.45"/>
+<text x="107.0" y="55.0" text-anchor="start" font-family="Times New Roman, Times, serif" font-size="7.4" font-weight="bold" fill="#111111">Replay</text>
+<text x="188.0" y="256.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="8.5" font-weight="normal" fill="#111111">(a) ToA residual tail</text>
+<rect x="380.0" y="42.0" width="224.0" height="168.0" fill="none" stroke="#333333" stroke-width="0.85"/>
+<line x1="380.0" y1="210.0" x2="604.0" y2="210.0" stroke="#d7d7d7" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="377.0" y1="210.0" x2="380.0" y2="210.0" stroke="#333333" stroke-width="0.75"/>
+<text x="374.0" y="212.7" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.2" font-weight="normal" fill="#111111">10^1</text>
+<line x1="380.0" y1="126.0" x2="604.0" y2="126.0" stroke="#d7d7d7" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="377.0" y1="126.0" x2="380.0" y2="126.0" stroke="#333333" stroke-width="0.75"/>
+<text x="374.0" y="128.7" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.2" font-weight="normal" fill="#111111">10^2</text>
+<line x1="380.0" y1="42.0" x2="604.0" y2="42.0" stroke="#d7d7d7" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="377.0" y1="42.0" x2="380.0" y2="42.0" stroke="#333333" stroke-width="0.75"/>
+<text x="374.0" y="44.7" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.2" font-weight="normal" fill="#111111">10^3</text>
+<line x1="398.7" y1="210.0" x2="398.7" y2="213.2" stroke="#333333" stroke-width="0.75"/>
+<text x="398.7" y="223.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.8" font-weight="normal" fill="#111111">VAL-01</text>
+<line x1="436.0" y1="210.0" x2="436.0" y2="213.2" stroke="#333333" stroke-width="0.75"/>
+<text x="436.0" y="223.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.8" font-weight="normal" fill="#111111">VAL-02</text>
+<line x1="473.3" y1="210.0" x2="473.3" y2="213.2" stroke="#333333" stroke-width="0.75"/>
+<text x="473.3" y="223.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.8" font-weight="normal" fill="#111111">VAL-03</text>
+<line x1="510.7" y1="210.0" x2="510.7" y2="213.2" stroke="#333333" stroke-width="0.75"/>
+<text x="510.7" y="223.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.8" font-weight="normal" fill="#111111">VAL-04</text>
+<line x1="548.0" y1="210.0" x2="548.0" y2="213.2" stroke="#333333" stroke-width="0.75"/>
+<text x="548.0" y="223.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.8" font-weight="normal" fill="#111111">VAL-05</text>
+<line x1="585.3" y1="210.0" x2="585.3" y2="213.2" stroke="#333333" stroke-width="0.75"/>
+<text x="585.3" y="223.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.8" font-weight="normal" fill="#111111">VAL-06</text>
+<text x="337.0" y="126.0" transform="rotate(-90 337.0 126.0)" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="8.5" font-weight="bold" fill="#111111">SNR (dB)</text>
+<text x="492.0" y="239.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="8.2" font-weight="bold" fill="#111111">Validation case</text>
+<rect x="392.7" y="136.7" width="10.6" height="73.3" fill="#4F81BD" stroke="#333333" stroke-width="0.45"/>
+<rect x="430.0" y="136.7" width="10.6" height="73.3" fill="#4F81BD" stroke="#333333" stroke-width="0.45"/>
+<rect x="467.3" y="137.9" width="10.6" height="72.1" fill="#4F81BD" stroke="#333333" stroke-width="0.45"/>
+<rect x="504.7" y="136.4" width="10.6" height="73.6" fill="#4F81BD" stroke="#333333" stroke-width="0.45"/>
+<rect x="542.0" y="137.7" width="10.6" height="72.3" fill="#4F81BD" stroke="#333333" stroke-width="0.45"/>
+<rect x="579.3" y="139.7" width="10.6" height="70.3" fill="#4F81BD" stroke="#333333" stroke-width="0.45"/>
+<rect x="386.0" y="47.0" width="85.0" height="18.0" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<rect x="393.0" y="49.0" width="12.0" height="7.0" fill="#4F81BD" stroke="#333333" stroke-width="0.45"/>
+<text x="411.0" y="55.0" text-anchor="start" font-family="Times New Roman, Times, serif" font-size="7.4" font-weight="bold" fill="#111111">Replay</text>
+<text x="492.0" y="256.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="8.5" font-weight="normal" fill="#111111">(b) Mean received SNR</text>
+<rect x="684.0" y="42.0" width="224.0" height="168.0" fill="none" stroke="#333333" stroke-width="0.85"/>
+<line x1="684.0" y1="210.0" x2="908.0" y2="210.0" stroke="#d7d7d7" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="681.0" y1="210.0" x2="684.0" y2="210.0" stroke="#333333" stroke-width="0.75"/>
+<text x="678.0" y="212.7" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.2" font-weight="normal" fill="#111111">10^-2</text>
+<line x1="684.0" y1="126.0" x2="908.0" y2="126.0" stroke="#d7d7d7" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="681.0" y1="126.0" x2="684.0" y2="126.0" stroke="#333333" stroke-width="0.75"/>
+<text x="678.0" y="128.7" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.2" font-weight="normal" fill="#111111">10^-1</text>
+<line x1="684.0" y1="42.0" x2="908.0" y2="42.0" stroke="#d7d7d7" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="681.0" y1="42.0" x2="684.0" y2="42.0" stroke="#333333" stroke-width="0.75"/>
+<text x="678.0" y="44.7" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.2" font-weight="normal" fill="#111111">10^0</text>
+<line x1="702.7" y1="210.0" x2="702.7" y2="213.2" stroke="#333333" stroke-width="0.75"/>
+<text x="702.7" y="223.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.8" font-weight="normal" fill="#111111">VAL-01</text>
+<line x1="740.0" y1="210.0" x2="740.0" y2="213.2" stroke="#333333" stroke-width="0.75"/>
+<text x="740.0" y="223.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.8" font-weight="normal" fill="#111111">VAL-02</text>
+<line x1="777.3" y1="210.0" x2="777.3" y2="213.2" stroke="#333333" stroke-width="0.75"/>
+<text x="777.3" y="223.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.8" font-weight="normal" fill="#111111">VAL-03</text>
+<line x1="814.7" y1="210.0" x2="814.7" y2="213.2" stroke="#333333" stroke-width="0.75"/>
+<text x="814.7" y="223.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.8" font-weight="normal" fill="#111111">VAL-04</text>
+<line x1="852.0" y1="210.0" x2="852.0" y2="213.2" stroke="#333333" stroke-width="0.75"/>
+<text x="852.0" y="223.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.8" font-weight="normal" fill="#111111">VAL-05</text>
+<line x1="889.3" y1="210.0" x2="889.3" y2="213.2" stroke="#333333" stroke-width="0.75"/>
+<text x="889.3" y="223.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.8" font-weight="normal" fill="#111111">VAL-06</text>
+<text x="641.0" y="126.0" transform="rotate(-90 641.0 126.0)" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="8.5" font-weight="bold" fill="#111111">Ray spread (s)</text>
+<text x="796.0" y="239.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="8.2" font-weight="bold" fill="#111111">Validation case</text>
+<rect x="696.7" y="66.1" width="10.6" height="143.9" fill="#4F81BD" stroke="#333333" stroke-width="0.45"/>
+<rect x="734.0" y="66.1" width="10.6" height="143.9" fill="#4F81BD" stroke="#333333" stroke-width="0.45"/>
+<rect x="771.3" y="87.5" width="10.6" height="122.5" fill="#4F81BD" stroke="#333333" stroke-width="0.45"/>
+<rect x="808.7" y="68.6" width="10.6" height="141.4" fill="#4F81BD" stroke="#333333" stroke-width="0.45"/>
+<rect x="846.0" y="92.7" width="10.6" height="117.3" fill="#4F81BD" stroke="#333333" stroke-width="0.45"/>
+<rect x="883.3" y="126.8" width="10.6" height="83.2" fill="#4F81BD" stroke="#333333" stroke-width="0.45"/>
+<rect x="690.0" y="47.0" width="85.0" height="18.0" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<rect x="697.0" y="49.0" width="12.0" height="7.0" fill="#4F81BD" stroke="#333333" stroke-width="0.45"/>
+<text x="715.0" y="55.0" text-anchor="start" font-family="Times New Roman, Times, serif" font-size="7.4" font-weight="bold" fill="#111111">Replay</text>
+<text x="796.0" y="256.0" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="8.5" font-weight="normal" fill="#111111">(c) Multipath delay spread</text>
+</svg>

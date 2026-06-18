@@ -1,0 +1,12 @@
+{
+  "experiment": "scalability_runtime",
+  "status": "smoke_completed",
+  "config": "experiments\\rc_mac_closed_loop\\configs\\scalability_runtime.yaml",
+  "outputs": [
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\scalability_runtime\\runtime_summary.csv"
+  ],
+  "notes": [
+    "Synthetic controlled-residual runtime scaffold."
+  ],
+  "created_utc_hint": "2026-06-17T09:19:52Z"
+}

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="255" viewBox="0 0 420 255">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="62.00" y="24.00" width="240.00" height="172.00" fill="none" stroke="#111111" stroke-width="0.8"/>
+<line x1="58.50" y1="196.00" x2="62.00" y2="196.00" stroke="#111111" stroke-width="0.65"/>
+<line x1="62.00" y1="196.00" x2="302.00" y2="196.00" stroke="#eeeeee" stroke-width="0.45"/>
+<text x="56.00" y="198.80" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">0</text>
+<line x1="58.50" y1="167.33" x2="62.00" y2="167.33" stroke="#111111" stroke-width="0.65"/>
+<line x1="62.00" y1="167.33" x2="302.00" y2="167.33" stroke="#eeeeee" stroke-width="0.45"/>
+<text x="56.00" y="170.13" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">1</text>
+<line x1="58.50" y1="138.67" x2="62.00" y2="138.67" stroke="#111111" stroke-width="0.65"/>
+<line x1="62.00" y1="138.67" x2="302.00" y2="138.67" stroke="#eeeeee" stroke-width="0.45"/>
+<text x="56.00" y="141.47" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">2</text>
+<line x1="58.50" y1="110.00" x2="62.00" y2="110.00" stroke="#111111" stroke-width="0.65"/>
+<line x1="62.00" y1="110.00" x2="302.00" y2="110.00" stroke="#eeeeee" stroke-width="0.45"/>
+<text x="56.00" y="112.80" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">3</text>
+<line x1="58.50" y1="81.33" x2="62.00" y2="81.33" stroke="#111111" stroke-width="0.65"/>
+<line x1="62.00" y1="81.33" x2="302.00" y2="81.33" stroke="#eeeeee" stroke-width="0.45"/>
+<text x="56.00" y="84.13" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">4</text>
+<line x1="58.50" y1="52.67" x2="62.00" y2="52.67" stroke="#111111" stroke-width="0.65"/>
+<line x1="62.00" y1="52.67" x2="302.00" y2="52.67" stroke="#eeeeee" stroke-width="0.45"/>
+<text x="56.00" y="55.47" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">5</text>
+<line x1="58.50" y1="24.00" x2="62.00" y2="24.00" stroke="#111111" stroke-width="0.65"/>
+<line x1="62.00" y1="24.00" x2="302.00" y2="24.00" stroke="#eeeeee" stroke-width="0.45"/>
+<text x="56.00" y="26.80" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">6</text>
+<text x="23.00" y="110.00" transform="rotate(-90 23.00 110.00)" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="8.6" fill="#111111">runtime (ms)</text>
+<text x="182.00" y="223.00" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="8.6" font-weight="normal" fill="#111111">number of UUVs</text>
+<line x1="62.00" y1="196.00" x2="62.00" y2="199.00" stroke="#111111" stroke-width="0.65"/>
+<text x="62.00" y="206.00" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">4</text>
+<line x1="122.00" y1="196.00" x2="122.00" y2="199.00" stroke="#111111" stroke-width="0.65"/>
+<text x="122.00" y="206.00" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">6</text>
+<line x1="182.00" y1="196.00" x2="182.00" y2="199.00" stroke="#111111" stroke-width="0.65"/>
+<text x="182.00" y="206.00" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">8</text>
+<line x1="302.00" y1="196.00" x2="302.00" y2="199.00" stroke="#111111" stroke-width="0.65"/>
+<text x="302.00" y="206.00" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">12</text>
+<polyline points="62.00,186.37 122.00,171.87 182.00,155.52 302.00,112.07" fill="none" stroke="#111111" stroke-width="1.3"/>
+<circle cx="62.00" cy="186.37" r="3.30" fill="#ffffff" stroke="#111111" stroke-width="1.15"/>
+<circle cx="122.00" cy="171.87" r="3.30" fill="#ffffff" stroke="#111111" stroke-width="1.15"/>
+<circle cx="182.00" cy="155.52" r="3.30" fill="#ffffff" stroke="#111111" stroke-width="1.15"/>
+<circle cx="302.00" cy="112.07" r="3.30" fill="#ffffff" stroke="#111111" stroke-width="1.15"/>
+<polyline points="62.00,135.59 122.00,89.67 182.00,70.28 302.00,74.20" fill="none" stroke="#1f5a8a" stroke-width="1.3" stroke-dasharray="4 2"/>
+<rect x="58.80" y="132.39" width="6.40" height="6.40" fill="#ffffff" stroke="#1f5a8a" stroke-width="1.15"/>
+<rect x="118.80" y="86.47" width="6.40" height="6.40" fill="#ffffff" stroke="#1f5a8a" stroke-width="1.15"/>
+<rect x="178.80" y="67.08" width="6.40" height="6.40" fill="#ffffff" stroke="#1f5a8a" stroke-width="1.15"/>
+<rect x="298.80" y="71.00" width="6.40" height="6.40" fill="#ffffff" stroke="#1f5a8a" stroke-width="1.15"/>
+<polyline points="62.00,142.25 122.00,71.38 182.00,69.76 302.00,72.97" fill="none" stroke="#a43a32" stroke-width="1.3"/>
+<path d="M 62.00 138.25 L 58.00 145.45 L 66.00 145.45 Z" fill="#ffffff" stroke="#a43a32" stroke-width="1.15"/>
+<path d="M 122.00 67.38 L 118.00 74.58 L 126.00 74.58 Z" fill="#ffffff" stroke="#a43a32" stroke-width="1.15"/>
+<path d="M 182.00 65.76 L 178.00 72.96 L 186.00 72.96 Z" fill="#ffffff" stroke="#a43a32" stroke-width="1.15"/>
+<path d="M 302.00 68.97 L 298.00 76.17 L 306.00 76.17 Z" fill="#ffffff" stroke="#a43a32" stroke-width="1.15"/>
+<line x1="322.00" y1="56.00" x2="340.00" y2="56.00" stroke="#111111" stroke-width="1.15"/>
+<circle cx="331.00" cy="56.00" r="3.30" fill="#ffffff" stroke="#111111" stroke-width="1.15"/>
+<text x="346.00" y="59.00" text-anchor="start" font-family="Times New Roman, Times, serif" font-size="7.4" font-weight="normal" fill="#111111">Chain</text>
+<line x1="322.00" y1="71.00" x2="340.00" y2="71.00" stroke="#1f5a8a" stroke-width="1.15" stroke-dasharray="4 2"/>
+<rect x="327.80" y="67.80" width="6.40" height="6.40" fill="#ffffff" stroke="#1f5a8a" stroke-width="1.15"/>
+<text x="346.00" y="74.00" text-anchor="start" font-family="Times New Roman, Times, serif" font-size="7.4" font-weight="normal" fill="#111111">Mesh</text>
+<line x1="322.00" y1="86.00" x2="340.00" y2="86.00" stroke="#a43a32" stroke-width="1.15"/>
+<path d="M 331.00 82.00 L 327.00 89.20 L 335.00 89.20 Z" fill="#ffffff" stroke="#a43a32" stroke-width="1.15"/>
+<text x="346.00" y="89.00" text-anchor="start" font-family="Times New Roman, Times, serif" font-size="7.4" font-weight="normal" fill="#111111">Cluster</text>
+</svg>

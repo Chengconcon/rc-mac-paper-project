@@ -1,0 +1,2 @@
+duration_s,period_s,packet_size,mac,returncode,event_count,tx_count,rx_count,drop_count,mac_backoff_count,route_drop_count,delivery_ratio_rx_over_tx
+120.0,20.0,256,aloha,0,644,172,172,0,28,272,1.0

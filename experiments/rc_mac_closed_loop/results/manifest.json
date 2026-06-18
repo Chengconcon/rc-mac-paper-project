@@ -1,0 +1,46 @@
+{
+  "status": "controlled_full_completed_real_woa_blocked",
+  "runs": [
+    {
+      "experiment": "mechanism_validation_smoke",
+      "manifest": "experiments/rc_mac_closed_loop/results/mechanism_validation/manifest.json",
+      "status": "smoke_completed"
+    },
+    {
+      "experiment": "woa_replay_validation_smoke",
+      "manifest": "experiments/rc_mac_closed_loop/results/woa_replay_validation/manifest.json",
+      "status": "synthetic_smoke_completed_real_replay_blocked"
+    },
+    {
+      "experiment": "structure_ablation_smoke",
+      "manifest": "experiments/rc_mac_closed_loop/results/structure_ablation/manifest.json",
+      "status": "smoke_completed"
+    },
+    {
+      "experiment": "scalability_runtime_smoke",
+      "manifest": "experiments/rc_mac_closed_loop/results/scalability_runtime/manifest.json",
+      "status": "smoke_completed"
+    },
+    {
+      "experiment": "mechanism_validation_full",
+      "manifest": "experiments/rc_mac_closed_loop/results/mechanism_validation_full/manifest.json",
+      "status": "completed_controlled_residual"
+    },
+    {
+      "experiment": "structure_ablation_full",
+      "manifest": "experiments/rc_mac_closed_loop/results/structure_ablation_full/manifest.json",
+      "status": "completed_controlled_residual"
+    },
+    {
+      "experiment": "scalability_runtime_full",
+      "manifest": "experiments/rc_mac_closed_loop/results/scalability_runtime_full/manifest.json",
+      "status": "completed_controlled_residual"
+    }
+  ],
+  "notes": [
+    "All completed runs use standard-library scripts.",
+    "Full controlled-residual runs are complete for mechanism, structure, and scalability scaffolds.",
+    "TMC-style controlled draft SVGs are available under experiments/rc_mac_closed_loop/results/paper_figures_tmc.",
+    "WOA replay is blocked for real evidence until WOA fields, Bellhop arrivals, and NS-3 packet outcomes are available."
+  ]
+}

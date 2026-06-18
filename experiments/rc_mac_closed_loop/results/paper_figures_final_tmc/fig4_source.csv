@@ -1,0 +1,21 @@
+panel,scheme,comparison,timing_collision_rate_mean,mean_packet_delay_s_mean
+(a) Timing collisions,nominal,same_frame,2.7574404761904763,
+(a) Timing collisions,nominal,full_scheduler,2.7574404761904763,
+(a) Timing collisions,fixed_guard,same_frame,0.0,
+(a) Timing collisions,fixed_guard,full_scheduler,0.0,
+(a) Timing collisions,tail_only,same_frame,0.013392857142857142,
+(a) Timing collisions,tail_only,full_scheduler,0.013392857142857142,
+(a) Timing collisions,covariance_only,same_frame,0.01636904761904762,
+(a) Timing collisions,covariance_only,full_scheduler,0.01636904761904762,
+(a) Timing collisions,full_rc_mac_max_tail,same_frame,0.013392857142857142,
+(a) Timing collisions,full_rc_mac_max_tail,full_scheduler,0.013392857142857142,
+(b) Packet delay,nominal,same_frame,,8.005857142857144
+(b) Packet delay,nominal,full_scheduler,,8.005857142857144
+(b) Packet delay,fixed_guard,same_frame,,8.016708333333334
+(b) Packet delay,fixed_guard,full_scheduler,,8.175722500000001
+(b) Packet delay,tail_only,same_frame,,7.966320103155656
+(b) Packet delay,tail_only,full_scheduler,,7.847059478155656
+(b) Packet delay,covariance_only,same_frame,,7.9635064474336295
+(b) Packet delay,covariance_only,full_scheduler,,7.8442458224336296
+(b) Packet delay,full_rc_mac_max_tail,same_frame,,7.966357814529197
+(b) Packet delay,full_rc_mac_max_tail,full_scheduler,,7.608575939529197

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="255" viewBox="0 0 430 255">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="64.00" y="24.00" width="238.00" height="182.00" fill="none" stroke="#111111" stroke-width="0.8"/>
+<line x1="60.50" y1="206.00" x2="64.00" y2="206.00" stroke="#111111" stroke-width="0.65"/>
+<line x1="64.00" y1="206.00" x2="302.00" y2="206.00" stroke="#eeeeee" stroke-width="0.45"/>
+<text x="58.00" y="208.80" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">0</text>
+<line x1="60.50" y1="145.33" x2="64.00" y2="145.33" stroke="#111111" stroke-width="0.65"/>
+<line x1="64.00" y1="145.33" x2="302.00" y2="145.33" stroke="#eeeeee" stroke-width="0.45"/>
+<text x="58.00" y="148.13" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">10</text>
+<line x1="60.50" y1="84.67" x2="64.00" y2="84.67" stroke="#111111" stroke-width="0.65"/>
+<line x1="64.00" y1="84.67" x2="302.00" y2="84.67" stroke="#eeeeee" stroke-width="0.45"/>
+<text x="58.00" y="87.47" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">20</text>
+<line x1="60.50" y1="24.00" x2="64.00" y2="24.00" stroke="#111111" stroke-width="0.65"/>
+<line x1="64.00" y1="24.00" x2="302.00" y2="24.00" stroke="#eeeeee" stroke-width="0.45"/>
+<text x="58.00" y="26.80" text-anchor="end" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">30</text>
+<text x="25.00" y="115.00" transform="rotate(-90 25.00 115.00)" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="8.6" fill="#111111">collision rate (%)</text>
+<text x="183.00" y="233.00" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="8.6" font-weight="normal" fill="#111111">mean packet delay (s)</text>
+<line x1="117.10" y1="206.00" x2="117.10" y2="209.00" stroke="#111111" stroke-width="0.65"/>
+<text x="117.10" y="216.00" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">3</text>
+<line x1="174.94" y1="206.00" x2="174.94" y2="209.00" stroke="#111111" stroke-width="0.65"/>
+<text x="174.94" y="216.00" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">3.2</text>
+<line x1="232.78" y1="206.00" x2="232.78" y2="209.00" stroke="#111111" stroke-width="0.65"/>
+<text x="232.78" y="216.00" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">3.4</text>
+<line x1="290.61" y1="206.00" x2="290.61" y2="209.00" stroke="#111111" stroke-width="0.65"/>
+<text x="290.61" y="216.00" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="7.3" font-weight="normal" fill="#111111">3.6</text>
+<circle cx="249.95" cy="57.42" r="3.30" fill="#ffffff" stroke="#111111" stroke-width="1.15"/>
+<rect x="137.92" y="200.23" width="6.40" height="6.40" fill="#ffffff" stroke="#1f5a8a" stroke-width="1.15"/>
+<path d="M 134.63 195.98 L 130.63 203.18 L 138.63 203.18 Z" fill="#ffffff" stroke="#a43a32" stroke-width="1.15"/>
+<path d="M 118.80 184.56 L 123.10 188.86 L 118.80 193.16 L 114.50 188.86 Z" fill="#ffffff" stroke="#3f6b3a" stroke-width="1.15"/>
+<path d="M 127.62 181.64 L 123.62 174.44 L 131.62 174.44 Z" fill="#ffffff" stroke="#6a4a8a" stroke-width="1.15"/>
+<line x1="89.12" y1="185.21" x2="96.72" y2="192.81" stroke="#a35d1b" stroke-width="1.2"/><line x1="89.12" y1="192.81" x2="96.72" y2="185.21" stroke="#a35d1b" stroke-width="1.2"/>
+<line x1="318.00" y1="42.00" x2="336.00" y2="42.00" stroke="#111111" stroke-width="1.15"/>
+<circle cx="327.00" cy="42.00" r="3.30" fill="#ffffff" stroke="#111111" stroke-width="1.15"/>
+<text x="342.00" y="45.00" text-anchor="start" font-family="Times New Roman, Times, serif" font-size="7.4" font-weight="normal" fill="#111111">Nominal</text>
+<line x1="318.00" y1="57.00" x2="336.00" y2="57.00" stroke="#1f5a8a" stroke-width="1.15"/>
+<rect x="323.80" y="53.80" width="6.40" height="6.40" fill="#ffffff" stroke="#1f5a8a" stroke-width="1.15"/>
+<text x="342.00" y="60.00" text-anchor="start" font-family="Times New Roman, Times, serif" font-size="7.4" font-weight="normal" fill="#111111">Fixed</text>
+<line x1="318.00" y1="72.00" x2="336.00" y2="72.00" stroke="#a43a32" stroke-width="1.15"/>
+<path d="M 327.00 68.00 L 323.00 75.20 L 331.00 75.20 Z" fill="#ffffff" stroke="#a43a32" stroke-width="1.15"/>
+<text x="342.00" y="75.00" text-anchor="start" font-family="Times New Roman, Times, serif" font-size="7.4" font-weight="normal" fill="#111111">Link-level</text>
+<line x1="318.00" y1="87.00" x2="336.00" y2="87.00" stroke="#3f6b3a" stroke-width="1.15"/>
+<path d="M 327.00 82.70 L 331.30 87.00 L 327.00 91.30 L 322.70 87.00 Z" fill="#ffffff" stroke="#3f6b3a" stroke-width="1.15"/>
+<text x="342.00" y="90.00" text-anchor="start" font-family="Times New Roman, Times, serif" font-size="7.4" font-weight="normal" fill="#111111">Tail-only</text>
+<line x1="318.00" y1="102.00" x2="336.00" y2="102.00" stroke="#6a4a8a" stroke-width="1.15"/>
+<path d="M 327.00 106.00 L 323.00 98.80 L 331.00 98.80 Z" fill="#ffffff" stroke="#6a4a8a" stroke-width="1.15"/>
+<text x="342.00" y="105.00" text-anchor="start" font-family="Times New Roman, Times, serif" font-size="7.4" font-weight="normal" fill="#111111">Cov-only</text>
+<line x1="318.00" y1="117.00" x2="336.00" y2="117.00" stroke="#a35d1b" stroke-width="1.15"/>
+<line x1="323.20" y1="113.20" x2="330.80" y2="120.80" stroke="#a35d1b" stroke-width="1.2"/><line x1="323.20" y1="120.80" x2="330.80" y2="113.20" stroke="#a35d1b" stroke-width="1.2"/>
+<text x="342.00" y="120.00" text-anchor="start" font-family="Times New Roman, Times, serif" font-size="7.4" font-weight="normal" fill="#111111">Full RC-MAC</text>
+</svg>

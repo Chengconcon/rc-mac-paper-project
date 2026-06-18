@@ -1,0 +1,28 @@
+{
+  "experiment": "structure_ablation",
+  "seed": 2026061703,
+  "cycles": 36,
+  "smoke_cycles": 18,
+  "window": 5,
+  "topologies": [
+    {"name": "mesh", "node_count": 6},
+    {"name": "local_cluster", "node_count": 6}
+  ],
+  "residual_models": ["positively_correlated", "bursty_positive"],
+  "schemes": [
+    "nominal",
+    "fixed_guard",
+    "full_rc_mac_max_tail",
+    "equal_slot_constrained",
+    "one_opportunity_constrained"
+  ],
+  "comparisons": ["full_scheduler"],
+  "q_min_s": 0.002,
+  "gamma": 1.2,
+  "rho": 1.0,
+  "fixed_guard_s": 0.02,
+  "base_margin_s": 0.004,
+  "control_overhead_s": 1.0,
+  "slot_duration_s": 0.95,
+  "payload_tx_s": 1.03
+}

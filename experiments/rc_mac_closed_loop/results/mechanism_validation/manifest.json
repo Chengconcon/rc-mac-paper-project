@@ -1,0 +1,17 @@
+{
+  "experiment": "mechanism_validation",
+  "status": "smoke_completed",
+  "config": "experiments\\rc_mac_closed_loop\\configs\\mechanism_validation.yaml",
+  "outputs": [
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\mechanism_validation\\residual_samples.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\mechanism_validation\\cycle_metrics.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\mechanism_validation\\summary.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\mechanism_validation\\residual_characteristics.csv"
+  ],
+  "notes": [
+    "Controlled residual diagnostics; no WOA/Bellhop/NS-3 claim.",
+    "cycle k guards use only residual observations from t < k.",
+    "rows: residual_samples=360, cycle_metrics=832, summary=64"
+  ],
+  "created_utc_hint": "2026-06-17T09:19:52Z"
+}
