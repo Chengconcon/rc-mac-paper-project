@@ -1,0 +1,36 @@
+{
+  "packet_event_rows": 235200,
+  "matrix_rows": 150,
+  "scenario_list": [
+    "aligned_benign",
+    "seasonal_mismatch",
+    "spatial_mismatch",
+    "compound_mismatch",
+    "heavy_tail_stress"
+  ],
+  "scheduler_list": [
+    "nominal",
+    "fixed_guard",
+    "link_level_guard",
+    "tail_only",
+    "covariance_only",
+    "full_drr_rafo"
+  ],
+  "available_seed_count_per_scenario": 5,
+  "requested_seed_count_note": "The existing NS3Factory validation replay contains five seeds per selected WOA/Bellhop/NS3 scenario; no extra seeds were fabricated.",
+  "evidence_scope": "scheduler_packet_replay over WOA/Bellhop/NS3 residual traces, with native NS3 packet events kept as a separate audit table",
+  "outputs": [
+    "D:\\Desktop\\12.16下载论文\\MAC\\codex_runs\\2026-06-18_packet_level_matrix_final_eval\\tables\\channel_utilization_summary.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\codex_runs\\2026-06-18_packet_level_matrix_final_eval\\tables\\delay_percentile_summary.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\codex_runs\\2026-06-18_packet_level_matrix_final_eval\\tables\\drop_reason_breakdown.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\codex_runs\\2026-06-18_packet_level_matrix_final_eval\\tables\\fairness_check_summary.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\codex_runs\\2026-06-18_packet_level_matrix_final_eval\\tables\\ns3_native_packet_event_log_normalized.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\codex_runs\\2026-06-18_packet_level_matrix_final_eval\\tables\\packet_event_log_normalized.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\codex_runs\\2026-06-18_packet_level_matrix_final_eval\\tables\\packet_outcome_improvement_vs_fixed_guard.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\codex_runs\\2026-06-18_packet_level_matrix_final_eval\\tables\\packet_outcome_improvement_vs_nominal.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\codex_runs\\2026-06-18_packet_level_matrix_final_eval\\tables\\packet_outcome_matrix.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\codex_runs\\2026-06-18_packet_level_matrix_final_eval\\tables\\packet_outcome_summary_by_scenario.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\codex_runs\\2026-06-18_packet_level_matrix_final_eval\\tables\\packet_outcome_summary_by_scheduler.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\codex_runs\\2026-06-18_packet_level_matrix_final_eval\\tables\\runtime_packet_eval_summary.csv"
+  ]
+}

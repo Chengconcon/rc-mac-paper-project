@@ -1,0 +1,62 @@
+{
+  "branch": "codex/round-packet-level-matrix-final-eval",
+  "commit": "c6ef7b4e59df5ab340263c7723a24f46135cd6e6",
+  "python_version": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "script_commands": [
+    {
+      "cmd": "C:\\Users\\c'cc\\AppData\\Local\\Programs\\Python\\Python310\\python.exe D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\extract_ns3_packet_events.py --output D:\\Desktop\\12.16下载论文\\MAC\\codex_runs\\2026-06-18_packet_level_matrix_final_eval",
+      "returncode": 0,
+      "stdout": "wrote D:\\Desktop\\12.16下载论文\\MAC\\codex_runs\\2026-06-18_packet_level_matrix_final_eval\\tables\\ns3_native_packet_event_log_normalized.csv rows=678\n",
+      "stderr": "",
+      "elapsed_s": 0.08921060000284342
+    },
+    {
+      "cmd": "C:\\Users\\c'cc\\AppData\\Local\\Programs\\Python\\Python310\\python.exe D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\build_packet_outcome_matrix.py --output D:\\Desktop\\12.16下载论文\\MAC\\codex_runs\\2026-06-18_packet_level_matrix_final_eval --scenarios aligned_benign seasonal_mismatch spatial_mismatch compound_mismatch heavy_tail_stress --schedulers nominal fixed_guard link_level_guard tail_only covariance_only full_drr_rafo",
+      "returncode": 0,
+      "stdout": "wrote D:\\Desktop\\12.16下载论文\\MAC\\codex_runs\\2026-06-18_packet_level_matrix_final_eval\\tables\\packet_outcome_matrix.csv rows=150\n",
+      "stderr": "",
+      "elapsed_s": 31.711796600000525
+    },
+    {
+      "cmd": "C:\\Users\\c'cc\\AppData\\Local\\Programs\\Python\\Python310\\python.exe D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\plot_packet_level_results_ieee.py --output D:\\Desktop\\12.16下载论文\\MAC\\codex_runs\\2026-06-18_packet_level_matrix_final_eval",
+      "returncode": 0,
+      "stdout": "wrote figures to D:\\Desktop\\12.16下载论文\\MAC\\codex_runs\\2026-06-18_packet_level_matrix_final_eval\\figures and D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\paper_figures_packet_level_ieee\n",
+      "stderr": "",
+      "elapsed_s": 3.4735295999998925
+    }
+  ],
+  "input_data_paths": [
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_replay_scheduler_comparison\\replay_samples_downsampled.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_replay_scheduler_comparison\\cycle_metrics.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\configs\\mechanism_validation.yaml",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_adapted\\ns3_packet_event_raw"
+  ],
+  "output_data_paths": [
+    "D:\\Desktop\\12.16下载论文\\MAC\\codex_runs\\2026-06-18_packet_level_matrix_final_eval"
+  ],
+  "scenario_list": [
+    "aligned_benign",
+    "seasonal_mismatch",
+    "spatial_mismatch",
+    "compound_mismatch",
+    "heavy_tail_stress"
+  ],
+  "scheduler_list": [
+    "nominal",
+    "fixed_guard",
+    "link_level_guard",
+    "tail_only",
+    "covariance_only",
+    "full_drr_rafo"
+  ],
+  "requested_seed_count": 20,
+  "available_seed_count_per_scenario": 5,
+  "warnings": [
+    "Native NS-3 DRR-RAFO packet success traces are unavailable.",
+    "The full outcome matrix is scheduler_packet_replay over WOA/Bellhop/NS-3 residual traces.",
+    "The existing validation replay has five seeds per selected scenario; no extra seeds were fabricated."
+  ],
+  "failed_runs": [],
+  "packet_level_eval_status": "partial"
+}

@@ -1,0 +1,20 @@
+{
+  "input_dirs": [
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_adapted\\ns3_packet_event_raw",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_replay\\traffic_smoke",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_replay\\smoke_run"
+  ],
+  "event_files": [
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_adapted\\ns3_packet_event_raw\\rc_mac_packet_replay_smoke.json",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_adapted\\ns3_packet_event_raw\\rc_mac_packet_replay_smoke_summary.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_adapted\\ns3_packet_event_raw\\rc_mac_packet_replay_smoke_summary_events.json",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_replay\\traffic_smoke\\ns3_factory_traffic_smoke_event_summary.csv",
+    "D:\\Desktop\\12.16下载论文\\MAC\\experiments\\rc_mac_closed_loop\\results\\ns3_factory_replay\\traffic_smoke\\rcmac_val_01_seed_2026061801_traffic_smoke_summary_events.json"
+  ],
+  "normalized_event_rows": 678,
+  "native_packet_outcome_scope": "audit_only",
+  "missing_fields_policy": "unavailable",
+  "outputs": [
+    "D:\\Desktop\\12.16下载论文\\MAC\\codex_runs\\2026-06-18_packet_level_matrix_final_eval\\tables\\ns3_native_packet_event_log_normalized.csv"
+  ]
+}

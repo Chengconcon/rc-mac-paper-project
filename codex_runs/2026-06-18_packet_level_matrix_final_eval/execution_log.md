@@ -1,0 +1,5 @@
+# Execution Log
+
+- `C:\Users\c'cc\AppData\Local\Programs\Python\Python310\python.exe D:\Desktop\12.16下载论文\MAC\experiments\rc_mac_closed_loop\extract_ns3_packet_events.py --output D:\Desktop\12.16下载论文\MAC\codex_runs\2026-06-18_packet_level_matrix_final_eval` -> returncode=0, elapsed_s=0.09
+- `C:\Users\c'cc\AppData\Local\Programs\Python\Python310\python.exe D:\Desktop\12.16下载论文\MAC\experiments\rc_mac_closed_loop\build_packet_outcome_matrix.py --output D:\Desktop\12.16下载论文\MAC\codex_runs\2026-06-18_packet_level_matrix_final_eval --scenarios aligned_benign seasonal_mismatch spatial_mismatch compound_mismatch heavy_tail_stress --schedulers nominal fixed_guard link_level_guard tail_only covariance_only full_drr_rafo` -> returncode=0, elapsed_s=31.71
+- `C:\Users\c'cc\AppData\Local\Programs\Python\Python310\python.exe D:\Desktop\12.16下载论文\MAC\experiments\rc_mac_closed_loop\plot_packet_level_results_ieee.py --output D:\Desktop\12.16下载论文\MAC\codex_runs\2026-06-18_packet_level_matrix_final_eval` -> returncode=0, elapsed_s=3.47

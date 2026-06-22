@@ -1,0 +1,241 @@
+scenario_name,scheduler_id,scheduler_name,failure_reason,drop_count,drop_share
+aligned_benign,covariance_only,Covariance-only risk proxy,timing_collision,2,0.3333333333333333
+aligned_benign,covariance_only,Covariance-only risk proxy,same_receiver_collision,4,0.6666666666666666
+aligned_benign,covariance_only,Covariance-only risk proxy,half_duplex_conflict,0,0.0
+aligned_benign,covariance_only,Covariance-only risk proxy,route,0,0.0
+aligned_benign,covariance_only,Covariance-only risk proxy,timeout,0,0.0
+aligned_benign,covariance_only,Covariance-only risk proxy,queue,0,0.0
+aligned_benign,covariance_only,Covariance-only risk proxy,channel,0,0.0
+aligned_benign,covariance_only,Covariance-only risk proxy,unknown,0,0.0
+aligned_benign,fixed_guard,Fixed guard,timing_collision,0,0.0
+aligned_benign,fixed_guard,Fixed guard,same_receiver_collision,0,0.0
+aligned_benign,fixed_guard,Fixed guard,half_duplex_conflict,0,0.0
+aligned_benign,fixed_guard,Fixed guard,route,0,0.0
+aligned_benign,fixed_guard,Fixed guard,timeout,0,0.0
+aligned_benign,fixed_guard,Fixed guard,queue,0,0.0
+aligned_benign,fixed_guard,Fixed guard,channel,0,0.0
+aligned_benign,fixed_guard,Fixed guard,unknown,0,0.0
+aligned_benign,full_drr_rafo,Full DRR-RAFO,timing_collision,2,0.5
+aligned_benign,full_drr_rafo,Full DRR-RAFO,same_receiver_collision,2,0.5
+aligned_benign,full_drr_rafo,Full DRR-RAFO,half_duplex_conflict,0,0.0
+aligned_benign,full_drr_rafo,Full DRR-RAFO,route,0,0.0
+aligned_benign,full_drr_rafo,Full DRR-RAFO,timeout,0,0.0
+aligned_benign,full_drr_rafo,Full DRR-RAFO,queue,0,0.0
+aligned_benign,full_drr_rafo,Full DRR-RAFO,channel,0,0.0
+aligned_benign,full_drr_rafo,Full DRR-RAFO,unknown,0,0.0
+aligned_benign,link_level_guard,Link-level residual guard,timing_collision,2,1.0
+aligned_benign,link_level_guard,Link-level residual guard,same_receiver_collision,0,0.0
+aligned_benign,link_level_guard,Link-level residual guard,half_duplex_conflict,0,0.0
+aligned_benign,link_level_guard,Link-level residual guard,route,0,0.0
+aligned_benign,link_level_guard,Link-level residual guard,timeout,0,0.0
+aligned_benign,link_level_guard,Link-level residual guard,queue,0,0.0
+aligned_benign,link_level_guard,Link-level residual guard,channel,0,0.0
+aligned_benign,link_level_guard,Link-level residual guard,unknown,0,0.0
+aligned_benign,nominal,Nominal scheduler,timing_collision,130,0.2658486707566462
+aligned_benign,nominal,Nominal scheduler,same_receiver_collision,198,0.4049079754601227
+aligned_benign,nominal,Nominal scheduler,half_duplex_conflict,161,0.3292433537832311
+aligned_benign,nominal,Nominal scheduler,route,0,0.0
+aligned_benign,nominal,Nominal scheduler,timeout,0,0.0
+aligned_benign,nominal,Nominal scheduler,queue,0,0.0
+aligned_benign,nominal,Nominal scheduler,channel,0,0.0
+aligned_benign,nominal,Nominal scheduler,unknown,0,0.0
+aligned_benign,tail_only,Tail-only residual guard,timing_collision,2,0.5
+aligned_benign,tail_only,Tail-only residual guard,same_receiver_collision,2,0.5
+aligned_benign,tail_only,Tail-only residual guard,half_duplex_conflict,0,0.0
+aligned_benign,tail_only,Tail-only residual guard,route,0,0.0
+aligned_benign,tail_only,Tail-only residual guard,timeout,0,0.0
+aligned_benign,tail_only,Tail-only residual guard,queue,0,0.0
+aligned_benign,tail_only,Tail-only residual guard,channel,0,0.0
+aligned_benign,tail_only,Tail-only residual guard,unknown,0,0.0
+compound_mismatch,covariance_only,Covariance-only risk proxy,timing_collision,2,0.3333333333333333
+compound_mismatch,covariance_only,Covariance-only risk proxy,same_receiver_collision,0,0.0
+compound_mismatch,covariance_only,Covariance-only risk proxy,half_duplex_conflict,4,0.6666666666666666
+compound_mismatch,covariance_only,Covariance-only risk proxy,route,0,0.0
+compound_mismatch,covariance_only,Covariance-only risk proxy,timeout,0,0.0
+compound_mismatch,covariance_only,Covariance-only risk proxy,queue,0,0.0
+compound_mismatch,covariance_only,Covariance-only risk proxy,channel,0,0.0
+compound_mismatch,covariance_only,Covariance-only risk proxy,unknown,0,0.0
+compound_mismatch,fixed_guard,Fixed guard,timing_collision,0,0.0
+compound_mismatch,fixed_guard,Fixed guard,same_receiver_collision,0,0.0
+compound_mismatch,fixed_guard,Fixed guard,half_duplex_conflict,0,0.0
+compound_mismatch,fixed_guard,Fixed guard,route,0,0.0
+compound_mismatch,fixed_guard,Fixed guard,timeout,0,0.0
+compound_mismatch,fixed_guard,Fixed guard,queue,0,0.0
+compound_mismatch,fixed_guard,Fixed guard,channel,0,0.0
+compound_mismatch,fixed_guard,Fixed guard,unknown,0,0.0
+compound_mismatch,full_drr_rafo,Full DRR-RAFO,timing_collision,2,0.3333333333333333
+compound_mismatch,full_drr_rafo,Full DRR-RAFO,same_receiver_collision,0,0.0
+compound_mismatch,full_drr_rafo,Full DRR-RAFO,half_duplex_conflict,4,0.6666666666666666
+compound_mismatch,full_drr_rafo,Full DRR-RAFO,route,0,0.0
+compound_mismatch,full_drr_rafo,Full DRR-RAFO,timeout,0,0.0
+compound_mismatch,full_drr_rafo,Full DRR-RAFO,queue,0,0.0
+compound_mismatch,full_drr_rafo,Full DRR-RAFO,channel,0,0.0
+compound_mismatch,full_drr_rafo,Full DRR-RAFO,unknown,0,0.0
+compound_mismatch,link_level_guard,Link-level residual guard,timing_collision,0,0.0
+compound_mismatch,link_level_guard,Link-level residual guard,same_receiver_collision,0,0.0
+compound_mismatch,link_level_guard,Link-level residual guard,half_duplex_conflict,0,0.0
+compound_mismatch,link_level_guard,Link-level residual guard,route,0,0.0
+compound_mismatch,link_level_guard,Link-level residual guard,timeout,0,0.0
+compound_mismatch,link_level_guard,Link-level residual guard,queue,0,0.0
+compound_mismatch,link_level_guard,Link-level residual guard,channel,0,0.0
+compound_mismatch,link_level_guard,Link-level residual guard,unknown,0,0.0
+compound_mismatch,nominal,Nominal scheduler,timing_collision,136,0.27037773359840955
+compound_mismatch,nominal,Nominal scheduler,same_receiver_collision,200,0.3976143141153082
+compound_mismatch,nominal,Nominal scheduler,half_duplex_conflict,167,0.3320079522862823
+compound_mismatch,nominal,Nominal scheduler,route,0,0.0
+compound_mismatch,nominal,Nominal scheduler,timeout,0,0.0
+compound_mismatch,nominal,Nominal scheduler,queue,0,0.0
+compound_mismatch,nominal,Nominal scheduler,channel,0,0.0
+compound_mismatch,nominal,Nominal scheduler,unknown,0,0.0
+compound_mismatch,tail_only,Tail-only residual guard,timing_collision,2,0.3333333333333333
+compound_mismatch,tail_only,Tail-only residual guard,same_receiver_collision,0,0.0
+compound_mismatch,tail_only,Tail-only residual guard,half_duplex_conflict,4,0.6666666666666666
+compound_mismatch,tail_only,Tail-only residual guard,route,0,0.0
+compound_mismatch,tail_only,Tail-only residual guard,timeout,0,0.0
+compound_mismatch,tail_only,Tail-only residual guard,queue,0,0.0
+compound_mismatch,tail_only,Tail-only residual guard,channel,0,0.0
+compound_mismatch,tail_only,Tail-only residual guard,unknown,0,0.0
+heavy_tail_stress,covariance_only,Covariance-only risk proxy,timing_collision,2,1.0
+heavy_tail_stress,covariance_only,Covariance-only risk proxy,same_receiver_collision,0,0.0
+heavy_tail_stress,covariance_only,Covariance-only risk proxy,half_duplex_conflict,0,0.0
+heavy_tail_stress,covariance_only,Covariance-only risk proxy,route,0,0.0
+heavy_tail_stress,covariance_only,Covariance-only risk proxy,timeout,0,0.0
+heavy_tail_stress,covariance_only,Covariance-only risk proxy,queue,0,0.0
+heavy_tail_stress,covariance_only,Covariance-only risk proxy,channel,0,0.0
+heavy_tail_stress,covariance_only,Covariance-only risk proxy,unknown,0,0.0
+heavy_tail_stress,fixed_guard,Fixed guard,timing_collision,0,0.0
+heavy_tail_stress,fixed_guard,Fixed guard,same_receiver_collision,0,0.0
+heavy_tail_stress,fixed_guard,Fixed guard,half_duplex_conflict,0,0.0
+heavy_tail_stress,fixed_guard,Fixed guard,route,0,0.0
+heavy_tail_stress,fixed_guard,Fixed guard,timeout,0,0.0
+heavy_tail_stress,fixed_guard,Fixed guard,queue,0,0.0
+heavy_tail_stress,fixed_guard,Fixed guard,channel,0,0.0
+heavy_tail_stress,fixed_guard,Fixed guard,unknown,0,0.0
+heavy_tail_stress,full_drr_rafo,Full DRR-RAFO,timing_collision,2,1.0
+heavy_tail_stress,full_drr_rafo,Full DRR-RAFO,same_receiver_collision,0,0.0
+heavy_tail_stress,full_drr_rafo,Full DRR-RAFO,half_duplex_conflict,0,0.0
+heavy_tail_stress,full_drr_rafo,Full DRR-RAFO,route,0,0.0
+heavy_tail_stress,full_drr_rafo,Full DRR-RAFO,timeout,0,0.0
+heavy_tail_stress,full_drr_rafo,Full DRR-RAFO,queue,0,0.0
+heavy_tail_stress,full_drr_rafo,Full DRR-RAFO,channel,0,0.0
+heavy_tail_stress,full_drr_rafo,Full DRR-RAFO,unknown,0,0.0
+heavy_tail_stress,link_level_guard,Link-level residual guard,timing_collision,0,0.0
+heavy_tail_stress,link_level_guard,Link-level residual guard,same_receiver_collision,0,0.0
+heavy_tail_stress,link_level_guard,Link-level residual guard,half_duplex_conflict,0,0.0
+heavy_tail_stress,link_level_guard,Link-level residual guard,route,0,0.0
+heavy_tail_stress,link_level_guard,Link-level residual guard,timeout,0,0.0
+heavy_tail_stress,link_level_guard,Link-level residual guard,queue,0,0.0
+heavy_tail_stress,link_level_guard,Link-level residual guard,channel,0,0.0
+heavy_tail_stress,link_level_guard,Link-level residual guard,unknown,0,0.0
+heavy_tail_stress,nominal,Nominal scheduler,timing_collision,180,0.41189931350114417
+heavy_tail_stress,nominal,Nominal scheduler,same_receiver_collision,137,0.3135011441647597
+heavy_tail_stress,nominal,Nominal scheduler,half_duplex_conflict,120,0.2745995423340961
+heavy_tail_stress,nominal,Nominal scheduler,route,0,0.0
+heavy_tail_stress,nominal,Nominal scheduler,timeout,0,0.0
+heavy_tail_stress,nominal,Nominal scheduler,queue,0,0.0
+heavy_tail_stress,nominal,Nominal scheduler,channel,0,0.0
+heavy_tail_stress,nominal,Nominal scheduler,unknown,0,0.0
+heavy_tail_stress,tail_only,Tail-only residual guard,timing_collision,2,1.0
+heavy_tail_stress,tail_only,Tail-only residual guard,same_receiver_collision,0,0.0
+heavy_tail_stress,tail_only,Tail-only residual guard,half_duplex_conflict,0,0.0
+heavy_tail_stress,tail_only,Tail-only residual guard,route,0,0.0
+heavy_tail_stress,tail_only,Tail-only residual guard,timeout,0,0.0
+heavy_tail_stress,tail_only,Tail-only residual guard,queue,0,0.0
+heavy_tail_stress,tail_only,Tail-only residual guard,channel,0,0.0
+heavy_tail_stress,tail_only,Tail-only residual guard,unknown,0,0.0
+seasonal_mismatch,covariance_only,Covariance-only risk proxy,timing_collision,0,0.0
+seasonal_mismatch,covariance_only,Covariance-only risk proxy,same_receiver_collision,2,1.0
+seasonal_mismatch,covariance_only,Covariance-only risk proxy,half_duplex_conflict,0,0.0
+seasonal_mismatch,covariance_only,Covariance-only risk proxy,route,0,0.0
+seasonal_mismatch,covariance_only,Covariance-only risk proxy,timeout,0,0.0
+seasonal_mismatch,covariance_only,Covariance-only risk proxy,queue,0,0.0
+seasonal_mismatch,covariance_only,Covariance-only risk proxy,channel,0,0.0
+seasonal_mismatch,covariance_only,Covariance-only risk proxy,unknown,0,0.0
+seasonal_mismatch,fixed_guard,Fixed guard,timing_collision,0,0.0
+seasonal_mismatch,fixed_guard,Fixed guard,same_receiver_collision,0,0.0
+seasonal_mismatch,fixed_guard,Fixed guard,half_duplex_conflict,0,0.0
+seasonal_mismatch,fixed_guard,Fixed guard,route,0,0.0
+seasonal_mismatch,fixed_guard,Fixed guard,timeout,0,0.0
+seasonal_mismatch,fixed_guard,Fixed guard,queue,0,0.0
+seasonal_mismatch,fixed_guard,Fixed guard,channel,0,0.0
+seasonal_mismatch,fixed_guard,Fixed guard,unknown,0,0.0
+seasonal_mismatch,full_drr_rafo,Full DRR-RAFO,timing_collision,0,0.0
+seasonal_mismatch,full_drr_rafo,Full DRR-RAFO,same_receiver_collision,2,1.0
+seasonal_mismatch,full_drr_rafo,Full DRR-RAFO,half_duplex_conflict,0,0.0
+seasonal_mismatch,full_drr_rafo,Full DRR-RAFO,route,0,0.0
+seasonal_mismatch,full_drr_rafo,Full DRR-RAFO,timeout,0,0.0
+seasonal_mismatch,full_drr_rafo,Full DRR-RAFO,queue,0,0.0
+seasonal_mismatch,full_drr_rafo,Full DRR-RAFO,channel,0,0.0
+seasonal_mismatch,full_drr_rafo,Full DRR-RAFO,unknown,0,0.0
+seasonal_mismatch,link_level_guard,Link-level residual guard,timing_collision,0,0.0
+seasonal_mismatch,link_level_guard,Link-level residual guard,same_receiver_collision,0,0.0
+seasonal_mismatch,link_level_guard,Link-level residual guard,half_duplex_conflict,0,0.0
+seasonal_mismatch,link_level_guard,Link-level residual guard,route,0,0.0
+seasonal_mismatch,link_level_guard,Link-level residual guard,timeout,0,0.0
+seasonal_mismatch,link_level_guard,Link-level residual guard,queue,0,0.0
+seasonal_mismatch,link_level_guard,Link-level residual guard,channel,0,0.0
+seasonal_mismatch,link_level_guard,Link-level residual guard,unknown,0,0.0
+seasonal_mismatch,nominal,Nominal scheduler,timing_collision,141,0.3182844243792325
+seasonal_mismatch,nominal,Nominal scheduler,same_receiver_collision,171,0.3860045146726862
+seasonal_mismatch,nominal,Nominal scheduler,half_duplex_conflict,131,0.29571106094808125
+seasonal_mismatch,nominal,Nominal scheduler,route,0,0.0
+seasonal_mismatch,nominal,Nominal scheduler,timeout,0,0.0
+seasonal_mismatch,nominal,Nominal scheduler,queue,0,0.0
+seasonal_mismatch,nominal,Nominal scheduler,channel,0,0.0
+seasonal_mismatch,nominal,Nominal scheduler,unknown,0,0.0
+seasonal_mismatch,tail_only,Tail-only residual guard,timing_collision,0,0.0
+seasonal_mismatch,tail_only,Tail-only residual guard,same_receiver_collision,2,1.0
+seasonal_mismatch,tail_only,Tail-only residual guard,half_duplex_conflict,0,0.0
+seasonal_mismatch,tail_only,Tail-only residual guard,route,0,0.0
+seasonal_mismatch,tail_only,Tail-only residual guard,timeout,0,0.0
+seasonal_mismatch,tail_only,Tail-only residual guard,queue,0,0.0
+seasonal_mismatch,tail_only,Tail-only residual guard,channel,0,0.0
+seasonal_mismatch,tail_only,Tail-only residual guard,unknown,0,0.0
+spatial_mismatch,covariance_only,Covariance-only risk proxy,timing_collision,0,0.0
+spatial_mismatch,covariance_only,Covariance-only risk proxy,same_receiver_collision,0,0.0
+spatial_mismatch,covariance_only,Covariance-only risk proxy,half_duplex_conflict,0,0.0
+spatial_mismatch,covariance_only,Covariance-only risk proxy,route,0,0.0
+spatial_mismatch,covariance_only,Covariance-only risk proxy,timeout,0,0.0
+spatial_mismatch,covariance_only,Covariance-only risk proxy,queue,0,0.0
+spatial_mismatch,covariance_only,Covariance-only risk proxy,channel,0,0.0
+spatial_mismatch,covariance_only,Covariance-only risk proxy,unknown,0,0.0
+spatial_mismatch,fixed_guard,Fixed guard,timing_collision,0,0.0
+spatial_mismatch,fixed_guard,Fixed guard,same_receiver_collision,0,0.0
+spatial_mismatch,fixed_guard,Fixed guard,half_duplex_conflict,0,0.0
+spatial_mismatch,fixed_guard,Fixed guard,route,0,0.0
+spatial_mismatch,fixed_guard,Fixed guard,timeout,0,0.0
+spatial_mismatch,fixed_guard,Fixed guard,queue,0,0.0
+spatial_mismatch,fixed_guard,Fixed guard,channel,0,0.0
+spatial_mismatch,fixed_guard,Fixed guard,unknown,0,0.0
+spatial_mismatch,full_drr_rafo,Full DRR-RAFO,timing_collision,0,0.0
+spatial_mismatch,full_drr_rafo,Full DRR-RAFO,same_receiver_collision,0,0.0
+spatial_mismatch,full_drr_rafo,Full DRR-RAFO,half_duplex_conflict,0,0.0
+spatial_mismatch,full_drr_rafo,Full DRR-RAFO,route,0,0.0
+spatial_mismatch,full_drr_rafo,Full DRR-RAFO,timeout,0,0.0
+spatial_mismatch,full_drr_rafo,Full DRR-RAFO,queue,0,0.0
+spatial_mismatch,full_drr_rafo,Full DRR-RAFO,channel,0,0.0
+spatial_mismatch,full_drr_rafo,Full DRR-RAFO,unknown,0,0.0
+spatial_mismatch,link_level_guard,Link-level residual guard,timing_collision,0,0.0
+spatial_mismatch,link_level_guard,Link-level residual guard,same_receiver_collision,0,0.0
+spatial_mismatch,link_level_guard,Link-level residual guard,half_duplex_conflict,0,0.0
+spatial_mismatch,link_level_guard,Link-level residual guard,route,0,0.0
+spatial_mismatch,link_level_guard,Link-level residual guard,timeout,0,0.0
+spatial_mismatch,link_level_guard,Link-level residual guard,queue,0,0.0
+spatial_mismatch,link_level_guard,Link-level residual guard,channel,0,0.0
+spatial_mismatch,link_level_guard,Link-level residual guard,unknown,0,0.0
+spatial_mismatch,nominal,Nominal scheduler,timing_collision,131,0.26305220883534136
+spatial_mismatch,nominal,Nominal scheduler,same_receiver_collision,223,0.44779116465863456
+spatial_mismatch,nominal,Nominal scheduler,half_duplex_conflict,144,0.2891566265060241
+spatial_mismatch,nominal,Nominal scheduler,route,0,0.0
+spatial_mismatch,nominal,Nominal scheduler,timeout,0,0.0
+spatial_mismatch,nominal,Nominal scheduler,queue,0,0.0
+spatial_mismatch,nominal,Nominal scheduler,channel,0,0.0
+spatial_mismatch,nominal,Nominal scheduler,unknown,0,0.0
+spatial_mismatch,tail_only,Tail-only residual guard,timing_collision,0,0.0
+spatial_mismatch,tail_only,Tail-only residual guard,same_receiver_collision,0,0.0
+spatial_mismatch,tail_only,Tail-only residual guard,half_duplex_conflict,0,0.0
+spatial_mismatch,tail_only,Tail-only residual guard,route,0,0.0
+spatial_mismatch,tail_only,Tail-only residual guard,timeout,0,0.0
+spatial_mismatch,tail_only,Tail-only residual guard,queue,0,0.0
+spatial_mismatch,tail_only,Tail-only residual guard,channel,0,0.0
+spatial_mismatch,tail_only,Tail-only residual guard,unknown,0,0.0
