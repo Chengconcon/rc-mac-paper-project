@@ -1,0 +1,8 @@
+scenario,oracle_selection_rule,oracle_uses_realized_residual,oracle_is_implementable,oracle_is_objective_upper_bound,oracle_is_collision_lower_bound,full_vs_oracle_collision_gap,full_vs_oracle_objective_gap
+burst_tail_with_false_short_route,minimize realized collision then delay using current residual,true,false,false,true,0.00026041666666666666,-1.0977319346968102
+mild_polarization,minimize realized collision then delay using current residual,true,false,false,true,0.0018229166666666667,-0.002802726254388821
+mixed_relay_polarization,minimize realized collision then delay using current residual,true,false,false,true,0.00234375,-0.5069894871525324
+opposite_direction_asymmetric,minimize realized collision then delay using current residual,true,false,false,true,0.00234375,-0.00353818101998149
+strong_same_direction_compatible,minimize realized collision then delay using current residual,true,false,false,true,0.0026041666666666665,-0.5252204457633132
+uniform_same_direction_control,minimize realized collision then delay using current residual,true,false,false,true,0.00078125,-0.0003978815569904981
+woa_derived_polarization_stress,minimize realized collision then delay using current residual,true,false,false,true,0.00026041666666666666,-1.0977319346968102

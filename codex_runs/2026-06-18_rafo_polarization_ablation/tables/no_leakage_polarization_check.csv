@@ -1,0 +1,10 @@
+scheme,selected_route_a,selected_route_b,frame_mode_a,frame_mode_b,same_plan_after_residual_swap,planner_uses_realized_residual
+Previous-RCGuard-Only,"S:A,D:A","S:A,D:A",serial_nominal,serial_nominal,true,false
+GraphReuse-RCGuard-NoScheduling,"S:A,D:A","S:A,D:A",reuse_nominal,reuse_nominal,true,false
+RAFO-NoResidualObjective,"S:A,D:A","S:A,D:A",reuse_nominal,reuse_nominal,true,false
+RAFO-ResidualMagnitudeOnly,"S:B,D:B","S:B,D:B",reuse_nominal,reuse_nominal,true,false
+RAFO-UndirectedResidualRisk,"S:B,D:B","S:B,D:B",reuse_undirected,reuse_undirected,true,false
+RAFO-DirectedNoPolarizationLabel,"S:B,D:B","S:B,D:B",reuse_directed,reuse_directed,true,false
+RAFO-PolarizationSequence,"S:A,D:A","S:A,D:A",reuse_polarization,reuse_polarization,true,false
+RAFO-PolarizationRouteSchedule,"S:B,D:B","S:B,D:B",reuse_polarization,reuse_polarization,true,false
+Full-RAFO-Polarization,"S:B,D:B","S:B,D:B",reuse_polarization,reuse_polarization,true,false

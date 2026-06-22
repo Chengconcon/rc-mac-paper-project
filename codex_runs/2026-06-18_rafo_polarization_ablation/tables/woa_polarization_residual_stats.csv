@@ -1,0 +1,4 @@
+case,case_boundary,seed_count,mean_same_direction_pair_count,mean_opposite_asymmetric_pair_count,mean_heavy_tail_pair_count,supplementary_boundary
+woa_native_benign,WOA-native/Bellhop-adapter benign context,20,0.002777777777777778,0.43333333333333335,1.789236111111111,WOA-derived supplementary evidence only; no broad WOA robustness claim
+woa_derived_mismatch,WOA-derived profile mismatch,20,0.002777777777777778,0.43333333333333335,1.789236111111111,WOA-derived supplementary evidence only; no broad WOA robustness claim
+woa_derived_stress,WOA-derived stress with polarization tail,20,0.002777777777777778,0.43333333333333335,1.789236111111111,WOA-derived supplementary evidence only; no broad WOA robustness claim
