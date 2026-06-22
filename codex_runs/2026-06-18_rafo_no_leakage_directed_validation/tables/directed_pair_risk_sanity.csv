@@ -1,0 +1,3 @@
+before_opp,after_opp,q_tail_before_after,q_cov_before_after,risk_cost_before_after,recommended_guard_before_after,residual_pair_type
+i,j,0.07293141254874833,0.03780530545891068,0.09960081605594216,0.08059925888598153,opposite_or_asymmetric_residual_risk
+j,i,0.009338725296514208,0.03780530545891068,0.03600812880370804,0.05287049570286275,heavy_tail_bursty_pair

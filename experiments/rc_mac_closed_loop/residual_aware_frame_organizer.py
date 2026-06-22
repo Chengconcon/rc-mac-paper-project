@@ -145,9 +145,24 @@ class PairRisk:
     burst_ratio: float
 
 
+@dataclass(frozen=True)
+class DirectedPairRisk:
+    before_opp: str
+    after_opp: str
+    q_tail_before_after: float
+    q_cov_before_after: float
+    rho_before_after: float
+    risk_cost_before_after: float
+    recommended_guard_before_after: float
+    residual_pair_type: str
+    sample_count: int
+    burst_ratio: float
+
+
 @dataclass
 class ResidualRiskMatrix:
     pair_risks: dict[tuple[str, str], PairRisk]
+    directed_pair_risks: dict[tuple[str, str], DirectedPairRisk] = field(default_factory=dict)
     q_min_s: float = 0.003
 
     @classmethod
@@ -160,6 +175,7 @@ class ResidualRiskMatrix:
         cov_scale: float = 1.35,
     ) -> "ResidualRiskMatrix":
         pair_risks: dict[tuple[str, str], PairRisk] = {}
+        directed_pair_risks: dict[tuple[str, str], DirectedPairRisk] = {}
         for a, b in itertools.combinations(sorted(histories), 2):
             ha = finite(histories.get(a, []))
             hb = finite(histories.get(b, []))
@@ -167,35 +183,22 @@ class ResidualRiskMatrix:
             if n < 3:
                 risk = PairRisk(a, b, 0.0, 0.0, 0.0, q_min_s, q_min_s, "insufficient_history", n, 0.0)
                 pair_risks[pair_key(a, b)] = risk
+                directed_pair_risks[(a, b)] = DirectedPairRisk(a, b, 0.0, 0.0, 0.0, q_min_s, q_min_s, "insufficient_history", n, 0.0)
+                directed_pair_risks[(b, a)] = DirectedPairRisk(b, a, 0.0, 0.0, 0.0, q_min_s, q_min_s, "insufficient_history", n, 0.0)
                 continue
             xa = ha[-n:]
             xb = hb[-n:]
-            ma = mean(xa)
-            mb = mean(xb)
-            za = [v - ma for v in xa]
-            zb = [v - mb for v in xb]
-            z = [ia - ib for ia, ib in zip(za, zb)]
-            positive = [max(0.0, v) for v in z]
-            q_tail_ij = quantile(positive, q_tail)
-            q_cov_ij = 1.645 * stdev(z)
-            rho_ij = corr(xa, xb)
-            p95_abs = quantile((abs(v) for v in z), 0.95)
-            p50_abs = max(quantile((abs(v) for v in z), 0.50), 1e-9)
-            burst_cut = max(0.010, 1.8 * p50_abs)
-            burst_ratio = mean((1.0 if abs(v) > burst_cut else 0.0 for v in z), default=0.0)
-            if rho_ij > 0.55 and q_tail_ij < 0.5 * max(q_cov_ij, q_min_s):
-                pair_type = "same_direction_compatible"
-            elif rho_ij < -0.20 or q_tail_ij > 1.15 * max(q_cov_ij, q_min_s):
-                pair_type = "opposite_or_asymmetric_residual_risk"
-            elif burst_ratio > 0.18 or p95_abs > 3.0 * p50_abs:
-                pair_type = "heavy_tail_bursty_pair"
-            else:
-                pair_type = "mixed_residual_pair"
-            tail_term = tail_scale * q_tail_ij
-            cov_term = cov_scale * q_cov_ij
-            burst_term = 0.004 * burst_ratio
-            recommended_guard = q_min_s + max(tail_term, cov_term) + burst_term
-            risk_cost = q_tail_ij + 0.65 * q_cov_ij + max(0.0, -rho_ij) * 0.010 + burst_ratio * 0.012
+            directed_ab = cls._directed_pair_risk(a, b, xa, xb, q_min_s, q_tail, tail_scale, cov_scale)
+            directed_ba = cls._directed_pair_risk(b, a, xb, xa, q_min_s, q_tail, tail_scale, cov_scale)
+            directed_pair_risks[(a, b)] = directed_ab
+            directed_pair_risks[(b, a)] = directed_ba
+            risk_cost = max(directed_ab.risk_cost_before_after, directed_ba.risk_cost_before_after)
+            recommended_guard = max(directed_ab.recommended_guard_before_after, directed_ba.recommended_guard_before_after)
+            q_tail_ij = max(directed_ab.q_tail_before_after, directed_ba.q_tail_before_after)
+            q_cov_ij = max(directed_ab.q_cov_before_after, directed_ba.q_cov_before_after)
+            rho_ij = min(directed_ab.rho_before_after, directed_ba.rho_before_after)
+            burst_ratio = max(directed_ab.burst_ratio, directed_ba.burst_ratio)
+            pair_type = directed_ab.residual_pair_type if directed_ab.risk_cost_before_after >= directed_ba.risk_cost_before_after else directed_ba.residual_pair_type
             pair_risks[pair_key(a, b)] = PairRisk(
                 a,
                 b,
@@ -208,30 +211,79 @@ class ResidualRiskMatrix:
                 n,
                 burst_ratio,
             )
-        return cls(pair_risks, q_min_s=q_min_s)
+        return cls(pair_risks, directed_pair_risks=directed_pair_risks, q_min_s=q_min_s)
+
+    @staticmethod
+    def _directed_pair_risk(
+        before: str,
+        after: str,
+        hist_before: list[float],
+        hist_after: list[float],
+        q_min_s: float,
+        q_tail: float,
+        tail_scale: float,
+        cov_scale: float,
+    ) -> DirectedPairRisk:
+        n = min(len(hist_before), len(hist_after))
+        xb = hist_before[-n:]
+        xa = hist_after[-n:]
+        mb = mean(xb)
+        ma = mean(xa)
+        zb = [v - mb for v in xb]
+        za = [v - ma for v in xa]
+        z = [ib - ia for ib, ia in zip(zb, za)]
+        positive = [max(0.0, v) for v in z]
+        q_tail_ij = quantile(positive, q_tail)
+        q_cov_ij = 1.645 * stdev(z)
+        rho_ij = corr(xb, xa)
+        p95_abs = quantile((abs(v) for v in z), 0.95)
+        p50_abs = max(quantile((abs(v) for v in z), 0.50), 1e-9)
+        burst_cut = max(0.010, 1.8 * p50_abs)
+        burst_ratio = mean((1.0 if abs(v) > burst_cut else 0.0 for v in z), default=0.0)
+        if rho_ij > 0.55 and q_tail_ij < 0.5 * max(q_cov_ij, q_min_s):
+            pair_type = "same_direction_compatible"
+        elif rho_ij < -0.20 or q_tail_ij > 1.15 * max(q_cov_ij, q_min_s):
+            pair_type = "opposite_or_asymmetric_residual_risk"
+        elif burst_ratio > 0.18 or p95_abs > 3.0 * p50_abs:
+            pair_type = "heavy_tail_bursty_pair"
+        else:
+            pair_type = "mixed_residual_pair"
+        recommended_guard = q_min_s + max(tail_scale * q_tail_ij, cov_scale * q_cov_ij) + 0.004 * burst_ratio
+        risk_cost = q_tail_ij + 0.65 * q_cov_ij + max(0.0, -rho_ij) * 0.010 + burst_ratio * 0.012
+        return DirectedPairRisk(before, after, q_tail_ij, q_cov_ij, rho_ij, risk_cost, recommended_guard, pair_type, n, burst_ratio)
 
     def get(self, a: str, b: str) -> PairRisk:
         return self.pair_risks.get(pair_key(a, b), PairRisk(a, b, 0.0, 0.0, 0.0, self.q_min_s, self.q_min_s, "missing_pair", 0, 0.0))
 
+    def directed_get(self, before: str, after: str) -> DirectedPairRisk:
+        return self.directed_pair_risks.get((before, after), DirectedPairRisk(before, after, 0.0, 0.0, 0.0, self.q_min_s, self.q_min_s, "missing_directed_pair", 0, 0.0))
+
     def guard(self, a: str, b: str, policy: str, fixed_guard_s: float = 0.018) -> float:
-        risk = self.get(a, b)
+        return self.directed_guard(a, b, policy, fixed_guard_s=fixed_guard_s)
+
+    def directed_guard(self, before: str, after: str, policy: str, fixed_guard_s: float = 0.018) -> float:
+        risk = self.directed_get(before, after)
         if policy in {"nominal", "no_residual"}:
             return 0.0
         if policy in {"fixed", "fixed_guard"}:
             return fixed_guard_s
         if policy in {"gaussian", "gaussian_guard"}:
-            return self.q_min_s + risk.q_cov_ij
+            return self.q_min_s + risk.q_cov_before_after
         if policy in {"tail", "rc_tail"}:
-            return self.q_min_s + 1.15 * risk.q_tail_ij
+            return self.q_min_s + 1.15 * risk.q_tail_before_after
         if policy in {"cov", "rc_cov"}:
-            return self.q_min_s + 1.35 * risk.q_cov_ij
+            return self.q_min_s + 1.35 * risk.q_cov_before_after
         if policy in {"full", "rc_full", "residual_aware"}:
-            return risk.recommended_guard_ij
+            return risk.recommended_guard_before_after
         raise ValueError(f"unknown guard policy: {policy}")
 
     def route_risk(self, opp_ids: Iterable[str]) -> float:
         ids = list(opp_ids)
         return sum(self.get(a, b).risk_cost_ij for a, b in itertools.combinations(ids, 2))
+
+    def directed_sequence_risk(self, ordered_ids: Iterable[str]) -> float:
+        ids = list(ordered_ids)
+        return sum(self.directed_get(a, b).risk_cost_before_after / max(j - i, 1) for i, a in enumerate(ids) for j, b in enumerate(ids) if i < j)
 
 
 @dataclass
@@ -284,6 +336,26 @@ class FrameEvaluation:
     slot_count: int
     reuse_ratio: float
     average_opportunities_per_slot: float
+
+
+@dataclass
+class PlannedFrame:
+    frame: CandidateFrame
+    slot_starts_s: list[float]
+    slot_guards_s: list[float]
+    frame_length_s: float
+    expected_mean_packet_delay_s: float
+    expected_p95_packet_delay_s: float
+    guard_overhead_s: float
+    mean_guard_s: float
+    directed_residual_risk_cost: float
+    route_nominal_cost: float
+    objective_breakdown: dict[str, float]
+    objective_total: float
+    slot_count: int
+    reuse_ratio: float
+    average_opportunities_per_slot: float
+    planner_uses_realized_residual: bool = False
 
 
 def greedy_reuse_frame(
@@ -357,7 +429,7 @@ def schedule_frame(
                     if not graph.has_conflict(a, b):
                         continue
                     ob = opportunities[b]
-                    guard = risk.guard(a, b, guard_policy, fixed_guard_s=fixed_guard_s)
+                    guard = risk.directed_guard(a, b, guard_policy, fixed_guard_s=fixed_guard_s)
                     slot_guard = max(slot_guard, guard)
                     arrival_safe = prior_start + oa.nominal_delay_s + oa.tx_duration_s + guard - ob.nominal_delay_s
                     min_start = max(min_start, arrival_safe)
@@ -366,51 +438,40 @@ def schedule_frame(
     return starts, guards
 
 
-def evaluate_frame(
+def plan_frame(
     opportunities: dict[str, TransmissionOpportunity],
     frame: CandidateFrame,
     risk: ResidualRiskMatrix,
     graph: ConflictGraph,
-    residuals: dict[str, float],
     guard_policy: str,
     weights: ObjectiveWeights | None = None,
     fixed_guard_s: float = 0.018,
-) -> FrameEvaluation:
+) -> PlannedFrame:
     weights = weights or ObjectiveWeights()
     starts, guards = schedule_frame(opportunities, frame, risk, graph, guard_policy, fixed_guard_s=fixed_guard_s)
     slot_of = {opp_id: idx for idx, slot in enumerate(frame.slots) for opp_id in slot}
-    arrival_start = {}
-    arrival_end = {}
+    nominal_arrival_end = {}
     for opp_id, opp in opportunities.items():
         if opp_id not in slot_of:
             continue
         s = starts[slot_of[opp_id]]
-        r = residuals.get(opp_id, 0.0)
-        arrival_start[opp_id] = s + opp.nominal_delay_s + r
-        arrival_end[opp_id] = arrival_start[opp_id] + opp.tx_duration_s
-    collisions = 0
-    checks = 0
-    ids = list(arrival_start)
-    for a, b in itertools.combinations(ids, 2):
-        if not graph.has_conflict(a, b):
-            continue
-        checks += 1
-        if arrival_start[a] < arrival_end[b] and arrival_start[b] < arrival_end[a]:
-            collisions += 1
+        nominal_arrival_end[opp_id] = s + opp.nominal_delay_s + opp.tx_duration_s
     frame_length = 0.0
     for idx, slot in enumerate(frame.slots):
         if slot:
             frame_length = max(frame_length, starts[idx] + max(opportunities[o].tx_duration_s for o in slot))
-    packet_delays = [arrival_end[o] for o in ids]
+    packet_delays = [nominal_arrival_end[o] for o in nominal_arrival_end]
+    ids = list(nominal_arrival_end)
     route_nominal_cost = sum(opportunities[o].nominal_delay_s * opportunities[o].priority for o in ids)
     residual_risk_cost = 0.0
     for a, b in graph.conflict_pairs(ids):
         si = slot_of.get(a)
         sj = slot_of.get(b)
-        if si is None or sj is None:
+        if si is None or sj is None or si == sj:
             continue
+        before, after = (a, b) if si < sj else (b, a)
         distance_weight = 1.0 / max(abs(si - sj), 1)
-        residual_risk_cost += risk.get(a, b).risk_cost_ij * distance_weight
+        residual_risk_cost += risk.directed_get(before, after).risk_cost_before_after * distance_weight
     guard_overhead = sum(guards)
     mean_delay = mean(packet_delays)
     p95_delay = quantile(packet_delays, 0.95)
@@ -426,17 +487,16 @@ def evaluate_frame(
     slot_count = len(frame.slots)
     avg_per_slot = opp_count / slot_count if slot_count else 0.0
     reuse_ratio = 1.0 - slot_count / opp_count if opp_count else 0.0
-    return FrameEvaluation(
+    return PlannedFrame(
         frame=frame,
         slot_starts_s=starts,
         slot_guards_s=guards,
         frame_length_s=frame_length,
-        mean_packet_delay_s=mean_delay,
-        p95_packet_delay_s=p95_delay,
-        timing_collision_rate=collisions / checks if checks else 0.0,
+        expected_mean_packet_delay_s=mean_delay,
+        expected_p95_packet_delay_s=p95_delay,
         guard_overhead_s=guard_overhead,
         mean_guard_s=mean(guards),
-        residual_risk_cost=residual_risk_cost,
+        directed_residual_risk_cost=residual_risk_cost,
         route_nominal_cost=route_nominal_cost,
         objective_breakdown=breakdown,
         objective_total=total,
@@ -444,6 +504,66 @@ def evaluate_frame(
         reuse_ratio=reuse_ratio,
         average_opportunities_per_slot=avg_per_slot,
     )
+
+
+def evaluate_frame_realized(
+    opportunities: dict[str, TransmissionOpportunity],
+    planned: PlannedFrame,
+    risk: ResidualRiskMatrix,
+    graph: ConflictGraph,
+    residuals_k: dict[str, float],
+) -> FrameEvaluation:
+    slot_of = {opp_id: idx for idx, slot in enumerate(planned.frame.slots) for opp_id in slot}
+    arrival_start: dict[str, float] = {}
+    arrival_end: dict[str, float] = {}
+    for opp_id, opp in opportunities.items():
+        if opp_id not in slot_of:
+            continue
+        s = planned.slot_starts_s[slot_of[opp_id]]
+        r = residuals_k.get(opp_id, 0.0)
+        arrival_start[opp_id] = s + opp.nominal_delay_s + r
+        arrival_end[opp_id] = arrival_start[opp_id] + opp.tx_duration_s
+    collisions = 0
+    checks = 0
+    for a, b in itertools.combinations(arrival_start, 2):
+        if not graph.has_conflict(a, b):
+            continue
+        checks += 1
+        if arrival_start[a] < arrival_end[b] and arrival_start[b] < arrival_end[a]:
+            collisions += 1
+    packet_delays = [arrival_end[o] for o in arrival_end]
+    return FrameEvaluation(
+        frame=planned.frame,
+        slot_starts_s=planned.slot_starts_s,
+        slot_guards_s=planned.slot_guards_s,
+        frame_length_s=planned.frame_length_s,
+        mean_packet_delay_s=mean(packet_delays),
+        p95_packet_delay_s=quantile(packet_delays, 0.95),
+        timing_collision_rate=collisions / checks if checks else 0.0,
+        guard_overhead_s=planned.guard_overhead_s,
+        mean_guard_s=planned.mean_guard_s,
+        residual_risk_cost=planned.directed_residual_risk_cost,
+        route_nominal_cost=planned.route_nominal_cost,
+        objective_breakdown=planned.objective_breakdown,
+        objective_total=planned.objective_total,
+        slot_count=planned.slot_count,
+        reuse_ratio=planned.reuse_ratio,
+        average_opportunities_per_slot=planned.average_opportunities_per_slot,
+    )
+
+
+def evaluate_frame(
+    opportunities: dict[str, TransmissionOpportunity],
+    frame: CandidateFrame,
+    risk: ResidualRiskMatrix,
+    graph: ConflictGraph,
+    residuals: dict[str, float],
+    guard_policy: str,
+    weights: ObjectiveWeights | None = None,
+    fixed_guard_s: float = 0.018,
+) -> FrameEvaluation:
+    planned = plan_frame(opportunities, frame, risk, graph, guard_policy, weights=weights, fixed_guard_s=fixed_guard_s)
+    return evaluate_frame_realized(opportunities, planned, risk, graph, residuals)
 
 
 def summarize_rows(rows: list[dict[str, object]], group_keys: list[str], metric_keys: list[str]) -> list[dict[str, object]]:

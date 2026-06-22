@@ -1,0 +1,11 @@
+scheme,selected_route_tags,count,ratio
+ShortestPath-Serial-TDMA,"S:A,D:A",1440,1.0
+BestNominalDelay-RouteThenSchedule,"S:A,D:A",1440,1.0
+RouteThen-RCGuard,"S:A,D:A",1440,1.0
+GraphReuse-NoResidual,"S:A,D:A",1440,1.0
+GraphReuse-FixedGuard,"S:A,D:A",1440,1.0
+ResidualAware-Sequence,"S:A,D:A",1440,1.0
+ResidualAware-RouteSchedule,"S:B,D:B",1440,1.0
+Full-RAFO,"S:B,D:B",1440,1.0
+Oracle-RAFO-UpperBound,"S:A,D:A",1382,0.9597222222222223
+Oracle-RAFO-UpperBound,"S:B,D:B",58,0.04027777777777778

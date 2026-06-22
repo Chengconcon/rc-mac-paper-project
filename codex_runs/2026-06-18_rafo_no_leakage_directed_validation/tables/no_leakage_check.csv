@@ -1,0 +1,3 @@
+check,passed,planner_uses_realized_residual,detail
+static_signature,true,false,"plan_frame=(opportunities: 'dict[str, TransmissionOpportunity]', frame: 'CandidateFrame', risk: 'ResidualRiskMatrix', graph: 'ConflictGraph', guard_policy: 'str', weights: 'ObjectiveWeights | None' = None, fixed_guard_s: 'float' = 0.018) -> 'PlannedFrame'; candidate_set=(scheme: 'str', opp_map: 'dict[str, rafo.TransmissionOpportunity]', matrix: 'rafo.ResidualRiskMatrix', weights: 'rafo.ObjectiveWeights') -> 'list[tuple[rafo.PlannedFrame, rafo.ConflictGraph, str, str]]'"
+behavior_same_history_different_current_residual,true,false,"route_a=S:B,D:B; route_b=S:B,D:B; mode_a=reuse_nominal; mode_b=reuse_nominal"
