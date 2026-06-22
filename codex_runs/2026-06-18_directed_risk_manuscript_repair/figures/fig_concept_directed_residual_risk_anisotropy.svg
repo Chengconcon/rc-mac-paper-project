@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="320" viewBox="0 0 560 320">
+  <rect width="560" height="320" fill="#ffffff"/>
+  <style>
+    text { font-family: "Times New Roman", Times, serif; font-size: 13px; fill: #111; }
+    .small { font-size: 11px; }
+    .axis { stroke: #222; stroke-width: 1.1; }
+    .curveA { stroke: #1f4e79; stroke-width: 2; fill: none; }
+    .curveB { stroke: #c55a11; stroke-width: 2; fill: none; }
+    .qA { stroke: #1f4e79; stroke-width: 1.3; stroke-dasharray: 4 3; }
+    .qB { stroke: #c55a11; stroke-width: 1.3; stroke-dasharray: 4 3; }
+  </style>
+  <text x="22" y="28" style="font-size:15px;font-weight:bold">Directed residual-risk anisotropy</text>
+  <line class="axis" x1="65" y1="245" x2="495" y2="245"/>
+  <line class="axis" x1="65" y1="245" x2="65" y2="70"/>
+  <text class="small" x="485" y="266">differential residual tail</text>
+  <text class="small" x="24" y="75">density</text>
+  <path class="curveA" d="M 80 236 C 130 224, 170 190, 215 150 C 255 114, 300 124, 338 164 C 376 204, 420 226, 480 236"/>
+  <path class="curveB" d="M 85 237 C 145 231, 205 218, 250 190 C 295 162, 330 122, 365 105 C 404 88, 440 150, 490 234"/>
+  <line class="qA" x1="338" y1="92" x2="338" y2="245"/>
+  <line class="qB" x1="430" y1="92" x2="430" y2="245"/>
+  <text x="105" y="86" fill="#1f4e79">order i-&gt;j: Q_{1-eps}(Delta r_{i-&gt;j})</text>
+  <text x="105" y="108" fill="#c55a11">order j-&gt;i: Q_{1-eps}(Delta r_{j-&gt;i})</text>
+  <text class="small" x="318" y="262">q_i-&gt;j</text>
+  <text class="small" x="410" y="262">q_j-&gt;i</text>
+  <text x="116" y="294">Different ordered tails create a scheduling-order degree of freedom.</text>
+  <text class="small" x="336" y="52">arrow = scheduling order, not physical direction</text>
+</svg>

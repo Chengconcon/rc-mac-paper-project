@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" viewBox="0 0 520 300">
+  <rect width="520" height="300" fill="#ffffff"/>
+  <style>
+    text { font-family: "Times New Roman", Times, serif; font-size: 13px; fill: #111; }
+    .small { font-size: 11px; }
+    .node { fill: #ffffff; stroke: #1f4e79; stroke-width: 1.6; }
+    .relayA { fill: #fff4e6; stroke: #c55a11; stroke-width: 1.6; }
+    .relayB { fill: #edf7ed; stroke: #548235; stroke-width: 1.6; }
+    .routeA { stroke: #c55a11; stroke-width: 2.2; fill: none; marker-end: url(#arrowA); }
+    .routeB { stroke: #548235; stroke-width: 2.2; fill: none; marker-end: url(#arrowB); }
+    .dash { stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrowA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c55a11"/>
+    </marker>
+    <marker id="arrowB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#548235"/>
+    </marker>
+  </defs>
+  <text x="22" y="28" style="font-size:15px;font-weight:bold">Peer-mobile relay update</text>
+  <circle class="node" cx="70" cy="150" r="24"/>
+  <text x="52" y="155">Src</text>
+  <circle class="relayA" cx="230" cy="88" r="24"/>
+  <text x="211" y="93">R_A</text>
+  <circle class="relayB" cx="230" cy="212" r="24"/>
+  <text x="211" y="217">R_B</text>
+  <circle class="node" cx="430" cy="150" r="28"/>
+  <text x="404" y="155">Update RX</text>
+  <path class="routeA" d="M 93 142 C 145 105, 174 92, 205 88"/>
+  <path class="routeA" d="M 254 90 C 306 95, 355 118, 403 142"/>
+  <path class="routeB dash" d="M 92 160 C 146 194, 176 208, 205 212"/>
+  <path class="routeB dash" d="M 254 210 C 312 202, 360 178, 404 158"/>
+  <text x="128" y="70" fill="#c55a11">Route A: nominally shorter</text>
+  <text x="128" y="88" fill="#c55a11">but residual-riskier</text>
+  <text x="128" y="250" fill="#548235">Route B: nominally longer</text>
+  <text x="128" y="268" fill="#548235">but residual-stable</text>
+  <line x1="430" y1="184" x2="430" y2="230" stroke="#777" stroke-width="1"/>
+  <text class="small" x="345" y="252">RAFO compares nominal cost + directed residual risk</text>
+</svg>
