@@ -1,0 +1,96 @@
+{
+  "id": "dimension5_18n150e_deep_env",
+  "name": "dimension5_18n150e_deep_env",
+  "description": "Dimension-5 deep native replay environment (18N,150E, WOA23 + GEBCO + Bellhop)",
+  "created_at": 1776240469.1981335,
+  "updated_at": 1776310905.4699717,
+  "artifacts": {
+    "ssp_file": "data/ssp/dimension5_18n150e_source_month-04_n18p000_e150p000.csv",
+    "bathymetry_file": "data/bathymetry/dimension5_18n150e_source_month-04_n18p000_e150p000.json",
+    "grid_file": "data/bellhop/dimension5_18n150e_deep_env_grid.json",
+    "arr_json_file": "data/bellhop/dimension5_18n150e_deep_env_arrivals.json",
+    "arr_file_path": "data/bellhop/dimension5_18n150e_deep_env.arr",
+    "env_path": "data/bellhop/dimension5_18n150e_deep_env.env"
+  },
+  "build": {
+    "frequency_hz": 12000.0,
+    "range_max_m": 5000.0,
+    "range_step_m": 5.0,
+    "num_range_points": 1001,
+    "depth_max_m": 900.0,
+    "water_depth_m": 900.0,
+    "source_depth_m": null,
+    "source_depths": [
+      500.0,
+      550.0,
+      600.0,
+      650.0,
+      700.0
+    ],
+    "focus_depth_min_m": 500.0,
+    "focus_depth_max_m": 700.0,
+    "sound_speed_mps": null,
+    "source_level_db": 190.0,
+    "spreading_factor": null,
+    "absorption_db_per_km": null,
+    "max_bounces": 3,
+    "receiver_depths": [
+      500.0,
+      550.0,
+      600.0,
+      650.0,
+      700.0
+    ],
+    "run_type": "A"
+  },
+  "metadata": {
+    "schema_version": 2,
+    "build_mode": "bellhop",
+    "sampling_profile": "research",
+    "engine_name": "bellhopcxx",
+    "engine_version": "1.5",
+    "engine_path": "D:\\Desktop\\NS3_Factory\\third_party\\bellhopcuda\\bin\\Release\\bellhopcxx.exe",
+    "at_compatibility": "2024",
+    "arr_syntax": "2",
+    "data_source_type": "woss-import",
+    "woss_source_id": "dimension5_18n150e",
+    "woss_profile_id": null,
+    "validation_status": "validated",
+    "validated_at": 1776310905.4699717,
+    "has_real_arrivals": true,
+    "dataset_versions": {
+      "woa": "2023-month-04-1deg",
+      "gebco": "2020-public-api"
+    },
+    "geo_reference": {
+      "latitude_deg": 18.0,
+      "longitude_deg": 150.0,
+      "region": null,
+      "transect_label": "bearing_90.0_range_5000m"
+    },
+    "time_reference": {
+      "month": 4,
+      "season": "spring",
+      "label": "WOA23 month-04 climatology",
+      "timestamp_utc": null
+    },
+    "notes": "Auto-generated for deep native replay bridge",
+    "ssp_analysis": {
+      "surface_sound_speed": 1539.791,
+      "mld": 38.0,
+      "axis_depth": 800.0,
+      "bottom_depth": 800.0,
+      "thermocline_gradient_max": -0.1697
+    },
+    "warnings": [
+      "当前最大深度 900 m 已超过 SSP 覆盖深度 800 m，Bellhop 将沿用最后一个声速值继续延伸，结果更适合边界测试。"
+    ],
+    "recommendations": {
+      "ssp_depth_max_m": 800.0,
+      "bathymetry_range_max_m": 5000.0,
+      "bathymetry_depth_max_m": 5179.0,
+      "recommended_range_max_m": 5000.0,
+      "recommended_depth_max_m": 800.0
+    }
+  }
+}

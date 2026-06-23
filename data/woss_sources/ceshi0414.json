@@ -1,0 +1,33 @@
+{
+  "id": "ceshi0414",
+  "name": "ceshi0414",
+  "description": "",
+  "created_at": 1776135907.582967,
+  "updated_at": 1776136073.9247465,
+  "provider": "woss",
+  "mode": "external-import",
+  "artifacts": {
+    "ssp_file": "data/ssp/ceshi0414_source_month-04_n18p000_e120p000.csv",
+    "bathymetry_file": "data/bathymetry/ceshi0414_source_month-04_n18p000_e120p000.json"
+  },
+  "location": {
+    "latitude_deg": 18.0,
+    "longitude_deg": 120.0,
+    "region": null,
+    "transect_label": "bearing_90.0_range_10000m"
+  },
+  "time_reference": {
+    "month": 4,
+    "season": "spring",
+    "label": null,
+    "timestamp_utc": null
+  },
+  "datasets": {
+    "woa": "2023-month-04-1deg",
+    "gebco": "2020-public-api",
+    "deck41": "modern"
+  },
+  "profiles": [],
+  "notes": "Auto fetched from WOA23 month-04 nearest grid (17.500, 124.500) and GEBCO2020 public API; bearing=90.0 deg; samples=41 | Auto fetched from WOA23 month-04 nearest grid (17.500, 129.500) and GEBCO2020 public API; bearing=90.0 deg; samples=41 | Auto fetched from WOA23 month-04 nearest grid (17.500, 139.500) and GEBCO2020 public API; bearing=90.0 deg; samples=41 | Auto fetched from WOA23 month-04 nearest grid (17.500, 149.500) and GEBCO2020 public API; bearing=90.0 deg; samples=41 | Auto fetched from WOA23 month-04 nearest grid (17.500, 159.500) and GEBCO2020 public API; bearing=90.0 deg; samples=41 | Auto fetched from WOA23 month-04 nearest grid (17.500, 119.500) and GEBCO2020 public API; bearing=90.0 deg; samples=41",
+  "cache": null
+}

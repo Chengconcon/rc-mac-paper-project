@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1350" width="100%" height="100%" style="background-color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+    <defs>
+        <!-- Arrowhead for solid lines -->
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155" />
+        </marker>
+        <!-- Arrowhead for dashed lines -->
+        <marker id="arrow-dashed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
+        </marker>
+        <!-- Box drop shadow -->
+        <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+            <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.1" />
+        </filter>
+    </defs>
+
+    <style>
+        .title { font-size: 28px; font-weight: bold; fill: #0f172a; text-anchor: middle; }
+        .layer-rect { fill-opacity: 0.05; stroke-width: 2; stroke-dasharray: 8 4; rx: 12; }
+        .layer-title { font-size: 18px; font-weight: bold; fill: #1e293b; }
+        .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; rx: 8; filter: url(#shadow); }
+        .box-title { font-size: 15px; font-weight: bold; fill: #334155; text-anchor: middle; }
+        .box-sub { font-size: 13px; fill: #64748b; text-anchor: middle; }
+        .sub-layer-rect { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.5; rx: 10; fill-opacity: 0.4; }
+        .sub-layer-title { font-size: 15px; font-weight: bold; fill: #475569; }
+        .edge-solid { stroke: #334155; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+        .edge-solid-both { stroke: #334155; stroke-width: 2.5; fill: none; marker-start: url(#arrow); marker-end: url(#arrow); }
+        .edge-dashed { stroke: #64748b; stroke-width: 2.5; stroke-dasharray: 6 6; fill: none; marker-end: url(#arrow-dashed); }
+        .edge-label-bg { fill: #ffffff; fill-opacity: 0.9; rx: 4; }
+        .edge-label { font-size: 13px; fill: #b91c1c; font-weight: bold; text-anchor: middle; }
+    </style>
+
+    <!-- Document Title -->
+    <text x="600" y="50" class="title">NS3-BELLHOP 水声网络数字孪生平台技术架构图</text>
+
+    <!-- ==================== View Layer ==================== -->
+    <rect x="20" y="80" width="1160" height="150" class="layer-rect" fill="#0ea5e9" stroke="#0284c7" />
+    <text x="40" y="110" class="layer-title">应用展示与编排层 (Vue3/React 前端)</text>
+
+    <g transform="translate(48, 130)">
+        <rect x="0" y="0" width="240" height="70" class="box"/>
+        <text x="120" y="30" class="box-title">模型编排工作台</text>
+        <text x="120" y="50" class="box-sub">画布连线 / 属性配置</text>
+    </g>
+    <g transform="translate(336, 130)">
+        <rect x="0" y="0" width="240" height="70" class="box"/>
+        <text x="120" y="30" class="box-title">多维环境库管理</text>
+        <text x="120" y="50" class="box-sub">WOA预览 / 声速剖面制图</text>
+    </g>
+    <g transform="translate(624, 130)">
+        <rect x="0" y="0" width="240" height="70" class="box"/>
+        <text x="120" y="30" class="box-title">多态结果图视仪</text>
+        <text x="120" y="50" class="box-sub">散点拓扑 / 轨迹分析面板</text>
+    </g>
+    <g transform="translate(912, 130)">
+        <rect x="0" y="0" width="240" height="70" class="box"/>
+        <text x="120" y="30" class="box-title">模板与归档资源库</text>
+        <text x="120" y="50" class="box-sub">资产留存 / 追溯查询</text>
+    </g>
+
+    <!-- ==================== API Layer ==================== -->
+    <rect x="20" y="270" width="1160" height="230" class="layer-rect" fill="#10b981" stroke="#059669" />
+    <text x="40" y="300" class="layer-title">平台资源控制总线与调度编排层 (Python/FastAPI)</text>
+
+    <g transform="translate(200, 320)">
+        <rect x="0" y="0" width="300" height="70" class="box"/>
+        <text x="150" y="30" class="box-title">场景参数对象映射转换引擎</text>
+        <text x="150" y="50" class="box-sub">JSON 解析与拓扑注入映射</text>
+    </g>
+    <g transform="translate(700, 320)">
+        <rect x="0" y="0" width="300" height="70" class="box"/>
+        <text x="150" y="30" class="box-title">并发试验池与生命周期监控</text>
+        <text x="150" y="50" class="box-sub">任务分发 / 态势监视锁</text>
+    </g>
+    <path d="M 510 355 L 690 355" class="edge-solid-both" />
+
+    <g transform="translate(200, 410)">
+        <rect x="0" y="0" width="300" height="70" class="box"/>
+        <text x="150" y="30" class="box-title">海洋自然参数爬虫</text>
+        <text x="150" y="50" class="box-sub">GEBCO / WOA NetCDF 处理</text>
+    </g>
+    <g transform="translate(700, 410)">
+        <rect x="0" y="0" width="300" height="70" class="box"/>
+        <text x="150" y="30" class="box-title">射线批处理构建</text>
+        <text x="150" y="50" class="box-sub">TL-CIR 数据库矩阵化计算</text>
+    </g>
+    <path d="M 510 445 L 690 445" class="edge-solid" />
+
+    <!-- ==================== Resource Layer ==================== -->
+    <rect x="20" y="540" width="1160" height="150" class="layer-rect" fill="#f59e0b" stroke="#d97706" />
+    <text x="40" y="570" class="layer-title">标准化数据资产与底库层 (JSON/HDF5/NetCDF)</text>
+
+    <g transform="translate(48, 590)">
+        <rect x="0" y="0" width="240" height="70" class="box" rx="20"/>
+        <text x="120" y="30" class="box-title">海洋声学预计算缓存库</text>
+        <text x="120" y="50" class="box-sub">.mat / .json / .cir</text>
+    </g>
+    <g transform="translate(336, 590)">
+        <rect x="0" y="0" width="240" height="70" class="box" rx="20"/>
+        <text x="120" y="30" class="box-title">环境粗数据缓存库</text>
+        <text x="120" y="50" class="box-sub">woss_cache 原始海洋文件</text>
+    </g>
+    <g transform="translate(624, 590)">
+        <rect x="0" y="0" width="240" height="70" class="box" rx="20"/>
+        <text x="120" y="30" class="box-title">场景资产库方案群</text>
+        <text x="120" y="50" class="box-sub">scenes / templates</text>
+    </g>
+    <g transform="translate(912, 590)">
+        <rect x="0" y="0" width="240" height="70" class="box" rx="20"/>
+        <text x="120" y="30" class="box-title">归档运行历史与图谱</text>
+        <text x="120" y="50" class="box-sub">archives / CSV 流</text>
+    </g>
+
+
+    <!-- ==================== Core Engine Layer ==================== -->
+    <rect x="20" y="730" width="1160" height="520" class="layer-rect" fill="#8b5cf6" stroke="#6d28d9" />
+    <text x="40" y="760" class="layer-title">C++ 水声数字孪生引擎主干层 (NS-3 核心)</text>
+
+    <!-- Subgroup 1: RegistryManager -->
+    <rect x="48" y="790" width="260" height="300" class="sub-layer-rect" />
+    <text x="178" y="815" class="sub-layer-title" text-anchor="middle">装箱式模型工厂及注册中心</text>
+    
+    <g transform="translate(78, 835)">
+        <rect x="0" y="0" width="200" height="60" class="box"/>
+        <text x="100" y="35" class="box-title">节点实体工厂</text>
+    </g>
+    <g transform="translate(78, 915)">
+        <rect x="0" y="0" width="200" height="60" class="box"/>
+        <text x="100" y="35" class="box-title">MAC网络协议工厂</text>
+    </g>
+    <g transform="translate(78, 995)">
+        <rect x="0" y="0" width="200" height="60" class="box"/>
+        <text x="100" y="35" class="box-title">噪声与量测生成工厂</text>
+    </g>
+
+    <!-- Subgroup 2: EventSimulator -->
+    <rect x="336" y="790" width="548" height="430" class="sub-layer-rect" />
+    <text x="610" y="815" class="sub-layer-title" text-anchor="middle">主线离散事件调度沙匣 (Discrete Event Scheduler)</text>
+
+    <g transform="translate(460, 835)">
+        <rect x="0" y="0" width="300" height="60" class="box"/>
+        <text x="150" y="25" class="box-title">泛应用与桥接触发器</text>
+        <text x="150" y="45" class="box-sub">Sensor / Sink / HIL Bridge</text>
+    </g>
+    <g transform="translate(460, 915)">
+        <rect x="0" y="0" width="300" height="60" class="box"/>
+        <text x="150" y="25" class="box-title">包转发与网络控制栈</text>
+        <text x="150" y="45" class="box-sub">Routing / ARP / MAC Scheduler</text>
+    </g>
+
+    <rect x="366" y="995" width="488" height="200" class="sub-layer-rect" />
+    <text x="610" y="1020" class="sub-layer-title" text-anchor="middle">异构深蓝信道传播与量测复合体</text>
+
+    <g transform="translate(390, 1040)">
+        <rect x="0" y="0" width="440" height="50" class="box"/>
+        <text x="220" y="30" class="box-title">Uan扩展增强网卡物理驱动层 (UanPhy &amp; UanPropModel)</text>
+    </g>
+
+    <g transform="translate(390, 1120)">
+        <rect x="0" y="0" width="210" height="50" class="box"/>
+        <text x="105" y="30" class="box-title">Bellhop信道表映射池</text>
+    </g>
+    <g transform="translate(620, 1120)">
+        <rect x="0" y="0" width="210" height="50" class="box"/>
+        <text x="105" y="30" class="box-title">高阶量测信号合成抽发引擎</text>
+    </g>
+    
+    <path d="M 610 895 L 610 915" class="edge-solid" />
+    <path d="M 610 975 L 610 1040" class="edge-solid" />
+    <path d="M 495 1090 L 495 1120" class="edge-solid" />
+    <path d="M 725 1090 L 725 1120" class="edge-solid" />
+
+    <!-- Subgroup 3: ValidationSuite -->
+    <rect x="912" y="790" width="240" height="300" class="sub-layer-rect" />
+    <text x="1032" y="815" class="sub-layer-title" text-anchor="middle">滤波器与估计算法验证</text>
+
+    <g transform="translate(932, 835)">
+        <rect x="0" y="0" width="200" height="60" class="box"/>
+        <text x="100" y="35" class="box-title">抽象滤波观测机代理</text>
+    </g>
+    <g transform="translate(932, 915)">
+        <rect x="0" y="0" width="200" height="120" class="box"/>
+        <text x="100" y="35" class="box-title">具体算法推演族</text>
+        <text x="100" y="65" class="box-sub">· SOCP-MHE</text>
+        <text x="100" y="85" class="box-sub">· MCC 核心策略</text>
+        <text x="100" y="105" class="box-sub">· EKF 卡尔曼族</text>
+    </g>
+
+    <!-- Subgroup Internal Connections -->
+    <path d="M 308 940 L 336 940" class="edge-solid" /> <!-- Registry to Engine -->
+    <path d="M 830 1145 C 900 1145, 1032 1080, 1032 905" class="edge-dashed" /> 
+    <rect x="900" y="1025" width="130" height="24" class="edge-label-bg"/>
+    <text x="965" y="1042" class="edge-label">伪距包络偏置输出</text>
+
+    <!-- ==================== Cross-Layer Edges ==================== -->
+    
+    <!-- View to API -->
+    <path d="M 600 230 L 600 270" class="edge-solid-both" />
+    <rect x="490" y="238" width="220" height="24" class="edge-label-bg"/>
+    <text x="600" y="255" class="edge-label">HTTP-REST 接收指令 / SSE 向谱图推流</text>
+
+    <!-- API to Resource -->
+    <path d="M 350 500 L 350 540" class="edge-solid-both" />
+    <rect x="230" y="508" width="240" height="24" class="edge-label-bg"/>
+    <text x="350" y="525" class="edge-label">I/O 资产载入、解档与结果文件生成入库</text>
+
+    <!-- CoreEngine Execution Call -->
+    <path d="M 850 500 L 850 730" class="edge-solid" />
+    <rect x="740" y="605" width="220" height="24" class="edge-label-bg"/>
+    <text x="850" y="622" class="edge-label">执行仿真指令与配置注入、唤醒引擎</text>
+
+    <!-- Resource to ChannelPhysics (Hot Load) -->
+    <path d="M 168 660 L 168 1145 L 390 1145" class="edge-dashed" />
+    <rect x="40" y="1040" width="160" height="24" class="edge-label-bg"/>
+    <text x="120" y="1057" class="edge-label">信道剖面数据库实时热载入</text>
+
+    <!-- Resource to Registry (Config Load) -->
+    <path d="M 744 660 C 744 710, 178 700, 178 790" class="edge-dashed" />
+    <rect x="220" y="700" width="150" height="24" class="edge-label-bg"/>
+    <text x="295" y="717" class="edge-label">拓扑网络场景对象挂载</text>
+
+    <!-- Core to Resource (Log & Metric output) -->
+    <path d="M 1032 790 L 1032 660" class="edge-solid" />
+    <rect x="940" y="715" width="180" height="24" class="edge-label-bg"/>
+    <text x="1030" y="732" class="edge-label">推写事件日志流与验证结果</text>
+
+</svg>

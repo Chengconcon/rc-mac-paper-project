@@ -1,0 +1,5 @@
+{
+  "chat.checkpoints.showFileChanges": false,
+  "github.copilot.chat.reviewAgent.enabled": false,
+  "github.copilot.chat.reviewSelection.enabled": false
+}

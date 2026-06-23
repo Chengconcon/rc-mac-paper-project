@@ -1,0 +1,116 @@
+{
+  "simulation": {
+    "duration": 12.0,
+    "scheduler": "virtual",
+    "seed": 2026062301,
+    "time_step_ms": 500
+  },
+  "scenario_metadata": {
+    "scenario_id": "external_schedule_demo",
+    "name": "external_schedule_demo",
+    "version": "1.0.0",
+    "project_tags": ["external_schedule", "packet_event_smoke"],
+    "description": "Minimal external frame schedule execution demo."
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "role": "sensor",
+      "position": [0.0, 0.0, -30.0],
+      "communication_range_m": 1000.0,
+      "mobility": {"model": "static"},
+      "mac": {
+        "protocol": "external_schedule",
+        "external_schedule_file": "examples/external_schedule/external_schedule_demo_schedule.json",
+        "strict_schedule": true,
+        "emit_scheduler_events": true
+      },
+      "routing": {"protocol": "static", "max_hops": 1}
+    },
+    {
+      "id": 1,
+      "role": "sensor",
+      "position": [200.0, 0.0, -30.0],
+      "communication_range_m": 1000.0,
+      "mobility": {"model": "static"},
+      "mac": {
+        "protocol": "external_schedule",
+        "external_schedule_file": "examples/external_schedule/external_schedule_demo_schedule.json",
+        "strict_schedule": true,
+        "emit_scheduler_events": true
+      },
+      "routing": {"protocol": "static", "max_hops": 1}
+    },
+    {
+      "id": 2,
+      "role": "sensor",
+      "position": [0.0, 400.0, -30.0],
+      "communication_range_m": 1000.0,
+      "mobility": {"model": "static"},
+      "mac": {
+        "protocol": "external_schedule",
+        "external_schedule_file": "examples/external_schedule/external_schedule_demo_schedule.json",
+        "strict_schedule": true,
+        "emit_scheduler_events": true
+      },
+      "routing": {"protocol": "static", "max_hops": 1}
+    },
+    {
+      "id": 3,
+      "role": "sensor",
+      "position": [200.0, 400.0, -30.0],
+      "communication_range_m": 1000.0,
+      "mobility": {"model": "static"},
+      "mac": {
+        "protocol": "external_schedule",
+        "external_schedule_file": "examples/external_schedule/external_schedule_demo_schedule.json",
+        "strict_schedule": true,
+        "emit_scheduler_events": true
+      },
+      "routing": {"protocol": "static", "max_hops": 1}
+    }
+  ],
+  "topology": {
+    "deployment_type": "p2p",
+    "logical_type": "external_schedule_demo",
+    "pairs": [[0, 1], [1, 0], [2, 3], [3, 2]]
+  },
+  "environment": {
+    "boundary": {
+      "surface": "calm",
+      "bottom": "sand"
+    }
+  },
+  "noise": {
+    "composition": [
+      {
+        "type": "ambient_constant",
+        "value_db": 45.0
+      }
+    ]
+  },
+  "transmission": {
+    "type": "simple",
+    "params": {
+      "propagation_speed_mps": 1500.0,
+      "attenuation_db_per_km": 0.0,
+      "source_level_db": 180.0
+    }
+  },
+  "measurement": {
+    "engine_name": "default_measurement_engine",
+    "outputs": ["first_arrival_delay", "multipath_profile", "received_level", "pseudo_range"],
+    "noise_std": 0.0,
+    "dr_noise_std": 0.0
+  },
+  "output": {
+    "trace": "ascii",
+    "stats_file": "results/external_schedule_demo/external_schedule_demo_summary.csv",
+    "archive_experiment": false
+  },
+  "ui": {
+    "theme": "ocean_tech",
+    "enable_3d_view": false,
+    "default_dashboard": "studio"
+  }
+}

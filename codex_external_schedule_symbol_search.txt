@@ -1,0 +1,991 @@
+﻿.\BELLHOP集成方案.md:10:- 运行期不做逐帧 Bellhop 重算，而是依赖离线环境库与在线查询。
+.\BELLHOP集成方案.md:15:- 不把 Bellhop 当作实时引擎。
+.\BELLHOP集成方案.md:28:- Bellhop 结果当前保存为 arrivals_database_v1 JSON，而不是块存储数据库。
+.\BELLHOP集成方案.md:49:  -> Bellhop 批量构建
+.\BELLHOP集成方案.md:100:这些特征不直接替代 Bellhop 输入，而是用于决定重点采样深度带。
+.\BELLHOP集成方案.md:114:- Bellhop 路径默认使用 research 档。
+.\BELLHOP集成方案.md:140:当前 Bellhop 环境构建器仍采用统一距离轴，因此本阶段先在该约束下做最优实现：
+.\BELLHOP集成方案.md:260:- BellhopTransmission 默认对真实 arrivals 数据使用 interpolate。
+.\BELLHOP集成方案.md:282:- 已使用仓库内 bellhopcxx.exe 完成一次小规模端到端 Bellhop 构建，并验证新插值预览可直接消费刚生成的 arrivals 数据。
+.\BELLHOP集成方案.md:306:原始方案中的“离线高分辨率环境库 + 在线插值”方向是正确的，但必须服从当前项目已经存在的环境库架构、Bellhop 构建链路和数据格式。
+.\BELLHOP集成方案.md:308:因此，当前项目的合理落地方式不是一步跳到全新存储系统，而是先把现有 JSON Bellhop 环境库生成质量做对，再把在线查询从最近邻升级为插值，最后视规模压力决定是否升级存储底座。
+.\data\env_databases\star_monitoring_demo_simple_env.json:4:  "description": "0414-3 / 4 月 / 50.0 kHz / 10000 m / 1500 m / Bellhop 声线追踪 / SSP:0414-3_source_month-04_n18p000_e114p000.csv / 地形:0414-3_source_month-04_n18p000_e114p000.json",
+.\data\env_databases\dimension5_18n150e_deep_env.json:4:  "description": "Dimension-5 deep native replay environment (18N,150E, WOA23 + GEBCO + Bellhop)",
+.\data\env_databases\dimension5_18n150e_deep_env.json:86:      "当前最大深度 900 m 已超过 SSP 覆盖深度 800 m，Bellhop 将沿用最后一个声速值继续延伸，结果更适合边界测试。"
+.\include\ns3_factory\config\scene_config.h:30:  kBellhop,
+.\include\ns3_factory\config\scene_config.h:37:  kReceivedLevel,
+.\include\ns3_factory\config\scene_config.h:92:enum class MacProtocolType {
+.\include\ns3_factory\config\scene_config.h:108:  MacProtocolType protocol = MacProtocolType::kAloha;
+.\include\ns3_factory\protocol\mac_scheduler.h:13:// MacTransmitRequest 描述“一条已经由应用层准备好的待发数据”。
+.\include\ns3_factory\protocol\mac_scheduler.h:16:struct MacTransmitRequest {
+.\include\ns3_factory\protocol\mac_scheduler.h:26:struct MacTransmitDecision {
+.\include\ns3_factory\protocol\mac_scheduler.h:33:class MacScheduler {
+.\include\ns3_factory\protocol\mac_scheduler.h:35:  virtual ~MacScheduler() = default;
+.\include\ns3_factory\protocol\mac_scheduler.h:38:  virtual MacTransmitDecision Evaluate(const MacTransmitRequest& request) = 0;
+.\include\ns3_factory\protocol\mac_scheduler.h:39:  virtual void OnTransmit(const MacTransmitRequest& request) = 0;
+.\include\ns3_factory\protocol\mac_scheduler.h:42:struct MacSchedulerBuildContext {
+.\include\ns3_factory\protocol\mac_scheduler.h:49:std::unique_ptr<MacScheduler> BuildMacScheduler(
+.\include\ns3_factory\protocol\mac_scheduler.h:50:    const MacSchedulerBuildContext& context);
+.\include\ns3_factory\propagation\transmission_model.h:13:// 本文件只定义传播层的输入输出，不关心具体实现来自简化模型还是 Bellhop。
+.\include\ns3_factory\propagation\transmission_model.h:63:// 后续无论是 SimpleTransmission 还是 BellhopTransmission，
+.\include\ns3_factory\propagation\nlos_detector.h:13://   a. 本征解中不存在反射次数=0 的射线（Bellhop 声影区）
+.\include\ns3_factory\propagation\bellhop_transmission.h:16:// BellhopTransmission 实现基于预计算网格数据的高保真声传播模型。
+.\include\ns3_factory\propagation\bellhop_transmission.h:19:// 1. Python 预处理工具（tools/bellhop_preprocess.py）调用 Bellhop 或使用
+.\include\ns3_factory\propagation\bellhop_transmission.h:36://   arr_file               — Bellhop .arr 到达文件路径（可选）
+.\include\ns3_factory\propagation\bellhop_transmission.h:42:class BellhopTransmission : public TransmissionModel {
+.\include\ns3_factory\propagation\bellhop_transmission.h:44:  explicit BellhopTransmission(const TransmissionConfig& config);
+.\include\ns3_factory\propagation\arrivals_database.h:10:// ArrivalsDatabase 从 Bellhop 输出的 .arr 文件（ASCII 格式）或由
+.\include\ns3_factory\propagation\arrivals_database.h:21://   1. Bellhop ASCII .arr 文件（直接读取 bellhop.exe 输出）
+.\include\ns3_factory\propagation\arrivals_database.h:32:  // 从 Bellhop ASCII .arr 文件加载
+.\include\ns3_factory\propagation\arrivals_computer.h:27:// - 为 BellhopTransmission 提供逐射线多径分量
+.\documind-main\core\scripts\install-dependencies.js:55:        await installPackage("brew install graphicsmagick", "GraphicsMagick");
+.\documind-main\core\scripts\install-dependencies.js:58:          ? "sudo apt-get update && sudo apt-get install -y graphicsmagick"
+.\documind-main\core\scripts\install-dependencies.js:59:          : "apt-get update && apt-get install -y graphicsmagick";
+.\documind-main\core\scripts\install-dependencies.js:62:        console.log("Please install GraphicsMagick from http://www.graphicsmagick.org/download.html");
+.\backend\main.py:851:            "mac": {"protocol": "aloha"},
+.\backend\main.py:853:            "binding": {"nodeModelAssetId": "node-sensor-v1", "macProtocolAssetId": "mac-aloha", "routingProtocolAssetId": "routing-flooding"},
+.\backend\main.py:868:            "mac": {"protocol": "polling", "poll_interval_s": 2.0},
+.\backend\main.py:870:            "binding": {"nodeBaseAssetId": "node-sink-core", "macProtocolAssetId": "mac-polling", "routingProtocolAssetId": "routing-static"},
+.\backend\main.py:885:            "mac": {"protocol": "csma", "max_retries": 6},
+.\backend\main.py:887:            "binding": {"macProtocolAssetId": "mac-csma", "routingProtocolAssetId": "routing-aodv"},
+.\backend\main.py:902:            "mac": {"protocol": "tdma", "slot_duration_ms": 100, "guard_time_ms": 10},
+.\backend\main.py:904:            "binding": {"macProtocolAssetId": "mac-tdma", "routingProtocolAssetId": "routing-static"},
+.\backend\main.py:919:            "mac": {"protocol": "csma", "max_retries": 5},
+.\backend\main.py:922:            "binding": {"nodeBaseAssetId": "node-hil", "macProtocolAssetId": "mac-csma", "routingProtocolAssetId": "routing-static"},
+.\backend\main.py:1655:            raise HTTPException(status_code=404, detail="WOA profile depth coverage is insufficient for Bellhop environment generation.")
+.\backend\main.py:2312:            f"当前最大深度 {depth_max:.0f} m 已超过 SSP 覆盖深度 {ssp_depth_max:.0f} m，Bellhop 将沿用最后一个声速值继续延伸，结果更适合边界测试。"
+.\backend\main.py:2923:            raise HTTPException(status_code=400, detail=f"WOSS source {source['id']} 缺少 SSP 文件绑定，无法构建 Bellhop 环境。")
+.\backend\main.py:2926:            raise HTTPException(status_code=400, detail="Bellhop executable not found. 请配置 BELLHOP_EXE，或先构建 bellhopcxx.exe。")
+.\backend\main.py:3499:def _resolve_events_json_for_scenario(name: str) -> Path | None:
+.\backend\main.py:3519:    event_path = stats_path.parent / f"{stats_path.stem}_events.json"
+.\backend\main.py:3597:def get_events(scenario: str = ""):
+.\backend\main.py:3599:        scoped = _resolve_events_json_for_scenario(scenario)
+.\backend\main.py:3604:    event_files = sorted(RESULTS_DIR.glob("*_events.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+.\backend\main.py:3859:      formula    — 公式类型: munk | isovelocity | linear_gradient | thermocline | deep_channel
+.\backend\main.py:3910:        elif formula == "deep_channel":
+.\backend\main.py:3911:            # SOFAR channel: min at ~1000m, increases above and below
+.\backend\main.py:3990:# ── Bellhop 真实声线追踪管线 ─────────────────────────────────────────
+.\backend\main.py:3996:    一键执行 Bellhop 声线追踪管线：
+.\backend\main.py:4020:      run_type          — Bellhop 运行类型（默认 "A"=到达）
+.\backend\main.py:4115:    # Step 2: 运行 Bellhop 或仅返回环境文件
+.\backend\main.py:4144:    # 完整管线：运行 Bellhop + 解析 .arr
+.\backend\main.py:4150:            detail="Bellhop executable not found. 请配置 BELLHOP_EXE，或在 third_party/bellhopcuda/bin/Release 下提供 bellhopcxx.exe。",
+.\backend\main.py:4177:        raise HTTPException(status_code=504, detail="Bellhop timed out")
+.\backend\main.py:4665:                    "name": "Bellhop.Edge.Profile",
+.\backend\main.py:4667:                    "summary": "按边挂载 Bellhop 传播模型的链路画像（第二阶段）。",
+.\backend\main.py:4687:                    "id": "mac-aloha",
+.\backend\main.py:4692:                    "replaceableScopes": ["MacProtocol", "NodeComposition"],
+.\backend\main.py:4695:                    "id": "mac-polling",
+.\backend\main.py:4700:                    "replaceableScopes": ["MacProtocol", "NodeComposition"],
+.\backend\main.py:4703:                    "id": "mac-tdma",
+.\backend\main.py:4704:                    "name": "MAC.TDMA",
+.\backend\main.py:4708:                    "replaceableScopes": ["MacProtocol", "NodeComposition"],
+.\backend\main.py:4724:                    "replaceableScopes": ["CommunicationTechnique", "MacProtocol"],
+.\backend\main.py:5048:                candidate = csv_file.parent / f"{csv_file.stem}_events.json"
+.\scenarios\star_monitoring_demo_simple.json:39:        "protocol": "polling"
+.\scenarios\star_monitoring_demo_simple.json:64:        "protocol": "polling",
+.\scenarios\star_monitoring_demo_simple.json:147:          "macProtocolAssetId": "mac-polling",
+.\scenarios\star_monitoring_demo_simple.json:156:          "macProtocolAssetId": "mac-polling",
+.\documind-main\README.md:56:brew install ghostscript graphicsmagick
+.\documind-main\README.md:60:sudo apt-get install -y ghostscript graphicsmagick
+.\documind-main\package-lock.json:2438:        "side-channel": "^1.1.0"
+.\documind-main\package-lock.json:2674:    "node_modules/side-channel": {
+.\documind-main\package-lock.json:2676:      "resolved": "https://registry.npmjs.org/side-channel/-/side-channel-1.1.0.tgz",
+.\documind-main\package-lock.json:2682:        "side-channel-list": "^1.0.0",
+.\documind-main\package-lock.json:2683:        "side-channel-map": "^1.0.1",
+.\documind-main\package-lock.json:2684:        "side-channel-weakmap": "^1.0.2"
+.\documind-main\package-lock.json:2693:    "node_modules/side-channel-list": {
+.\documind-main\package-lock.json:2695:      "resolved": "https://registry.npmjs.org/side-channel-list/-/side-channel-list-1.0.1.tgz",
+.\documind-main\package-lock.json:2709:    "node_modules/side-channel-map": {
+.\documind-main\package-lock.json:2711:      "resolved": "https://registry.npmjs.org/side-channel-map/-/side-channel-map-1.0.1.tgz",
+.\documind-main\package-lock.json:2727:    "node_modules/side-channel-weakmap": {
+.\documind-main\package-lock.json:2729:      "resolved": "https://registry.npmjs.org/side-channel-weakmap/-/side-channel-weakmap-1.0.2.tgz",
+.\documind-main\package-lock.json:2737:        "side-channel-map": "^1.0.1"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061853_nominal_native.json:23:    "description": "Native NS3Factory packet-evaluation clone of rcmac_val_06_seed_2026061853; scenario=heavy_tail_stress; scheduler=nominal; protocol=no_mac."
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061853_nominal_native.json:54:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061853_nominal_native.json:85:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061853_nominal_native.json:116:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061853_nominal_native.json:147:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061853_nominal_native.json:178:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061853_nominal_native.json:209:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061853_nominal_native.json:240:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061853_nominal_native.json:271:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061853_fixed_guard_native.json:23:    "description": "Native NS3Factory packet-evaluation clone of rcmac_val_06_seed_2026061853; scenario=heavy_tail_stress; scheduler=fixed_guard; protocol=tdma."
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061853_fixed_guard_native.json:54:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061853_fixed_guard_native.json:87:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061853_fixed_guard_native.json:120:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061853_fixed_guard_native.json:153:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061853_fixed_guard_native.json:186:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061853_fixed_guard_native.json:219:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061853_fixed_guard_native.json:252:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061853_fixed_guard_native.json:285:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061852_nominal_native.json:23:    "description": "Native NS3Factory packet-evaluation clone of rcmac_val_06_seed_2026061852; scenario=heavy_tail_stress; scheduler=nominal; protocol=no_mac."
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061852_nominal_native.json:54:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061852_nominal_native.json:85:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061852_nominal_native.json:116:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061852_nominal_native.json:147:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061852_nominal_native.json:178:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061852_nominal_native.json:209:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061852_nominal_native.json:240:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061852_nominal_native.json:271:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061852_fixed_guard_native.json:23:    "description": "Native NS3Factory packet-evaluation clone of rcmac_val_06_seed_2026061852; scenario=heavy_tail_stress; scheduler=fixed_guard; protocol=tdma."
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061852_fixed_guard_native.json:54:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061852_fixed_guard_native.json:87:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061852_fixed_guard_native.json:120:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061852_fixed_guard_native.json:153:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061852_fixed_guard_native.json:186:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061852_fixed_guard_native.json:219:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061852_fixed_guard_native.json:252:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061852_fixed_guard_native.json:285:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061851_nominal_native.json:23:    "description": "Native NS3Factory packet-evaluation clone of rcmac_val_06_seed_2026061851; scenario=heavy_tail_stress; scheduler=nominal; protocol=no_mac."
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061851_nominal_native.json:54:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061851_nominal_native.json:85:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061851_nominal_native.json:116:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061851_nominal_native.json:147:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061851_nominal_native.json:178:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061851_nominal_native.json:209:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061851_nominal_native.json:240:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061851_nominal_native.json:271:        "protocol": "no_mac"
+.\backend\requirements.txt:9:# 说明：Bellhop / WOSS 相关能力还依赖仓库内 third_party 工具或外部可执行文件，
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061851_fixed_guard_native.json:23:    "description": "Native NS3Factory packet-evaluation clone of rcmac_val_06_seed_2026061851; scenario=heavy_tail_stress; scheduler=fixed_guard; protocol=tdma."
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061851_fixed_guard_native.json:54:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061851_fixed_guard_native.json:87:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061851_fixed_guard_native.json:120:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061851_fixed_guard_native.json:153:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061851_fixed_guard_native.json:186:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061851_fixed_guard_native.json:219:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061851_fixed_guard_native.json:252:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061851_fixed_guard_native.json:285:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061833_nominal_native.json:23:    "description": "Native NS3Factory packet-evaluation clone of rcmac_val_04_seed_2026061833; scenario=compound_mismatch; scheduler=nominal; protocol=no_mac."
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061833_nominal_native.json:54:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061833_nominal_native.json:85:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061833_nominal_native.json:116:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061833_nominal_native.json:147:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061833_nominal_native.json:178:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061833_nominal_native.json:209:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061833_nominal_native.json:240:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061833_nominal_native.json:271:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061833_fixed_guard_native.json:23:    "description": "Native NS3Factory packet-evaluation clone of rcmac_val_04_seed_2026061833; scenario=compound_mismatch; scheduler=fixed_guard; protocol=tdma."
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061833_fixed_guard_native.json:54:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061833_fixed_guard_native.json:87:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061833_fixed_guard_native.json:120:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061833_fixed_guard_native.json:153:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061833_fixed_guard_native.json:186:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061833_fixed_guard_native.json:219:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061833_fixed_guard_native.json:252:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061833_fixed_guard_native.json:285:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061832_nominal_native.json:23:    "description": "Native NS3Factory packet-evaluation clone of rcmac_val_04_seed_2026061832; scenario=compound_mismatch; scheduler=nominal; protocol=no_mac."
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061832_nominal_native.json:54:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061832_nominal_native.json:85:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061832_nominal_native.json:116:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061832_nominal_native.json:147:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061832_nominal_native.json:178:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061832_nominal_native.json:209:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061832_nominal_native.json:240:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061832_nominal_native.json:271:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061832_fixed_guard_native.json:23:    "description": "Native NS3Factory packet-evaluation clone of rcmac_val_04_seed_2026061832; scenario=compound_mismatch; scheduler=fixed_guard; protocol=tdma."
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061832_fixed_guard_native.json:54:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061832_fixed_guard_native.json:87:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061832_fixed_guard_native.json:120:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061832_fixed_guard_native.json:153:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061832_fixed_guard_native.json:186:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061832_fixed_guard_native.json:219:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061832_fixed_guard_native.json:252:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061832_fixed_guard_native.json:285:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061831_nominal_native.json:23:    "description": "Native NS3Factory packet-evaluation clone of rcmac_val_04_seed_2026061831; scenario=compound_mismatch; scheduler=nominal; protocol=no_mac."
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061831_nominal_native.json:54:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061831_nominal_native.json:85:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061831_nominal_native.json:116:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061831_nominal_native.json:147:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061831_nominal_native.json:178:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061831_nominal_native.json:209:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061831_nominal_native.json:240:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061831_nominal_native.json:271:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061831_fixed_guard_native.json:23:    "description": "Native NS3Factory packet-evaluation clone of rcmac_val_04_seed_2026061831; scenario=compound_mismatch; scheduler=fixed_guard; protocol=tdma."
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061831_fixed_guard_native.json:54:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061831_fixed_guard_native.json:87:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061831_fixed_guard_native.json:120:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061831_fixed_guard_native.json:153:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061831_fixed_guard_native.json:186:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061831_fixed_guard_native.json:219:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061831_fixed_guard_native.json:252:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_04_seed_2026061831_fixed_guard_native.json:285:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061803_nominal_native.json:23:    "description": "Native NS3Factory packet-evaluation clone of rcmac_val_01_seed_2026061803; scenario=aligned_benign; scheduler=nominal; protocol=no_mac."
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061803_nominal_native.json:54:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061803_nominal_native.json:85:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061803_nominal_native.json:116:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061803_nominal_native.json:147:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061803_nominal_native.json:178:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061803_nominal_native.json:209:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061803_nominal_native.json:240:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061803_nominal_native.json:271:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061803_fixed_guard_native.json:23:    "description": "Native NS3Factory packet-evaluation clone of rcmac_val_01_seed_2026061803; scenario=aligned_benign; scheduler=fixed_guard; protocol=tdma."
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061803_fixed_guard_native.json:54:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061803_fixed_guard_native.json:87:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061803_fixed_guard_native.json:120:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061803_fixed_guard_native.json:153:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061803_fixed_guard_native.json:186:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061803_fixed_guard_native.json:219:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061803_fixed_guard_native.json:252:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061803_fixed_guard_native.json:285:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061802_nominal_native.json:23:    "description": "Native NS3Factory packet-evaluation clone of rcmac_val_01_seed_2026061802; scenario=aligned_benign; scheduler=nominal; protocol=no_mac."
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061802_nominal_native.json:54:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061802_nominal_native.json:85:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061802_nominal_native.json:116:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061802_nominal_native.json:147:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061802_nominal_native.json:178:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061802_nominal_native.json:209:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061802_nominal_native.json:240:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061802_nominal_native.json:271:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061802_fixed_guard_native.json:23:    "description": "Native NS3Factory packet-evaluation clone of rcmac_val_01_seed_2026061802; scenario=aligned_benign; scheduler=fixed_guard; protocol=tdma."
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061802_fixed_guard_native.json:54:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061802_fixed_guard_native.json:87:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061802_fixed_guard_native.json:120:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061802_fixed_guard_native.json:153:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061802_fixed_guard_native.json:186:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061802_fixed_guard_native.json:219:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061802_fixed_guard_native.json:252:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061802_fixed_guard_native.json:285:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061801_nominal_native.json:23:    "description": "Native NS3Factory packet-evaluation clone of rcmac_val_01_seed_2026061801; scenario=aligned_benign; scheduler=nominal; protocol=no_mac."
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061801_nominal_native.json:54:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061801_nominal_native.json:85:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061801_nominal_native.json:116:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061801_nominal_native.json:147:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061801_nominal_native.json:178:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061801_nominal_native.json:209:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061801_nominal_native.json:240:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061801_nominal_native.json:271:        "protocol": "no_mac"
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061801_fixed_guard_native.json:23:    "description": "Native NS3Factory packet-evaluation clone of rcmac_val_01_seed_2026061801; scenario=aligned_benign; scheduler=fixed_guard; protocol=tdma."
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061801_fixed_guard_native.json:54:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061801_fixed_guard_native.json:87:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061801_fixed_guard_native.json:120:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061801_fixed_guard_native.json:153:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061801_fixed_guard_native.json:186:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061801_fixed_guard_native.json:219:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061801_fixed_guard_native.json:252:        "protocol": "tdma",
+.\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_01_seed_2026061801_fixed_guard_native.json:285:        "protocol": "tdma",
+.\scenarios\nlos_detection_demo.json:35:        "protocol": "polling"
+.\scenarios\nlos_detection_demo.json:57:        "protocol": "polling"
+.\scenarios\nlos_detection_demo.json:79:        "protocol": "polling"
+.\scenarios\nlos_detection_demo.json:164:          "macProtocolAssetId": "mac-polling",
+.\scenarios\nlos_detection_demo.json:173:          "macProtocolAssetId": "mac-polling",
+.\scenarios\nlos_detection_demo.json:182:          "macProtocolAssetId": "mac-polling",
+.\src\protocol\mac_scheduler.cpp:58:double global_channel_busy_until_seconds = 0.0;
+.\src\protocol\mac_scheduler.cpp:61:  global_channel_busy_until_seconds =
+.\src\protocol\mac_scheduler.cpp:62:      (std::max)(global_channel_busy_until_seconds, busy_until_seconds);
+.\src\protocol\mac_scheduler.cpp:65:class PassiveMacScheduler : public MacScheduler {
+.\src\protocol\mac_scheduler.cpp:67:  explicit PassiveMacScheduler(std::string name) : name_(std::move(name)) {}
+.\src\protocol\mac_scheduler.cpp:71:  MacTransmitDecision Evaluate(const MacTransmitRequest& request) override {
+.\src\protocol\mac_scheduler.cpp:72:    return MacTransmitDecision{true, request.now_seconds, "", ""};
+.\src\protocol\mac_scheduler.cpp:75:  void OnTransmit(const MacTransmitRequest& request) override {
+.\src\protocol\mac_scheduler.cpp:85:class AlohaScheduler : public MacScheduler {
+.\src\protocol\mac_scheduler.cpp:97:  std::string name() const override { return "aloha"; }
+.\src\protocol\mac_scheduler.cpp:99:  MacTransmitDecision Evaluate(const MacTransmitRequest& request) override {
+.\src\protocol\mac_scheduler.cpp:101:      return MacTransmitDecision{
+.\src\protocol\mac_scheduler.cpp:102:          false, next_allowed_tx_seconds_, "mac_backoff", "aloha_wait"};
+.\src\protocol\mac_scheduler.cpp:111:        return MacTransmitDecision{
+.\src\protocol\mac_scheduler.cpp:115:            "aloha_contention",
+.\src\protocol\mac_scheduler.cpp:120:    return MacTransmitDecision{true, request.now_seconds, "", ""};
+.\src\protocol\mac_scheduler.cpp:123:  void OnTransmit(const MacTransmitRequest& request) override {
+.\src\protocol\mac_scheduler.cpp:141:class CsmaScheduler : public MacScheduler {
+.\src\protocol\mac_scheduler.cpp:155:  std::string name() const override { return "csma"; }
+.\src\protocol\mac_scheduler.cpp:157:  MacTransmitDecision Evaluate(const MacTransmitRequest& request) override {
+.\src\protocol\mac_scheduler.cpp:159:      return MacTransmitDecision{
+.\src\protocol\mac_scheduler.cpp:160:          false, next_allowed_tx_seconds_, "mac_backoff", "csma_wait"};
+.\src\protocol\mac_scheduler.cpp:163:    if (request.now_seconds + 1e-9 < global_channel_busy_until_seconds) {
+.\src\protocol\mac_scheduler.cpp:165:        global_channel_busy_until_seconds + SampleBackoffSeconds();
+.\src\protocol\mac_scheduler.cpp:166:      return MacTransmitDecision{
+.\src\protocol\mac_scheduler.cpp:170:          "csma_channel_busy",
+.\src\protocol\mac_scheduler.cpp:174:    return MacTransmitDecision{true, request.now_seconds, "", ""};
+.\src\protocol\mac_scheduler.cpp:177:  void OnTransmit(const MacTransmitRequest& request) override {
+.\src\protocol\mac_scheduler.cpp:198:class TdmaScheduler : public MacScheduler {
+.\src\protocol\mac_scheduler.cpp:200:  explicit TdmaScheduler(const MacSchedulerBuildContext& context)
+.\src\protocol\mac_scheduler.cpp:212:  std::string name() const override { return "tdma"; }
+.\src\protocol\mac_scheduler.cpp:214:  MacTransmitDecision Evaluate(const MacTransmitRequest& request) override {
+.\src\protocol\mac_scheduler.cpp:216:      return MacTransmitDecision{true, request.now_seconds, "", ""};
+.\src\protocol\mac_scheduler.cpp:228:      return MacTransmitDecision{
+.\src\protocol\mac_scheduler.cpp:232:          "tdma_wait_slot",
+.\src\protocol\mac_scheduler.cpp:237:      return MacTransmitDecision{true, request.now_seconds, "", ""};
+.\src\protocol\mac_scheduler.cpp:242:    return MacTransmitDecision{
+.\src\protocol\mac_scheduler.cpp:246:        "tdma_next_frame",
+.\src\protocol\mac_scheduler.cpp:250:  void OnTransmit(const MacTransmitRequest& request) override {
+.\src\protocol\mac_scheduler.cpp:263:class PollingScheduler : public MacScheduler {
+.\src\protocol\mac_scheduler.cpp:265:  explicit PollingScheduler(const MacSchedulerBuildContext& context)
+.\src\protocol\mac_scheduler.cpp:281:  std::string name() const override { return "polling"; }
+.\src\protocol\mac_scheduler.cpp:283:  MacTransmitDecision Evaluate(const MacTransmitRequest& request) override {
+.\src\protocol\mac_scheduler.cpp:285:      return MacTransmitDecision{true, request.now_seconds, "", ""};
+.\src\protocol\mac_scheduler.cpp:295:      return MacTransmitDecision{
+.\src\protocol\mac_scheduler.cpp:299:          "polling_wait_turn",
+.\src\protocol\mac_scheduler.cpp:304:      return MacTransmitDecision{true, request.now_seconds, "", ""};
+.\src\protocol\mac_scheduler.cpp:309:    return MacTransmitDecision{
+.\src\protocol\mac_scheduler.cpp:313:        "polling_next_cycle",
+.\src\protocol\mac_scheduler.cpp:317:  void OnTransmit(const MacTransmitRequest& request) override {
+.\src\protocol\mac_scheduler.cpp:332:std::unique_ptr<MacScheduler> BuildMacScheduler(
+.\src\protocol\mac_scheduler.cpp:333:    const MacSchedulerBuildContext& context) {
+.\src\protocol\mac_scheduler.cpp:335:    return std::make_unique<PassiveMacScheduler>("no_mac");
+.\src\protocol\mac_scheduler.cpp:339:    case MacProtocolType::kAloha:
+.\src\protocol\mac_scheduler.cpp:341:    case MacProtocolType::kCsma:
+.\src\protocol\mac_scheduler.cpp:343:    case MacProtocolType::kTdma:
+.\src\protocol\mac_scheduler.cpp:345:    case MacProtocolType::kPolling:
+.\src\protocol\mac_scheduler.cpp:347:    case MacProtocolType::kNoMac:
+.\src\protocol\mac_scheduler.cpp:348:      return std::make_unique<PassiveMacScheduler>("no_mac");
+.\src\protocol\mac_scheduler.cpp:351:  return std::make_unique<PassiveMacScheduler>("no_mac");
+.\scenarios\dimension5_native_replay_deep_120.json:19:    "description": "Deep-water native replay scenario for Dimension-5 using the 18N,150E WOA/Bellhop environment."
+.\scenarios\dimension5_native_replay_deep.json:19:    "description": "Deep-water native replay scenario for Dimension-5 using the 18N,150E WOA/Bellhop environment."
+.\Revised_Section_III_IV_v3.md:13:Existing localization methods for underwater sensor networks can be broadly classified as range-free or range-based \[\]. The former relies on coarse-grained connectivity information, offering low cost but limited accuracy \[\]\[\]\[\], while the latter exploits RSS, AOA, or TOA measurements to construct fine-grained geometric constraints \[\], among which TOA is favored for its superior range resolution in acoustic channels \[\]\[\]. However, these methods are largely designed for static networks and do not exploit the onboard motion information of mobile nodes. The inertial navigation systems (INS) carried by UUVs continuously supply high-rate Dead-Reckoning (DR) outputs—a key opportunity for P2PL: acoustic ranging constraints between nodes correct DR cumulative drift, while DR short-term stability bridges the measurement gaps caused by NLOS blockages. This closed-loop coupling of heterogeneous information—DR and mutual acoustic ranging—forms the technical cornerstone for robust navigation of high-mobility underwater swarms.
+.\Revised_Section_III_IV_v3.md:15:**Legacy English (v3):** Currently, nodes localization methods according to their relative geometric position can be broadly classified into range-free and range-based \[\].The former relies on connectivity of USNs, offering lower costs with limited accuracy \[\]\[\]\[\] while the latter uses received data of node including Received Signal Strength (RSS), Angle of Arrival (AOA), or Time of Arrival (TOA) \[\] and so on. Due to above methods are all mostly proposed according to UWSNs with fixed nodes thus its localization performance still need to be improved in UWSNs with its all nodes to be the UUV. Since Inertial Navigation Systems (INSs) carried in UUV can provide its continuous Dead-Reckoning (DR) information, it is intuitive that fusing UUV's DR and localization together may enhance the localization accuracy itself.
+.\Revised_Section_III_IV_v3.md:47:2\) **We construct a robust measurement cost with explicit nonnegative bias variables and L1 sparse regularization.** To handle the positive range bias inevitably induced by underwater multipath, we introduce a nonnegative auxiliary variable $b_{ij,t}\ge0$ to explicitly absorb NLOS bias, coupled with an L1 regularization term $\lambda b_{ij,t}$ that accurately captures the temporally bursty sparsity of the bias. The L1 subgradient thresholding mechanism desensitizes the algorithm to small Gaussian noise while remaining sensitive to large NLOS anomalies, achieving automatic bias separation and reconstruction without prior channel classification.
+.\Revised_Section_III_IV_v3.md:55:2\) In proposed framework, a positive ray-length measurement bias induced by multi-path channel of underwater is considered and a L1-norm penalty is also employed to constraint the time sparsity of NLOS in the entire measurement window, leading to high localization accuracy of UUV.
+.\Revised_Section_III_IV_v3.md:71:The fundamental challenge of underwater node localization is to efficiently fuse network geometric constraints with node motion information in GNSS-denied environments. Early studies mostly assumed the existence of reliable fixed anchors and improved localization accuracy through information redundancy and geometric topology. Classic filter-based methods were among the first to be widely investigated due to their computational efficiency: Huang et al. \[\] proposed an adaptive EKF method capable of maintaining accuracy under unknown noise covariance; Zhao et al. \[\] combined federated learning with EKF to achieve high-precision real-time localization in multi-UUV cooperative systems; Xu et al. \[\] analyzed how formation geometry affects observability and thus localization accuracy. However, these works all rely on ideal LOS channel assumptions and therefore struggle to handle the inevitable NLOS propagation in realistic underwater acoustic environments.
+.\Revised_Section_III_IV_v3.md:73:**Legacy English (v3):** The core of Peer to Peer UUV Localization is that given all UUVs motion equations, one can employ UUV with known location to localize that UUV with unknown location. Early studies have revealed that employing information redundancy and geometric topology of UWSN with anchor node, one can improve localization accuracy of UUV. Huang et al. \[\] proposed an adaptive Extended Kalman Filter (EKF) localization method that achieve good localization accuracy even the noise covariance matrix unknown. Zhao et al. \[\] designed a federated learning framework suitable for multi-UUV cooperative systems, in which EKF algorithm is embedded to achieve high-precision real-time underwater localization. Xu et al. \[\] explored the relationship between localization accuracy of UUV and its formation geometric topology. Due to these works are mostly based on ideal LOS channel assumptions, thus hard to extend the scenes with lots of NLOS channel.
+.\Revised_Section_III_IV_v3.md:81:**Legacy English (v3):** Lots of methods related to UUV localization in complex ocean environment with NLOS propagation are proposed now. Those methods are roughly classified two categories. The one is that identifies NLOS measurements firstly and then discards it, relying only LOS channel data to localize UUV. Due to effect induced by the undercurrent and reef, the LOS channel may occur on and off in real ocean environment, which makes this method suffer poor localization accuracy. The other one is that employs a new localization model in which LOS channel data is embedded with the high weight while NLOS channel data is embedded with the light weight. For example, Zhao et al. \[\] mitigated the impact induced by NLOS channel data by using an improved Kalman filter. Hammes et al. \[\] introduced an adaptive filter based on the Huber method to handle NLOS issues. Ghari et al. \[\] employed the statistic similarities on UUV position between the LOS channel data and NLOS channel data to suppress the unfavorable effect induced by NLOS channel data, leading to high accuracy UUV position estimation. Geng et al. \[\] embedded Gaussian Mixture Model (GMM) model into UUV localization framework and proposed a UUV localization method based on TOA. The above works have in common that single-step filtering estimators is employed to amend the measurements, thus those method's performance heavily rely on the accuracy of the current or immediately preceding state prediction, while strong ocean currents or possessing only low-precision inertial navigation may deteriorate the performance of single-step filtering estimators, reducing the accuracy of those methods in return.
+.\Revised_Section_III_IV_v3.md:157:In addition, due to the multi-path of underwater channel, the UUV true position may always fall behind its measured sequence, thus the measurement $y_{ij,t}$ between the $i$-th UUV and $j$-th UUV at time $t$ can be modeled as:
+.\Revised_Section_III_IV_v3.md:163:Where $b_{ij,t} \geq 0\ $represents the positive bias between the $i$-th UUV and $j$-th UUV induced by NLOS propagation channel.
+.\Revised_Section_III_IV_v3.md:681:\includegraphics[width=\linewidth]{image/Experiment_Results_Final/Peer_Dimension2_BurstyDropout_Scatter_Final.pdf}
+.\README.md:10:- 环境库主链：支持 SSP、bathymetry、Bellhop 环境库构建，并接入 WOA23 / GEBCO2020 真实数据导入。
+.\README.md:24:    E[外部环境工具\nBellhop 兼容 exe / WOA23 / GEBCO2020]
+.\src\propagation\bellhop_transmission.cpp:36:          "BellhopTransmission: non-numeric value in " + label);
+.\src\propagation\bellhop_transmission.cpp:52:          "BellhopTransmission: row " + std::to_string(i) +
+.\src\propagation\bellhop_transmission.cpp:59:          "BellhopTransmission: row " + std::to_string(i) +
+.\src\propagation\bellhop_transmission.cpp:87:      "BellhopTransmission: arrivals_query_mode must be 'nearest' or 'interpolate'");
+.\src\propagation\bellhop_transmission.cpp:92:BellhopTransmission::BellhopTransmission(const TransmissionConfig& config) {
+.\src\propagation\bellhop_transmission.cpp:100:        "BellhopTransmission requires 'grid_file' parameter in "
+.\src\propagation\bellhop_transmission.cpp:165:  // ── Bellhop .arr 到达数据库（可选） ─────────────────────────
+.\src\propagation\bellhop_transmission.cpp:166:  // 若指定 arr_file（Bellhop ASCII .arr）或 arr_json_file（JSON 转换后），
+.\src\propagation\bellhop_transmission.cpp:181:std::string BellhopTransmission::name() const { return "bellhop"; }
+.\src\propagation\bellhop_transmission.cpp:183:void BellhopTransmission::LoadGrid(const std::string& grid_file_path) {
+.\src\propagation\bellhop_transmission.cpp:187:        "BellhopTransmission: unable to open grid file: " + grid_file_path);
+.\src\propagation\bellhop_transmission.cpp:197:        "BellhopTransmission: grid file root must be a JSON object");
+.\src\propagation\bellhop_transmission.cpp:214:          "BellhopTransmission: grid file missing 'range_m' array");
+.\src\propagation\bellhop_transmission.cpp:222:          "BellhopTransmission: grid file missing 'depth_m' array");
+.\src\propagation\bellhop_transmission.cpp:229:        "BellhopTransmission: grid axes must have at least 2 points each");
+.\src\propagation\bellhop_transmission.cpp:240:          "BellhopTransmission: grid file missing 'transmission_loss_db' matrix");
+.\src\propagation\bellhop_transmission.cpp:246:          "BellhopTransmission: transmission_loss_db has " +
+.\src\propagation\bellhop_transmission.cpp:255:          "BellhopTransmission: grid file missing 'delay_s' matrix");
+.\src\propagation\bellhop_transmission.cpp:261:          "BellhopTransmission: delay_s has " +
+.\src\propagation\bellhop_transmission.cpp:268:void BellhopTransmission::LoadBathymetry(const std::string& file_path) {
+.\src\propagation\bellhop_transmission.cpp:272:        "BellhopTransmission: unable to open bathymetry file: " + file_path);
+.\src\propagation\bellhop_transmission.cpp:280:        "BellhopTransmission: bathymetry file root must be a JSON object");
+.\src\propagation\bellhop_transmission.cpp:289:        "BellhopTransmission: bathymetry file must contain "
+.\src\propagation\bellhop_transmission.cpp:296:        "BellhopTransmission: bathymetry range_m and depth_m must "
+.\src\propagation\bellhop_transmission.cpp:303:std::size_t BellhopTransmission::FindInterval(
+.\src\propagation\bellhop_transmission.cpp:316:BellhopTransmission::InterpolationResult BellhopTransmission::Interpolate(
+.\src\propagation\bellhop_transmission.cpp:355:PropagationResult BellhopTransmission::Evaluate(
+.\src\propagation\bellhop_transmission.cpp:372:    // ── 模式 A：真实 Bellhop 到达数据 ───────────────────────
+.\src\propagation\arrivals_database.cpp:17:// 1. Bellhop ASCII .arr 文件解析
+.\src\propagation\arrivals_database.cpp:20:// Bellhop .arr 文件 ASCII 格式约定（BELLHOP 官方格式）：
+.\src\propagation\arrivals_database.cpp:34:// 注意：实际 Bellhop 输出中，距离可能以 km 为单位；角度可能以度或弧度
+.\src\propagation\arrivals_database.cpp:35://       表示，取决于 Bellhop 版本和配置。此处假设距离为 m，角度为度。
+.\src\propagation\arrivals_database.cpp:66:  // Bellhop 振幅是 pressure 量纲，转换为 dB: 20*log10(|p|) + SL
+.\src\measurement\default_measurement_engine.cpp:63:      case MeasurementType::kReceivedLevel:
+.\src\measurement\adaptive_ranging_engine.cpp:108:      case MeasurementType::kReceivedLevel: {
+.\src\main.cpp:70:  if (scene.transmission.type == ns3_factory::TransmissionType::kBellhop) {
+.\src\main.cpp:71:    return std::make_unique<ns3_factory::BellhopTransmission>(scene.transmission);
+.\src\main.cpp:91:    case ns3_factory::MeasurementType::kReceivedLevel:
+.\src\main.cpp:107:std::string MacProtocolName(ns3_factory::MacProtocolType type) {
+.\src\main.cpp:109:    case ns3_factory::MacProtocolType::kAloha:   return "aloha";
+.\src\main.cpp:110:    case ns3_factory::MacProtocolType::kCsma:    return "csma";
+.\src\main.cpp:111:    case ns3_factory::MacProtocolType::kTdma:    return "tdma";
+.\src\main.cpp:112:    case ns3_factory::MacProtocolType::kPolling: return "polling";
+.\src\main.cpp:113:    case ns3_factory::MacProtocolType::kNoMac:   return "no_mac";
+.\src\main.cpp:479:  return transmission_type != ns3_factory::TransmissionType::kBellhop;
+.\src\main.cpp:482:std::string ResolveReceiveReason(bool delivered, bool within_range, bool is_nlos) {
+.\src\main.cpp:518:    ns3_factory::MacProtocolType protocol) {
+.\src\main.cpp:590:        node.mac.has_value() ? MacProtocolName(node.mac->protocol) : "default";
+.\src\main.cpp:654:        indexed_measurements.find(ns3_factory::MeasurementType::kReceivedLevel);
+.\src\main.cpp:822:      / (output_path.stem().string() + "_events.json");
+.\src\main.cpp:824:  const bool write_events = event_output.is_open();
+.\src\main.cpp:825:  if (write_events) {
+.\src\main.cpp:833:    if (!write_events) {
+.\src\main.cpp:890:  const auto tdma_participants = CollectProtocolParticipants(
+.\src\main.cpp:891:      scene, ns3_factory::MacProtocolType::kTdma);
+.\src\main.cpp:892:  const auto polling_participants = CollectProtocolParticipants(
+.\src\main.cpp:893:      scene, ns3_factory::MacProtocolType::kPolling);
+.\src\main.cpp:895:  std::map<std::uint32_t, std::unique_ptr<ns3_factory::MacScheduler>> mac_schedulers;
+.\src\main.cpp:907:        case ns3_factory::MacProtocolType::kTdma:
+.\src\main.cpp:908:          participants = tdma_participants;
+.\src\main.cpp:911:        case ns3_factory::MacProtocolType::kPolling:
+.\src\main.cpp:912:          participants = polling_participants;
+.\src\main.cpp:920:    ns3_factory::MacSchedulerBuildContext mac_context;
+.\src\main.cpp:925:    mac_schedulers[node.id] = ns3_factory::BuildMacScheduler(mac_context);
+.\src\main.cpp:1133:    const auto mac_request = ns3_factory::MacTransmitRequest{
+.\src\main.cpp:1165:    mac_schedulers.at(tx_node.id)->OnTransmit(mac_request);
+.\src\main.cpp:1193:      const double rl = indexed.count(ns3_factory::MeasurementType::kReceivedLevel)
+.\src\main.cpp:1194:          ? indexed.at(ns3_factory::MeasurementType::kReceivedLevel).scalar_value
+.\src\main.cpp:1232:          ResolveReceiveReason(delivered, within_range, prop.nlos_info.is_nlos),
+.\src\main.cpp:1366:      const double rl = indexed.count(ns3_factory::MeasurementType::kReceivedLevel)
+.\src\main.cpp:1367:          ? indexed.at(ns3_factory::MeasurementType::kReceivedLevel).scalar_value : 0.0;
+.\src\main.cpp:1518:  if (write_events) {
+.\src\main.cpp:1524:  if (write_events) {
+.\src\core\console_simulation_manager.cpp:23:  if (scene_->transmission.type == TransmissionType::kBellhop) {
+.\src\core\bootstrap_scenario_assembler.cpp:16:    case TransmissionType::kBellhop:
+.\src\config\config_loader.cpp:597:    return TransmissionType::kBellhop;
+.\src\config\config_loader.cpp:613:    return MeasurementType::kReceivedLevel;
+.\src\config\config_loader.cpp:680:MacProtocolType ParseMacProtocolType(const std::string& value) {
+.\src\config\config_loader.cpp:681:  if (value == "aloha") return MacProtocolType::kAloha;
+.\src\config\config_loader.cpp:682:  if (value == "csma") return MacProtocolType::kCsma;
+.\src\config\config_loader.cpp:683:  if (value == "tdma") return MacProtocolType::kTdma;
+.\src\config\config_loader.cpp:684:  if (value == "polling") return MacProtocolType::kPolling;
+.\src\config\config_loader.cpp:685:  if (value == "no_mac") return MacProtocolType::kNoMac;
+.\src\config\config_loader.cpp:686:  return MacProtocolType::kAloha;  // 默认降级到 aloha
+.\src\config\config_loader.cpp:700:  config.protocol = ParseMacProtocolType(
+.\schemas\scene.schema.json:89:                "enum": ["aloha", "csma", "tdma", "polling", "no_mac"]
+.\需求文档.md:1:# 基于 ns-3 与 Bellhop 的水下通信定位一体化数字孪生仿真平台
+.\需求文档.md:17:- 在节点通信链路中挂接基于 Bellhop 的声传播与量测生成机制，显式考虑声速剖面弯曲带来的影响。
+.\需求文档.md:25:本项目不再仅定位为单一的水声网络仿真工具，而是建设为一个面向多项目复用的水下通信定位一体化数字孪生仿真平台。平台以 ns-3 为离散事件仿真核心，以 Bellhop 为高保真声传播建模核心，以可装配的软件架构为基础，统一支撑以下任务：
+.\需求文档.md:48:- 项目 B：点对点水下通信与定位链路评估，重点验证 Bellhop 驱动的传播与量测建模精度。
+.\需求文档.md:77:  E[外部环境工具\nBellhop 兼容 exe / WOA23 / GEBCO2020]
+.\需求文档.md:200:可选 MAC 协议：ALOHA、CSMA、TDMA、RTS/CTS、DACAP、T-Lohi、NoMac（无 MAC，直通物理层）。可配置参数包括退避窗口大小、时隙表、帧长等。
+.\需求文档.md:257:| 高保真水声信道 | `BellhopPropagation` | 基于 Bellhop 离线预计算结果和在线空间插值，反映真实声速剖面弯曲效应 |
+.\需求文档.md:260:#### Bellhop 离线预计算流程
+.\需求文档.md:262:Bellhop 高保真传播不宜在在线阶段频繁全量调用，平台采用"离线预计算 + 在线插值"机制：
+.\需求文档.md:265:2. **离线批量计算**：系统自动调用 Bellhop，生成网格化信道数据库（`.shd` / `.arr` / `.cir` 文件），存储每个网格位置对的多径时延与复幅度序列。
+.\需求文档.md:266:3. **数据库加载**：仿真启动时，`BellhopManager` 加载预计算数据库，建立空间索引结构，支持快速三维插值查询。
+.\需求文档.md:280:- BellhopTransmission：基于 Bellhop 离线结果和在线插值的高保真传播模型。
+.\需求文档.md:305:- 平台当前已支持按坐标、月份/季节与剖面方位角直接抓取 WOA23 温盐气候态与 GEBCO2020 海底地形，自动生成 Bellhop 可用的 SSP CSV 与 bathymetry JSON，再导入 source / profile 资产链；
+.\需求文档.md:351:节点位置变化时，物理层信道响应自动通过 `BellhopManager` 的空间插值实时更新，保证运动过程中信道建模的连续性。
+.\需求文档.md:467:- 对配置错误、数据缺失、Bellhop 文件异常、接口中断等情况应有明确报错和日志记录。
+.\需求文档.md:518:- Bellhop 数据查询与插值管理。
+.\需求文档.md:627:| 声传播建模       | Bellhop 离线计算，Python 预处理，C++ 在线查询        |
+.\需求文档.md:640:| 第二阶段：Bellhop 驱动传播与量测引擎 | ✅ 已完成 | 网格插值传播引擎、Python 预处理工具、解析 TL 网格已实现并验证 |
+.\需求文档.md:653:#### 第二阶段：Bellhop 驱动传播与量测引擎 ✅ 已完成
+.\需求文档.md:656:- C++ `BellhopTransmission` 类：继承 `TransmissionModel`，加载预计算 JSON 网格文件，双线性插值查询 TL(range, depth) 和 delay(range, depth)，返回标准 `PropagationResult`。
+.\需求文档.md:659:- `main.cpp` 更新：`BuildTransmissionModel()` 检测 `kBellhop` 时直接创建 `BellhopTransmission`，不再回退 `SimpleTransmission`。
+.\需求文档.md:665:- `--mode bellhop`（预留接口）：后续接入 Bellhop 程序解析 `.shd`/`.arr` 二进制输出。
+.\需求文档.md:673:- `p2p_bellhop_eval` 场景（7 节点 / 3 链路 / 300s）使用 `BellhopTransmission` 完整运行，CSV 输出 18003 行含 noise/SNR。
+.\需求文档.md:725:- `include/ns3_factory/config/scene_config.h`：已定义 `MacProtocolType`（aloha/csma/tdma/polling/no_mac）、`RoutingProtocolType`（static/flooding/aodv/olsr）、`MacConfig`、`RoutingConfig`。
+.\需求文档.md:728:- 新增 `star_monitoring_p9_protocol_stack.json`：4 节点，汇聚节点配置 tdma+static，传感器分别配置 aloha+flooding / csma+aodv。
+.\需求文档.md:738:- `p2p_bellhop_eval`：P2P 场景，使用 BellhopTransmission 网格插值传播
+.\需求文档.md:750:  - `project_b_p2p_localization.json`：P2P 通信定位链路评估（6 节点 3 对，Bellhop 网格传播，复合噪声，600 s）
+.\需求文档.md:759:**解析近似模式（无需 Bellhop 安装）**：
+.\需求文档.md:760:- BellhopParamsPanel 新增「流水线模式」切换：「解析近似（无需安装）」/「Bellhop 声线追踪」两种模式。
+.\需求文档.md:762:- Bellhop 模式保留原有完整流水线（环境文件构建 → bellhop.exe 执行 → .arr 解析 → 网格生成 → 数据库保存）。
+.\需求文档.md:781:- 新增量测引擎工厂与 `AdaptiveRangingEngine`，并提供 `tools/measurement_engine_regression.py` 对 Bellhop 多径链路做专项对比回归。
+.\需求文档.md:785:- Studio 的 WOSS 面板已支持“一键按坐标抓取真实数据到 source/profile”，并继续复用既有 Bellhop 环境库直建与批量建库链。
+.\需求文档.md:795:2. 以 Bellhop 为核心构建传播与量测联合建模机制，将声传播结果直接转化为可用于定位与融合的观测量。
+.\需求文档.md:803:- 面向 Bellhop 查询加速的物理约束代理模型。
+.\需求文档.md:813:| Bellhop 数据处理复杂、集成难度高 | 采用离线预处理和标准化数据接口，降低在线阶段复杂度     |
+.\需求文档.md:828:- 3：负责 Bellhop 数据处理脚本、场景模板整理、测试验证、结果可视化与文档整理。
+.\需求文档.md:844:4. Bellhop 数据预处理工具与辅助分析脚本。
+.\开发文档.md:18:- 真实海洋环境构造与 Bellhop 离线环境库生成。
+.\开发文档.md:33:- `BellhopTransmission` 作为离线环境库消费端。
+.\开发文档.md:38:Bellhop/WOSS 相关能力继续采用“环境独立构建，运行时只消费环境数据库”的双阶段路线，不将完整 WOSS runtime 直接嵌入 Windows 主运行链路。
+.\开发文档.md:112:- 支持环境数据库展开、Bellhop 网格查询与量测输出。
+.\开发文档.md:119:- 真实海洋环境构造继续遵循“上游真实数据抓取 + 标准化资产落盘 + source/profile/cache 管理 + Bellhop 离线建库”的路线。
+.\docs\节点封装、BELLHOP嵌入-学习笔记.md:139:| **NetDevices 列表**            | 自定义 NetDevice   | 继承 `NetDevice`                            | 模拟新型网络设备（如水声 Modem） | `AcousticNetDevice`：水声物理层收发，集成 Bellhop 传输模型                                           |
+.\docs\节点封装、BELLHOP嵌入-学习笔记.md:336:|                          | `TDMA`            | 时分多址，需时隙分配表（汇聚节点常作为同步源）。                      |
+.\docs\节点封装、BELLHOP嵌入-学习笔记.md:358:|                          | `TDMA`              | 时分多址，需全网时隙同步（可由汇聚节点调度）。            |
+.\docs\节点封装、BELLHOP嵌入-学习笔记.md:373:系统自动调用 Bellhop 引擎计算声线
+.\docs\节点封装、BELLHOP嵌入-学习笔记.md:382:根据 ns-3 官方文档和近期学术研究，目前 Bellhop 与 ns-3 的集成方式都是  **离线预处理 + 在线查表** ：
+.\docs\节点封装、BELLHOP嵌入-学习笔记.md:386:| ns-3 UAN 官方框架              | 通过 `create-dat` 工具预先运行 Bellhop，生成 `.dat` 数据库文件，仿真时读取  | 环境固定，无法时变                     |
+.\docs\节点封装、BELLHOP嵌入-学习笔记.md:387:| 2024年《水下无人系统学报》论文 | 在 NS-3 上构建 Bellhop 信道模型，但仍是基于预先生成的声线文件                    | 已验证可行性，但环境参数静态           |
+.\docs\节点封装、BELLHOP嵌入-学习笔记.md:388:| Aqua-Sim-NG 模块               | 支持 Bellhop 简化的声学信道模型，通过查表方式获取多径                            | 高保真，但仍需预处理                   |
+.\docs\节点封装、BELLHOP嵌入-学习笔记.md:389:| WOSS + Bellhop                 | 世界海洋仿真系统与 Bellhop 结合，可自动获取环境数据，但仍需预计算                | 环境数据来源自动化，但声场计算仍是离线 |
+.\docs\节点封装、BELLHOP嵌入-学习笔记.md:395:Bellhop 是 Fortran 编写的射线追踪程序，单次运行（一个收发位置对）通常需要：
+.\docs\节点封装、BELLHOP嵌入-学习笔记.md:404:* 实时调用 Bellhop 的频率会更高
+.\docs\节点封装、BELLHOP嵌入-学习笔记.md:406:网络仿真中，每发送一个数据包都需要获取信道响应。如果有 100 个节点，每秒发送 10 个包，那就是  **1000 次/秒 的 Bellhop 调用** ，完全不可行。
+.\docs\节点封装、BELLHOP嵌入-学习笔记.md:412:* **计算与仿真分离** ：将 Bellhop 声线追踪计算全部移至仿真前的离线阶段，运行时仅做查表与插值。
+.\docs\节点封装、BELLHOP嵌入-学习笔记.md:414:* **增量更新** ：节点位置变化时，信道响应通过插值动态更新，无需重复调用 Bellhop。
+.\docs\节点封装、BELLHOP嵌入-学习笔记.md:426:│  - 解析温盐深数据 → 生成 Bellhop 环境文件 (.env)                 │
+.\docs\节点封装、BELLHOP嵌入-学习笔记.md:432:│              Bellhop 数据管理模块（C++ / ns-3）                   │
+.\docs\节点封装、BELLHOP嵌入-学习笔记.md:440:│  - 调用 Bellhop 模块获取信道响应                                 │
+.\docs\节点封装、BELLHOP嵌入-学习笔记.md:446:通过 **离线预计算网格数据库 + 运行时插值** ，在保证水声物理精度的前提下，使 ns-3 能够高效支持节点移动场景。与实时调用 Bellhop 相比，运行时性能提升 3-5 个数量级，完全满足网络级仿真需求。后续可根据项目需要，扩展为支持环境参数时变（多时间片数据库）或更高效的插值算法。
+.\docs\系统架构总览.md:16:    B[Python 后端\nFastAPI + 资源编排 + Bellhop/WOSS 工具链]
+.\docs\系统架构总览.md:19:    E[外部环境工具\nBellhop 兼容 exe / WOA23 / GEBCO2020]
+.\docs\系统架构总览.md:46:- 环境资产层负责真实海洋环境数据获取、Bellhop 离线环境构建与环境库治理。
+.\docs\系统架构总览.md:60:    C --> D[触发 Bellhop 环境构建]
+.\docs\系统架构总览.md:115:- Bellhop 离线环境库构建与真实 WOA23 / GEBCO2020 数据导入。
+.\docs\环境部署指南.md:73:- 当前 Bellhop 兼容执行层来自仓库内 `third_party`，不要私自替换为个人电脑上其他版本的二进制文件并默认认为结果等价。
+.\docs\环境部署指南.md:136:- 后端额外依赖的 Bellhop、WOSS 相关能力并不由 `pip install -r backend/requirements.txt` 自动补齐，它们由仓库内 `third_party/` 或外部数据资产提供。
+.\docs\测试反馈用例.txt:17:4. 已经绑定到试验模板的Bellhop 环境数据库是不是不应该允许修改和删除？如果允许修改和删除，可能会导致试验模板中的数据不一致，在修改和删除时给出警告提示，以确保数据的一致性和完整性。
+.\docs\文档导航与维护规范.md:28:- 已冻结并写入正式文档的 Bellhop/WOSS 路线单独说明。
+.\docs\开发学习记录.md:13:- Bellhop 离线环境库构建与真实 WOA23 / GEBCO2020 数据导入。
+.\docs\开发学习记录.md:28:    2026-03 : Bellhop/WOSS 环境资产链闭环
+.\docs\开发学习记录.md:74:- 完成 Bellhop 环境库构建与运行时消费闭环。
+.\docs\下一阶段开发需求.md:24:- 以 ns-3 为离散事件仿真核心，以 Bellhop 为高保真传播建模核心。
+.\docs\下一阶段开发需求.md:39:    B --> E[外部环境工具\nBellhop / WOA23 / GEBCO2020]
+.\docs\下一阶段开发需求.md:48:- Bellhop 目前采用“离线或后台建库，运行时只消费标准化结果”的方式接入，而不是直接嵌入主循环。
+.\docs\下一阶段开发需求.md:78:- `MacScheduler::Evaluate(const MacTransmitRequest&)`
+.\docs\下一阶段开发需求.md:115:- 已实现 Bellhop 环境库构建与运行时绑定，说明传播层高保真输入已经具备。
+.\docs\下一阶段开发需求.md:307:当前平台已经具备 Bellhop 传播结果、量测输出、噪声估计和 SNR 计算，但“是否成功接收”仍是一个偏几何化、偏阈值化的判定。因此，现阶段平台能够回答“传播条件如何”，但还不能准确回答“在给定调制解调器能力下，包是否会因误码而失败”。
+.\docs\下一阶段开发需求.md:430:- 目的：快速完成 `Bellhop -> SNR -> PER -> 投递结果` 最小闭环
+.\docs\System_Architecture_Diagram.svg:14:            <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.1" />
+.\docs\System_Architecture_Diagram.svg:162:        <text x="105" y="30" class="box-title">Bellhop信道表映射池</text>
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:61:**�߱��洫����ģ����**������ Bellhop ��ѧ����׷�����棬������ʵ�����µ�������ģ�ͣ�֧�ִ�����ʧ����Ͷྶ���������
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:77:**�߱�����ѧ��ģ**������ Bellhop ��ѧ����׷�����棬֧������Ԥ��������߲�ֵ��˫�׶μܹ���Ԥ����׶����ɴ�����ʧ����Ͷྶ�������ݿ⣬��������ʱͨ��˫���Բ�ֵ���ٲ�ѯ�����շ�λ�öԵ��ŵ���Ӧ��
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:93:**����������**���ṩ Python ������������ Bellhop �����⹹����ʵ��鵵���ع���Եȹ��ܣ����Ǵӻ������ݻ�ȡ��������������ȫ���̡�
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:102:| Bellhop     | ��                                       | ��˹��������׷����ѧ����������ھ�ȷ����Ǿ������������µ���������ʧ�Ͷྶ���� |
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:122:| TDMA        | Time Division Multiple Access           | ʱ�ֶ�ַ            |
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:125:| RSSI        | Received Signal Strength Indicator      | �����ź�ǿ��ָʾ    |
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:148:| F-ENV-06 | �������ݴ�����ת�� | ���󻷾���ģ | ��     | ֧�ֲ�ֵ��ƽ�����ü������Զ����� Bellhop ��ʽ�����ļ�          |
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:150:| F-CH-01  | �����ļ��Զ�����   | ��ѧ�ŵ����� | ��     | ���� SSP�����Ρ��߽������Ȳ����Զ����� Bellhop �����ļ�          |
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:151:| F-CH-02  | ��������׷��       | ��ѧ�ŵ����� | ��     | ���� Bellhop ִ�и�˹��������׷�٣����ɴ�����ʧ����͵�������    |
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:152:| F-CH-03  | �������ݽ����洢   | ��ѧ�ŵ����� | ��     | ���� Bellhop ����ļ�����ȡÿ�����ߵĵ���ʱ�䡢���ȡ���λ����Ϣ  |
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:160:| F-NET-04 | MAC Э��֧��       | �������     | ��     | ֧�� ALOHA��CSMA/CA��TDMA����ѯ���� MAC Э��                     |
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:190:**SSP ��������**���棬ƽ̨��Ҫ�Զ�ʶ���ϲ���ȣ�MLD������������ȡ���Ծ���ݶȵ�������������Щ�������������������������������Ҫ������ϲ���Ⱦ����˱��������ĺ�ȣ����������Ӱ��������λ�úͷ�Χ����Ծ���ݶ���ӳ����������ķǾ��ȳ̶ȡ�ƽ̨���� SSP ��������Ӧ���� Bellhop ��������������㣬�����ٱ仯���ҵ�������ܲ����������ٱ仯ƽ��������ϡ���������ƽ����㾫�Ⱥ�Ч�ʡ�
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:200:**�������ݴ���**���棬ƽ̨��Ҫ֧�ֵ������ݵĲ�ֵ��ƽ���Ͳü�����������ɺ�ƽ̨�Զ����� Bellhop ����ĵ����ļ���ƽ̨����Ҫ�Զ�ʶ�𺣵��¶ȡ�ˮ��仯�ʵ������������������ζ���������Ӱ�졣
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:204:���׳���������Ӱ�������ں��׽���ķ���ϵ����͸����ʧ��ƽ̨��Ҫ�ṩ�ࡢɳ����ʯ�ȳ������׳��������ͼ�����ѧ�������ܶȡ����١�˥��ϵ������֧�ָ��ݳ��������ͺ�����Ǽ��㷴��ϵ�������� Bellhop �����ļ������õײ��߽�������
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:210:### 2.4.1 Bellhop ����Ԥ����
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:212:Bellhop ��һ�ˮ��ѧ��㷺���õĸ�˹��������׷�ٳ��������ԭ���ǽ���Դ����������ֽ�Ϊһ�����ߣ�����׷��ÿ�������ڷǾ������������µ���������·�������ں��桢���׵ķ�����̣��Ӷ���ȷ���������ӷ���˵����ն˵Ĵ�����ʧ������ʱ�ӺͶྶ����ṹ������ڼ򻯵�ֱ�ߵ�����ģ�ͣ�Bellhop �ܹ���ӳ������ˮ�¶ȡ��ζȺ�ѹ���ֲ������������ЧӦ������ˮ��ͨ���붨λ�����в��ɻرܵ����������
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:214:���� Bellhop ����ĺ�ʱͨ������������ʮ���������޷�ֱ����ʱ�䲽��ʽ������ʵʱ���á���ˣ�ƽ̨�� Bellhop ���㰲���ڷ�������ǰ�����߽׶���ɡ�����Ԥ����׶ε�Ŀ���ǣ��ڷ�������ǰ��Ԥ�ȶԸ���Ȥ�ĺ������ Bellhop ����׷�ټ��㣬���ɿɹ�����ʱ���ٲ�ѯ���ŵ����ݿ⡣
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:216:**�����ļ��Զ�����**���棬ƽ̨��Ҫ���� SSP�����Ρ��߽������Ȳ����Զ����� Bellhop �����ļ��������ļ�������ԴƵ�ʡ���Դ��ȡ�������������顢�������������顢������������㡢����߽������ͺ��ױ߽�������ȫ����Ҫ�������û�ֻ���ڳ���������ָ���������ݿ�����ã�ƽ̨�����Զ���ɻ����ļ������ɡ�
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:218:**��������׷�ټ���**���棬ƽ̨��Ҫ���� Bellhop ִ�и�˹��������׷�ټ��㣬֧�����������������Ƕȷ�Χ��������ȵȲ������������㸲�Ƕ����Դ��Ⱥͽ�����λ�õ���ϣ����������Ĵ�����ʧ����Ͷྶ�������ݡ�
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:220:**�������ݽ���**���棬ƽ̨��Ҫ���� Bellhop ����ĵ����ļ�����ȡÿ�����ߵĵ���ʱ�䡢���ȡ���λ������ǡ�����ǡ����淴������ͺ��׷����������Ϣ�����ɽṹ���ĵ������ݿ⡣
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:222:**�������ݿ⹹��**���棬ƽ̨��Ҫ�� SSP�����Ρ�������ʧ����͵������ݵ��ʲ����Ϊ�������ݿ��¼��֧�ֻ������ݿ�ı��桢���غͰ汾�����ÿ���������ݿ��Ӧһ���ض��ĺ��󻷾������� Bellhop �������ã����ڶ�����泡���и��á�
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:244:**MAC ��Э��**���棬ƽ̨֧�� ALOHA�����������Э�飬�����ڵ͸��س�������CSMA/CA������ͻ������ز�������·���ʣ�ͨ�� RTS/CTS ���ּ��ٳ�ͻ����TDMA��ʱ�ֶ�ַЭ�飬������ͬ�����磩����ѯ���ɻ�۽ڵ�������ѯ���������ڵ㣬�����ڼ���ʽ���磩����Э�顣
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:287:�������ܷ��棬���η�������ʱ��Ӧ�����о�����֧��ʱ�䲽�����ã���Сʱ�䲽�� 10 ���룩��֧����������������ȣ�Bellhop �����ѯ��Ӧʱ��С�� 10 ���롣�������ؿ������ʵ�飬ƽ̨��Ҫ֧�ֶ���̲���ִ�С�
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:321:| **������**     | Python ������      | Bellhop �����⹹�����ߡ�ʵ��鵵���ߡ��ع���Թ���                                                                                               | �Զ������ߣ����ǻ������������������ȫ����                         |
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:326:| **�����**     | ����ģ��           | �򻯴���ģ�͡�Bellhop �߱��洫��ģ�͡�SSP ���ߴ���ģ�͡�����Դ�������������������ݿ⡢NLOS �����                                          | ���������㣬���ǴӼ򻯵��߱���Ķ���ģ��                           |
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:328:| **�����**     | Э�����ƶ�         | MAC ��������ALOHA/CSMA/TDMA/��ѯ����·�ɱ����̬/����/BFS�����ƶ�ģ�ͣ���̬/��·��/���٣�                                                   | MAC ���ȡ�·�ɽ����ͽڵ��ƶ�����                                   |
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:331:| **���ݲ�**     | Bellhop Ԥ�������� | ������ʧ���񡢶ྶ�������ݿ⡢�������ݿ��¼                                                                                                     | ����Ԥ�������ɣ�����ʱ���ٲ�ѯ                                     |
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:335:**���������ϵ�����������**��������ͨ�� HTTP/SSE Э����������㷨��֤��ͨ�ţ����������㷨ʵ�顢��ѯ״̬�ͻ�ȡ�����������ĺ�� API ����ֱ�ӷ������ݲ���ļ�ϵͳ����д�������úͷ�������������ڲ��ĺ���������Ϊ�����󻷾����ݣ��������� + ���׵��Σ��� Bellhop ����Ԥ�������ɴ�����ʧ����Ͷྶ�������ݿ⣬���Ϊ�������ݿ��¼��NS3 ��������������ʱͨ�� BellhopTransmission �����ѯ�������ݿ⣬��ȡ�����շ�λ�öԵ��ŵ���Ӧ�������ڵ��ƶ������ݰ��շ���Э���ж����ŵ�������ȫ�������̣���������Ӵ�����������ɹ۲��������������� NLOS ƫ�ú�������㷨��֤�㡣�㷨��֤��ӷ�����ȡ�������ݣ�ִ�ж�λ�㷨�����λ�ù��ơ����ݲ������ⲿ���ߣ�Bellhop��WOA23��GEBCO2020����ȡԭʼ���ݺ�ִ����ѧ���㡣
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:349:���ݲ����ƽ̨�����ȫ�������ʲ��������Ӻ��󻷾�ԭʼ�������������ʱ�����������ݲ�ĺ���������Ϊ�����󻷾�ԭʼ���ݣ��������� + ���׵��Σ��� Bellhop ����Ԥ���㣨������ʧ���� + �ྶ�������ݿ⣩�� NS3 ������������ʱ��ѯ��
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:353:| ���󻷾����� | �������棨WOA23/Argo�������׵��Σ�GEBCO2020�� | �ӹ������ݼ���ȡ�����浽���أ���Ϊ Bellhop Ԥ��������� |
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:354:| Bellhop Ԥ�������� | ������ʧ���񡢶ྶ�������ݿ⡢�������ݿ��¼ | �ɺ��󻷾����ݾ� Bellhop ���߼������ɣ��� NS3 ����ʱ���ٲ�ѯ |
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:364:**����ģ��ģ��**�Ƿ����ĺ��ģ��������������ˮ���ŵ��еĴ������ԡ�ƽ̨ʵ�������ִ���ģ�ͣ�SimpleTransmission ���� Thorp ���չ�ʽ��������չ��ļ��㴫����ʧ��BellhopTransmission ���� Bellhop Ԥ�������ݽ��и߱������������棻SspRayTransmission ���ڵ��ݶ�������������߻�����ʽ����㴫�����ԣ�ArrivalsComputer ���ھ���Դ������ྶ���
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:368:**Э�����ƶ�ģ��**ʵ�� MAC ���·�ɲ�Э���Լ��ڵ��ƶ������MacScheduler ֧�� ALOHA��CSMA/CA��TDMA ����ѯ���ֵ�������RoutingTable ֧�־�̬·�ɡ�����·�ɺ� BFS ����·������·�ɡ�IMobilityModel ֧�־�̬�������·��������˶������ƶ�ģ�͡�
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:376:**ǰ�˿���̨**���� React + TypeScript ������ҳӦ�ã��ṩ��������ģ�飺������ҳ��OverviewPage��չʾƽ̨����״̬�������Ϳ����ڣ�ģ�ͱ��ţ�StudioPage���ṩ�������˵Ŀ��ӻ��༭�������������뻭������Ľڵ���ק�����ߡ��Ҳ��������Ĳ������ú͵ײ�״̬���ķ�����ƣ������⣨EnvironmentPage��������󻷾����ݺ� Bellhop Ԥ�������ݣ�֧�� SSP ���ߡ���������͵������ݵĿ��ӻ�Ԥ����ʵ��ģ�壨ExperimentTemplatesPage������ɸ��õ�ʵ�����ģ�壻�����ʲ���AssetsPage������������ʷ��ʵ��鵵�ͶԱȱ��棻ϵͳ���ã�SettingsPage������ƽ̨ȫ�����á�
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:380:**Python ������**�ṩ�Զ����ű������� Bellhop �����⹹�����ߣ��� WOA23 �� GEBCO �����Զ����� Bellhop �����⣩��ʵ��鵵���ߣ������������Ϊ��׷�ݵĹ鵵��¼���ͻع���Թ��ߣ��Զ�����֤ƽ̨���ܵ���ȷ�ԣ���
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:414:�в�ƫ��Ϊ"����ģ��"ģ���飬һ����Բ�Ǿ��Σ��ں��ĸ�ģ�����ƣ��򻯴���ģ�͡�Bellhop �߱���ģ�͡�SSP ����ģ�͡�����Դ���������·���ע"�������ݿ� + NLOS �����"��
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:424:�в�Ϊ"Bellhop Ԥ��������"ģ���飬����С�����������У�������ʧ���񡢶ྶ�������ݿ⡢�������ݿ��¼���в��·���עһ����������ͷ�������ұ�ע"��������+���׵��� �� Bellhop ���߼��� �� Ԥ�������� �� NS3 ����ʱ��ѯ"��
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:438:- ���ݲ� �� �ⲿ���ߣ���ע"Bellhop / WOA23 / GEBCO2020"�������ͷ��
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:439:- ���ݲ��ڲ����������������󻷾����� �� Bellhop Ԥ���� �� ������������ʱ��ѯ�������ҵĴּ�ͷ��
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:443:> ͼ 3-1 չʾ��ƽ̨���Ĳ�ܹ�ȫ�������������û���ƽ̨������Ψһͨ����ǰ�˿���̨ͨ�� HTTP Э����ú�˽ӿ����أ���˽ӿ������Ž�ǰ����������漰���ݲ㡣�㷨��֤���װ�˶��ֶ�λ�㷨��ʵ�������ƣ��ӷ�����ȡ�������ݲ����λ�ù��ơ��������ƽ̨�ĺ��ļ������棬�� NS3 ��ɢ�¼���������Ϊ�������ģ����ɴ���ģ�͡��������桢����ģ�͡�Э��ջ���ƶ�ģ�����ģ�飬ͨ������ע���ʵ������Ķ�̬װ�䡣���ݲ�������з�������������ʲ��������������Ϊ�����󻷾�ԭʼ���ݣ��������� + ���׵��Σ��� Bellhop ����Ԥ�������ɴ�����ʧ����Ͷྶ�������ݿ⣬���Ϊ�������ݿ��¼��NS3 ��������������ʱͨ���ŵ���ѯ������ʻ������ݿ⣬��ȡ�����շ�λ�öԵ��ŵ���Ӧ�����������ķ������̡��Ĳ�֮��ͨ����׼�ӿ�ͨ�ţ������ڲ�ģ�������ƣ�֧�ֶ��������Ͳ��ԡ�
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:452:| �׶ζ���Bellhop Ԥ���� | �������桢���Ρ��߽�����           | �����ļ����ɡ�����׷�ټ��㡢�������ݽ��� | ������ʧ���񡢵������ݿ⡢�������ݿ� |
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:459:����������������Ϊ�����󻷾�ԭʼ���� �� Bellhop ����Ԥ���� �� NS3 ������������ʱ��ѯ �� �㷨��֤ �� ������ӻ������У��׶�һ�ͽ׶ζ���������׼���׶Σ����ڷ�������ǰһ������ɣ��׶���Ϊ���߷���׶Σ�NS3 ����ͨ���ŵ���ѯ�������Ԥ�������ݣ����������ķ������̣��׶��ĺͽ׶������ں���׶Ρ�
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:465:### 3.3.2 Bellhop Ԥ����׶�
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:467:Bellhop Ԥ����׶ν���������ת��Ϊ�ɿ��ٲ�ѯ���ŵ����ݿ⡣���ȸ����������桢���κͱ߽��������� Bellhop �����ļ���Ȼ����� Bellhop ִ�и�˹��������׷�ټ��㣬���ɴ�����ʧ����Ͷྶ�������ݡ��������ݾ�����������ȡÿ�����ߵĵ���ʱ�䡢���ȡ���λ���Ƕȵ���Ϣ�����ɽṹ���ĵ������ݿ⡣����������桢���Ρ��������ݵ��ʲ����Ϊ�������ݿ��¼���������ݿ��� Bellhop Ԥ����׶ε����ղ��Ҳ�� NS3 ������������ʱ��ѯ������Դ��
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:471:NS3 �������н׶���ƽ̨�ĺ��ļ��㻷�ڡ����ȼ��س��������ļ�������Ϊ�������ýṹ�塣Ȼ��ͨ��������װ���������мƻ��������ڵ��б�ͱ��б�����Ÿ������ô�������ģ�͡��������桢����ģ�͡�MAC ��������·�ɱ���ƶ�ģ�͵���������д���ģ�ͣ�BellhopTransmission���ڳ�ʼ��ʱ�ӻ������ݿ����Ԥ����Ĵ�����ʧ����͵������ݿ⡣
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:485:| ����ģ�� | TransmissionModel                     | SimpleTransmission��BellhopTransmission��SspRayTransmission��ArrivalsComputer | name() ����ģ�����ƣ�Evaluate(LinkContext) ���ش������ |
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:500:| ����ģ�� �� �������ݿ� | ����ģ�Ͳ�ѯ Bellhop Ԥ������ŵ����ݿ�              |
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:503:| ���ݲ� �� �ⲿ����   | ���� Bellhop��WOA23��GEBCO2020 ���ⲿ���߻�ȡԭʼ���� |
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:534:���ݲ���ƽ̨�ĵײ����������������з�������������ʲ���������ϸ�������ݲ��ģ��������ʵ�֣����� WOA23/Argo �������ݼ��ɡ�GEBCO ���׵��μ��ɡ�Bellhop ����Ԥ����ģ�顢NS3 �������漯�ɡ�WOSS �����Լ����ݲ��������������ơ����ݲ�ĺ���������Ϊ�����󻷾�ԭʼ���ݣ��������� + ���׵��Σ��� Bellhop ����Ԥ�������ɴ�����ʧ����Ͷྶ�������ݿ⣬���Ϊ�������ݿ��¼��NS3 ��������������ʱͨ���ŵ���ѯ������ʻ������ݿ⣬��ȡ�����շ�λ�öԵ��ŵ���Ӧ�����������ķ������̡���һ"����Ԥ���� + ���߲�ѯ"��˫�׶μܹ�����ԭ����Ҫ�������ѧ����ѹ����΢�뼶�Ĳ���������ƽ̨ʵ�ִ��ģʵʱ����Ĺؼ�����������
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:566:### 4.3.2 Bellhop �����ļ�����
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:568:ƽ̨�������ĵ�������ת��Ϊ Bellhop ����ĵ����ļ���ʽ��.bty���������ļ����þ���-��ȶԵ��ı���ʽ����һ�б�ʶ�������ͣ�R ��ʾ����-��ȶԣ����ڶ���Ϊ����������������ÿ��Ϊ���루km������ȣ�m������ֵ�ԡ�
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:570:## 4.4 Bellhop ����Ԥ����ģ��
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:572:Bellhop ��һ���� Michael B. Porter ��������ѧ����׷�ٳ�����ˮ��ѧ���򱻹㷺���ڼ��㺣�󻷾��е����������ԡ�������㷨Ϊ��˹��������׷�١�������Դ����������ֽ�Ϊһ�����ߣ�ÿ�����ߴ���Դ�Բ�ͬ�Ƕȳ������ں�ˮ�����а� Snell ���䶨���������ݶ��������������������뺣�׵ķ���󵽴����λ�á���򻯵�ֱ�ߴ���ģ�Ͳ�ͬ��Bellhop �ܹ���ȷģ�������ڷǾ������������µ�����ЧӦ�Լ��ྶ�����ṹ������ˮ��ͨ���붨λ�����в��ɻرܵ����������
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:574:Ȼ�������� Bellhop ������Ҫ�����������ǧ�����ߵ�·�����̣���ʱͨ�������뵽��ʮ��֮�䣬�޷�ֱ����ʱ�䲽��ʽ�����������ʵʱ���á�Ϊ�����һì�ܣ�ƽ̨����"����Ԥ���� + ���߲�ֵ"��˫�׶μܹ����ڷ�������ǰ��ƽ̨Ԥ�ȶԸ���Ȥ�ĺ������ Bellhop ����׷�ټ��㣬�����ɵĴ�����ʧ�ֲ��Ͷྶ������Ϣ�洢Ϊ�ṹ�����ݿ⣻��������ʱ������ģ��ͨ��˫���Բ�ֵ�����ݿ��п��ٲ�ѯ�����շ�λ�öԵ��ŵ���Ӧ�������β�ѯ��ʱѹ����΢�뼶��
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:578:Bellhop �����ļ���.env���������������������ȫ��������ƽ̨���ݳ��������еĻ��������Զ����ɻ����ļ����������⡢Ƶ�ʡ���Դ��������ȡ�������������������顢�������顢������������㡢����߽������ͺ��ױ߽������ȡ����ɵĻ����ļ�����ֱ���ύ�� Bellhop ִ������������׷�ټ��㡣
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:582:ƽ̨�ṩ Bellhop ִ������������������ Bellhop ����ִ�������ջ����ļ�ǰ׺�� Bellhop ��ִ���ļ�·����Ϊ���룬���������в��������� Bellhop ִ�и�˹��������׷�ټ��㡣��������֧�ֶ����Դ��Ⱥͽ�����λ�õ���ϣ�����ÿ�������Զ����ɻ����ļ������� Bellhop ���򡢽�����������
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:586:Bellhop ����ĵ����ļ���.arr������ÿ�����ߵĵ�����Ϣ��ƽ̨���������ļ�����ȡÿ�����ߵĵ���ʱ�䡢���ȣ�dB������λ���ȣ�������ǡ�����ǡ����淴������ͺ��׷����������Ϣ�������������ȶ�ȡ�ļ�ͷ��ȡ������Ϣ��Ȼ�����н���ÿ�����ߵĵ�����Ϣ����󽫽����������λ����֯Ϊ�ṹ���ĵ������ݿ⡣
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:590:ƽ̨ʹ�� JSON ��ʽ�洢�������ݿ⡣���ݿ��ļ�����Ԫ���ݣ�������Դ��Ƶ�ʡ���Դ����ˮ��ȣ�����Դ������顢������������顢�����������ά�������ݾ��󡣵������ݾ����ά��Ϊ [��Դ���][���������][����][�����б�]��ÿ�������¼�����ӳ١����ȡ����淴������ͺ��׷���������ֶΡ����⣬ƽ̨��֧�� MATLAB ��ʽ��.mat���� Bellhop ԭ����ʽ�����������������������ɵ�����
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:596:ƽ̨�� NS3 ����ɢ�¼����ȿ�ܺͽڵ�ۺϻ���Ϊ���л����������ϲ㹹��������ˮ��ͨ���붨λ�ķ���Ǽܡ��ùǼܽ�ˮ�����еĴ���ģ�͡��������桢����ģ�͡�NLOS �������ģ����װ��ʽ�������ʽ���� NS3 ���¼�ѭ����ʹ�÷��������ܹ���ÿ��ʱ�䲽�����������ڵ��ƶ���ҵ����ȡ�Э���ж����ŵ��������������ɵȲ�����ͨ�����ּ��ɷ�ʽ��ƽ̨�ȼ̳��� NS3 ����ķ��������ʩ����ʵ����ˮ������ģ�͵������չ���������� NS3 ������ƽ̨�еļ��ɷ�ʽ�����ķ���ѭ���Լ��� Bellhop Ԥ�������ݵ��νӻ��ơ�
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:612:**��������MAC ���ж�**������ÿ�������͵����ݰ������ýڵ�װ��� MAC �������жϵ�ǰ�ŵ��Ƿ���á�ALOHA Э��ֱ��������ͣ�CSMA/CA Э����Ҫ�Ƚ����ز�������TDMA Э����Ҫ��鵱ǰʱ϶�Ƿ������ýڵ㣬��ѯЭ����Ҫ�ȴ���۽ڵ����ѯָ�
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:624:### 4.5.3 NS3 �� Bellhop ���ݵ��ν�
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:626:NS3 ���������� Bellhop Ԥ�������ݵ��ν�ͨ�� BellhopTransmission ���ʵ�֡��ڷ����ʼ���׶Σ�BellhopTransmission �ӻ������ݿ����Ԥ����Ĵ�����ʧ����͵������ݿ⣬�����ڴ��еĶ�ά���ұ���ڷ������н׶Σ�ÿ������ģ�ͱ�����ʱ��BellhopTransmission �����շ��ڵ��ˮƽ����ͽ�����ȣ���Ԥ���������Ͻ���˫���Բ�ֵ��ѯ����ȡ������ʧ���ӳ�ֵ�����ߴӵ������ݿ��в�ѯ�ྶ������Ϣ��ѡȡ��ǿ·����Ϊ��Ҫ���������
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:628:����"����Ԥ���� + ���߲�ֵ"��˫�׶μܹ�����ԭ����Ҫ����� Bellhop ����׷�ټ���ѹ����΢�뼶�Ĳ�������ʹ�� NS3 ���������ܹ��ں����ʱ������ɴ��ģ�ڵ㳡����100+ �ڵ㣩�ķ��档
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:632:WOSS��World Ocean Simulation System����һ�������ĺ��󻷾�����ϵͳ��ƽ̨�ṩ��ѡ�� WOSS ���ɽӿڣ�֧��ʹ�� WOSS ���������ɻ������ݡ�WOSS �ӿڷ�װ�˻������ݵĻ�ȡ��Ԥ�����Bellhop ���á���������ͽ�����ϵȲ��裬�ṩ�Զ��������������̡�
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:636:### 4.7.1 BellhopTransmission ���
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:638:BellhopTransmission ���������ݲ�ͷ����ĺ���������������ڲ��ṹ�����ĸ��������ݳ�Ա�������ᣨ���崫����ʧ����ľ�������㣩������ᣨ���崫����ʧ�������Ȳ����㣩��������ʧ���񣨾������ȵĶ�ά���ұ�����ӳ����񣨾������ȵĶ�ά���ұ����
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:716:| BellhopTransmission | Bellhop Ԥ�������� + ˫���Բ�ֵ | �߱������             | ���ȸߣ�����Ԥ��������     |
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:720:BellhopTransmission ֧�����ֲ�ѯģʽ���������ݿ�ģʽ��Ԥ����� Bellhop �����в�ѯ�ྶ������Ϣ�������ֵģʽ��Ԥ���������Ͻ���˫���Բ�ֵ�������ѯ���Ϊ�գ��򶵵����ɵ��������¼��
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:734:| ֱͨģʽ | PassiveMacScheduler | �� MAC ����ƣ�ֱ�Ӵ��ݸ������ | �򻯷��桢��׼�Ա�     |
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:737:| TDMA     | TdmaScheduler       | ʱ�ָ���                        | ͬ�����硢ȷ�����ӳ�   |
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:842:ʵ�� B �� Bellhop �߱��洫��ģ������֤��λ�㷨�����ܡ�ʵ�����ð��� 6 ��ê�ڵ�� 2 ��Ŀ��ڵ㣬ʹ�� BellhopTransmission ����ģ�ͣ�������ʵ���󻷾���WOA23 + GEBCO2020�������� Wenz ������������
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:854:ʵ�� C ��ǿ NLOS ��������֤³���λ�㷨�����ܡ�ʵ�����ð��� 8 ��ê�ڵ�� 3 ��Ŀ��ڵ㣬ʹ�� BellhopTransmission ����ģ�Ͳ����� NLOS �������30% ����·���� NLOS�����Ӹ�������ģ�͡�
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:899:| ������   | EnvironmentPage         | ������󻷾����ݺ� Bellhop Ԥ��������              |
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:916:���������ҳ�棨EnvironmentPage���ṩ���󻷾����ݺ� Bellhop Ԥ�������ݵĹ�����ܡ�ҳ��֧�ֻ������ݿ������������������ͱ༭��Ԥ����SSP ���ߡ���������͵������ݵĿ��ӻ������Լ� WOSS ����Դ�Ĺ����
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:964:**�������ݼ���**���棬ƽ̨ʵ���� WOA23 �� GEBCO2020 ���ݵ��Զ���ȡ�ʹ����֧����������ͺ��׵��ε��Զ�������Bellhop ����Ԥ����ģ��ʵ���˻����ļ��Զ����ɡ���������׷�ټ��㡢�������ݽ����ͻ������ݿ⹹�����������̡�
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:966:**����ģ��**���棬ƽ̨ʵ�������ִ���ģ�ͣ�SimpleTransmission��BellhopTransmission��SspRayTransmission �� ArrivalsComputer�������˴ӿ����������߱������Ĳ�ͬ��������
+.\docs\NS3-BELLHOP水声网络数字孪生平台技术总结报告.md:972:**Э��ջ**���棬ƽ̨ʵ���� ALOHA��CSMA/CA��TDMA ����ѯ���� MAC Э�飬�Լ���̬·�ɡ�����·�ɺ� BFS ����·������·��Э�顣
+.\docs\NS3-BELLHOP技术总结报告_第11-12章.md:29:- Bellhop�������㣺1��
+.\docs\NS3-BELLHOP技术总结报告_第11-12章.md:72:   - ʹ��Bellhop���ɴ���ѵ������
+.\docs\NS3-BELLHOP技术总结报告_第11-12章.md:180:   - ʵ����BellhopTransmission�߱��洫��ģ��
+.\docs\NS3-BELLHOP技术总结报告_第11-12章.md:209:   - ������Bellhop�����⹹������
+.\docs\NS3-BELLHOP技术总结报告_第11-12章.md:273:### A.1 BellhopTransmission����ʵ��
+.\docs\NS3-BELLHOP技术总结报告_第11-12章.md:277:PropagationResult BellhopTransmission::Evaluate(
+.\docs\NS3-BELLHOP技术总结报告_第11-12章.md:294:        // ģʽA��ʹ����ʵBellhop��������
+.\docs\NS3-BELLHOP技术总结报告_第11-12章.md:389:            "mac": {"protocol": "polling"},
+.\docs\NS3-BELLHOP技术总结报告_第11-12章.md:405:            "mac": {"protocol": "aloha"},
+.\docs\NS3-BELLHOP技术总结报告_第11-12章.md:458:[�˴�����ͼƬ��ͼC-2 Bellhop������ʧ�����ӻ�]
+.\data\node_templates.json:21:        "protocol": "aloha"
+.\data\node_templates.json:29:        "macProtocolAssetId": "mac-aloha",
+.\frontend\src\components\ProfileView.tsx:52:    queryReceiverDepthM: number;
+.\frontend\src\components\ProfileView.tsx:53:    nearestReceiverDepthM: number;
+.\frontend\src\components\ProfileView.tsx:531:            queryReceiverDepthM: previewLink.query_receiver_depth_m,
+.\frontend\src\components\ProfileView.tsx:532:            nearestReceiverDepthM: previewLink.nearest_receiver_depth_m,
+.\frontend\src\components\ProfileView.tsx:908:      return '选中一条链路后，下方会把该链路的 Bellhop 剖面与接收电平、时延、SNR、多径等曲线对齐展示。';
+.\frontend\src\components\ProfileView.tsx:917:      return '当前链路还没有可用的时间序列指标，上方仍可查看 Bellhop 声线剖面。';
+.\frontend\src\components\ProfileView.tsx:1014:              ? `未加载 Bellhop 射线，当前按链路度量退化显示直达近似（预估多径 ${orientedActiveLink.multipathCount ?? 1} 条）`
+.\frontend\src\components\ProfileView.tsx:1018:                  : `环境库最近邻射线 ${orientedActiveLink.multipathCount ?? orientedActiveLink.rays.length} 条 ｜ 采样距 ${Math.round(orientedActiveLink.previewMeta?.nearestRangeM ?? orientedActiveLink.horizontalDistance)} m ｜ 收深 ${Math.round(orientedActiveLink.previewMeta?.nearestReceiverDepthM ?? Math.abs(orientedActiveLink.rxNode.position[2]))} m`
+.\frontend\src\components\ProfileView.tsx:1019:                : `Bellhop 射线 ${orientedActiveLink.multipathCount ?? orientedActiveLink.rays.length} 条`}
+.\frontend\src\components\ProfileView.tsx:1132:                    : `Bellhop ${orientedActiveLink.rays.length || orientedActiveLink.multipathCount || 0} 条声线`}
+.\frontend\src\components\PropertyInspector.tsx:3:import { buildEnvironmentBatchFromWossSource, buildEnvironmentFromWossSource, createEnvironmentDatabase, createWossSource, deleteWossSource, fetchEnvironmentCapabilities, fetchWossSources, generateBathymetry, importBathymetry, importWossCacheIntoSource, importWossRealDataIntoSource, runBellhop, generateGrid, fetchSspData, uploadSsp, fetchDataFiles, generateSsp, fetchBathymetry, saveSsp } from '../services/api';
+.\frontend\src\components\PropertyInspector.tsx:4:import type { BuildEnvironmentBatchFromWossSourceParams, BuildEnvironmentFromWossSourceParams, CreateWossSourceParams, GenerateBathymetryParams, ImportWossCacheIntoSourceParams, ImportWossRealDataIntoSourceParams, RunBellhopParams, GenerateSspParams } from '../services/api';
+.\frontend\src\components\PropertyInspector.tsx:109:  if (value === 'bellhop') return 'Bellhop';
+.\frontend\src\components\PropertyInspector.tsx:194:    args.pipelineMode === 'bellhop' ? 'Bellhop 声线追踪' : '解析近似',
+.\frontend\src\components\PropertyInspector.tsx:257:  { value: 'deep_channel', label: '深海声道' },
+.\frontend\src\components\PropertyInspector.tsx:264:  { label: '深海声道', formula: 'deep_channel' as const, depthMax: 5000, c0: 1500, tcDepth: 50, tcThick: 30, surfSpeed: 1540, deepSpeed: 1500 },
+.\frontend\src\components\PropertyInspector.tsx:343:    { value: 'mac-aloha', label: 'ALOHA' },
+.\frontend\src\components\PropertyInspector.tsx:344:    { value: 'mac-csma', label: 'CSMA/CA' },
+.\frontend\src\components\PropertyInspector.tsx:345:    { value: 'mac-tdma', label: 'TDMA' },
+.\frontend\src\components\PropertyInspector.tsx:349:    { value: 'mac-polling', label: 'Polling' },
+.\frontend\src\components\PropertyInspector.tsx:350:    { value: 'mac-tdma', label: 'TDMA' },
+.\frontend\src\components\PropertyInspector.tsx:351:    { value: 'mac-csma', label: 'CSMA/CA' },
+.\frontend\src\components\PropertyInspector.tsx:355:    { value: 'mac-aloha', label: 'ALOHA' },
+.\frontend\src\components\PropertyInspector.tsx:356:    { value: 'mac-csma', label: 'CSMA/CA' },
+.\frontend\src\components\PropertyInspector.tsx:357:    { value: 'mac-tdma', label: 'TDMA' },
+.\frontend\src\components\PropertyInspector.tsx:361:    { value: 'mac-tdma', label: 'TDMA' },
+.\frontend\src\components\PropertyInspector.tsx:365:    { value: 'mac-csma', label: 'CSMA/CA' },
+.\frontend\src\components\PropertyInspector.tsx:366:    { value: 'mac-tdma', label: 'TDMA' },
+.\frontend\src\components\PropertyInspector.tsx:397:  'mac-aloha': 'aloha',
+.\frontend\src\components\PropertyInspector.tsx:398:  'mac-csma': 'csma',
+.\frontend\src\components\PropertyInspector.tsx:399:  'mac-tdma': 'tdma',
+.\frontend\src\components\PropertyInspector.tsx:400:  'mac-polling': 'polling',
+.\frontend\src\components\PropertyInspector.tsx:401:  'mac-no-mac': 'no_mac',
+.\frontend\src\components\PropertyInspector.tsx:412:  const protocol = MAC_ASSET_TO_PROTOCOL[assetId] ?? current?.protocol ?? 'aloha';
+.\frontend\src\components\PropertyInspector.tsx:413:  if (assetId === 'mac-csma') {
+.\frontend\src\components\PropertyInspector.tsx:421:  if (assetId === 'mac-tdma') {
+.\frontend\src\components\PropertyInspector.tsx:428:  if (assetId === 'mac-polling') {
+.\frontend\src\components\PropertyInspector.tsx:722:/* ─────────── BellhopParamsPanel ─────────── */
+.\frontend\src\components\PropertyInspector.tsx:724:interface BellhopPanelProps {
+.\frontend\src\components\PropertyInspector.tsx:735:export function BellhopParamsPanel({
+.\frontend\src\components\PropertyInspector.tsx:744:}: BellhopPanelProps) {
+.\frontend\src\components\PropertyInspector.tsx:789:  const [bellhopExe, setBellhopExe] = useState('');
+.\frontend\src\components\PropertyInspector.tsx:790:  const [bellhopBusy, setBellhopBusy] = useState(false);
+.\frontend\src\components\PropertyInspector.tsx:791:  const [bellhopResult, setBellhopResult] = useState<string | null>(null);
+.\frontend\src\components\PropertyInspector.tsx:792:  const [bellhopError, setBellhopError] = useState<string | null>(null);
+.\frontend\src\components\PropertyInspector.tsx:793:  const [bellhopWarnings, setBellhopWarnings] = useState<string[]>([]);
+.\frontend\src\components\PropertyInspector.tsx:911:      setBellhopExe(environmentCapabilities.bellhop.resolved_path);
+.\frontend\src\components\PropertyInspector.tsx:935:      setBellhopWarnings(selectedEnvironmentDatabase?.metadata?.warnings ?? []);
+.\frontend\src\components\PropertyInspector.tsx:950:    setBellhopWarnings([]);
+.\frontend\src\components\PropertyInspector.tsx:983:    setBellhopExe(selectedEnvironmentDatabase.metadata.engine_path ?? environmentCapabilities?.bellhop?.resolved_path ?? '');
+.\frontend\src\components\PropertyInspector.tsx:986:    setBellhopWarnings(selectedEnvironmentDatabase.metadata.warnings ?? []);
+.\frontend\src\components\PropertyInspector.tsx:1414:    const resolvedBellhopPath = bellhopExe.trim() || environmentCapabilities?.bellhop?.resolved_path || '';
+.\frontend\src\components\PropertyInspector.tsx:1415:    if (buildMode === 'bellhop' && !resolvedBellhopPath) {
+.\frontend\src\components\PropertyInspector.tsx:1416:      setWossStatus('✕ 当前模式需要可用的 Bellhop 引擎路径。');
+.\frontend\src\components\PropertyInspector.tsx:1420:      setWossStatus('✕ 当前 WOSS source/profile 未绑定 SSP 文件，无法直接构建 Bellhop 环境库。');
+.\frontend\src\components\PropertyInspector.tsx:1430:    setBellhopError(null);
+.\frontend\src\components\PropertyInspector.tsx:1443:        bellhop_exe: buildMode === 'bellhop' ? resolvedBellhopPath : undefined,
+.\frontend\src\components\PropertyInspector.tsx:1463:      setBellhopWarnings(database.metadata?.warnings ?? []);
+.\frontend\src\components\PropertyInspector.tsx:1465:      setBellhopResult(`✓ 已由 WOSS source ${label} 生成环境数据库 ${database.name}。${database.metadata?.warnings?.length ? ` 共返回 ${database.metadata.warnings.length} 条边界提示。` : ''}`);
+.\frontend\src\components\PropertyInspector.tsx:1483:    const resolvedBellhopPath = bellhopExe.trim() || environmentCapabilities?.bellhop?.resolved_path || '';
+.\frontend\src\components\PropertyInspector.tsx:1484:    if (buildMode === 'bellhop' && !resolvedBellhopPath) {
+.\frontend\src\components\PropertyInspector.tsx:1485:      setWossStatus('✕ 当前模式需要可用的 Bellhop 引擎路径。');
+.\frontend\src\components\PropertyInspector.tsx:1491:    setBellhopError(null);
+.\frontend\src\components\PropertyInspector.tsx:1503:        bellhop_exe: buildMode === 'bellhop' ? resolvedBellhopPath : undefined,
+.\frontend\src\components\PropertyInspector.tsx:1523:      setBellhopWarnings(mergeUniqueStrings(...databases.map((database) => database.metadata?.warnings ?? [])));
+.\frontend\src\components\PropertyInspector.tsx:1525:      setBellhopResult(`✓ 已按全部时相剖面批量生成 ${databases.length} 个环境数据库。`);
+.\frontend\src\components\PropertyInspector.tsx:1584:  async function handleRunBellhop() {
+.\frontend\src\components\PropertyInspector.tsx:1585:    const resolvedBellhopPath = bellhopExe.trim() || environmentCapabilities?.bellhop?.resolved_path || '';
+.\frontend\src\components\PropertyInspector.tsx:1586:    if (!databaseName.trim()) { setBellhopError('请先填写环境数据库名称。'); return; }
+.\frontend\src\components\PropertyInspector.tsx:1587:    if (pipelineMode === 'bellhop' && !resolvedBellhopPath) { setBellhopError('Bellhop 声线模式必须填写 BELLHOP 引擎路径，或先在系统中配置 BELLHOP_EXE。'); return; }
+.\frontend\src\components\PropertyInspector.tsx:1588:    if (pipelineMode === 'bellhop' && !builderSspFile) { setBellhopError('请先完成步骤 1，选择或生成 SSP 文件。'); return; }
+.\frontend\src\components\PropertyInspector.tsx:1589:    setBellhopBusy(true);
+.\frontend\src\components\PropertyInspector.tsx:1590:    setBellhopResult(null);
+.\frontend\src\components\PropertyInspector.tsx:1591:    setBellhopError(null);
+.\frontend\src\components\PropertyInspector.tsx:1592:    setBellhopWarnings([]);
+.\frontend\src\components\PropertyInspector.tsx:1600:      let bellhopReceiverDepths: number[] | undefined;
+.\frontend\src\components\PropertyInspector.tsx:1617:        // Bellhop 声线追踪模式：生成 .env/.bty/.ati → 调用 bellhop.exe → 解析 .arr
+.\frontend\src\components\PropertyInspector.tsx:1618:        const params: RunBellhopParams = {
+.\frontend\src\components\PropertyInspector.tsx:1627:          bellhop_exe: resolvedBellhopPath,
+.\frontend\src\components\PropertyInspector.tsx:1630:        const result = await runBellhop(params);
+.\frontend\src\components\PropertyInspector.tsx:1632:          throw new Error('Bellhop 已执行，但未生成可注册的数据库文件。');
+.\frontend\src\components\PropertyInspector.tsx:1639:        bellhopReceiverDepths = result.receiver_depths;
+.\frontend\src\components\PropertyInspector.tsx:1652:        ? resolvedBellhopPath
+.\frontend\src\components\PropertyInspector.tsx:1696:          receiver_depths: bellhopReceiverDepths ?? [],
+.\frontend\src\components\PropertyInspector.tsx:1704:      const modeLabel = pipelineMode === 'analytical' ? '解析近似' : 'Bellhop 声线追踪';
+.\frontend\src\components\PropertyInspector.tsx:1706:      setBellhopWarnings(finalWarnings);
+.\frontend\src\components\PropertyInspector.tsx:1707:      setBellhopResult(`✓ 已生成环境数据库 ${database.name}（${modeLabel}）。可在上方环境库中按需绑定到当前场景。${finalWarnings.length ? ` 本次共附带 ${finalWarnings.length} 条边界提示。` : ''}`);
+.\frontend\src\components\PropertyInspector.tsx:1709:      setBellhopError(String(err instanceof Error ? err.message : err));
+.\frontend\src\components\PropertyInspector.tsx:1711:      setBellhopBusy(false);
+.\frontend\src\components\PropertyInspector.tsx:1718:  const buildModeLabel = pipelineMode === 'bellhop' ? 'Bellhop 声线追踪' : '解析近似';
+.\frontend\src\components\PropertyInspector.tsx:1734:        这里保留由当前 SSP / 地形资产自动带入的边界参数容器，不再做运行前检查，也不允许手工填写。Bellhop 运行完成后，相关参数会随环境库结果自动保存。
+.\frontend\src\components\PropertyInspector.tsx:1766:        当前已识别可用的 SSP / 地形资产，范围、深度和水深会按两类资产的共同覆盖范围自动推导；切换到 Bellhop 模式后，这些边界项也不会在 Bellhop 参数里重复展示。
+.\frontend\src\components\PropertyInspector.tsx:1773:      <p className="eyebrow" style={{ margin: 0 }}>Bellhop 环境数据库</p>
+.\frontend\src\components\PropertyInspector.tsx:1871:                    模式: {selectedEnvironmentDatabase.build.run_type === 'analytical' ? '解析近似' : `Bellhop (${selectedEnvironmentDatabase.build.run_type || 'A'})`}
+.\frontend\src\components\PropertyInspector.tsx:1908:          <BuilderStageHeader phase="步骤 1" title="SSP 声速剖面" description="先准备声速剖面。Bellhop 追踪和真实环境建库都会复用这一份资产。" status={builderSspFile ? `已选 ${formatPathName(builderSspFile)}` : '尚未准备 SSP'} tone={builderSspFile ? 'ready' : 'pending'} />
+.\frontend\src\components\PropertyInspector.tsx:2049:                      {wossBusy ? '处理中…' : `直接构建 ${pipelineMode === 'bellhop' ? 'Bellhop' : '解析'} 环境库`}
+.\frontend\src\components\PropertyInspector.tsx:2053:                        {wossBusy ? '处理中…' : `按全部时相剖面批量构建 ${pipelineMode === 'bellhop' ? 'Bellhop' : '解析'} 环境库`}
+.\frontend\src\components\PropertyInspector.tsx:2231:          <BuilderStageHeader phase="步骤 3" title="数据库命名与中心频率" description="这里只保留环境库名称、说明和中心频率。边界参数容器会跟随步骤 4 中当前选中的生成模式展开。" status={pipelineMode === 'analytical' ? '下一步填写解析参数' : '下一步填写 Bellhop 参数'} tone="info" />
+.\frontend\src\components\PropertyInspector.tsx:2237:              <FieldRow label="频率" hint="kHz" description="传播网格对应的中心声学频率，会影响解析近似吸收估算以及 Bellhop 的声线计算。"><NumInput value={gridFreq} onChange={setGridFreq} min={0.1} max={200} step={0.5} /></FieldRow>
+.\frontend\src\components\PropertyInspector.tsx:2239:                当前模式：{pipelineMode === 'analytical' ? '解析近似' : 'Bellhop 声线追踪'}。点击下方模式标签后，对应参数面板会在其下方展开。
+.\frontend\src\components\PropertyInspector.tsx:2242:            {builderGridFile && <div style={{ fontSize: 10, color: '#86efac' }}>最近一次 Bellhop 输出网格：{builderGridFile}</div>}
+.\frontend\src\components\PropertyInspector.tsx:2248:          <BuilderStageHeader phase="步骤 4" title="生成传播网格并入库" description="最后执行解析网格或 Bellhop 追踪，把结果固化为可复用环境库。" status={workflowReady ? (pipelineMode === 'bellhop' ? '可直接运行 Bellhop' : '可直接生成解析网格') : '仍需补齐生成条件'} tone={workflowReady ? 'ready' : 'pending'} />
+.\frontend\src\components\PropertyInspector.tsx:2251:              Bellhop 状态: {environmentCapabilities.bellhop.available ? '可用' : '未就绪'}
+.\frontend\src\components\PropertyInspector.tsx:2260:                { key: 'bellhop', label: 'Bellhop 声线追踪' },
+.\frontend\src\components\PropertyInspector.tsx:2269:                解析近似使用 Thorp 吸收 + 球面扩展模型直接生成传播网格，无需安装 Bellhop。适合快速验证和原型场景。
+.\frontend\src\components\PropertyInspector.tsx:2294:                  <select value={bellhopExe} onChange={(e) => setBellhopExe(e.target.value)} style={selectStyle}>
+.\frontend\src\components\PropertyInspector.tsx:2306:                <input type="text" value={bellhopExe} onChange={(e) => setBellhopExe(e.target.value)} placeholder={environmentCapabilities?.bellhop?.resolved_path || 'C:\acoustics\bellhop.exe'} style={selectStyle} />
+.\frontend\src\components\PropertyInspector.tsx:2309:                <div className="environment-mode-panel__title">Bellhop 运行参数</div>
+.\frontend\src\components\PropertyInspector.tsx:2311:                  Bellhop 专属运行参数只保留声线反射次数等控制项；边界参数会在下方只读参数容器中自动带入，不再单独手填。
+.\frontend\src\components\PropertyInspector.tsx:2314:                  <FieldRow label="声线反射次数" hint="声线触及海面/海底的最大次数" description="这是 Bellhop 搜索空间的上限，不是自动反演出的物理量；常规场景可先取 6-12，复杂多径环境可以继续增大，前端不再设硬上限。"><NumInput value={Number(p.max_bounces) || 3} onChange={(v) => onUpdateTransmissionParam('max_bounces', String(v))} min={0} step={1} /></FieldRow>
+.\frontend\src\components\PropertyInspector.tsx:2321:          <button type="button" disabled={bellhopBusy || !workflowReady} onClick={handleRunBellhop} style={{ width: '100%', padding: '8px 0', borderRadius: 8, fontSize: 12, cursor: workflowReady ? 'pointer' : 'not-allowed', border: '1px solid rgba(34,211,238,0.5)', background: bellhopBusy ? 'rgba(34,211,238,0.05)' : 'rgba(34,211,238,0.18)', color: 'var(--accent)', fontWeight: 600, opacity: bellhopBusy || !workflowReady ? 0.55 : 1 }}>
+.\frontend\src\components\PropertyInspector.tsx:2322:            {bellhopBusy ? '处理中…' : pipelineMode === 'analytical' ? '生成解析网格并保存到环境库' : '运行 Bellhop 并保存到环境库'}
+.\frontend\src\components\PropertyInspector.tsx:2328:                : '要生成环境数据库，至少需要 SSP 文件、数据库名称和 Bellhop 引擎路径。'}
+.\frontend\src\components\PropertyInspector.tsx:2414:    const isBellhopMode = workingScenario.transmission?.type === 'bellhop';
+.\frontend\src\components\PropertyInspector.tsx:2449:            {currentMacAssetId === 'mac-aloha' && (
+.\frontend\src\components\PropertyInspector.tsx:2460:            {currentMacAssetId === 'mac-csma' && (
+.\frontend\src\components\PropertyInspector.tsx:2473:            {/* TDMA 参数 */}
+.\frontend\src\components\PropertyInspector.tsx:2474:            {currentMacAssetId === 'mac-tdma' && (
+.\frontend\src\components\PropertyInspector.tsx:2485:            {currentMacAssetId === 'mac-polling' && (
+.\frontend\src\components\PropertyInspector.tsx:2563:              <FieldRow label="通信范围" hint={isBellhopMode ? 'Bellhop 自动计算' : 'm'}>
+.\frontend\src\components\PropertyInspector.tsx:2564:                <NumInput min={100} step={50} value={node.communication_range_m ?? 1800} onChange={(value) => onUpdateNode(node.id, { communication_range_m: value })} disabled={isBellhopMode} />
+.\frontend\src\components\PropertyInspector.tsx:2566:              {isBellhopMode && (
+.\frontend\src\components\PropertyInspector.tsx:2567:                <p style={{ fontSize: 10, color: 'rgba(34,211,238,0.6)', margin: '2px 0 0 0' }}>Bellhop 模式下由声线追踪自动确定，不可手动设置</p>
+.\frontend\src\components\PropertyInspector.tsx:2638:                  : '以下数值为前端根据当前链路画像生成的预估值；未加载 Bellhop 射线时，多径数量不是实算结果。'}
+.\frontend\src\components\PropertyInspector.tsx:2739:          选择链路传播模型：「简化」使用固定参数，「Bellhop」使用声线追踪引擎进行多径传播仿真。
+.\frontend\src\components\PropertyInspector.tsx:2906:        <BellhopParamsPanel
+.\frontend\src\components\PropertyInspector.tsx:2922:            当前场景使用「<strong style={{ color: '#eff7ff' }}>{workingScenario.transmission.type === 'simple' ? '简化传播' : workingScenario.transmission.type}</strong>」模型，不使用 Bellhop 声线追踪引擎。
+.\frontend\src\components\PropertyInspector.tsx:2924:            简化模型使用固定时延和路径损耗，适合快速原型验证。若需多径传播、NLOS 识别等声学特性，请将上方「传输模型」切换为 Bellhop。
+.\frontend\src\services\api.ts:855:/* ─── Bellhop Pipeline ─── */
+.\frontend\src\services\api.ts:857:export interface RunBellhopParams {
+.\frontend\src\services\api.ts:874:export interface RunBellhopResult {
+.\frontend\src\services\api.ts:895:export async function runBellhop(params: RunBellhopParams): Promise<RunBellhopResult> {
+.\frontend\src\services\api.ts:930:  formula: 'munk' | 'isovelocity' | 'linear_gradient' | 'thermocline' | 'deep_channel';
+.\tools\environment_library_regression.py:7:3. Bellhop 能力探测接口的返回结构是否完整。
+.\tools\environment_library_regression.py:8:4. 若本地已检测到 Bellhop 引擎，则执行一次真实 Bellhop 管线回归。
+.\tools\environment_library_regression.py:10:该脚本不要求 Bellhop 一定已安装；若未安装，会输出 warning，但不会因缺少 bellhop.exe 直接失败。
+.\tools\environment_library_regression.py:65:        errors.append("环境库中缺少带真实 arrivals 的 Bellhop 记录。")
+.\tools\environment_library_regression.py:67:        errors.append("环境库中缺少绑定 WOSS source 的真实 Bellhop 记录。")
+.\tools\environment_library_regression.py:192:            errors.append("WOSS source 直建 Bellhop 环境库未生成 arrivals JSON。")
+.\tools\environment_library_regression.py:194:            errors.append("WOSS source 直建 Bellhop 环境库缺少有效 engine_name。")
+.\tools\environment_library_regression.py:358:            errors.append("缓存导入后的 WOSS source Bellhop 建库未生成 arrivals JSON。")
+.\tools\environment_library_regression.py:476:            errors.append("真实数据导入后的 Bellhop 环境库未生成 arrivals JSON。")
+.\tools\environment_library_regression.py:504:        return [f"Bellhop 回归缺少测试环境文件: {env_file}"]
+.\tools\environment_library_regression.py:506:        return [f"Bellhop 回归缺少 runner 脚本: {runner}"]
+.\tools\environment_library_regression.py:535:            return ["Bellhop 真实链路回归超时。"]
+.\tools\environment_library_regression.py:541:                "Bellhop 真实链路回归失败: "
+.\tools\environment_library_regression.py:547:            errors.append("Bellhop 真实链路未生成 arrivals JSON。")
+.\tools\environment_library_regression.py:550:            errors.append("Bellhop 真实链路未生成 grid JSON。")
+.\tools\environment_library_regression.py:557:            return [f"Bellhop 回归产物解析失败: {exc}"]
+.\tools\environment_library_regression.py:563:            errors.append("Bellhop arrivals JSON 的 ranges_m 异常。")
+.\tools\environment_library_regression.py:565:            errors.append("Bellhop arrivals JSON 的 receiver_depths_m 异常。")
+.\tools\environment_library_regression.py:567:            errors.append("Bellhop arrivals JSON 的 arrivals 为空。")
+.\tools\environment_library_regression.py:576:                errors.append("Bellhop arrivals JSON 未包含任何到达分量。")
+.\tools\environment_library_regression.py:578:                print("[env-regression] Bellhop 真链路到达分量:", total_components)
+.\tools\environment_library_regression.py:581:            errors.append("Bellhop grid JSON 缺少 delay_s 网格。")
+.\tools\environment_library_regression.py:583:            print("[env-regression] Bellhop 真链路网格行数:", len(grid.get("delay_s") or []))
+.\tools\environment_library_regression.py:605:        return ["运行时回归未找到可用的 Bellhop 环境库。"]
+.\tools\environment_library_regression.py:616:    generated_events_path: Path | None = None
+.\tools\environment_library_regression.py:646:                "运行时 Bellhop 环境库回归失败: "
+.\tools\environment_library_regression.py:654:        generated_events_path = expected_csv_path.parent / f"{expected_csv_path.stem}_events.json"
+.\tools\environment_library_regression.py:673:        if generated_events_path is None or not generated_events_path.exists():
+.\tools\environment_library_regression.py:676:        errors.append("运行时 Bellhop 环境库回归超时。")
+.\tools\environment_library_regression.py:678:        for cleanup_path in [generated_scenario_path, temp_scene_path, expected_csv_path, generated_rays_path, generated_events_path]:
+.\tools\environment_library_regression.py:694:    print("[env-regression] Bellhop 可用:", capabilities.get("bellhop", {}).get("available"))
+.\tools\environment_library_regression.py:696:        print("[env-regression] Bellhop 路径:", capabilities["bellhop"]["resolved_path"])
+.\tools\environment_library_regression.py:698:        print("[env-regression] warning: 当前未检测到 bellhop.exe，Bellhop 真实链路验收需外部部署后再跑。")
+.\tools\bellhop_runner.py:3:bellhop_runner.py  —  Bellhop 批量运行与结果转换工具
+.\tools\bellhop_runner.py:7:  2. 解析 Bellhop ASCII .arr 输出文件
+.\tools\bellhop_runner.py:36:    Bellhop 约定：给定 prefix.env，输出 prefix.arr（到达模式）
+.\tools\bellhop_runner.py:43:        raise FileNotFoundError(f"Bellhop .env file not found: {env_file}")
+.\tools\bellhop_runner.py:46:        raise FileNotFoundError(f"Bellhop executable not found: {bellhop_exe_path}")
+.\tools\bellhop_runner.py:67:                f"Bellhop exited with code {result.returncode}")
+.\tools\bellhop_runner.py:68:        print(f"[bellhop_runner] Bellhop completed successfully")
+.\tools\bellhop_runner.py:71:            f"Bellhop timed out after {timeout}s")
+.\tools\bellhop_runner.py:76:            f"Bellhop did not produce .arr file: {arr_file}")
+.\tools\bellhop_runner.py:83:    解析 Bellhop ASCII .arr 文件，返回结构化数据。
+.\tools\bellhop_runner.py:291:    print(f"[bellhop_runner] Receiver depths: {receiver_depths}")
+.\tools\bellhop_runner.py:311:    从到达数据库生成兼容现有 C++ BellhopTransmission 的 TL/delay 网格 JSON。
+.\tools\bellhop_runner.py:359:        "description": f"Grid derived from Bellhop arrivals (freq={freq_hz} Hz)",
+.\tools\bellhop_runner.py:374:        description="Bellhop 批量运行与结果转换工具"
+.\tools\bellhop_runner.py:377:                        help="Bellhop 环境文件前缀 (不含 .env 后缀)")
+.\tools\bellhop_runner.py:383:                        help="Bellhop 运行超时 (秒)")
+.\tools\bellhop_runner.py:391:    # Step 1: 运行 Bellhop（可选）
+.\tools\bellhop_preprocess.py:3:bellhop_preprocess.py  —  Bellhop 网格数据预处理工具
+.\tools\bellhop_preprocess.py:7:     模型生成网格数据，无需安装 Bellhop，可用于开发测试和基线对比。
+.\tools\bellhop_preprocess.py:8:  2. Bellhop 模式（--mode bellhop，TODO）：调用 Bellhop 程序生成 .shd/.arr
+.\tools\bellhop_preprocess.py:115:        description="Bellhop 网格数据预处理工具"
+.\tools\bellhop_preprocess.py:147:        # Bellhop 模式：生成环境文件 → 运行 bellhop.exe → 解析 .arr → 转换为网格
+.\tools\bellhop_preprocess.py:201:        # 运行 Bellhop
+.\tools\bellhop_env_builder.py:3:bellhop_env_builder.py  —  Bellhop 环境文件批量生成器
+.\tools\bellhop_env_builder.py:5:根据场景参数自动生成 Bellhop 所需的完整输入文件套件：
+.\tools\bellhop_env_builder.py:86:    """裁剪 SSP 到当前 Bellhop 水深，并在截断点补一个插值点。"""
+.\tools\bellhop_env_builder.py:116:    """当 SSP 未覆盖到 Bellhop 水深时，沿用最后一个声速值补到 depth_max。"""
+.\tools\bellhop_env_builder.py:158:    写入 Bellhop .env 文件。
+.\tools\bellhop_env_builder.py:206:        # Receiver depths
+.\tools\bellhop_env_builder.py:211:        # Receiver ranges (km for Bellhop)
+.\tools\bellhop_env_builder.py:232:    """写入 Bellhop .bty 海底地形文件"""
+.\tools\bellhop_env_builder.py:242:    """写入 Bellhop .ati 海面文件（默认平坦）"""
+.\tools\bellhop_env_builder.py:266:        description="Bellhop 环境文件批量生成器"
+.\tools\bellhop_env_builder.py:270:    parser.add_argument("--title", type=str, default="NS3_Factory Bellhop Run",
+.\tools\bellhop_env_builder.py:295:                        help="Bellhop 运行类型: A=到达 TL=传播损失 R=射线追踪")
+.\tools\arrivals_interpolation_runtime_regression.py:2:"""Bellhop arrivals 运行态插值专项回归脚本。"""
+.\tools\arrivals_interpolation_runtime_regression.py:94:    parser = argparse.ArgumentParser(description="Bellhop arrivals 运行态插值专项回归")
+.\frontend\src\pages\EnvironmentPage.tsx:3:import { BellhopParamsPanel } from '../components/PropertyInspector';
+.\frontend\src\pages\EnvironmentPage.tsx:8:  if (value === 'bellhop') return 'Bellhop';
+.\frontend\src\pages\EnvironmentPage.tsx:493:        <p className="eyebrow">Bellhop 环境管理</p>
+.\frontend\src\pages\EnvironmentPage.tsx:494:        <h2>Bellhop 环境管理</h2>
+.\frontend\src\pages\EnvironmentPage.tsx:538:        <BellhopParamsPanel
+.\frontend\src\pages\ExperimentTemplatesPage.tsx:366:            <input value={draft.tagsText} onChange={(event) => patchDraft('tagsText', event.target.value)} placeholder="真实海试, Bellhop, 自适应测距" />
+.\third_party\bellhopcuda\doc\accuracy.md:98:Test cases that do not involve Bellhop are not considered here. The results are plotted 
+.\third_party\bellhopcuda\find_failing_ray.py:99:    if os.system('../bellhop/Bellhop/bellhop' + ('' if dim == 2 else '3d') + '.exe test/FORTRAN/' + envfil) != 0:
+.\frontend\src\pages\StudioPage.tsx:63:  sink: { app: 'sink_aggregator', mac: 'mac-polling', routing: 'routing-static', base: 'node-sink-core' },
+.\frontend\src\pages\StudioPage.tsx:64:  sensor: { app: 'periodic_report', mac: 'mac-aloha', routing: 'routing-flooding', model: 'node-sensor-v1' },
+.\frontend\src\pages\StudioPage.tsx:65:  relay: { app: 'null', mac: 'mac-csma', routing: 'routing-aodv' },
+.\frontend\src\pages\StudioPage.tsx:66:  anchor: { app: 'beacon', mac: 'mac-tdma', routing: 'routing-static' },
+.\frontend\src\pages\StudioPage.tsx:67:  hil: { app: 'periodic_report', mac: 'mac-csma', routing: 'routing-static', base: 'node-hil' },
+.\frontend\src\pages\StudioPage.tsx:79:  'mac-aloha': 'aloha',
+.\frontend\src\pages\StudioPage.tsx:80:  'mac-csma': 'csma',
+.\frontend\src\pages\StudioPage.tsx:81:  'mac-tdma': 'tdma',
+.\frontend\src\pages\StudioPage.tsx:82:  'mac-polling': 'polling',
+.\frontend\src\pages\StudioPage.tsx:83:  'mac-no-mac': 'no_mac',
+.\frontend\src\pages\StudioPage.tsx:109:      mac: { protocol: 'aloha' },
+.\frontend\src\pages\StudioPage.tsx:111:      binding: { nodeModelAssetId: 'node-sensor-v1', macProtocolAssetId: 'mac-aloha', routingProtocolAssetId: 'routing-flooding' },
+.\frontend\src\pages\StudioPage.tsx:126:      mac: { protocol: 'polling', poll_interval_s: 2.0 },
+.\frontend\src\pages\StudioPage.tsx:128:      binding: { nodeBaseAssetId: 'node-sink-core', macProtocolAssetId: 'mac-polling', routingProtocolAssetId: 'routing-static' },
+.\frontend\src\pages\StudioPage.tsx:143:      mac: { protocol: 'csma', max_retries: 6 },
+.\frontend\src\pages\StudioPage.tsx:145:      binding: { macProtocolAssetId: 'mac-csma', routingProtocolAssetId: 'routing-aodv' },
+.\frontend\src\pages\StudioPage.tsx:160:      mac: { protocol: 'tdma', slot_duration_ms: 100, guard_time_ms: 10 },
+.\frontend\src\pages\StudioPage.tsx:162:      binding: { macProtocolAssetId: 'mac-tdma', routingProtocolAssetId: 'routing-static' },
+.\frontend\src\pages\StudioPage.tsx:177:      mac: { protocol: 'csma', max_retries: 5 },
+.\frontend\src\pages\StudioPage.tsx:180:      binding: { nodeBaseAssetId: 'node-hil', macProtocolAssetId: 'mac-csma', routingProtocolAssetId: 'routing-static' },
+.\frontend\src\pages\StudioPage.tsx:329:  const sampledReceiverDepths = selectedEnvironmentDatabase?.build?.receiver_depths ?? [];
+.\frontend\src\pages\StudioPage.tsx:331:  const sampledReceiverDepthMax = sampledReceiverDepths.length > 0 ? Math.max(...sampledReceiverDepths) : null;
+.\frontend\src\pages\StudioPage.tsx:332:  const sampledDepthMax = sampledSourceDepthMax != null && sampledReceiverDepthMax != null
+.\frontend\src\pages\StudioPage.tsx:333:    ? Math.min(sampledSourceDepthMax, sampledReceiverDepthMax)
+.\frontend\src\pages\StudioPage.tsx:334:    : (sampledSourceDepthMax ?? sampledReceiverDepthMax);
+.\frontend\src\pages\StudioPage.tsx:350:    ? (sampledSourceDepthMax != null && sampledReceiverDepthMax != null
+.\frontend\src\pages\StudioPage.tsx:351:      ? `当前环境库 Bellhop 采样仅覆盖 source 0-${Math.round(sampledSourceDepthMax)} m、receiver 0-${Math.round(sampledReceiverDepthMax)} m，节点编辑深度按两者共同范围限制。`
+.\frontend\src\pages\StudioPage.tsx:352:      : `当前环境库 Bellhop 采样深度仅覆盖到 ${Math.round(sampledDepthMax)} m，节点编辑深度已自动收紧。`)
+.\frontend\src\pages\StudioPage.tsx:522:          name: 'Bellhop.Edge.Profile',
+.\frontend\src\pages\StudioPage.tsx:524:          summary: '按边挂载 Bellhop 传播模型的链路画像。',
+.\frontend\src\pages\StudioPage.tsx:565:          replaceableScopes: ['CommunicationTechnique', 'MacProtocol'],
+.\frontend\src\pages\StudioPage.tsx:576:          id: 'mac-polling',
+.\frontend\src\pages\StudioPage.tsx:581:          replaceableScopes: ['MacProtocol', 'NodeComposition'],
+.\frontend\src\pages\StudioPage.tsx:584:          id: 'mac-aloha',
+.\frontend\src\pages\StudioPage.tsx:589:          replaceableScopes: ['MacProtocol', 'NodeComposition'],
+.\frontend\src\pages\StudioPage.tsx:592:          id: 'mac-csma',
+.\frontend\src\pages\StudioPage.tsx:597:          replaceableScopes: ['MacProtocol', 'NodeComposition'],
+.\frontend\src\pages\StudioPage.tsx:600:          id: 'mac-tdma',
+.\frontend\src\pages\StudioPage.tsx:601:          name: 'MAC.TDMA',
+.\frontend\src\pages\StudioPage.tsx:605:          replaceableScopes: ['MacProtocol', 'NodeComposition'],
+.\frontend\src\pages\StudioPage.tsx:613:          replaceableScopes: ['MacProtocol', 'NodeComposition'],
+.\frontend\src\pages\StudioPage.tsx:653:  if (role === 'sink') return ['mac-polling', 'mac-tdma', 'mac-csma', 'mac-no-mac'];
+.\frontend\src\pages\StudioPage.tsx:654:  if (role === 'hil') return ['mac-csma', 'mac-tdma', 'mac-no-mac'];
+.\frontend\src\pages\StudioPage.tsx:655:  if (role === 'anchor') return ['mac-tdma', 'mac-no-mac'];
+.\frontend\src\pages\StudioPage.tsx:656:  if (role === 'relay') return ['mac-aloha', 'mac-csma', 'mac-tdma', 'mac-no-mac'];
+.\frontend\src\pages\StudioPage.tsx:657:  return ['mac-aloha', 'mac-csma', 'mac-tdma', 'mac-no-mac'];
+.\frontend\src\pages\StudioPage.tsx:831:    const isBellhop = binding === 'link-bellhop-edge';
+.\frontend\src\pages\StudioPage.tsx:843:      multipath_count: isBellhop ? 3 : 1,
+.\frontend\src\pages\StudioPage.tsx:1572:      mac: binding.macProtocolAssetId ? { ...normalizedNode.mac, protocol: MAC_ASSET_TO_PROTOCOL[binding.macProtocolAssetId] ?? 'aloha' } : normalizedNode.mac,
+.\frontend\src\pages\StudioPage.tsx:1610:  const allBellhop = linkAssetIds.length > 0 && linkAssetIds.every((value) => value === 'link-bellhop-edge');
+.\frontend\src\pages\StudioPage.tsx:1613:  const nextTransmission = allBellhop
+.\frontend\src\pages\StudioPage.tsx:2640:    // 立即同步 workingScenario.transmission.type，使 UI（如 BellhopParamsPanel）即时响应
+.\third_party\bellhopcuda\doc\performance.md:28:## Receivers layout
+.\third_party\bellhopcuda\doc\performance.md:39:![Receiver layout effect on performance](images/slow_down_receivers.png)
+.\third_party\bellhopcuda\include\bhc\bhc.hpp:133: * you never need to call this function. Receiver bearings are always in degrees.
+.\third_party\bellhopcuda\include\bhc\structs.hpp:290:    real *Rr; // Receiver r coordinates
+.\third_party\bellhopcuda\include\bhc\structs.hpp:291:    float *Rz; // Receiver z coordinates
+.\third_party\bellhopcuda\include\bhc\structs.hpp:293:    real *theta;  // Receiver bearings
+.\third_party\bellhopcuda\include\bhc\structs.hpp:294:    vec2 *t_rcvr; // Receiver directions (cos(theta), sin(theta))
+.\third_party\bellhopcuda\include\bhc\structs.hpp:360:    // LP: Receiver this hit pertains to
+.\frontend\src\components\ScenarioWizard.tsx:532:              <div>自动写入拓扑、Bellhop 运行骨架和结果输出路径</div>
+.\frontend\src\components\PropertyInspector.tsx.backup:3:import { createEnvironmentDatabase, generateBathymetry, generateGrid, importBathymetry, runBellhop, fetchSspData, uploadSsp, fetchDataFiles, generateSsp, fetchBathymetry, saveSsp } from '../services/api';
+.\frontend\src\components\PropertyInspector.tsx.backup:4:import type { CreateEnvironmentDatabaseParams, GenerateBathymetryParams, RunBellhopParams, GenerateSspParams } from '../services/api';
+.\frontend\src\components\PropertyInspector.tsx.backup:71:    const [bellhopExe, setBellhopExe] = useState('');
+.\frontend\src\components\PropertyInspector.tsx.backup:72:    const [bellhopBusy, setBellhopBusy] = useState(false);
+.\frontend\src\components\PropertyInspector.tsx.backup:73:    const [bellhopResult, setBellhopResult] = useState<string | null>(null);
+.\frontend\src\components\PropertyInspector.tsx.backup:74:    const [bellhopError, setBellhopError] = useState<string | null>(null);
+.\frontend\src\components\PropertyInspector.tsx.backup:230:    async function handleRunBellhop() {
+.\frontend\src\components\PropertyInspector.tsx.backup:232:        setBellhopError('请先填写环境数据库名称。');
+.\frontend\src\components\PropertyInspector.tsx.backup:236:        setBellhopError('请先完成步骤 1，选择或生成 SSP 文件。');
+.\frontend\src\components\PropertyInspector.tsx.backup:240:        setBellhopError('离线环境库必须通过 Bellhop 生成，请填写 BELLHOP 引擎路径。');
+.\frontend\src\components\PropertyInspector.tsx.backup:244:      setBellhopBusy(true);
+.\frontend\src\components\PropertyInspector.tsx.backup:245:      setBellhopResult(null);
+.\frontend\src\components\PropertyInspector.tsx.backup:246:      setBellhopError(null);
+.\frontend\src\components\PropertyInspector.tsx.backup:248:        const params: RunBellhopParams = {
+.\frontend\src\components\PropertyInspector.tsx.backup:262:        const result = await runBellhop(params);
+.\frontend\src\components\PropertyInspector.tsx.backup:264:          throw new Error('Bellhop 已执行，但未生成可注册的数据库文件。');
+.\frontend\src\components\PropertyInspector.tsx.backup:286:        setBellhopResult(`✓ 已生成环境数据库 ${database.name}。当前场景已绑定该数据库，可直接复用于其他节点布局和拓扑。`);
+.\frontend\src\components\PropertyInspector.tsx.backup:288:        setBellhopError(String(err instanceof Error ? err.message : err));
+.\frontend\src\components\PropertyInspector.tsx.backup:290:        setBellhopBusy(false);
+.\frontend\src\components\PropertyInspector.tsx.backup:298:        <p className="eyebrow" style={{ margin: 0 }}>Bellhop 环境数据库</p>
+.\frontend\src\components\PropertyInspector.tsx.backup:300:          现有工作流被拆成两层：先离线配置环境并运行 Bellhop 生成数据库，再在在线场景中选择该数据库并配置节点、拓扑与协议。
+.\frontend\src\components\PropertyInspector.tsx.backup:470:            <div style={{ fontSize: 10, color: '#94a3b8', lineHeight: 1.5, marginBottom: 6, padding: '4px 8px', background: 'rgba(34,211,238,0.05)', borderRadius: 6, border: '1px solid rgba(34,211,238,0.12)' }}>Bellhop 会在这一步自动输出传播网格和多径到达库，因此这里只保留采样范围、频率和环境库元信息。</div>
+.\frontend\src\components\PropertyInspector.tsx.backup:479:              {builderGridFile && <div style={{ fontSize: 10, color: '#86efac' }}>最近一次 Bellhop 输出网格：{builderGridFile}</div>}
+.\frontend\src\components\PropertyInspector.tsx.backup:484:            <SectionTitle label="离线阶段 / 4. 运行 Bellhop 并入库" />
+.\frontend\src\components\PropertyInspector.tsx.backup:485:            <FieldRow label="BELLHOP 引擎路径" hint="必须填写 bellhop.exe 完整路径"><input type="text" value={bellhopExe} onChange={(e) => setBellhopExe(e.target.value)} placeholder="C:\acoustics\bellhop.exe" style={selectStyle} /></FieldRow>
+.\frontend\src\components\PropertyInspector.tsx.backup:486:            <button type="button" disabled={bellhopBusy || !workflowReady} onClick={handleRunBellhop} style={{ width: '100%', padding: '8px 0', borderRadius: 8, fontSize: 12, cursor: workflowReady ? 'pointer' : 'not-allowed', border: '1px solid rgba(34,211,238,0.5)', background: bellhopBusy ? 'rgba(34,211,238,0.05)' : 'rgba(34,211,238,0.18)', color: 'var(--accent)', fontWeight: 600, opacity: bellhopBusy || !workflowReady ? 0.55 : 1 }}>
+.\frontend\src\components\PropertyInspector.tsx.backup:487:              {bellhopBusy ? '处理中…' : '运行 Bellhop 并保存到环境库'}
+.\frontend\src\components\PropertyInspector.tsx.backup:489:            {!workflowReady && <div style={warnBoxStyle}>要生成环境数据库，至少需要 SSP 文件、数据库名称和 Bellhop 引擎路径。</div>}
+.\frontend\src\components\PropertyInspector.tsx.backup:702:              Bellhop 会在这一步自动输出传播网格和多径到达库，因此这里只保留采样范围、频率和环境库元信息。
+.\frontend\src\components\PropertyInspector.tsx.backup:722:              {builderGridFile && <div style={{ fontSize: 10, color: '#86efac' }}>最近一次 Bellhop 输出网格：{builderGridFile}</div>}
+.\frontend\src\components\PropertyInspector.tsx.backup:727:            <SectionTitle label="离线阶段 / 4. 运行 Bellhop 并入库" />
+.\frontend\src\components\PropertyInspector.tsx.backup:729:              <input type="text" value={bellhopExe} onChange={(e) => setBellhopExe(e.target.value)} placeholder="C:\acoustics\bellhop.exe" style={selectStyle} />
+.\frontend\src\components\PropertyInspector.tsx.backup:732:            <button type="button" disabled={bellhopBusy || !workflowReady} onClick={handleRunBellhop}
+.\frontend\src\components\PropertyInspector.tsx.backup:738:              {bellhopBusy ? '处理中…' : '运行 Bellhop 并保存到环境库'}
+.\frontend\src\components\PropertyInspector.tsx.backup:741:            {!workflowReady && <div style={warnBoxStyle}>要生成环境数据库，至少需要 SSP 文件、数据库名称和 Bellhop 引擎路径。</div>}
+.\frontend\src\components\PropertyInspector.tsx.backup:815:  async function handleRunBellhop() {
+.\frontend\src\components\PropertyInspector.tsx.backup:816:    setBellhopBusy(true);
+.\frontend\src\components\PropertyInspector.tsx.backup:817:    setBellhopResult(null);
+.\frontend\src\components\PropertyInspector.tsx.backup:818:    setBellhopError(null);
+.\frontend\src\components\PropertyInspector.tsx.backup:821:      const params: RunBellhopParams = {
+.\frontend\src\components\PropertyInspector.tsx.backup:834:      const result = await runBellhop(params);
+.\frontend\src\components\PropertyInspector.tsx.backup:839:        setBellhopResult('已生成 Bellhop 环境文件（.env/.bty/.ati）。若需生成完整声线追踪结果，请填写上方的 BELLHOP 引擎路径后重新执行。');
+.\frontend\src\components\PropertyInspector.tsx.backup:841:        setBellhopResult('✓ Bellhop 声线追踪完成！传播网格已更新，多径到达结果已生成。现在可以点击「启动仿真」运行 ns-3。');
+.\frontend\src\components\PropertyInspector.tsx.backup:844:      setBellhopError(String(err instanceof Error ? err.message : err));
+.\frontend\src\components\PropertyInspector.tsx.backup:846:      setBellhopBusy(false);
+.\frontend\src\components\PropertyInspector.tsx.backup:854:      <p className="eyebrow" style={{ margin: 0 }}>Bellhop 声学传播参数</p>
+.\frontend\src\components\PropertyInspector.tsx.backup:856:        Bellhop 是声线追踪引擎，用于计算水声信道的多径传播特性。以下四步完成配置：
+.\frontend\src\components\PropertyInspector.tsx.backup:857:        <strong style={{ color: '#94a3b8' }}>① 设置声速剖面 → ② 配置海底地形 → ③ 建立传播网格 → ④ 运行 Bellhop 引擎</strong>。
+.\frontend\src\components\PropertyInspector.tsx.backup:960:            💡 若通过向导创建场景，地形文件已自动生成并在上方「当前地形文件」中选中。此处可替换为新地形或导入实测数据。更改后需重新执行步骤 4 的 Bellhop 引擎才能生效。
+.\frontend\src\components\PropertyInspector.tsx.backup:1052:            💡 传播网格是声学传播损耗 (TL) 和时延的预计算查询表。下方参数用于简化估算，若已在步骤 4 运行 Bellhop，则网格会被更精确的 Bellhop 结果覆盖。
+.\frontend\src\components\PropertyInspector.tsx.backup:1054:          <FieldRow label="传播网格文件" hint="Bellhop 结果会回写这里">
+.\frontend\src\components\PropertyInspector.tsx.backup:1123:            💡 运行 Bellhop 引擎后，将自动更新步骤 3 的传播网格并生成多径到达结果。之后点击「启动仿真」即可使用新的声学数据运行 ns-3。
+.\frontend\src\components\PropertyInspector.tsx.backup:1130:              ['4', '生成 Bellhop 环境文件 (.env/.bty/.ati)', workflowReady],
+.\frontend\src\components\PropertyInspector.tsx.backup:1131:              ['5', '运行 Bellhop 引擎→多径到达结果', workflowReady && Boolean(bellhopExe)],
+.\frontend\src\components\PropertyInspector.tsx.backup:1141:            <input type="text" value={bellhopExe} onChange={(e) => setBellhopExe(e.target.value)} placeholder="C:\acoustics\bellhop.exe" style={selectStyle} />
+.\frontend\src\components\PropertyInspector.tsx.backup:1144:          <FieldRow label="多径到达结果" hint="Bellhop 声线追踪输出的 .arr 解析结果">
+.\frontend\src\components\PropertyInspector.tsx.backup:1151:          <button type="button" disabled={bellhopBusy || !workflowReady} onClick={handleRunBellhop}
+.\frontend\src\components\PropertyInspector.tsx.backup:1161:            <div style={warnBoxStyle}>先完成步骤 1（配置 SSP）和步骤 3（准备网格文件），才能运行 Bellhop。</div>
+.\frontend\src\components\PropertyInspector.tsx.backup:1482:          选择链路传播模型：「简化」使用固定参数，「Bellhop」使用声线追踪引擎进行多径传播仿真。
+.\frontend\src\components\PropertyInspector.tsx.backup:1608:        <BellhopParamsPanel
+.\frontend\src\components\PropertyInspector.tsx.backup:1621:            当前场景使用「<strong style={{ color: '#eff7ff' }}>{workingScenario.transmission.type === 'simple' ? '简化传播' : workingScenario.transmission.type}</strong>」模型，不使用 Bellhop 声线追踪引擎。
+.\frontend\src\components\PropertyInspector.tsx.backup:1623:            简化模型使用固定时延和路径损耗，适合快速原型验证。若需多径传播、NLOS 识别等声学特性，请将上方「传输模型」切换为 Bellhop。
+.\frontend\src\components\Shell.tsx:8:  { to: '/environment', icon: '≋', label: 'Bellhop 环境管理' },
+.\frontend\src\components\Shell.tsx:26:  '/environment': '统一构建、管理和选择可复用的 Bellhop 环境库。',
+.\frontend\src\components\StudioCanvas.tsx:236:    case 'aloha_wait':
+.\frontend\src\components\StudioCanvas.tsx:238:    case 'aloha_contention':
+.\frontend\src\components\StudioCanvas.tsx:240:    case 'csma_wait':
+.\frontend\src\components\StudioCanvas.tsx:242:    case 'csma_channel_busy':
+.\frontend\src\components\StudioCanvas.tsx:244:    case 'tdma_wait_slot':
+.\frontend\src\components\StudioCanvas.tsx:246:    case 'tdma_next_frame':
+.\frontend\src\components\StudioCanvas.tsx:248:    case 'polling_wait_turn':
+.\frontend\src\components\StudioCanvas.tsx:250:    case 'polling_next_cycle':
+.\data\bellhop\ceshi0414.prt:53:   Number of Receiver z-coordinates, Rz = 10
+.\data\bellhop\ceshi0414.prt:54:   Receiver z-coordinates, Rz (m)
+.\data\bellhop\ceshi0414.prt:62:   Number of Receiver r-coordinates, Rr = 501
+.\data\bellhop\ceshi0414.prt:63:   Receiver r-coordinates, Rr (km)
+.\data\bellhop\ceshi0414.prt:72:Rectilinear receiver grid: Receivers at Rr[:] x Rz[:]
+.\data\bellhop\ceshi0414_grid.json:2:  "description": "Grid derived from Bellhop arrivals (freq=20000.0 Hz)",
+.\third_party\bellhopcuda\run_tests.sh:138:    forout=$(time ../bellhop/Bellhop/$bhexec test/FORTRAN/$envfil 2>&1)
+.\data\bellhop\dimension5_18n150e_deep.prt:74:   Number of Receiver z-coordinates, Rz = 5
+.\data\bellhop\dimension5_18n150e_deep.prt:75:   Receiver z-coordinates, Rz (m)
+.\data\bellhop\dimension5_18n150e_deep.prt:82:   Number of Receiver r-coordinates, Rr = 1001
+.\data\bellhop\dimension5_18n150e_deep.prt:83:   Receiver r-coordinates, Rr (km)
+.\data\bellhop\dimension5_18n150e_deep.prt:92:Rectilinear receiver grid: Receivers at Rr[:] x Rz[:]
+.\data\bellhop\dimension5_18n150e_deep_env.prt:75:   Number of Receiver z-coordinates, Rz = 5
+.\data\bellhop\dimension5_18n150e_deep_env.prt:76:   Receiver z-coordinates, Rz (m)
+.\data\bellhop\dimension5_18n150e_deep_env.prt:83:   Number of Receiver r-coordinates, Rr = 1001
+.\data\bellhop\dimension5_18n150e_deep_env.prt:84:   Receiver r-coordinates, Rr (km)
+.\data\bellhop\dimension5_18n150e_deep_env.prt:93:Rectilinear receiver grid: Receivers at Rr[:] x Rz[:]
+.\data\bellhop\dimension5_18n150e_deep_env_grid.json:2:  "description": "Grid derived from Bellhop arrivals (freq=12000.0 Hz)",
+.\data\bellhop\dimension5_18n150e_deep_grid.json:2:  "description": "Grid derived from Bellhop arrivals (freq=12000.0 Hz)",
+.\third_party\bellhopcuda\src\trace.hpp:96:    // LP: This part from BellhopCore
+.\third_party\bellhopcuda\glm\glm\gtc\noise.inl:756:		// i0 now contains the unique values 0,1,2,3 in each channel
+.\data\bellhop\dimension5_18n150e_shallow.prt:52:   Number of Receiver z-coordinates, Rz = 5
+.\data\bellhop\dimension5_18n150e_shallow.prt:53:   Receiver z-coordinates, Rz (m)
+.\data\bellhop\dimension5_18n150e_shallow.prt:60:   Number of Receiver r-coordinates, Rr = 1001
+.\data\bellhop\dimension5_18n150e_shallow.prt:61:   Receiver r-coordinates, Rr (km)
+.\data\bellhop\dimension5_18n150e_shallow.prt:70:Rectilinear receiver grid: Receivers at Rr[:] x Rz[:]
+.\third_party\bellhopcuda\src\influence.hpp:123:template<bool R3D> HOST_DEVICE inline void ReceiverAngles(
+.\third_party\bellhopcuda\src\influence.hpp:1069:    ReceiverAngles<R3D>(
+.\third_party\bellhopcuda\src\influence.hpp:1250:    ReceiverAngles<R3D>(RcvrDeclAngle, RcvrAzimAngle, rayt, inflray);
+.\third_party\bellhopcuda\src\influence.hpp:1424:    ReceiverAngles<false>(RcvrDeclAngle, RcvrAzimAngle, point1.t, inflray);
+.\data\bellhop\dimension5_18n150e_shallow_grid.json:2:  "description": "Grid derived from Bellhop arrivals (freq=12000.0 Hz)",
+.\third_party\bellhopcuda\src\module\rcvrbearings.hpp:120:    constexpr static const char *Description = "Receiver bearings, theta";
+.\third_party\bellhopcuda\src\module\rcvrranges.hpp:92:    constexpr static const char *Description  = "Receiver r-coordinates, Rr";
+.\third_party\bellhopcuda\src\module\rcvrranges.hpp:93:    constexpr static const char *Description2 = "Receiver ranges";
+.\third_party\bellhopcuda\src\module\runtype.hpp:153:            PRTFile << "Irregular grid: Receivers at Rr[:] x Rz[:]\n";
+.\third_party\bellhopcuda\src\module\runtype.hpp:159:            PRTFile << "Rectilinear receiver grid: Receivers at Rr[:] x Rz[:]\n";
+.\third_party\bellhopcuda\src\module\szrz.hpp:121:                << "Warning in ReadSzRz : Receiver above or too near the top bdry has "
+.\third_party\bellhopcuda\src\module\szrz.hpp:125:                << "Warning in ReadSzRz : Receiver below or too near the bottom bdry has "
+.\third_party\bellhopcuda\src\module\szrz.hpp:151:    constexpr static const char *DescriptionR = "Receiver z-coordinates, Rz";
+.\data\bellhop\star_monitoring_demo_simple_env.prt:89:   Number of Receiver z-coordinates, Rz = 36
+.\data\bellhop\star_monitoring_demo_simple_env.prt:90:   Receiver z-coordinates, Rz (m)
+.\data\bellhop\star_monitoring_demo_simple_env.prt:98:   Number of Receiver r-coordinates, Rr = 1001
+.\data\bellhop\star_monitoring_demo_simple_env.prt:99:   Receiver r-coordinates, Rr (km)
+.\data\bellhop\star_monitoring_demo_simple_env.prt:108:Rectilinear receiver grid: Receivers at Rr[:] x Rz[:]
+.\data\bellhop\star_monitoring_demo_simple_env_grid.json:2:  "description": "Grid derived from Bellhop arrivals (freq=50000.0 Hz)",

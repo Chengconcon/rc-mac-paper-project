@@ -1,0 +1,101 @@
+{
+  "simulation": {
+    "duration": 240,
+    "scheduler": "virtual",
+    "seed": 20260324,
+    "time_step_ms": 100
+  },
+  "scenario_metadata": {
+    "scenario_id": "star_monitoring_demo_simple",
+    "name": "星型监测 Demo 场景",
+    "version": "1.0.0",
+    "project_tags": ["project_a", "demo"],
+    "description": "用于项目会展示的星型场景，采用简化传播与默认量测输出。"
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "role": "sink",
+      "position": [0.0, 0.0, -50.0],
+      "mobility": {
+        "model": "static"
+      }
+    },
+    {
+      "id": 1,
+      "role": "sensor",
+      "position": [1000.0, 0.0, -50.0],
+      "mobility": {
+        "model": "static"
+      },
+      "application": {
+        "type": "periodic_report",
+        "period_seconds": 10,
+        "packet_size": 512
+      }
+    },
+    {
+      "id": 2,
+      "role": "sensor",
+      "position": [0.0, 1200.0, -55.0],
+      "mobility": {
+        "model": "static"
+      },
+      "application": {
+        "type": "periodic_report",
+        "period_seconds": 15,
+        "packet_size": 256
+      }
+    }
+  ],
+  "topology": {
+    "deployment_type": "star",
+    "logical_type": "center_sink",
+    "center": 0
+  },
+  "environment": {
+    "sound_speed_profile": "data/env/profile_demo.json",
+    "boundary": {
+      "surface": "calm",
+      "bottom": "mud"
+    }
+  },
+  "noise": {
+    "composition": [
+      {
+        "type": "ambient_constant",
+        "value_db": 52
+      }
+    ]
+  },
+  "transmission": {
+    "type": "simple",
+    "params": {
+      "sound_speed_mps": 1500,
+      "source_level_db": 188,
+      "spreading_factor": 20,
+      "absorption_db_per_km": 0.6,
+      "echo_count": 1,
+      "echo_delay_step_ms": 18,
+      "echo_attenuation_step_db": 7
+    }
+  },
+  "measurement": {
+    "outputs": [
+      "first_arrival_delay",
+      "multipath_profile",
+      "received_level",
+      "pseudo_range"
+    ]
+  },
+  "output": {
+    "trace": "ascii",
+    "stats_file": "results/star_demo_simple_summary.csv",
+    "archive_experiment": true
+  },
+  "ui": {
+    "theme": "ocean_tech",
+    "enable_3d_view": false,
+    "default_dashboard": "demo_console"
+  }
+}

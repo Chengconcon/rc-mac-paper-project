@@ -1,0 +1,68 @@
+{
+  "id": "0414-3",
+  "name": "0414-3",
+  "description": "",
+  "created_at": 1776154174.078294,
+  "updated_at": 1776233387.4667177,
+  "provider": "woss",
+  "mode": "cache-import",
+  "artifacts": {
+    "ssp_file": "data/ssp/0414-3_source_month-04_n18p000_e150p000.csv",
+    "bathymetry_file": "data/bathymetry/0414-3_source_month-04_n18p000_e150p000.json"
+  },
+  "location": {
+    "latitude_deg": 18.0,
+    "longitude_deg": 150.0,
+    "region": null,
+    "transect_label": "bearing_90.0_range_10000m"
+  },
+  "time_reference": {
+    "month": 4,
+    "season": "spring",
+    "label": "WOA23 month-04 climatology",
+    "timestamp_utc": null
+  },
+  "datasets": {
+    "woa": "2023-month-04-1deg",
+    "gebco": "2020-public-api",
+    "deck41": "legacy"
+  },
+  "profiles": [],
+  "notes": "Auto fetched from WOA23 month-04 nearest grid (17.500, 113.500) and GEBCO2020 public API; bearing=90.0 deg; samples=41 | Auto fetched from WOA23 month-04 nearest grid (17.500, 109.500) and GEBCO2020 public API; bearing=90.0 deg; samples=41 | Auto fetched from WOA23 month-04 nearest grid (17.500, 149.500) and GEBCO2020 public API; bearing=90.0 deg; samples=41 | Auto fetched from WOA23 month-04 nearest grid (17.500, 139.500) and GEBCO2020 public API; bearing=90.0 deg; samples=41 | Auto fetched from WOA23 month-04 nearest grid (17.500, 129.500) and GEBCO2020 public API; bearing=90.0 deg; samples=41 | Auto fetched from WOA23 month-04 nearest grid (17.500, 124.500) and GEBCO2020 public API; bearing=90.0 deg; samples=41 | Auto fetched from WOA23 month-04 nearest grid (17.500, 149.500) and GEBCO2020 public API; bearing=90.0 deg; samples=41 | Auto fetched from WOA23 month-04 nearest grid (17.500, 149.500) and GEBCO2020 public API; bearing=90.0 deg; samples=41",
+  "cache": {
+    "cache_id": "0414-3_source_1776233387",
+    "source_kind": "woa23-gebco2020-auto-fetch",
+    "target_kind": "source",
+    "imported_at": 1776233387.4502811,
+    "artifacts": {
+      "ssp_file": {
+        "path": "data/ssp/0414-3_source_month-04_n18p000_e150p000.csv",
+        "size_bytes": 915,
+        "modified_at": 1776233387.4492338
+      },
+      "bathymetry_file": {
+        "path": "data/bathymetry/0414-3_source_month-04_n18p000_e150p000.json",
+        "size_bytes": 1239,
+        "modified_at": 1776233387.4502811
+      }
+    },
+    "location": {
+      "latitude_deg": 18.0,
+      "longitude_deg": 150.0,
+      "region": null,
+      "transect_label": "bearing_90.0_range_10000m"
+    },
+    "time_reference": {
+      "month": 4,
+      "season": "spring",
+      "label": "WOA23 month-04 climatology",
+      "timestamp_utc": null
+    },
+    "datasets": {
+      "woa": "2023-month-04-1deg",
+      "gebco": "2020-public-api",
+      "deck41": "legacy"
+    },
+    "notes": "Auto fetched from WOA23 month-04 nearest grid (17.500, 113.500) and GEBCO2020 public API; bearing=90.0 deg; samples=41 | Auto fetched from WOA23 month-04 nearest grid (17.500, 109.500) and GEBCO2020 public API; bearing=90.0 deg; samples=41 | Auto fetched from WOA23 month-04 nearest grid (17.500, 149.500) and GEBCO2020 public API; bearing=90.0 deg; samples=41 | Auto fetched from WOA23 month-04 nearest grid (17.500, 139.500) and GEBCO2020 public API; bearing=90.0 deg; samples=41 | Auto fetched from WOA23 month-04 nearest grid (17.500, 129.500) and GEBCO2020 public API; bearing=90.0 deg; samples=41 | Auto fetched from WOA23 month-04 nearest grid (17.500, 124.500) and GEBCO2020 public API; bearing=90.0 deg; samples=41 | Auto fetched from WOA23 month-04 nearest grid (17.500, 149.500) and GEBCO2020 public API; bearing=90.0 deg; samples=41 | Auto fetched from WOA23 month-04 nearest grid (17.500, 149.500) and GEBCO2020 public API; bearing=90.0 deg; samples=41"
+  }
+}

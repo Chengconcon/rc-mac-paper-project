@@ -1,0 +1,202 @@
+{
+  "simulation": {
+    "duration": 119.0,
+    "scheduler": "virtual",
+    "seed": 20260415,
+    "time_step_ms": 1000
+  },
+  "scenario_metadata": {
+    "scenario_id": "dimension5_native_replay_deep_120",
+    "name": "dimension5_native_replay_deep_120",
+    "version": "1.0.0",
+    "project_tags": [
+      "dimension5",
+      "native-replay",
+      "deep",
+      "woa23",
+      "bellhop"
+    ],
+    "description": "Deep-water native replay scenario for Dimension-5 using the 18N,150E WOA/Bellhop environment."
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "role": "sensor",
+      "position": [
+        0.0,
+        0.0,
+        500.0
+      ],
+      "communication_range_m": 5000,
+      "tx_power_db": 190,
+      "center_frequency_hz": 12000,
+      "mobility": {
+        "model": "constant_velocity",
+        "vx": 0.8,
+        "vy": 0.3,
+        "vz": 0.18
+      },
+      "routing": {
+        "protocol": "static"
+      }
+    },
+    {
+      "id": 1,
+      "role": "sensor",
+      "position": [
+        1200.0,
+        800.0,
+        560.0
+      ],
+      "communication_range_m": 5000,
+      "tx_power_db": 190,
+      "center_frequency_hz": 12000,
+      "mobility": {
+        "model": "constant_velocity",
+        "vx": -0.5,
+        "vy": 0.6,
+        "vz": -0.12
+      },
+      "routing": {
+        "protocol": "static"
+      }
+    },
+    {
+      "id": 2,
+      "role": "sensor",
+      "position": [
+        600.0,
+        1800.0,
+        620.0
+      ],
+      "communication_range_m": 5000,
+      "tx_power_db": 190,
+      "center_frequency_hz": 12000,
+      "mobility": {
+        "model": "constant_velocity",
+        "vx": 0.4,
+        "vy": -0.7,
+        "vz": 0.1
+      },
+      "routing": {
+        "protocol": "static"
+      }
+    },
+    {
+      "id": 3,
+      "role": "sensor",
+      "position": [
+        2000.0,
+        1000.0,
+        680.0
+      ],
+      "communication_range_m": 5000,
+      "tx_power_db": 190,
+      "center_frequency_hz": 12000,
+      "mobility": {
+        "model": "constant_velocity",
+        "vx": -0.3,
+        "vy": -0.5,
+        "vz": -0.16
+      },
+      "routing": {
+        "protocol": "static"
+      }
+    }
+  ],
+  "topology": {
+    "deployment_type": "p2p",
+    "logical_type": "full_mesh",
+    "pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ]
+  },
+  "environment": {
+    "boundary": {
+      "surface": "calm",
+      "bottom": "sand"
+    }
+  },
+  "noise": {
+    "composition": [
+      {
+        "type": "ambient_constant",
+        "value_db": 50
+      }
+    ]
+  },
+  "transmission": {
+    "type": "bellhop",
+    "params": {
+      "environment_database_id": "dimension5_18n150e_deep_env"
+    }
+  },
+  "measurement": {
+    "engine_name": "default_measurement_engine",
+    "outputs": [
+      "first_arrival_delay",
+      "multipath_profile",
+      "received_level",
+      "pseudo_range"
+    ],
+    "noise_std": 2.0,
+    "dr_noise_std": 0.22
+  },
+  "output": {
+    "trace": "ascii",
+    "stats_file": "results/dimension5_native_replay_deep_120_summary.csv",
+    "archive_experiment": false
+  },
+  "ui": {
+    "theme": "ocean_tech",
+    "enable_3d_view": false,
+    "default_dashboard": "studio"
+  }
+}

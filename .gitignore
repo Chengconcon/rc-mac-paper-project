@@ -1,0 +1,13 @@
+build/
+out/
+dist/
+frontend/node_modules/
+frontend/dist/
+logs/
+results/
+tmp/
+*.user
+*.obj
+*.pdb
+*.ilk
+*.exe

@@ -1,0 +1,10 @@
+# 基础后端服务
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+sse-starlette==2.3.3
+
+# 真实海洋环境构造与 NetCDF 数据读取
+netCDF4==1.7.2
+
+# 说明：Bellhop / WOSS 相关能力还依赖仓库内 third_party 工具或外部可执行文件，
+# 不会仅通过 pip install -r backend/requirements.txt 自动补齐。

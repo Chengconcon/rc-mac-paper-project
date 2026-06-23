@@ -1,0 +1,208 @@
+{
+  "simulation": {
+    "duration": 60,
+    "scheduler": "virtual",
+    "seed": 20260610,
+    "time_step_ms": 1000
+  },
+  "scenario_metadata": {
+    "scenario_id": "nlos_detection_demo",
+    "name": "NLOS 检测演示",
+    "version": "1.0.0",
+    "project_tags": [
+      "nlos",
+      "evaluation"
+    ],
+    "description": "演示三种 NLOS 判据：(a) 无直达射线 (b) 直达射线低于阈值 (c) 海底地形几何遮挡"
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "role": "sink",
+      "position": [
+        2439,
+        4829,
+        50
+      ],
+      "mobility": {
+        "model": "static"
+      },
+      "comment": "发射节点，30m 深",
+      "application": {
+        "type": "sink_aggregator"
+      },
+      "mac": {
+        "protocol": "polling"
+      },
+      "routing": {
+        "protocol": "static"
+      }
+    },
+    {
+      "id": 1,
+      "role": "sink",
+      "position": [
+        2882,
+        7285,
+        50
+      ],
+      "mobility": {
+        "model": "static"
+      },
+      "comment": "LOS 接收节点，山脊前方 1000m",
+      "application": {
+        "type": "sink_aggregator"
+      },
+      "mac": {
+        "protocol": "polling"
+      },
+      "routing": {
+        "protocol": "static"
+      }
+    },
+    {
+      "id": 2,
+      "role": "sink",
+      "position": [
+        5536,
+        4871,
+        50
+      ],
+      "mobility": {
+        "model": "static"
+      },
+      "comment": "NLOS（准则 c：几何遮挡）接收节点，山脊后方 3000m",
+      "application": {
+        "type": "sink_aggregator"
+      },
+      "mac": {
+        "protocol": "polling"
+      },
+      "routing": {
+        "protocol": "static"
+      }
+    }
+  ],
+  "topology": {
+    "deployment_type": "p2p",
+    "logical_type": "full_mesh",
+    "pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  "environment": {
+    "boundary": {
+      "surface": "calm",
+      "bottom": "sand"
+    }
+  },
+  "noise": {
+    "composition": [
+      {
+        "type": "ambient_constant",
+        "value_db": 50
+      }
+    ]
+  },
+  "transmission": {
+    "type": "bellhop",
+    "params": {
+      "water_depth_m": "100",
+      "max_bounces": "3",
+      "sound_speed_mps": "1500",
+      "source_level_db": "190",
+      "spreading_factor": "20",
+      "absorption_db_per_km": "0.5",
+      "bottom_reflection_loss_db": "3.0",
+      "surface_reflection_loss_db": "1.0",
+      "nlos_threshold_db": "-20"
+    }
+  },
+  "measurement": {
+    "outputs": [
+      "first_arrival_delay",
+      "multipath_profile",
+      "received_level",
+      "pseudo_range"
+    ],
+    "noise_std": 2,
+    "dr_noise_std": 0.5,
+    "nlos_bias_floor_m": 5,
+    "nlos_bias_scale_m": 25
+  },
+  "output": {
+    "trace": "ascii",
+    "stats_file": "results/nlos_demo_summary.csv"
+  },
+  "ui": {
+    "theme": "ocean_tech",
+    "enable_3d_view": false,
+    "default_dashboard": "studio",
+    "playback_speed": 4,
+    "studio_bindings": {
+      "scene": {
+        "topologyAssetId": "topology-full-mesh",
+        "environmentAssetId": "env-demo",
+        "communicationTechniqueAssetId": "tech-one-to-one",
+        "overridesByAssetId": {}
+      },
+      "nodes": {
+        "0": {
+          "nodeId": 0,
+          "nodeModelAssetId": "node-sensor-v1",
+          "macProtocolAssetId": "mac-polling",
+          "routingProtocolAssetId": "routing-static",
+          "overridesByAssetId": {},
+          "nodeBaseAssetId": "node-sink-core",
+          "nodeTemplateId": "tpl-sink-aggregator"
+        },
+        "1": {
+          "nodeId": 1,
+          "nodeModelAssetId": "node-sensor-v1",
+          "macProtocolAssetId": "mac-polling",
+          "routingProtocolAssetId": "routing-static",
+          "overridesByAssetId": {},
+          "nodeBaseAssetId": "node-sink-core",
+          "nodeTemplateId": "tpl-sink-aggregator"
+        },
+        "2": {
+          "nodeId": 2,
+          "nodeModelAssetId": "node-sensor-v1",
+          "macProtocolAssetId": "mac-polling",
+          "routingProtocolAssetId": "routing-static",
+          "overridesByAssetId": {},
+          "nodeBaseAssetId": "node-sink-core",
+          "nodeTemplateId": "tpl-sink-aggregator"
+        }
+      },
+      "edges": {
+        "0-1": {
+          "edgeKey": "0-1",
+          "linkProfileAssetId": "link-bellhop-edge",
+          "overridesByAssetId": {}
+        },
+        "0-2": {
+          "edgeKey": "0-2",
+          "linkProfileAssetId": "link-bellhop-edge",
+          "overridesByAssetId": {}
+        },
+        "1-2": {
+          "edgeKey": "1-2",
+          "linkProfileAssetId": "link-bellhop-edge",
+          "overridesByAssetId": {}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ns3-factory.local/schemas/scene.schema.json",
+  "title": "NS3 Factory Scene Schema",
+  "description": "水下通信定位一体化数字孪生仿真平台 — 场景配置文件约定（v2.0）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "simulation",
+    "scenario_metadata",
+    "nodes",
+    "topology",
+    "environment",
+    "noise",
+    "transmission",
+    "measurement",
+    "output",
+    "ui"
+  ],
+  "properties": {
+    "simulation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["duration", "scheduler", "seed"],
+      "properties": {
+        "duration": { "type": "number", "minimum": 0.0, "description": "仿真时长 (秒)" },
+        "scheduler": {
+          "type": "string",
+          "enum": ["virtual", "realtime"],
+          "description": "调度器类型"
+        },
+        "seed": { "type": "integer", "minimum": 0, "description": "随机种子" },
+        "time_step_ms": { "type": "number", "minimum": 0.0, "description": "时间步长 (毫秒), 0 表示静态单步" }
+      }
+    },
+    "scenario_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scenario_id", "name", "version"],
+      "properties": {
+        "scenario_id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "project_tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "description": { "type": "string" }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["id", "role", "position", "mobility"],
+        "properties": {
+          "id": { "type": "integer", "minimum": 0 },
+          "role": {
+            "type": "string",
+            "enum": ["sink", "sensor", "hil", "relay", "anchor"]
+          },
+          "position": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": { "type": "number" },
+            "description": "[x, y, z] 坐标 (米)"
+          },
+          "mobility": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": ["model"],
+            "properties": {
+              "model": {
+                "type": "string",
+                "enum": ["static", "random_walk", "random_waypoint", "waypoint", "constant_velocity"],
+                "description": "移动模型类型"
+              }
+            }
+          },
+          "application": { "type": "object", "description": "应用层配置" },
+          "mac": {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "type": "string",
+                "enum": ["aloha", "csma", "tdma", "polling", "external_schedule", "frame_schedule", "no_mac"]
+              },
+              "external_schedule_file": {
+                "type": "string",
+                "description": "Path to an external frame schedule JSON file"
+              },
+              "strict_schedule": {
+                "type": "boolean",
+                "description": "Fail on invalid external schedule packets when true"
+              },
+              "emit_scheduler_events": {
+                "type": "boolean",
+                "description": "Emit scheduler_plan and slot_admit events for external schedules"
+              }
+            },
+            "description": "MAC 层协议"
+          },
+          "routing": {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "type": "string",
+                "enum": ["static", "flooding", "aodv", "olsr"]
+              }
+            },
+            "description": "路由协议"
+          },
+          "bridge": {
+            "type": "object",
+            "properties": {
+              "type": { "type": "string", "description": "桥接类型 (container / udp / serial)" }
+            },
+            "description": "半实物桥接配置"
+          },
+          "communication_range_m": { "type": "number", "minimum": 0.0, "description": "通信半径 (米)" }
+        }
+      }
+    },
+    "topology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["deployment_type", "logical_type"],
+      "properties": {
+        "deployment_type": {
+          "type": "string",
+          "enum": ["star", "p2p", "mesh", "tree"]
+        },
+        "logical_type": { "type": "string" },
+        "center": { "type": "integer", "minimum": 0 },
+        "pairs": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sound_speed_profile": { "type": "string", "description": "声速剖面 JSON 文件路径" },
+        "boundary": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "surface": { "type": "string" },
+            "bottom": { "type": "string" }
+          }
+        }
+      }
+    },
+    "noise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["composition"],
+      "properties": {
+        "composition": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": ["type"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "ambient_constant",
+                  "shipping_constant",
+                  "wenz",
+                  "white",
+                  "shipping_empirical",
+                  "scenario_driven",
+                  "custom_import"
+                ],
+                "description": "噪声模型类型"
+              },
+              "value_db": { "type": "number", "description": "恒定噪声级 (dB)" },
+              "wind_speed_mps": { "type": "number", "description": "风速 (m/s), Wenz 模型" },
+              "shipping_activity": { "type": "number", "description": "航运活动因子 (0-1), Wenz 模型" },
+              "shipping_factor": { "type": "number", "description": "航运因子, Wenz 模型" },
+              "frequency_hz": { "type": "number", "description": "中心频率 (Hz), Wenz 模型" },
+              "center_frequency_hz": { "type": "number", "description": "中心频率 (Hz), Wenz 模型" },
+              "level": { "type": "string" },
+              "path": { "type": "string" },
+              "weight": { "type": "number", "minimum": 0.0 }
+            }
+          }
+        }
+      }
+    },
+    "transmission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["simple", "bellhop", "ssp_ray"],
+          "description": "传播模型类型"
+        },
+        "params": { "type": "object", "description": "模型参数 (因类型而异)" }
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["outputs"],
+      "properties": {
+        "engine_name": {
+          "type": "string",
+          "enum": ["default_measurement_engine", "adaptive_ranging_engine"],
+          "description": "量测引擎名称"
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "first_arrival_delay",
+              "multipath_profile",
+              "received_level",
+              "pseudo_range"
+            ]
+          }
+        },
+        "noise_std": { "type": "number", "minimum": 0.0, "description": "量测噪声标准差" },
+        "dr_noise_std": { "type": "number", "minimum": 0.0, "description": "DR 过程噪声标准差" }
+      }
+    },
+    "hil_bridge": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "mode": { "type": "string", "description": "桥接模式 (container / udp_loopback)" },
+        "time_sync": { "type": "string", "description": "时间同步策略 (simulation / wall_clock)" }
+      },
+      "description": "全局半实物桥接配置"
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "trace": { "type": "string" },
+        "stats_file": { "type": "string", "description": "CSV 输出路径" },
+        "archive_experiment": { "type": "boolean", "description": "是否归档本次实验" }
+      }
+    },
+    "ui": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "theme": { "type": "string" },
+        "enable_3d_view": { "type": "boolean" },
+        "default_dashboard": { "type": "string" },
+        "studio_bindings": { "type": "object", "description": "Studio 面板绑定配置" },
+        "playback_speed": { "type": "number", "minimum": 0.1, "description": "回放倍速" }
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "sensor-16",
+    "name": "sensor-16",
+    "description": "sensor 节点的当前装配快照",
+    "builtIn": false,
+    "config": {
+      "role": "sensor",
+      "communication_range_m": 1800,
+      "tx_power_db": 170,
+      "center_frequency_hz": 12000,
+      "mobility": {
+        "model": "static"
+      },
+      "application": {
+        "type": "periodic_report",
+        "period_seconds": 10,
+        "packet_size": 512
+      },
+      "mac": {
+        "protocol": "aloha"
+      },
+      "routing": {
+        "protocol": "flooding",
+        "ttl": 10
+      },
+      "binding": {
+        "nodeModelAssetId": "node-sensor-v1",
+        "macProtocolAssetId": "mac-aloha",
+        "routingProtocolAssetId": "routing-flooding"
+      }
+    }
+  }
+]

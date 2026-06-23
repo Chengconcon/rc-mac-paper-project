@@ -1,0 +1,66 @@
+{
+  "id": "dimension5_18n150e",
+  "name": "dimension5_18n150e",
+  "description": "",
+  "created_at": 1776233468.8345282,
+  "updated_at": 1776233468.8345282,
+  "provider": "woss",
+  "mode": "cache-import",
+  "artifacts": {
+    "ssp_file": "data/ssp/dimension5_18n150e_source_month-04_n18p000_e150p000.csv",
+    "bathymetry_file": "data/bathymetry/dimension5_18n150e_source_month-04_n18p000_e150p000.json"
+  },
+  "location": {
+    "latitude_deg": 18.0,
+    "longitude_deg": 150.0,
+    "region": null,
+    "transect_label": "bearing_90.0_range_5000m"
+  },
+  "time_reference": {
+    "month": 4,
+    "season": "spring",
+    "label": "WOA23 month-04 climatology",
+    "timestamp_utc": null
+  },
+  "datasets": {
+    "woa": "2023-month-04-1deg",
+    "gebco": "2020-public-api"
+  },
+  "profiles": [],
+  "notes": "Auto fetched from WOA23 month-04 nearest grid (17.500, 149.500) and GEBCO2020 public API; bearing=90.0 deg; samples=41",
+  "cache": {
+    "cache_id": "dimension5_18n150e_source_1776233468",
+    "source_kind": "woa23-gebco2020-auto-fetch",
+    "target_kind": "source",
+    "imported_at": 1776233468.832341,
+    "artifacts": {
+      "ssp_file": {
+        "path": "data/ssp/dimension5_18n150e_source_month-04_n18p000_e150p000.csv",
+        "size_bytes": 683,
+        "modified_at": 1776233468.831066
+      },
+      "bathymetry_file": {
+        "path": "data/bathymetry/dimension5_18n150e_source_month-04_n18p000_e150p000.json",
+        "size_bytes": 1233,
+        "modified_at": 1776233468.8323412
+      }
+    },
+    "location": {
+      "latitude_deg": 18.0,
+      "longitude_deg": 150.0,
+      "region": null,
+      "transect_label": "bearing_90.0_range_5000m"
+    },
+    "time_reference": {
+      "month": 4,
+      "season": "spring",
+      "label": "WOA23 month-04 climatology",
+      "timestamp_utc": null
+    },
+    "datasets": {
+      "woa": "2023-month-04-1deg",
+      "gebco": "2020-public-api"
+    },
+    "notes": "Auto fetched from WOA23 month-04 nearest grid (17.500, 149.500) and GEBCO2020 public API; bearing=90.0 deg; samples=41"
+  }
+}

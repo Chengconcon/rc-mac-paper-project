@@ -1,0 +1,122 @@
+{
+  "schedule_id": "demo_external_schedule",
+  "time_unit": "s",
+  "schedule_source": "external",
+  "scheduler_name": "TDMA-like External Schedule",
+  "frames": [
+    {
+      "frame_id": "frame_0001",
+      "frame_start_time": 0.0,
+      "frame_duration": 6.0,
+      "slots": [
+        {
+          "slot_id": "slot_0001",
+          "start_time": 0.0,
+          "duration": 1.0,
+          "guard_before": 0.02,
+          "guard_after": 0.02,
+          "reuse_group": "g0",
+          "packets": [
+            {
+              "packet_id": "p_0001",
+              "flow_id": "flow_0_1",
+              "src": "node_0",
+              "dst": "node_1",
+              "relay_path": ["node_0", "node_1"],
+              "tx_node": "node_0",
+              "rx_node": "node_1",
+              "packet_size_bytes": 128,
+              "metadata": {
+                "risk_score": 0.001,
+                "guard_used": 0.04,
+                "route_choice": "direct"
+              }
+            }
+          ]
+        },
+        {
+          "slot_id": "slot_0002",
+          "start_time": 2.0,
+          "duration": 1.0,
+          "guard_before": 0.02,
+          "guard_after": 0.02,
+          "reuse_group": "g1",
+          "packets": [
+            {
+              "packet_id": "p_0002",
+              "flow_id": "flow_2_3",
+              "src": "node_2",
+              "dst": "node_3",
+              "relay_path": ["node_2", "node_3"],
+              "tx_node": "node_2",
+              "rx_node": "node_3",
+              "packet_size_bytes": 128,
+              "metadata": {
+                "risk_score": 0.002,
+                "guard_used": 0.04,
+                "route_choice": "direct"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "frame_id": "frame_0002",
+      "frame_start_time": 6.0,
+      "frame_duration": 6.0,
+      "slots": [
+        {
+          "slot_id": "slot_0003",
+          "start_time": 0.0,
+          "duration": 1.0,
+          "guard_before": 0.02,
+          "guard_after": 0.02,
+          "reuse_group": "g0",
+          "packets": [
+            {
+              "packet_id": "p_0003",
+              "flow_id": "flow_1_0",
+              "src": "node_1",
+              "dst": "node_0",
+              "relay_path": ["node_1", "node_0"],
+              "tx_node": "node_1",
+              "rx_node": "node_0",
+              "packet_size_bytes": 128,
+              "metadata": {
+                "risk_score": 0.0015,
+                "guard_used": 0.04,
+                "route_choice": "direct"
+              }
+            }
+          ]
+        },
+        {
+          "slot_id": "slot_0004",
+          "start_time": 2.0,
+          "duration": 1.0,
+          "guard_before": 0.02,
+          "guard_after": 0.02,
+          "reuse_group": "g1",
+          "packets": [
+            {
+              "packet_id": "p_0004",
+              "flow_id": "flow_3_2",
+              "src": "node_3",
+              "dst": "node_2",
+              "relay_path": ["node_3", "node_2"],
+              "tx_node": "node_3",
+              "rx_node": "node_2",
+              "packet_size_bytes": 128,
+              "metadata": {
+                "risk_score": 0.0025,
+                "guard_used": 0.04,
+                "route_choice": "direct"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
