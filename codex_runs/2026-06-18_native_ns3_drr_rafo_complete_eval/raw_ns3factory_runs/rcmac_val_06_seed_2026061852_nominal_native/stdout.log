@@ -1,0 +1,243 @@
+NS3 Factory bootstrap run
+[loader] scene file: D:\Desktop\NS3_Factory\scenarios\rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061852_nominal_native.json
+[loader] scenario id: rcmac_val_06_seed_2026061852_nominal_native
+[loader] node count: 8
+[assembler] edge count: 26
+[assembler] transmission model: bellhop
+[assembler] measurement engine: default_measurement_engine
+[assembler] noise model: ambient_constant
+[protocol-stack] per-node configuration:
+  node 0  app=cbr  mac=no_mac  routing=static
+  node 1  app=cbr  mac=no_mac  routing=static
+  node 2  app=cbr  mac=no_mac  routing=static
+  node 3  app=cbr  mac=no_mac  routing=static
+  node 4  app=cbr  mac=no_mac  routing=static
+  node 5  app=cbr  mac=no_mac  routing=static
+  node 6  app=cbr  mac=no_mac  routing=static
+  node 7  app=cbr  mac=no_mac  routing=static
+[link] 0 -> 1
+  delay_s = 2.67932
+  receive_power_db = 120.418
+  multipath_count = 4
+  measurement[first_arrival_delay] = 2.68069 s
+  measurement[multipath_profile] size=4 s
+  measurement[received_level] = 120.418 dB
+  measurement[pseudo_range] = 4021.97 m
+[link] 1 -> 0
+  delay_s = 2.67933
+  receive_power_db = 118.868
+  multipath_count = 4
+  measurement[first_arrival_delay] = 2.67951 s
+  measurement[multipath_profile] size=4 s
+  measurement[received_level] = 118.868 dB
+  measurement[pseudo_range] = 4018.5 m
+[link] 1 -> 2
+  delay_s = 2.68694
+  receive_power_db = 120.865
+  multipath_count = 4
+  measurement[first_arrival_delay] = 2.68664 s
+  measurement[multipath_profile] size=4 s
+  measurement[received_level] = 120.865 dB
+  measurement[pseudo_range] = 4029.27 m
+[link] 2 -> 1
+  delay_s = 2.68694
+  receive_power_db = 121.589
+  multipath_count = 4
+  measurement[first_arrival_delay] = 2.68387 s
+  measurement[multipath_profile] size=4 s
+  measurement[received_level] = 121.589 dB
+  measurement[pseudo_range] = 4032.84 m
+[link] 2 -> 3
+  delay_s = 2.69261
+  receive_power_db = 126.23
+  multipath_count = 4
+  measurement[first_arrival_delay] = 2.69257 s
+  measurement[multipath_profile] size=4 s
+  measurement[received_level] = 126.23 dB
+  measurement[pseudo_range] = 4040.58 m
+[link] 3 -> 2
+  delay_s = 2.6926
+  receive_power_db = 123.943
+  multipath_count = 4
+  measurement[first_arrival_delay] = 2.69246 s
+  measurement[multipath_profile] size=4 s
+  measurement[received_level] = 123.943 dB
+  measurement[pseudo_range] = 4036.23 m
+[link] 3 -> 4
+  delay_s = 2.69493
+  receive_power_db = 117.713
+  multipath_count = 4
+  measurement[first_arrival_delay] = 2.69382 s
+  measurement[multipath_profile] size=4 s
+  measurement[received_level] = 117.713 dB
+  measurement[pseudo_range] = 4043.43 m
+[link] 4 -> 3
+  delay_s = 2.69493
+  receive_power_db = 117.636
+  multipath_count = 4
+  measurement[first_arrival_delay] = 2.6965 s
+  measurement[multipath_profile] size=4 s
+  measurement[received_level] = 117.636 dB
+  measurement[pseudo_range] = 4038.71 m
+[link] 4 -> 5
+  delay_s = 2.69453
+  receive_power_db = 119.226
+  multipath_count = 4
+  measurement[first_arrival_delay] = 2.69305 s
+  measurement[multipath_profile] size=4 s
+  measurement[received_level] = 119.226 dB
+  measurement[pseudo_range] = 4042.02 m
+[link] 5 -> 4
+  delay_s = 2.69453
+  receive_power_db = 118.792
+  multipath_count = 4
+  measurement[first_arrival_delay] = 2.69655 s
+  measurement[multipath_profile] size=4 s
+  measurement[received_level] = 118.792 dB
+  measurement[pseudo_range] = 4045.48 m
+[link] 5 -> 6
+  delay_s = 2.68694
+  receive_power_db = 121.589
+  multipath_count = 4
+  measurement[first_arrival_delay] = 2.68547 s
+  measurement[multipath_profile] size=4 s
+  measurement[received_level] = 121.589 dB
+  measurement[pseudo_range] = 4029.46 m
+[link] 6 -> 5
+  delay_s = 2.68694
+  receive_power_db = 120.865
+  multipath_count = 4
+  measurement[first_arrival_delay] = 2.68712 s
+  measurement[multipath_profile] size=4 s
+  measurement[received_level] = 120.865 dB
+  measurement[pseudo_range] = 4031.62 m
+[link] 6 -> 7
+  delay_s = 2.69027
+  receive_power_db = 118.483
+  multipath_count = 4
+  measurement[first_arrival_delay] = 2.68967 s
+  measurement[multipath_profile] size=4 s
+  measurement[received_level] = 118.483 dB
+  measurement[pseudo_range] = 4034.45 m
+[link] 7 -> 6
+  delay_s = 2.69027
+  receive_power_db = 118.611
+  multipath_count = 4
+  measurement[first_arrival_delay] = 2.69127 s
+  measurement[multipath_profile] size=4 s
+  measurement[received_level] = 118.611 dB
+  measurement[pseudo_range] = 4031.87 m
+[link] 0 -> 2
+  delay_s = 3.34804
+  receive_power_db = 116.618
+  multipath_count = 4
+  measurement[first_arrival_delay] = 3.34947 s
+  measurement[multipath_profile] size=4 s
+  measurement[received_level] = 116.618 dB
+  measurement[pseudo_range] = 5020.62 m
+[link] 2 -> 0
+  delay_s = 3.34806
+  receive_power_db = 113.807
+  multipath_count = 2
+  measurement[first_arrival_delay] = 3.34897 s
+  measurement[multipath_profile] size=2 s
+  measurement[received_level] = 113.807 dB
+  measurement[pseudo_range] = 5023.36 m
+[link] 1 -> 3
+  delay_s = 3.35913
+  receive_power_db = 120.868
+  multipath_count = 4
+  measurement[first_arrival_delay] = 3.35967 s
+  measurement[multipath_profile] size=4 s
+  measurement[received_level] = 120.868 dB
+  measurement[pseudo_range] = 5039.77 m
+[link] 3 -> 1
+  delay_s = 3.35911
+  receive_power_db = 119.321
+  multipath_count = 4
+  measurement[first_arrival_delay] = 3.35887 s
+  measurement[multipath_profile] size=4 s
+  measurement[received_level] = 119.321 dB
+  measurement[pseudo_range] = 5042.03 m
+[link] 2 -> 4
+  delay_s = 3.36671
+  receive_power_db = 118.492
+  multipath_count = 4
+  measurement[first_arrival_delay] = 3.36355 s
+  measurement[multipath_profile] size=4 s
+  measurement[received_level] = 118.492 dB
+  measurement[pseudo_range] = 5050.34 m
+[link] 4 -> 2
+  delay_s = 3.36671
+  receive_power_db = 114.153
+  multipath_count = 2
+  measurement[first_arrival_delay] = 3.36559 s
+  measurement[multipath_profile] size=2 s
+  measurement[received_level] = 114.153 dB
+  measurement[pseudo_range] = 5050.55 m
+[link] 3 -> 5
+  delay_s = 3.36319
+  receive_power_db = 119.216
+  multipath_count = 3
+  measurement[first_arrival_delay] = 3.3628 s
+  measurement[multipath_profile] size=3 s
+  measurement[received_level] = 119.216 dB
+  measurement[pseudo_range] = 5046.24 m
+[link] 5 -> 3
+  delay_s = 3.36319
+  receive_power_db = 111.309
+  multipath_count = 3
+  measurement[first_arrival_delay] = 3.36281 s
+  measurement[multipath_profile] size=3 s
+  measurement[received_level] = 111.309 dB
+  measurement[pseudo_range] = 5045.71 m
+[link] 4 -> 6
+  delay_s = 3.36376
+  receive_power_db = 121.031
+  multipath_count = 4
+  measurement[first_arrival_delay] = 3.36242 s
+  measurement[multipath_profile] size=4 s
+  measurement[received_level] = 121.031 dB
+  measurement[pseudo_range] = 5047.51 m
+[link] 6 -> 4
+  delay_s = 3.36377
+  receive_power_db = 120.96
+  multipath_count = 4
+  measurement[first_arrival_delay] = 3.36555 s
+  measurement[multipath_profile] size=4 s
+  measurement[received_level] = 120.96 dB
+  measurement[pseudo_range] = 5045.85 m
+[link] 5 -> 7
+  delay_s = 3.36319
+  receive_power_db = 111.309
+  multipath_count = 3
+  measurement[first_arrival_delay] = 3.36525 s
+  measurement[multipath_profile] size=3 s
+  measurement[received_level] = 111.309 dB
+  measurement[pseudo_range] = 5043.84 m
+[link] 7 -> 5
+  delay_s = 3.36319
+  receive_power_db = 119.216
+  multipath_count = 3
+  measurement[first_arrival_delay] = 3.36259 s
+  measurement[multipath_profile] size=3 s
+  measurement[received_level] = 119.216 dB
+  measurement[pseudo_range] = 5043.15 m
+[step] t=0s  edges=26
+[step] t=30s  edges=26
+[step] t=60s  edges=26
+[step] t=90s  edges=26
+[step] t=120s  edges=26
+[step] t=150s  edges=26
+[step] t=180s  edges=26
+[step] t=210s  edges=26
+[step] t=240s  edges=26
+[step] t=270s  edges=26
+[step] t=300s  edges=26
+[step] timestamped CSV written: results/rc_mac_native_drr_rafo_eval/rcmac_val_06_seed_2026061852_nominal_native_summary.csv  rows=7826
+[trace] events JSON written: results/rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061852_nominal_native_summary_events.json  events=315
+[rays] JSON written: results/rc_mac_native_drr_rafo_eval\rcmac_val_06_seed_2026061852_nominal_native_summary_rays.json  links=26
+[bootstrap] scenario: rcmac_val_06_seed_2026061852_nominal_native
+[bootstrap] node count: 8
+[bootstrap] topology: p2p
+[bootstrap] transmission: bellhop

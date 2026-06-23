@@ -1,0 +1,457 @@
+{
+  "simulation": {
+    "duration": 300.0,
+    "scheduler": "virtual",
+    "seed": 2026061803,
+    "time_step_ms": 1000
+  },
+  "scenario_metadata": {
+    "scenario_id": "rcmac_val_01_seed_2026061803_fixed_guard_native",
+    "name": "rcmac_val_01_seed_2026061803_fixed_guard_native",
+    "version": "1.0.0",
+    "project_tags": [
+      "rc_mac",
+      "tmc_validation",
+      "mesh_diamond",
+      "mesh_2km",
+      "aligned",
+      "n8",
+      "native_ns3_packet_eval",
+      "fixed_guard",
+      "aligned_benign"
+    ],
+    "description": "Native NS3Factory packet-evaluation clone of rcmac_val_01_seed_2026061803; scenario=aligned_benign; scheduler=fixed_guard; protocol=tdma."
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "role": "sensor",
+      "position": [
+        200.0,
+        1000.0,
+        500.0
+      ],
+      "communication_range_m": 5000,
+      "tx_power_db": 190,
+      "center_frequency_hz": 12000,
+      "mobility": {
+        "model": "constant_velocity",
+        "vx": -1.4345,
+        "vy": 0.4386,
+        "vz": -0.08
+      },
+      "routing": {
+        "protocol": "static",
+        "max_hops": "2"
+      },
+      "application": {
+        "type": "cbr",
+        "period_seconds": "15.0",
+        "packet_size": "128",
+        "destination_ids": "1"
+      },
+      "mac": {
+        "protocol": "tdma",
+        "slot_duration_s": "2.6",
+        "guard_s": "0.08"
+      }
+    },
+    {
+      "id": 1,
+      "role": "sensor",
+      "position": [
+        1000.0,
+        200.0,
+        550.0
+      ],
+      "communication_range_m": 5000,
+      "tx_power_db": 190,
+      "center_frequency_hz": 12000,
+      "mobility": {
+        "model": "constant_velocity",
+        "vx": -1.299,
+        "vy": -0.75,
+        "vz": 0.0
+      },
+      "routing": {
+        "protocol": "static",
+        "max_hops": "2"
+      },
+      "application": {
+        "type": "cbr",
+        "period_seconds": "15.0",
+        "packet_size": "128",
+        "destination_ids": "2"
+      },
+      "mac": {
+        "protocol": "tdma",
+        "slot_duration_s": "2.6",
+        "guard_s": "0.08"
+      }
+    },
+    {
+      "id": 2,
+      "role": "sensor",
+      "position": [
+        1800.0,
+        1000.0,
+        600.0
+      ],
+      "communication_range_m": 5000,
+      "tx_power_db": 190,
+      "center_frequency_hz": 12000,
+      "mobility": {
+        "model": "constant_velocity",
+        "vx": -0.3374,
+        "vy": -1.4616,
+        "vz": 0.08
+      },
+      "routing": {
+        "protocol": "static",
+        "max_hops": "2"
+      },
+      "application": {
+        "type": "cbr",
+        "period_seconds": "15.0",
+        "packet_size": "128",
+        "destination_ids": "3"
+      },
+      "mac": {
+        "protocol": "tdma",
+        "slot_duration_s": "2.6",
+        "guard_s": "0.08"
+      }
+    },
+    {
+      "id": 3,
+      "role": "sensor",
+      "position": [
+        1000.0,
+        1800.0,
+        650.0
+      ],
+      "communication_range_m": 5000,
+      "tx_power_db": 190,
+      "center_frequency_hz": 12000,
+      "mobility": {
+        "model": "constant_velocity",
+        "vx": 0.8388,
+        "vy": -1.2436,
+        "vz": -0.08
+      },
+      "routing": {
+        "protocol": "static",
+        "max_hops": "2"
+      },
+      "application": {
+        "type": "cbr",
+        "period_seconds": "15.0",
+        "packet_size": "128",
+        "destination_ids": "4"
+      },
+      "mac": {
+        "protocol": "tdma",
+        "slot_duration_s": "2.6",
+        "guard_s": "0.08"
+      }
+    },
+    {
+      "id": 4,
+      "role": "sensor",
+      "position": [
+        500.0,
+        500.0,
+        700.0
+      ],
+      "communication_range_m": 5000,
+      "tx_power_db": 190,
+      "center_frequency_hz": 12000,
+      "mobility": {
+        "model": "constant_velocity",
+        "vx": 1.4815,
+        "vy": -0.2347,
+        "vz": 0.0
+      },
+      "routing": {
+        "protocol": "static",
+        "max_hops": "2"
+      },
+      "application": {
+        "type": "cbr",
+        "period_seconds": "15.0",
+        "packet_size": "128",
+        "destination_ids": "5"
+      },
+      "mac": {
+        "protocol": "tdma",
+        "slot_duration_s": "2.6",
+        "guard_s": "0.08"
+      }
+    },
+    {
+      "id": 5,
+      "role": "sensor",
+      "position": [
+        1500.0,
+        1500.0,
+        625.0
+      ],
+      "communication_range_m": 5000,
+      "tx_power_db": 190,
+      "center_frequency_hz": 12000,
+      "mobility": {
+        "model": "constant_velocity",
+        "vx": 1.182,
+        "vy": 0.9235,
+        "vz": 0.08
+      },
+      "routing": {
+        "protocol": "static",
+        "max_hops": "2"
+      },
+      "application": {
+        "type": "cbr",
+        "period_seconds": "15.0",
+        "packet_size": "128",
+        "destination_ids": "6"
+      },
+      "mac": {
+        "protocol": "tdma",
+        "slot_duration_s": "2.6",
+        "guard_s": "0.08"
+      }
+    },
+    {
+      "id": 6,
+      "role": "sensor",
+      "position": [
+        500.0,
+        1500.0,
+        575.0
+      ],
+      "communication_range_m": 5000,
+      "tx_power_db": 190,
+      "center_frequency_hz": 12000,
+      "mobility": {
+        "model": "constant_velocity",
+        "vx": 0.1307,
+        "vy": 1.4943,
+        "vz": -0.08
+      },
+      "routing": {
+        "protocol": "static",
+        "max_hops": "2"
+      },
+      "application": {
+        "type": "cbr",
+        "period_seconds": "15.0",
+        "packet_size": "128",
+        "destination_ids": "7"
+      },
+      "mac": {
+        "protocol": "tdma",
+        "slot_duration_s": "2.6",
+        "guard_s": "0.08"
+      }
+    },
+    {
+      "id": 7,
+      "role": "sensor",
+      "position": [
+        1500.0,
+        500.0,
+        675.0
+      ],
+      "communication_range_m": 5000,
+      "tx_power_db": 190,
+      "center_frequency_hz": 12000,
+      "mobility": {
+        "model": "constant_velocity",
+        "vx": -1.0037,
+        "vy": 1.1147,
+        "vz": 0.0
+      },
+      "routing": {
+        "protocol": "static",
+        "max_hops": "2"
+      },
+      "application": {
+        "type": "cbr",
+        "period_seconds": "15.0",
+        "packet_size": "128",
+        "destination_ids": "0"
+      },
+      "mac": {
+        "protocol": "tdma",
+        "slot_duration_s": "2.6",
+        "guard_s": "0.08"
+      }
+    }
+  ],
+  "topology": {
+    "deployment_type": "p2p",
+    "logical_type": "mesh_diamond",
+    "pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        5
+      ]
+    ]
+  },
+  "environment": {
+    "boundary": {
+      "surface": "calm",
+      "bottom": "sand"
+    }
+  },
+  "noise": {
+    "composition": [
+      {
+        "type": "ambient_constant",
+        "value_db": 50
+      }
+    ]
+  },
+  "transmission": {
+    "type": "bellhop",
+    "params": {
+      "environment_database_id": "dimension5_18n150e_deep_env",
+      "grid_file": "data/bellhop/dimension5_18n150e_deep_env_grid.json",
+      "arr_json_file": "data/bellhop/dimension5_18n150e_deep_env_arrivals.json",
+      "bathymetry_file": "data/bathymetry/dimension5_18n150e_source_month-04_n18p000_e150p000.json",
+      "arrivals_query_mode": "interpolate",
+      "source_level_db": 190.0,
+      "water_depth_m": 900.0,
+      "max_bounces": 3
+    }
+  },
+  "measurement": {
+    "engine_name": "default_measurement_engine",
+    "outputs": [
+      "first_arrival_delay",
+      "multipath_profile",
+      "received_level",
+      "pseudo_range"
+    ],
+    "noise_std": 2.0,
+    "dr_noise_std": 0.22
+  },
+  "output": {
+    "trace": "ascii",
+    "stats_file": "results/rc_mac_native_drr_rafo_eval/rcmac_val_01_seed_2026061803_fixed_guard_native_summary.csv",
+    "archive_experiment": false
+  },
+  "ui": {
+    "theme": "ocean_tech",
+    "enable_3d_view": false,
+    "default_dashboard": "studio"
+  }
+}

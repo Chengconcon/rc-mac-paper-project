@@ -1,0 +1,13 @@
+scenario_name,scheduler_id,failure_reason,drop_count
+aligned_benign,fixed_guard,no_route,315
+aligned_benign,fixed_guard,tdma_next_frame,84
+aligned_benign,fixed_guard,tdma_wait_slot,51
+aligned_benign,nominal,no_route,315
+compound_mismatch,fixed_guard,no_route,63
+compound_mismatch,fixed_guard,tdma_next_frame,102
+compound_mismatch,fixed_guard,tdma_wait_slot,210
+compound_mismatch,nominal,no_route,63
+heavy_tail_stress,fixed_guard,no_route,63
+heavy_tail_stress,fixed_guard,tdma_next_frame,102
+heavy_tail_stress,fixed_guard,tdma_wait_slot,210
+heavy_tail_stress,nominal,no_route,63

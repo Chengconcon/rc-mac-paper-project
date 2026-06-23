@@ -14,9 +14,9 @@
     "max_cycles_per_scenario=61",
     "scenarios=30",
     "downsampled_samples=50630",
-    "cycle_metrics=16800",
+    "cycle_metrics=20160",
     "Uses real WOA/Bellhop/NS-3 timing residuals.",
     "NS3Factory event traces are empty; packet delivery/failure outcome is not claimed."
   ],
-  "created_utc_hint": "2026-06-18T02:16:33Z"
+  "created_utc_hint": "2026-06-23T01:52:31Z"
 }

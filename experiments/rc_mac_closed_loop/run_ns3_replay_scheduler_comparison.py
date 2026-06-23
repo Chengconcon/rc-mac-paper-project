@@ -27,6 +27,7 @@ DEFAULT_OUTPUT = DEFAULT_RESULTS / "ns3_replay_scheduler_comparison"
 SCHEMES = [
     "nominal",
     "fixed_guard",
+    "link_level",
     "tail_only",
     "covariance_only",
     "full_rc_mac_max_tail",
