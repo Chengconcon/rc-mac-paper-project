@@ -1,0 +1,178 @@
+{
+  "total": 15,
+  "by_publisher": {
+    "IEEE": {
+      "count": 11,
+      "routed": 11,
+      "not_routed": 0
+    },
+    "Wiley": {
+      "count": 1,
+      "routed": 1,
+      "not_routed": 0
+    },
+    "Elsevier": {
+      "count": 1,
+      "routed": 1,
+      "not_routed": 0
+    },
+    "Springer": {
+      "count": 2,
+      "routed": 2,
+      "not_routed": 0
+    }
+  },
+  "items": [
+    {
+      "doi": "10.1109/tmc.2024.3475428",
+      "publisher": "IEEE",
+      "sources": [
+        "IEEEBrowser",
+        "Crossref",
+        "Unpaywall"
+      ],
+      "status": "routed"
+    },
+    {
+      "doi": "10.1109/jiot.2022.3227265",
+      "publisher": "IEEE",
+      "sources": [
+        "IEEEBrowser",
+        "Crossref",
+        "Unpaywall"
+      ],
+      "status": "routed"
+    },
+    {
+      "doi": "10.1109/jiot.2025.3642314",
+      "publisher": "IEEE",
+      "sources": [
+        "IEEEBrowser",
+        "Crossref",
+        "Unpaywall"
+      ],
+      "status": "routed"
+    },
+    {
+      "doi": "10.1109/access.2020.2984043",
+      "publisher": "IEEE",
+      "sources": [
+        "IEEEBrowser",
+        "Crossref",
+        "Unpaywall"
+      ],
+      "status": "routed"
+    },
+    {
+      "doi": "10.1109/jiot.2021.3056052",
+      "publisher": "IEEE",
+      "sources": [
+        "IEEEBrowser",
+        "Crossref",
+        "Unpaywall"
+      ],
+      "status": "routed"
+    },
+    {
+      "doi": "10.1002/dac.4412",
+      "publisher": "Wiley",
+      "sources": [
+        "WileyBrowser",
+        "Crossref",
+        "Unpaywall"
+      ],
+      "status": "routed"
+    },
+    {
+      "doi": "10.1109/access.2019.2916185",
+      "publisher": "IEEE",
+      "sources": [
+        "IEEEBrowser",
+        "Crossref",
+        "Unpaywall"
+      ],
+      "status": "routed"
+    },
+    {
+      "doi": "10.1109/jcn.2019.000004",
+      "publisher": "IEEE",
+      "sources": [
+        "IEEEBrowser",
+        "Crossref",
+        "Unpaywall"
+      ],
+      "status": "routed"
+    },
+    {
+      "doi": "10.1109/icccnt49239.2020.9225289",
+      "publisher": "IEEE",
+      "sources": [
+        "IEEEBrowser",
+        "Crossref",
+        "Unpaywall"
+      ],
+      "status": "routed"
+    },
+    {
+      "doi": "10.1016/j.adhoc.2014.07.014",
+      "publisher": "Elsevier",
+      "sources": [
+        "Crossref",
+        "Unpaywall",
+        "ElsevierAPI",
+        "ElsevierBrowser"
+      ],
+      "status": "routed"
+    },
+    {
+      "doi": "10.1109/jsen.2015.2437904",
+      "publisher": "IEEE",
+      "sources": [
+        "IEEEBrowser",
+        "Crossref",
+        "Unpaywall"
+      ],
+      "status": "routed"
+    },
+    {
+      "doi": "10.1109/tvt.2015.2395434",
+      "publisher": "IEEE",
+      "sources": [
+        "IEEEBrowser",
+        "Crossref",
+        "Unpaywall"
+      ],
+      "status": "routed"
+    },
+    {
+      "doi": "10.1007/978-3-540-79549-0_7",
+      "publisher": "Springer",
+      "sources": [
+        "SpringerBrowser",
+        "Crossref",
+        "Unpaywall"
+      ],
+      "status": "routed"
+    },
+    {
+      "doi": "10.1007/11502593_14",
+      "publisher": "Springer",
+      "sources": [
+        "SpringerBrowser",
+        "Crossref",
+        "Unpaywall"
+      ],
+      "status": "routed"
+    },
+    {
+      "doi": "10.1109/icc.2014.6883327",
+      "publisher": "IEEE",
+      "sources": [
+        "IEEEBrowser",
+        "Crossref",
+        "Unpaywall"
+      ],
+      "status": "routed"
+    }
+  ]
+}

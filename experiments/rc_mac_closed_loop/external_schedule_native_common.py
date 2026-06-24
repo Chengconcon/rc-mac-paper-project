@@ -56,6 +56,12 @@ SCHEDULERS: dict[str, dict[str, Any]] = {
         "risk_scale": 0.25,
         "route_mode": "full",
     },
+    "channel_quality_route_only": {
+        "name": "Channel-quality route-only",
+        "guard": 0.025,
+        "risk_scale": 0.38,
+        "route_mode": "quality",
+    },
 }
 
 PACKET_SIZE_BYTES = 128

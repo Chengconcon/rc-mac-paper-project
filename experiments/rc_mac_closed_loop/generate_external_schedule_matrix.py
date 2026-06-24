@@ -43,6 +43,10 @@ def route_for(scenario: str, scheduler_id: str, workload_index: int, seed: int) 
         if risky and (workload_index + seed) % 2 == 0:
             return workload["direct"], "covariance_direct_variance_miss"
         return workload["safe"], "covariance_relay" if len(workload["safe"]) > 2 else "covariance_direct_safe"
+    if mode == "quality":
+        if risky:
+            return workload["safe"], "link_quality_available_relay" if len(workload["safe"]) > 2 else "link_quality_direct_available"
+        return workload["direct"], "link_quality_direct_available"
     return workload["direct"], "nominal_direct"
 
 
@@ -221,17 +225,26 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--tier", choices=["tier1", "tier2"], default="tier1")
     parser.add_argument("--seeds", type=int, default=0)
+    parser.add_argument(
+        "--scheduler-ids",
+        default="",
+        help="Comma-separated scheduler IDs. Empty means all configured schedulers.",
+    )
     args = parser.parse_args()
     root = repo_root_from()
     scenarios = TIER1_SCENARIOS if args.tier == "tier1" else TIER2_SCENARIOS
     seed_count = args.seeds or (3 if args.tier == "tier1" else 5)
+    scheduler_ids = [item.strip() for item in args.scheduler_ids.split(",") if item.strip()] or list(SCHEDULERS)
+    unknown = [item for item in scheduler_ids if item not in SCHEDULERS]
+    if unknown:
+        raise ValueError(f"unknown scheduler IDs: {unknown}")
     matrix_root = args.output / "external_schedule_matrix"
     rows: list[dict[str, Any]] = []
     packet_map_rows: list[dict[str, Any]] = []
     for scenario in scenarios:
         for seed in range(1, seed_count + 1):
             run_dir = matrix_root / scenario / f"seed_{seed:04d}"
-            for scheduler_id in SCHEDULERS:
+            for scheduler_id in scheduler_ids:
                 schedule, packet_rows = build_schedule(root, args.output, scenario, scheduler_id, seed)
                 schedule_path = run_dir / f"{scheduler_id}_schedule.json"
                 scene_path = run_dir / f"{scheduler_id}_scene.json"
@@ -259,7 +272,7 @@ def main() -> int:
             "tier": args.tier,
             "scenarios": scenarios,
             "seed_count": seed_count,
-            "scheduler_ids": list(SCHEDULERS),
+            "scheduler_ids": scheduler_ids,
             "run_count": len(rows),
             "evidence_scope": "schedule_generation_uses_historical_residual_proxy_only",
             "tx_duration_s": TX_DURATION_SECONDS,

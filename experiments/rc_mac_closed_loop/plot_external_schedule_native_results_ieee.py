@@ -12,9 +12,10 @@ import matplotlib.pyplot as plt
 from external_schedule_native_common import DEFAULT_OUTPUT, as_float, read_csv
 
 
-SCHED_ORDER = ["nominal", "fixed_guard", "tail_only", "covariance_only", "full_drr_rafo"]
+SCHED_ORDER = ["nominal", "channel_quality_route_only", "fixed_guard", "tail_only", "covariance_only", "full_drr_rafo"]
 SCHED_LABELS = {
     "nominal": "Nominal",
+    "channel_quality_route_only": "CQ-route",
     "fixed_guard": "Fixed",
     "tail_only": "Tail",
     "covariance_only": "Cov.",
@@ -52,7 +53,7 @@ def style():
 
 def grouped_bar(rows, metric, ylabel, out_dir, name):
     scenarios = sorted({r["scenario_name"] for r in rows})
-    width = 0.15
+    width = 0.12
     x = list(range(len(scenarios)))
     fig, ax = plt.subplots(figsize=(3.5, 2.35))
     for si, sched in enumerate(SCHED_ORDER):
@@ -60,7 +61,7 @@ def grouped_bar(rows, metric, ylabel, out_dir, name):
         for scenario in scenarios:
             vals = [as_float(r[metric]) for r in rows if r["scenario_name"] == scenario and r["scheduler_id"] == sched]
             values.append(sum(vals) / len(vals) if vals else 0.0)
-        ax.bar([v + (si - 2) * width for v in x], values, width=width, label=SCHED_LABELS[sched])
+        ax.bar([v + (si - (len(SCHED_ORDER) - 1) / 2.0) * width for v in x], values, width=width, label=SCHED_LABELS[sched])
     ax.set_ylabel(ylabel)
     ax.set_xticks(x)
     ax.set_xticklabels([s.replace("_", "\n") for s in scenarios], fontsize=7)
@@ -73,7 +74,7 @@ def grouped_bar(rows, metric, ylabel, out_dir, name):
 def line_by_scheduler(rows, metric, ylabel, out_dir, name):
     scenarios = sorted({r["scenario_name"] for r in rows})
     fig, ax = plt.subplots(figsize=(3.5, 2.35))
-    markers = ["o", "s", "^", "d", "v"]
+    markers = ["o", "s", "^", "d", "v", "P"]
     for marker, sched in zip(markers, SCHED_ORDER):
         values = []
         for scenario in scenarios:
@@ -90,7 +91,7 @@ def line_by_scheduler(rows, metric, ylabel, out_dir, name):
 
 
 def drop_breakdown(rows, out_dir):
-    selected = ["nominal", "fixed_guard", "tail_only", "covariance_only", "full_drr_rafo"]
+    selected = ["nominal", "channel_quality_route_only", "fixed_guard", "tail_only", "covariance_only", "full_drr_rafo"]
     fig, ax = plt.subplots(figsize=(3.5, 2.35))
     route = []
     channel = []

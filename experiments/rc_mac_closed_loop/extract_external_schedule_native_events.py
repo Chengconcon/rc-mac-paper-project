@@ -62,10 +62,11 @@ def load_events(path: Path) -> list[dict[str, Any]]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    parser.add_argument("--manifest", type=Path, default=DEFAULT_OUTPUT / "native_run_manifest.csv")
+    parser.add_argument("--manifest", type=Path, default=None)
     args = parser.parse_args()
     packet_map = load_packet_map(args.output)
-    run_rows = read_csv(args.manifest)
+    manifest = args.manifest or (args.output / "native_run_manifest.csv")
+    run_rows = read_csv(manifest)
     out_rows: list[dict[str, Any]] = []
     for run in run_rows:
         if str(run.get("events_exists", "")).lower() not in {"true", "1", "yes"}:

@@ -1,0 +1,17 @@
+{
+  "tier": "tier2",
+  "scenarios": [
+    "aligned_benign",
+    "seasonal_mismatch",
+    "spatial_mismatch",
+    "compound_mismatch",
+    "heavy_tail_stress"
+  ],
+  "seed_count": 5,
+  "scheduler_ids": [
+    "channel_quality_route_only"
+  ],
+  "run_count": 25,
+  "evidence_scope": "schedule_generation_uses_historical_residual_proxy_only",
+  "tx_duration_s": 0.06
+}
