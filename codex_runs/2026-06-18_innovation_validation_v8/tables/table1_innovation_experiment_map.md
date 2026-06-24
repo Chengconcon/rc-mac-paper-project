@@ -1,0 +1,5 @@
+| Innovation claim | Experiment | Controlled variables | Compared methods | Primary metric | Expected evidence |
+|---|---|---|---|---|---|
+| Residual differential slotting | Fixed-route residual-differential slotting | Topology, routes, packets, hop attempts, packet duration, nominal propagation delay, residual samples | Nominal, Fixed, Gauss, Marginal, Diff | Receiver-side overlap rate and frame completion time | Diff reaches the overlap target with less guard and shorter frame time |
+| Route/slot joint organization | Route-slot mechanism decomposition | Scenario, offered updates, perturbation model, seeds | LQ+Prop, LQ+Diff, DRR+Prop, DRR-RAFO | Original delivery, overlap rate, route-failed originals | Route and differential slotting each help, and the joint method is strongest |
+| Physical perturbation robustness | Position perturbation and NLOS bias sensitivity | Fixed routes, packets, perturbation source per sweep | Nominal, Gauss, Marginal, Diff | Overlap rate and frame completion time | Diff remains near target as physical arrival uncertainty increases |
