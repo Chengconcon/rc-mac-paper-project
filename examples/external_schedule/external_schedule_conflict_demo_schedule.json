@@ -1,0 +1,71 @@
+{
+  "schedule_id": "external_schedule_conflict_demo",
+  "time_unit": "s",
+  "schedule_source": "external_conflict_smoke",
+  "scheduler_name": "External Schedule Conflict Smoke",
+  "frames": [
+    {
+      "frame_id": "frame_0001",
+      "frame_start_time": 0.0,
+      "frame_duration": 3.0,
+      "slots": [
+        {
+          "slot_id": "slot_0001",
+          "start_time": 0.0,
+          "duration": 0.6,
+          "guard_before": 0.01,
+          "guard_after": 0.01,
+          "reuse_group": "conflict",
+          "packets": [
+            {
+              "packet_id": "conflict_p_0001_hop0",
+              "flow_id": "flow_0_2",
+              "src": "node_0",
+              "dst": "node_2",
+              "relay_path": ["node_0", "node_2"],
+              "tx_node": "node_0",
+              "rx_node": "node_2",
+              "packet_size_bytes": 128,
+              "metadata": {
+                "original_packet_id": "conflict_p_0001",
+                "hop_index": 0,
+                "relay_path": ["node_0", "node_2"],
+                "risk_score": 0.9,
+                "guard_used": 0.02,
+                "route_choice": "invalid_direct_route"
+              }
+            }
+          ]
+        },
+        {
+          "slot_id": "slot_0002",
+          "start_time": 1.0,
+          "duration": 0.6,
+          "guard_before": 0.01,
+          "guard_after": 0.01,
+          "reuse_group": "control",
+          "packets": [
+            {
+              "packet_id": "conflict_p_0002_hop0",
+              "flow_id": "flow_0_1",
+              "src": "node_0",
+              "dst": "node_1",
+              "relay_path": ["node_0", "node_1"],
+              "tx_node": "node_0",
+              "rx_node": "node_1",
+              "packet_size_bytes": 128,
+              "metadata": {
+                "original_packet_id": "conflict_p_0002",
+                "hop_index": 0,
+                "relay_path": ["node_0", "node_1"],
+                "risk_score": 0.1,
+                "guard_used": 0.02,
+                "route_choice": "valid_direct_route"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,466 @@
+{
+  "schedule_id": "aligned_benign_seed_0003_tail_only",
+  "time_unit": "s",
+  "schedule_source": "paper_project_historical_residual_only",
+  "scheduler_name": "Tail-only residual guard",
+  "frames": [
+    {
+      "frame_id": "frame_0000",
+      "frame_start_time": 0.0,
+      "frame_duration": 3.14,
+      "slots": [
+        {
+          "slot_id": "slot_0000",
+          "start_time": 0.0,
+          "duration": 0.42,
+          "guard_before": 0.035,
+          "guard_after": 0.035,
+          "reuse_group": "g0",
+          "packets": [
+            {
+              "packet_id": "pkt_00_000_hop0",
+              "flow_id": "flow_0_3",
+              "src": "node_0",
+              "dst": "node_3",
+              "relay_path": [
+                "node_0",
+                "node_3"
+              ],
+              "tx_node": "node_0",
+              "rx_node": "node_3",
+              "packet_size_bytes": 128,
+              "metadata": {
+                "original_packet_id": "pkt_00_000",
+                "hop_index": 0,
+                "relay_path": [
+                  "node_0",
+                  "node_3"
+                ],
+                "risk_score": 0.09,
+                "guard_used": 0.07,
+                "route_choice": "direct_aligned",
+                "scheduler_id": "tail_only",
+                "scenario_name": "aligned_benign",
+                "seed": 3
+              }
+            }
+          ]
+        },
+        {
+          "slot_id": "slot_0001",
+          "start_time": 0.49,
+          "duration": 0.42,
+          "guard_before": 0.035,
+          "guard_after": 0.035,
+          "reuse_group": "g1",
+          "packets": [
+            {
+              "packet_id": "pkt_00_001_hop0",
+              "flow_id": "flow_1_3",
+              "src": "node_1",
+              "dst": "node_3",
+              "relay_path": [
+                "node_1",
+                "node_3"
+              ],
+              "tx_node": "node_1",
+              "rx_node": "node_3",
+              "packet_size_bytes": 128,
+              "metadata": {
+                "original_packet_id": "pkt_00_001",
+                "hop_index": 0,
+                "relay_path": [
+                  "node_1",
+                  "node_3"
+                ],
+                "risk_score": 0.105,
+                "guard_used": 0.07,
+                "route_choice": "direct_aligned",
+                "scheduler_id": "tail_only",
+                "scenario_name": "aligned_benign",
+                "seed": 3
+              }
+            }
+          ]
+        },
+        {
+          "slot_id": "slot_0002",
+          "start_time": 0.98,
+          "duration": 0.42,
+          "guard_before": 0.035,
+          "guard_after": 0.035,
+          "reuse_group": "g2",
+          "packets": [
+            {
+              "packet_id": "pkt_00_002_hop0",
+              "flow_id": "flow_0_1",
+              "src": "node_0",
+              "dst": "node_1",
+              "relay_path": [
+                "node_0",
+                "node_1"
+              ],
+              "tx_node": "node_0",
+              "rx_node": "node_1",
+              "packet_size_bytes": 128,
+              "metadata": {
+                "original_packet_id": "pkt_00_002",
+                "hop_index": 0,
+                "relay_path": [
+                  "node_0",
+                  "node_1"
+                ],
+                "risk_score": 0.045,
+                "guard_used": 0.07,
+                "route_choice": "direct_aligned",
+                "scheduler_id": "tail_only",
+                "scenario_name": "aligned_benign",
+                "seed": 3
+              }
+            }
+          ]
+        },
+        {
+          "slot_id": "slot_0003",
+          "start_time": 1.47,
+          "duration": 0.42,
+          "guard_before": 0.035,
+          "guard_after": 0.035,
+          "reuse_group": "g0",
+          "packets": [
+            {
+              "packet_id": "pkt_00_003_hop0",
+              "flow_id": "flow_4_3",
+              "src": "node_4",
+              "dst": "node_3",
+              "relay_path": [
+                "node_4",
+                "node_3"
+              ],
+              "tx_node": "node_4",
+              "rx_node": "node_3",
+              "packet_size_bytes": 128,
+              "metadata": {
+                "original_packet_id": "pkt_00_003",
+                "hop_index": 0,
+                "relay_path": [
+                  "node_4",
+                  "node_3"
+                ],
+                "risk_score": 0.06,
+                "guard_used": 0.07,
+                "route_choice": "direct_aligned",
+                "scheduler_id": "tail_only",
+                "scenario_name": "aligned_benign",
+                "seed": 3
+              }
+            }
+          ]
+        },
+        {
+          "slot_id": "slot_0004",
+          "start_time": 1.96,
+          "duration": 0.42,
+          "guard_before": 0.035,
+          "guard_after": 0.035,
+          "reuse_group": "g1",
+          "packets": [
+            {
+              "packet_id": "pkt_00_004_hop0",
+              "flow_id": "flow_1_4",
+              "src": "node_1",
+              "dst": "node_4",
+              "relay_path": [
+                "node_1",
+                "node_4"
+              ],
+              "tx_node": "node_1",
+              "rx_node": "node_4",
+              "packet_size_bytes": 128,
+              "metadata": {
+                "original_packet_id": "pkt_00_004",
+                "hop_index": 0,
+                "relay_path": [
+                  "node_1",
+                  "node_4"
+                ],
+                "risk_score": 0.075,
+                "guard_used": 0.07,
+                "route_choice": "direct_aligned",
+                "scheduler_id": "tail_only",
+                "scenario_name": "aligned_benign",
+                "seed": 3
+              }
+            }
+          ]
+        },
+        {
+          "slot_id": "slot_0005",
+          "start_time": 2.45,
+          "duration": 0.42,
+          "guard_before": 0.035,
+          "guard_after": 0.035,
+          "reuse_group": "g2",
+          "packets": [
+            {
+              "packet_id": "pkt_00_005_hop0",
+              "flow_id": "flow_3_0",
+              "src": "node_3",
+              "dst": "node_0",
+              "relay_path": [
+                "node_3",
+                "node_0"
+              ],
+              "tx_node": "node_3",
+              "rx_node": "node_0",
+              "packet_size_bytes": 128,
+              "metadata": {
+                "original_packet_id": "pkt_00_005",
+                "hop_index": 0,
+                "relay_path": [
+                  "node_3",
+                  "node_0"
+                ],
+                "risk_score": 0.09,
+                "guard_used": 0.07,
+                "route_choice": "direct_aligned",
+                "scheduler_id": "tail_only",
+                "scenario_name": "aligned_benign",
+                "seed": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "frame_id": "frame_0001",
+      "frame_start_time": 8.0,
+      "frame_duration": 3.14,
+      "slots": [
+        {
+          "slot_id": "slot_0006",
+          "start_time": 0.0,
+          "duration": 0.42,
+          "guard_before": 0.035,
+          "guard_after": 0.035,
+          "reuse_group": "g0",
+          "packets": [
+            {
+              "packet_id": "pkt_01_006_hop0",
+              "flow_id": "flow_0_3",
+              "src": "node_0",
+              "dst": "node_3",
+              "relay_path": [
+                "node_0",
+                "node_3"
+              ],
+              "tx_node": "node_0",
+              "rx_node": "node_3",
+              "packet_size_bytes": 128,
+              "metadata": {
+                "original_packet_id": "pkt_01_006",
+                "hop_index": 0,
+                "relay_path": [
+                  "node_0",
+                  "node_3"
+                ],
+                "risk_score": 0.09,
+                "guard_used": 0.07,
+                "route_choice": "direct_aligned",
+                "scheduler_id": "tail_only",
+                "scenario_name": "aligned_benign",
+                "seed": 3
+              }
+            }
+          ]
+        },
+        {
+          "slot_id": "slot_0007",
+          "start_time": 0.49,
+          "duration": 0.42,
+          "guard_before": 0.035,
+          "guard_after": 0.035,
+          "reuse_group": "g1",
+          "packets": [
+            {
+              "packet_id": "pkt_01_007_hop0",
+              "flow_id": "flow_1_3",
+              "src": "node_1",
+              "dst": "node_3",
+              "relay_path": [
+                "node_1",
+                "node_3"
+              ],
+              "tx_node": "node_1",
+              "rx_node": "node_3",
+              "packet_size_bytes": 128,
+              "metadata": {
+                "original_packet_id": "pkt_01_007",
+                "hop_index": 0,
+                "relay_path": [
+                  "node_1",
+                  "node_3"
+                ],
+                "risk_score": 0.105,
+                "guard_used": 0.07,
+                "route_choice": "direct_aligned",
+                "scheduler_id": "tail_only",
+                "scenario_name": "aligned_benign",
+                "seed": 3
+              }
+            }
+          ]
+        },
+        {
+          "slot_id": "slot_0008",
+          "start_time": 0.98,
+          "duration": 0.42,
+          "guard_before": 0.035,
+          "guard_after": 0.035,
+          "reuse_group": "g2",
+          "packets": [
+            {
+              "packet_id": "pkt_01_008_hop0",
+              "flow_id": "flow_0_1",
+              "src": "node_0",
+              "dst": "node_1",
+              "relay_path": [
+                "node_0",
+                "node_1"
+              ],
+              "tx_node": "node_0",
+              "rx_node": "node_1",
+              "packet_size_bytes": 128,
+              "metadata": {
+                "original_packet_id": "pkt_01_008",
+                "hop_index": 0,
+                "relay_path": [
+                  "node_0",
+                  "node_1"
+                ],
+                "risk_score": 0.045,
+                "guard_used": 0.07,
+                "route_choice": "direct_aligned",
+                "scheduler_id": "tail_only",
+                "scenario_name": "aligned_benign",
+                "seed": 3
+              }
+            }
+          ]
+        },
+        {
+          "slot_id": "slot_0009",
+          "start_time": 1.47,
+          "duration": 0.42,
+          "guard_before": 0.035,
+          "guard_after": 0.035,
+          "reuse_group": "g0",
+          "packets": [
+            {
+              "packet_id": "pkt_01_009_hop0",
+              "flow_id": "flow_4_3",
+              "src": "node_4",
+              "dst": "node_3",
+              "relay_path": [
+                "node_4",
+                "node_3"
+              ],
+              "tx_node": "node_4",
+              "rx_node": "node_3",
+              "packet_size_bytes": 128,
+              "metadata": {
+                "original_packet_id": "pkt_01_009",
+                "hop_index": 0,
+                "relay_path": [
+                  "node_4",
+                  "node_3"
+                ],
+                "risk_score": 0.06,
+                "guard_used": 0.07,
+                "route_choice": "direct_aligned",
+                "scheduler_id": "tail_only",
+                "scenario_name": "aligned_benign",
+                "seed": 3
+              }
+            }
+          ]
+        },
+        {
+          "slot_id": "slot_0010",
+          "start_time": 1.96,
+          "duration": 0.42,
+          "guard_before": 0.035,
+          "guard_after": 0.035,
+          "reuse_group": "g1",
+          "packets": [
+            {
+              "packet_id": "pkt_01_010_hop0",
+              "flow_id": "flow_1_4",
+              "src": "node_1",
+              "dst": "node_4",
+              "relay_path": [
+                "node_1",
+                "node_4"
+              ],
+              "tx_node": "node_1",
+              "rx_node": "node_4",
+              "packet_size_bytes": 128,
+              "metadata": {
+                "original_packet_id": "pkt_01_010",
+                "hop_index": 0,
+                "relay_path": [
+                  "node_1",
+                  "node_4"
+                ],
+                "risk_score": 0.075,
+                "guard_used": 0.07,
+                "route_choice": "direct_aligned",
+                "scheduler_id": "tail_only",
+                "scenario_name": "aligned_benign",
+                "seed": 3
+              }
+            }
+          ]
+        },
+        {
+          "slot_id": "slot_0011",
+          "start_time": 2.45,
+          "duration": 0.42,
+          "guard_before": 0.035,
+          "guard_after": 0.035,
+          "reuse_group": "g2",
+          "packets": [
+            {
+              "packet_id": "pkt_01_011_hop0",
+              "flow_id": "flow_3_0",
+              "src": "node_3",
+              "dst": "node_0",
+              "relay_path": [
+                "node_3",
+                "node_0"
+              ],
+              "tx_node": "node_3",
+              "rx_node": "node_0",
+              "packet_size_bytes": 128,
+              "metadata": {
+                "original_packet_id": "pkt_01_011",
+                "hop_index": 0,
+                "relay_path": [
+                  "node_3",
+                  "node_0"
+                ],
+                "risk_score": 0.09,
+                "guard_used": 0.07,
+                "route_choice": "direct_aligned",
+                "scheduler_id": "tail_only",
+                "scenario_name": "aligned_benign",
+                "seed": 3
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

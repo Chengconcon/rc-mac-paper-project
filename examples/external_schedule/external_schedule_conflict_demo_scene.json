@@ -1,0 +1,102 @@
+{
+  "simulation": {
+    "duration": 4.0,
+    "scheduler": "virtual",
+    "seed": 2026062401,
+    "time_step_ms": 100
+  },
+  "scenario_metadata": {
+    "scenario_id": "external_schedule_conflict_demo",
+    "name": "external_schedule_conflict_demo",
+    "version": "1.0.0",
+    "project_tags": ["external_schedule", "conflict_smoke", "route_drop"],
+    "description": "External schedule smoke scene with one intentionally invalid direct route."
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "role": "sensor",
+      "position": [0.0, 0.0, -30.0],
+      "communication_range_m": 1000.0,
+      "mobility": {"model": "static"},
+      "mac": {
+        "protocol": "external_schedule",
+        "external_schedule_file": "examples/external_schedule/external_schedule_conflict_demo_schedule.json",
+        "strict_schedule": true,
+        "emit_scheduler_events": true
+      },
+      "routing": {"protocol": "static", "max_hops": 1}
+    },
+    {
+      "id": 1,
+      "role": "sensor",
+      "position": [150.0, 0.0, -30.0],
+      "communication_range_m": 1000.0,
+      "mobility": {"model": "static"},
+      "mac": {
+        "protocol": "external_schedule",
+        "external_schedule_file": "examples/external_schedule/external_schedule_conflict_demo_schedule.json",
+        "strict_schedule": true,
+        "emit_scheduler_events": true
+      },
+      "routing": {"protocol": "static", "max_hops": 1}
+    },
+    {
+      "id": 2,
+      "role": "sensor",
+      "position": [350.0, 0.0, -30.0],
+      "communication_range_m": 1000.0,
+      "mobility": {"model": "static"},
+      "mac": {
+        "protocol": "external_schedule",
+        "external_schedule_file": "examples/external_schedule/external_schedule_conflict_demo_schedule.json",
+        "strict_schedule": true,
+        "emit_scheduler_events": true
+      },
+      "routing": {"protocol": "static", "max_hops": 1}
+    }
+  ],
+  "topology": {
+    "deployment_type": "p2p",
+    "logical_type": "external_schedule_conflict_demo",
+    "pairs": [[0, 1], [1, 0]]
+  },
+  "environment": {
+    "boundary": {
+      "surface": "calm",
+      "bottom": "sand"
+    }
+  },
+  "noise": {
+    "composition": [
+      {
+        "type": "ambient_constant",
+        "value_db": 45.0
+      }
+    ]
+  },
+  "transmission": {
+    "type": "simple",
+    "params": {
+      "propagation_speed_mps": 1500.0,
+      "attenuation_db_per_km": 0.0,
+      "source_level_db": 180.0
+    }
+  },
+  "measurement": {
+    "engine_name": "default_measurement_engine",
+    "outputs": ["first_arrival_delay", "multipath_profile", "received_level", "pseudo_range"],
+    "noise_std": 0.0,
+    "dr_noise_std": 0.0
+  },
+  "output": {
+    "trace": "ascii",
+    "stats_file": "codex_runs/2026-06-18_native_external_schedule_paper_eval/platform_smoke/conflict_demo_summary.csv",
+    "archive_experiment": false
+  },
+  "ui": {
+    "theme": "ocean_tech",
+    "enable_3d_view": false,
+    "default_dashboard": "studio"
+  }
+}

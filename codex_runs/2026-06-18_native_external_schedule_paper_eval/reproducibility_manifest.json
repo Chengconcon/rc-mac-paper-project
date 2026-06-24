@@ -1,0 +1,22 @@
+{
+  "platform_exe": "D:\\Desktop\\NS3_Factory\\build-vs\\bin\\Release\\ns3_factory_demo.exe",
+  "run_count": 125,
+  "failure_count": 0,
+  "matrix_manifest": "codex_runs\\2026-06-18_native_external_schedule_paper_eval\\external_schedule_matrix_manifest.csv",
+  "native_run_manifest": "codex_runs\\2026-06-18_native_external_schedule_paper_eval\\native_run_manifest.csv",
+  "native_event_log": "codex_runs\\2026-06-18_native_external_schedule_paper_eval\\tables\\native_packet_event_log_normalized.csv",
+  "native_packet_matrix": "codex_runs\\2026-06-18_native_external_schedule_paper_eval\\tables\\native_packet_outcome_matrix.csv",
+  "figure_dir": "codex_runs\\2026-06-18_native_external_schedule_paper_eval\\figures",
+  "paper_figure_mirror": "experiments\\rc_mac_closed_loop\\results\\paper_figures_native_external_schedule_ieee",
+  "v5_manuscript": "paper_RC_FTM_PDM_directed_risk_reframed_v5_native_external_schedule_eval.md",
+  "scripts": [
+    "experiments\\rc_mac_closed_loop\\generate_external_schedule_matrix.py",
+    "experiments\\rc_mac_closed_loop\\run_external_schedule_native_eval.py",
+    "experiments\\rc_mac_closed_loop\\extract_external_schedule_native_events.py",
+    "experiments\\rc_mac_closed_loop\\build_external_schedule_native_packet_matrix.py",
+    "experiments\\rc_mac_closed_loop\\plot_external_schedule_native_results_ieee.py"
+  ],
+  "evidence_scope": "native_external_schedule_execution",
+  "tier1_status": "complete",
+  "tier2_status": "complete"
+}

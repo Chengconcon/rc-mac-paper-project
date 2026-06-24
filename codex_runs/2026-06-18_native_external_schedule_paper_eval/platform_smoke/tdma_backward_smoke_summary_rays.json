@@ -1,0 +1,4 @@
+[
+  {"tx_id":0,"rx_id":1,"tx_pos":[0,0,-30],"rx_pos":[150,0,-30],"is_nlos":0,"nlos_no_direct":0,"nlos_below_threshold":0,"nlos_geometric":0,"direct_ray_amplitude_db":0,"rays":[{"delay_s":0.1,"amplitude_db":136.403,"surface_bounces":0,"bottom_bounces":0,"launch_angle_deg":0,"arrival_angle_deg":0,"path_length_m":150},{"delay_s":0.12,"amplitude_db":130.403,"surface_bounces":1,"bottom_bounces":1,"launch_angle_deg":0,"arrival_angle_deg":0,"path_length_m":0}]},
+  {"tx_id":1,"rx_id":0,"tx_pos":[150,0,-30],"rx_pos":[0,0,-30],"is_nlos":0,"nlos_no_direct":0,"nlos_below_threshold":0,"nlos_geometric":0,"direct_ray_amplitude_db":0,"rays":[{"delay_s":0.1,"amplitude_db":136.403,"surface_bounces":0,"bottom_bounces":0,"launch_angle_deg":0,"arrival_angle_deg":0,"path_length_m":150},{"delay_s":0.12,"amplitude_db":130.403,"surface_bounces":1,"bottom_bounces":1,"launch_angle_deg":0,"arrival_angle_deg":0,"path_length_m":0}]}
+]
