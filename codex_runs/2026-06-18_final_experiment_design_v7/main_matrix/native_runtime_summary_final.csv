@@ -1,0 +1,9 @@
+scheduler_id,runtime_mean_ms,number_of_runs
+channel_quality_route_only,42.88124,25
+channel_quality_route_plus_prop_slot,42.41072,25
+covariance_only,41.47612,25
+fixed_guard,43.66036,25
+full_drr_rafo,42.367960000000004,25
+nominal,39.937,25
+rand_drr_rafo,41.26348,25
+tail_only,42.172880000000006,25

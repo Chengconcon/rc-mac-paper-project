@@ -1,0 +1,9 @@
+scheduler_id,route_failed_original_packets,channel_failed_original_packets,timeout_failed_original_packets,unknown_failed_original_packets,missing_rx_original_packets,number_of_runs
+channel_quality_route_only,2.0,0.0,0.0,0.0,0.0,25
+channel_quality_route_plus_prop_slot,2.0,0.0,0.0,0.0,0.0,25
+covariance_only,1.2,0.0,0.0,0.0,0.0,25
+fixed_guard,0.0,0.0,0.0,0.0,0.0,25
+full_drr_rafo,0.0,0.0,0.0,0.0,0.0,25
+nominal,4.8,0.0,0.0,0.0,0.0,25
+rand_drr_rafo,2.72,0.0,0.0,0.0,0.0,25
+tail_only,0.88,0.0,0.0,0.0,0.0,25

@@ -1,0 +1,20 @@
+{
+  "tier": "tier2",
+  "scenarios": [
+    "compound_mismatch"
+  ],
+  "seed_count": 5,
+  "scheduler_ids": [
+    "nominal",
+    "fixed_guard",
+    "channel_quality_route_only",
+    "channel_quality_route_plus_prop_slot",
+    "tail_only",
+    "full_drr_rafo"
+  ],
+  "run_count": 30,
+  "evidence_scope": "schedule_generation_uses_historical_residual_proxy_only",
+  "tx_duration_s": 0.06,
+  "residual_risk_scale": null,
+  "offered_original_packets_per_frame": 24
+}

@@ -4,6 +4,9 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
+import math
+import random
 from pathlib import Path
 from typing import Any
 
@@ -26,12 +29,76 @@ from external_schedule_native_common import (
 )
 
 
-def route_for(scenario: str, scheduler_id: str, workload_index: int, seed: int) -> tuple[list[int], str]:
-    conf = SCENARIO_CONFIG[scenario]
-    workload = WORKLOADS[workload_index]
-    risky = workload_index in conf["risky_indices"]
+def stable_seed(*parts: object) -> int:
+    digest = hashlib.sha256("|".join(str(part) for part in parts).encode("utf-8")).hexdigest()
+    return int(digest[:12], 16)
+
+
+def pair_for(route: list[int]) -> list[int]:
+    return [route[0], route[-1]]
+
+
+def direct_pairs_for(indices: set[int]) -> list[list[int]]:
+    pairs: list[list[int]] = []
+    for index in indices:
+        route = WORKLOADS[index]["direct"]
+        pairs.append(pair_for(route))
+        pairs.append([route[-1], route[0]])
+    return pairs
+
+
+def unique_pairs(pairs: list[list[int]]) -> list[list[int]]:
+    seen: set[tuple[int, int]] = set()
+    out: list[list[int]] = []
+    for pair in pairs:
+        key = (pair[0], pair[1])
+        if key not in seen:
+            seen.add(key)
+            out.append(pair)
+    return out
+
+
+def scenario_config_for(scenario: str, residual_risk_scale: float | None = None) -> dict[str, Any]:
+    conf = dict(SCENARIO_CONFIG[scenario])
+    conf["risky_indices"] = set(conf["risky_indices"])
+    conf["topology_pairs"] = [list(pair) for pair in conf["topology_pairs"]]
+    if residual_risk_scale is None:
+        return conf
+
+    scale = float(residual_risk_scale)
+    if scale <= 0.0:
+        risky: set[int] = set()
+        topology = unique_pairs(conf["topology_pairs"] + direct_pairs_for({0, 4, 5}))
+    elif scale <= 0.5:
+        risky = {0}
+        topology = unique_pairs(conf["topology_pairs"] + direct_pairs_for({4, 5}))
+    elif scale <= 1.0:
+        risky = {0, 4}
+        topology = unique_pairs(conf["topology_pairs"] + direct_pairs_for({5}))
+    else:
+        risky = {0, 4, 5}
+        topology = [pair for pair in conf["topology_pairs"] if pair not in direct_pairs_for({0, 4, 5})]
+    conf["risky_indices"] = risky
+    conf["topology_pairs"] = topology
+    conf["risk"] = max(0.02, min(0.98, float(SCENARIO_CONFIG[scenario]["risk"]) * max(scale, 0.1)))
+    conf["snr_offset"] = float(conf["snr_offset"]) - max(0.0, scale - 1.0) * 1.5
+    return conf
+
+
+def route_for(
+    scenario: str,
+    scheduler_id: str,
+    workload_index: int,
+    seed: int,
+    conf: dict[str, Any] | None = None,
+    occurrence: int = 0,
+) -> tuple[list[int], str]:
+    conf = conf or scenario_config_for(scenario)
+    base_index = workload_index % len(WORKLOADS)
+    workload = WORKLOADS[base_index]
+    risky = base_index in conf["risky_indices"]
     mode = SCHEDULERS[scheduler_id]["route_mode"]
-    if scenario == "aligned_benign":
+    if scenario == "aligned_benign" and mode != "rand_rafo":
         return workload["direct"], "direct_aligned"
     if mode == "safe" or mode == "full":
         return workload["safe"], "stable_relay" if len(workload["safe"]) > 2 else "direct_safe"
@@ -47,18 +114,82 @@ def route_for(scenario: str, scheduler_id: str, workload_index: int, seed: int) 
         if risky:
             return workload["safe"], "link_quality_available_relay" if len(workload["safe"]) > 2 else "link_quality_direct_available"
         return workload["direct"], "link_quality_direct_available"
+    if mode == "lq_ps":
+        if risky:
+            return workload["safe"], "lq_ps_available_relay" if len(workload["safe"]) > 2 else "lq_ps_direct_available"
+        return workload["direct"], "lq_ps_direct_available"
+    if mode == "rand_rafo":
+        if scenario == "aligned_benign":
+            return workload["direct"], "rand_aligned_direct"
+        rng = random.Random(stable_seed("rand_rafo_route", scenario, seed, workload_index, occurrence))
+        candidates = [workload["safe"]]
+        if workload["direct"] != workload["safe"]:
+            candidates.append(workload["direct"])
+        selected = rng.choice(candidates)
+        if selected == workload["safe"]:
+            return selected, "rand_candidate_safe" if len(selected) > 2 else "rand_candidate_direct_safe"
+        return selected, "rand_candidate_direct_risky" if risky else "rand_candidate_direct_available"
     return workload["direct"], "nominal_direct"
 
 
-def risk_score(scenario: str, scheduler_id: str, workload_index: int, seed: int) -> float:
-    base = float(SCENARIO_CONFIG[scenario]["risk"])
+def risk_score(
+    scenario: str,
+    scheduler_id: str,
+    workload_index: int,
+    seed: int,
+    conf: dict[str, Any] | None = None,
+) -> float:
+    conf = conf or scenario_config_for(scenario)
+    base = float(conf["risk"])
     scale = float(SCHEDULERS[scheduler_id]["risk_scale"])
     wobble = 0.015 * ((seed + workload_index) % 5)
     return round(base * scale + wobble, 6)
 
 
-def build_schedule(root: Path, output_dir: Path, scenario: str, scheduler_id: str, seed: int) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+def distance_m(route_a: int, route_b: int) -> float:
+    a = NODE_POSITIONS[route_a]
+    b = NODE_POSITIONS[route_b]
+    return math.sqrt(sum((float(a[i]) - float(b[i])) ** 2 for i in range(3)))
+
+
+def slot_duration_for(scheduler_id: str, tx: int, rx: int, conf: dict[str, Any]) -> float:
+    mode = SCHEDULERS[scheduler_id]["route_mode"]
+    if mode != "lq_ps":
+        return SLOT_DURATION_SECONDS
+    propagation = distance_m(tx, rx) / float(conf["speed"])
+    return round(max(0.18, TX_DURATION_SECONDS + propagation + 0.025), 6)
+
+
+def ordered_workload_indices(scenario: str, scheduler_id: str, seed: int, offered_per_frame: int) -> list[int]:
+    indices = list(range(offered_per_frame))
+    mode = SCHEDULERS[scheduler_id]["route_mode"]
+    if mode == "lq_ps":
+        return sorted(
+            indices,
+            key=lambda idx: (
+                len(WORKLOADS[idx % len(WORKLOADS)]["direct"]),
+                distance_m(WORKLOADS[idx % len(WORKLOADS)]["direct"][0], WORKLOADS[idx % len(WORKLOADS)]["direct"][-1]),
+                idx,
+            ),
+        )
+    if mode == "rand_rafo":
+        rng = random.Random(stable_seed("rand_rafo_order", scenario, scheduler_id, seed, offered_per_frame))
+        rng.shuffle(indices)
+    return indices
+
+
+def build_schedule(
+    root: Path,
+    output_dir: Path,
+    scenario: str,
+    scheduler_id: str,
+    seed: int,
+    scenario_config: dict[str, Any] | None = None,
+    offered_per_frame: int | None = None,
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     scheduler = SCHEDULERS[scheduler_id]
+    conf = scenario_config or scenario_config_for(scenario)
+    offered = offered_per_frame or len(WORKLOADS)
     schedule_id = f"{scenario}_seed_{seed:04d}_{scheduler_id}"
     frame_slots: list[dict[str, Any]] = []
     packet_rows: list[dict[str, Any]] = []
@@ -71,15 +202,19 @@ def build_schedule(root: Path, output_dir: Path, scenario: str, scheduler_id: st
     for frame_index in range(2):
         slots: list[dict[str, Any]] = []
         frame_start = frame_index * 8.0
-        for local_workload_index, workload in enumerate(WORKLOADS):
-            workload_index = local_workload_index
-            route, route_choice = route_for(scenario, scheduler_id, workload_index, seed)
+        for occurrence, workload_index in enumerate(ordered_workload_indices(scenario, scheduler_id, seed + frame_index * 1000, offered)):
+            workload = WORKLOADS[workload_index % len(WORKLOADS)]
+            route, route_choice = route_for(scenario, scheduler_id, workload_index, seed, conf, occurrence)
             original_packet_id = f"pkt_{frame_index:02d}_{original_index:03d}"
             for hop_index in range(len(route) - 1):
                 tx = route[hop_index]
                 rx = route[hop_index + 1]
                 packet_id = f"{original_packet_id}_hop{hop_index}"
                 slot_id = f"slot_{slot_index:04d}"
+                slot_duration = slot_duration_for(scheduler_id, tx, rx, conf)
+                reuse_group = f"g{(workload_index + hop_index) % 3}"
+                if scheduler["route_mode"] == "rand_rafo":
+                    reuse_group = f"g{random.Random(stable_seed('rand_rafo_reuse', scenario, seed, slot_index)).randrange(3)}"
                 packet = {
                     "packet_id": packet_id,
                     "flow_id": f"flow_{workload['src']}_{workload['dst']}",
@@ -93,7 +228,7 @@ def build_schedule(root: Path, output_dir: Path, scenario: str, scheduler_id: st
                         "original_packet_id": original_packet_id,
                         "hop_index": hop_index,
                         "relay_path": [node_name(n) for n in route],
-                        "risk_score": risk_score(scenario, scheduler_id, workload_index, seed),
+                        "risk_score": risk_score(scenario, scheduler_id, workload_index, seed, conf),
                         "guard_used": guard_total,
                         "route_choice": route_choice,
                         "scheduler_id": scheduler_id,
@@ -105,10 +240,10 @@ def build_schedule(root: Path, output_dir: Path, scenario: str, scheduler_id: st
                     {
                         "slot_id": slot_id,
                         "start_time": round(cursor, 6),
-                        "duration": SLOT_DURATION_SECONDS,
+                        "duration": slot_duration,
                         "guard_before": guard_before,
                         "guard_after": guard_after,
-                        "reuse_group": f"g{(workload_index + hop_index) % 3}",
+                        "reuse_group": reuse_group,
                         "packets": [packet],
                     }
                 )
@@ -126,10 +261,10 @@ def build_schedule(root: Path, output_dir: Path, scenario: str, scheduler_id: st
                         "relay_path": ">".join(node_name(n) for n in route),
                         "route_choice": route_choice,
                         "guard_used": guard_total,
-                        "risk_score": risk_score(scenario, scheduler_id, workload_index, seed),
+                        "risk_score": risk_score(scenario, scheduler_id, workload_index, seed, conf),
                     }
                 )
-                cursor += SLOT_DURATION_SECONDS + guard_total
+                cursor += slot_duration + guard_total
                 slot_index += 1
             original_index += 1
         frame_duration = max(cursor, SLOT_DURATION_SECONDS)
@@ -147,13 +282,23 @@ def build_schedule(root: Path, output_dir: Path, scenario: str, scheduler_id: st
         "time_unit": "s",
         "schedule_source": "paper_project_historical_residual_only",
         "scheduler_name": str(scheduler["name"]),
+        "offered_original_packets_per_frame": offered,
         "frames": frame_slots,
     }
     return schedule, packet_rows
 
 
-def build_scene(root: Path, output_dir: Path, scenario: str, scheduler_id: str, seed: int, schedule_path: Path, schedule: dict[str, Any]) -> dict[str, Any]:
-    conf = SCENARIO_CONFIG[scenario]
+def build_scene(
+    root: Path,
+    output_dir: Path,
+    scenario: str,
+    scheduler_id: str,
+    seed: int,
+    schedule_path: Path,
+    schedule: dict[str, Any],
+    scenario_config: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    conf = scenario_config or scenario_config_for(scenario)
     rel_schedule = relpath(schedule_path, root)
     stats_file = output_dir / "native_runs" / scenario / f"seed_{seed:04d}" / f"{scheduler_id}_summary.csv"
     duration = max(float(frame["frame_start_time"]) + float(frame["frame_duration"]) for frame in schedule["frames"]) + 2.0
@@ -226,13 +371,20 @@ def main() -> int:
     parser.add_argument("--tier", choices=["tier1", "tier2"], default="tier1")
     parser.add_argument("--seeds", type=int, default=0)
     parser.add_argument(
+        "--scenario-ids",
+        default="",
+        help="Comma-separated scenario IDs. Empty means selected tier scenarios.",
+    )
+    parser.add_argument("--residual-risk-scale", type=float, default=None)
+    parser.add_argument("--workloads-per-frame", type=int, default=0)
+    parser.add_argument(
         "--scheduler-ids",
         default="",
         help="Comma-separated scheduler IDs. Empty means all configured schedulers.",
     )
     args = parser.parse_args()
     root = repo_root_from()
-    scenarios = TIER1_SCENARIOS if args.tier == "tier1" else TIER2_SCENARIOS
+    scenarios = [item.strip() for item in args.scenario_ids.split(",") if item.strip()] or (TIER1_SCENARIOS if args.tier == "tier1" else TIER2_SCENARIOS)
     seed_count = args.seeds or (3 if args.tier == "tier1" else 5)
     scheduler_ids = [item.strip() for item in args.scheduler_ids.split(",") if item.strip()] or list(SCHEDULERS)
     unknown = [item for item in scheduler_ids if item not in SCHEDULERS]
@@ -242,13 +394,22 @@ def main() -> int:
     rows: list[dict[str, Any]] = []
     packet_map_rows: list[dict[str, Any]] = []
     for scenario in scenarios:
+        conf = scenario_config_for(scenario, args.residual_risk_scale)
         for seed in range(1, seed_count + 1):
             run_dir = matrix_root / scenario / f"seed_{seed:04d}"
             for scheduler_id in scheduler_ids:
-                schedule, packet_rows = build_schedule(root, args.output, scenario, scheduler_id, seed)
+                schedule, packet_rows = build_schedule(
+                    root,
+                    args.output,
+                    scenario,
+                    scheduler_id,
+                    seed,
+                    scenario_config=conf,
+                    offered_per_frame=args.workloads_per_frame or None,
+                )
                 schedule_path = run_dir / f"{scheduler_id}_schedule.json"
                 scene_path = run_dir / f"{scheduler_id}_scene.json"
-                scene = build_scene(root, args.output, scenario, scheduler_id, seed, schedule_path, schedule)
+                scene = build_scene(root, args.output, scenario, scheduler_id, seed, schedule_path, schedule, scenario_config=conf)
                 write_json(schedule_path, schedule)
                 write_json(scene_path, scene)
                 packet_map_rows.extend(packet_rows)
@@ -262,6 +423,8 @@ def main() -> int:
                         "schedule_file": relpath(schedule_path, root),
                         "packet_count": len(packet_rows),
                         "tier": args.tier,
+                        "residual_risk_scale": "" if args.residual_risk_scale is None else args.residual_risk_scale,
+                        "offered_original_packets_per_frame": args.workloads_per_frame or len(WORKLOADS),
                     }
                 )
     write_csv(args.output / "external_schedule_matrix_manifest.csv", rows)
@@ -276,6 +439,8 @@ def main() -> int:
             "run_count": len(rows),
             "evidence_scope": "schedule_generation_uses_historical_residual_proxy_only",
             "tx_duration_s": TX_DURATION_SECONDS,
+            "residual_risk_scale": args.residual_risk_scale,
+            "offered_original_packets_per_frame": args.workloads_per_frame or len(WORKLOADS),
         },
     )
     print(f"generated {len(rows)} external schedule runs under {matrix_root}")

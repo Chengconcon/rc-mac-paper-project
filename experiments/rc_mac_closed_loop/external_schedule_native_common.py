@@ -62,6 +62,18 @@ SCHEDULERS: dict[str, dict[str, Any]] = {
         "risk_scale": 0.38,
         "route_mode": "quality",
     },
+    "channel_quality_route_plus_prop_slot": {
+        "name": "Link-quality route plus propagation-aware slotting",
+        "guard": 0.035,
+        "risk_scale": 0.34,
+        "route_mode": "lq_ps",
+    },
+    "rand_drr_rafo": {
+        "name": "Randomized RAFO candidate organization",
+        "guard": 0.055,
+        "risk_scale": 0.25,
+        "route_mode": "rand_rafo",
+    },
 }
 
 PACKET_SIZE_BYTES = 128

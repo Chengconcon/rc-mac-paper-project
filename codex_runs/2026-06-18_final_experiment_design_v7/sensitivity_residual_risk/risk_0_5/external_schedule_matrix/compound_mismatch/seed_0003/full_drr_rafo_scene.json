@@ -1,0 +1,257 @@
+{
+  "simulation": {
+    "duration": 14.475,
+    "scheduler": "virtual",
+    "seed": 2026061803,
+    "time_step_ms": 100
+  },
+  "scenario_metadata": {
+    "scenario_id": "compound_mismatch_seed_0003_full_drr_rafo",
+    "name": "compound_mismatch_full_drr_rafo",
+    "version": "1.0.0",
+    "project_tags": [
+      "native_external_schedule",
+      "compound_mismatch",
+      "full_drr_rafo"
+    ],
+    "description": "Compound mismatch native external schedule run for Full DRR-RAFO."
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "role": "sensor",
+      "position": [
+        0.0,
+        0.0,
+        -30.0
+      ],
+      "communication_range_m": 900.0,
+      "mobility": {
+        "model": "static"
+      },
+      "mac": {
+        "protocol": "external_schedule",
+        "external_schedule_file": "codex_runs/2026-06-18_final_experiment_design_v7/sensitivity_residual_risk/risk_0_5/external_schedule_matrix/compound_mismatch/seed_0003/full_drr_rafo_schedule.json",
+        "strict_schedule": true,
+        "emit_scheduler_events": true
+      },
+      "routing": {
+        "protocol": "static",
+        "max_hops": 1
+      }
+    },
+    {
+      "id": 1,
+      "role": "sensor",
+      "position": [
+        220.0,
+        -110.0,
+        -30.0
+      ],
+      "communication_range_m": 900.0,
+      "mobility": {
+        "model": "static"
+      },
+      "mac": {
+        "protocol": "external_schedule",
+        "external_schedule_file": "codex_runs/2026-06-18_final_experiment_design_v7/sensitivity_residual_risk/risk_0_5/external_schedule_matrix/compound_mismatch/seed_0003/full_drr_rafo_schedule.json",
+        "strict_schedule": true,
+        "emit_scheduler_events": true
+      },
+      "routing": {
+        "protocol": "static",
+        "max_hops": 1
+      }
+    },
+    {
+      "id": 2,
+      "role": "sensor",
+      "position": [
+        360.0,
+        80.0,
+        -30.0
+      ],
+      "communication_range_m": 900.0,
+      "mobility": {
+        "model": "static"
+      },
+      "mac": {
+        "protocol": "external_schedule",
+        "external_schedule_file": "codex_runs/2026-06-18_final_experiment_design_v7/sensitivity_residual_risk/risk_0_5/external_schedule_matrix/compound_mismatch/seed_0003/full_drr_rafo_schedule.json",
+        "strict_schedule": true,
+        "emit_scheduler_events": true
+      },
+      "routing": {
+        "protocol": "static",
+        "max_hops": 1
+      }
+    },
+    {
+      "id": 3,
+      "role": "sensor",
+      "position": [
+        640.0,
+        0.0,
+        -30.0
+      ],
+      "communication_range_m": 900.0,
+      "mobility": {
+        "model": "static"
+      },
+      "mac": {
+        "protocol": "external_schedule",
+        "external_schedule_file": "codex_runs/2026-06-18_final_experiment_design_v7/sensitivity_residual_risk/risk_0_5/external_schedule_matrix/compound_mismatch/seed_0003/full_drr_rafo_schedule.json",
+        "strict_schedule": true,
+        "emit_scheduler_events": true
+      },
+      "routing": {
+        "protocol": "static",
+        "max_hops": 1
+      }
+    },
+    {
+      "id": 4,
+      "role": "sensor",
+      "position": [
+        380.0,
+        330.0,
+        -30.0
+      ],
+      "communication_range_m": 900.0,
+      "mobility": {
+        "model": "static"
+      },
+      "mac": {
+        "protocol": "external_schedule",
+        "external_schedule_file": "codex_runs/2026-06-18_final_experiment_design_v7/sensitivity_residual_risk/risk_0_5/external_schedule_matrix/compound_mismatch/seed_0003/full_drr_rafo_schedule.json",
+        "strict_schedule": true,
+        "emit_scheduler_events": true
+      },
+      "routing": {
+        "protocol": "static",
+        "max_hops": 1
+      }
+    }
+  ],
+  "topology": {
+    "deployment_type": "p2p",
+    "logical_type": "compound_mismatch",
+    "pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        0,
+        3
+      ]
+    ]
+  },
+  "environment": {
+    "boundary": {
+      "surface": "calm",
+      "bottom": "sand"
+    }
+  },
+  "noise": {
+    "composition": [
+      {
+        "type": "ambient_constant",
+        "value_db": 50.0
+      }
+    ]
+  },
+  "transmission": {
+    "type": "simple",
+    "params": {
+      "propagation_speed_mps": 1475.0,
+      "attenuation_db_per_km": 0.0,
+      "source_level_db": 180.0
+    }
+  },
+  "measurement": {
+    "engine_name": "default_measurement_engine",
+    "outputs": [
+      "first_arrival_delay",
+      "multipath_profile",
+      "received_level",
+      "pseudo_range"
+    ],
+    "noise_std": 0.0,
+    "dr_noise_std": 0.0
+  },
+  "output": {
+    "trace": "ascii",
+    "stats_file": "codex_runs/2026-06-18_final_experiment_design_v7/sensitivity_residual_risk/risk_0_5/native_runs/compound_mismatch/seed_0003/full_drr_rafo_summary.csv",
+    "archive_experiment": false
+  },
+  "ui": {
+    "theme": "ocean_tech",
+    "enable_3d_view": false,
+    "default_dashboard": "studio"
+  }
+}

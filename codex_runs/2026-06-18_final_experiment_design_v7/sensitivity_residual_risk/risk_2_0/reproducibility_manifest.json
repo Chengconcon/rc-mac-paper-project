@@ -1,0 +1,8 @@
+{
+  "platform_exe": "D:\\Desktop\\NS3_Factory\\build-vs\\bin\\Release\\ns3_factory_demo.exe",
+  "run_count": 30,
+  "failure_count": 0,
+  "matrix_manifest": "codex_runs\\2026-06-18_final_experiment_design_v7\\sensitivity_residual_risk\\risk_2_0\\external_schedule_matrix_manifest.csv",
+  "native_run_manifest": "codex_runs\\2026-06-18_final_experiment_design_v7\\sensitivity_residual_risk\\risk_2_0\\native_run_manifest.csv",
+  "evidence_scope": "native_external_schedule_execution"
+}

@@ -1,0 +1,57 @@
+# Native external schedule execution log
+
+- platform_exe: `D:\Desktop\NS3_Factory\build-vs\bin\Release\ns3_factory_demo.exe`
+- matrix: `codex_runs\2026-06-18_final_experiment_design_v7\main_matrix\external_schedule_matrix`
+
+- 001 aligned_benign seed=1 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=38 elapsed_ms=81.6
+- 002 aligned_benign seed=1 scheduler=rand_drr_rafo returncode=0 events=38 elapsed_ms=43.5
+- 003 aligned_benign seed=2 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=38 elapsed_ms=43.3
+- 004 aligned_benign seed=2 scheduler=rand_drr_rafo returncode=0 events=38 elapsed_ms=42.8
+- 005 aligned_benign seed=3 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=38 elapsed_ms=43.5
+- 006 aligned_benign seed=3 scheduler=rand_drr_rafo returncode=0 events=38 elapsed_ms=43.6
+- 007 aligned_benign seed=4 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=38 elapsed_ms=43.9
+- 008 aligned_benign seed=4 scheduler=rand_drr_rafo returncode=0 events=38 elapsed_ms=45.0
+- 009 aligned_benign seed=5 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=38 elapsed_ms=43.7
+- 010 aligned_benign seed=5 scheduler=rand_drr_rafo returncode=0 events=38 elapsed_ms=47.3
+- 011 seasonal_mismatch seed=1 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=42 elapsed_ms=40.4
+- 012 seasonal_mismatch seed=1 scheduler=rand_drr_rafo returncode=0 events=47 elapsed_ms=47.7
+- 013 seasonal_mismatch seed=2 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=42 elapsed_ms=38.8
+- 014 seasonal_mismatch seed=2 scheduler=rand_drr_rafo returncode=0 events=47 elapsed_ms=41.2
+- 015 seasonal_mismatch seed=3 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=42 elapsed_ms=43.9
+- 016 seasonal_mismatch seed=3 scheduler=rand_drr_rafo returncode=0 events=42 elapsed_ms=38.9
+- 017 seasonal_mismatch seed=4 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=42 elapsed_ms=38.9
+- 018 seasonal_mismatch seed=4 scheduler=rand_drr_rafo returncode=0 events=42 elapsed_ms=39.7
+- 019 seasonal_mismatch seed=5 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=42 elapsed_ms=43.7
+- 020 seasonal_mismatch seed=5 scheduler=rand_drr_rafo returncode=0 events=57 elapsed_ms=44.1
+- 021 spatial_mismatch seed=1 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=42 elapsed_ms=41.8
+- 022 spatial_mismatch seed=1 scheduler=rand_drr_rafo returncode=0 events=52 elapsed_ms=43.3
+- 023 spatial_mismatch seed=2 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=42 elapsed_ms=39.7
+- 024 spatial_mismatch seed=2 scheduler=rand_drr_rafo returncode=0 events=42 elapsed_ms=40.2
+- 025 spatial_mismatch seed=3 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=42 elapsed_ms=38.0
+- 026 spatial_mismatch seed=3 scheduler=rand_drr_rafo returncode=0 events=47 elapsed_ms=41.5
+- 027 spatial_mismatch seed=4 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=42 elapsed_ms=39.1
+- 028 spatial_mismatch seed=4 scheduler=rand_drr_rafo returncode=0 events=42 elapsed_ms=39.7
+- 029 spatial_mismatch seed=5 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=42 elapsed_ms=42.3
+- 030 spatial_mismatch seed=5 scheduler=rand_drr_rafo returncode=0 events=37 elapsed_ms=38.8
+- 031 compound_mismatch seed=1 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=52 elapsed_ms=39.8
+- 032 compound_mismatch seed=1 scheduler=rand_drr_rafo returncode=0 events=42 elapsed_ms=38.1
+- 033 compound_mismatch seed=2 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=52 elapsed_ms=38.6
+- 034 compound_mismatch seed=2 scheduler=rand_drr_rafo returncode=0 events=47 elapsed_ms=40.7
+- 035 compound_mismatch seed=3 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=52 elapsed_ms=39.1
+- 036 compound_mismatch seed=3 scheduler=rand_drr_rafo returncode=0 events=47 elapsed_ms=39.5
+- 037 compound_mismatch seed=4 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=52 elapsed_ms=38.8
+- 038 compound_mismatch seed=4 scheduler=rand_drr_rafo returncode=0 events=42 elapsed_ms=38.4
+- 039 compound_mismatch seed=5 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=52 elapsed_ms=38.8
+- 040 compound_mismatch seed=5 scheduler=rand_drr_rafo returncode=0 events=47 elapsed_ms=40.9
+- 041 heavy_tail_stress seed=1 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=62 elapsed_ms=39.2
+- 042 heavy_tail_stress seed=1 scheduler=rand_drr_rafo returncode=0 events=37 elapsed_ms=40.1
+- 043 heavy_tail_stress seed=2 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=62 elapsed_ms=40.0
+- 044 heavy_tail_stress seed=2 scheduler=rand_drr_rafo returncode=0 events=57 elapsed_ms=41.3
+- 045 heavy_tail_stress seed=3 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=62 elapsed_ms=39.5
+- 046 heavy_tail_stress seed=3 scheduler=rand_drr_rafo returncode=0 events=42 elapsed_ms=38.9
+- 047 heavy_tail_stress seed=4 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=62 elapsed_ms=40.6
+- 048 heavy_tail_stress seed=4 scheduler=rand_drr_rafo returncode=0 events=42 elapsed_ms=38.1
+- 049 heavy_tail_stress seed=5 scheduler=channel_quality_route_plus_prop_slot returncode=0 events=62 elapsed_ms=43.2
+- 050 heavy_tail_stress seed=5 scheduler=rand_drr_rafo returncode=0 events=42 elapsed_ms=38.0
+
+failures: 0
