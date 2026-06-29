@@ -1,0 +1,421 @@
+evidence_block,case,method,metric,value
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,receiver_side_overlap_rate,0.002875
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,frame_completion_time,1.764356192119027
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,guard_overhead,0.43345671671332753
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,receiver_side_overlap_rate,0.004800505050505051
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,frame_completion_time,1.7009383809461633
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,guard_overhead,0.22015147437136684
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,receiver_side_overlap_rate,0.00047222222222222224
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,frame_completion_time,1.9079766229414257
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,guard_overhead,0.518654010650965
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,receiver_side_overlap_rate,0.006844696969696969
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,frame_completion_time,1.2654892656246692
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,guard_overhead,0.193295918230225
+route-slot decomposition,spatial mismatch,LQ+Prop,original_delivery,0.7111673611111111
+route-slot decomposition,spatial mismatch,LQ+Prop,receiver_side_overlap_rate,0.08956944444444444
+route-slot decomposition,spatial mismatch,LQ+Diff,original_delivery,0.8393907196969697
+route-slot decomposition,spatial mismatch,LQ+Diff,receiver_side_overlap_rate,0.006844696969696969
+route-slot decomposition,spatial mismatch,DRR+Prop,original_delivery,0.8960107954545454
+route-slot decomposition,spatial mismatch,DRR+Prop,receiver_side_overlap_rate,0.05633712121212121
+route-slot decomposition,spatial mismatch,DRR-RAFO,original_delivery,0.972724053030303
+route-slot decomposition,spatial mismatch,DRR-RAFO,receiver_side_overlap_rate,0.006844696969696969
+physical perturbation sensitivity,sigma_p=0m,Diff,frame_completion_time,1.2645826801112314
+physical perturbation sensitivity,sigma_p=0m,Diff,receiver_side_overlap_rate,0.00691540404040404
+physical perturbation sensitivity,sigma_p=5m,Diff,frame_completion_time,1.265132865436542
+physical perturbation sensitivity,sigma_p=5m,Diff,receiver_side_overlap_rate,0.006858585858585858
+physical perturbation sensitivity,sigma_p=10m,Diff,frame_completion_time,1.2648415869648224
+physical perturbation sensitivity,sigma_p=10m,Diff,receiver_side_overlap_rate,0.006858585858585858
+physical perturbation sensitivity,sigma_p=20m,Diff,frame_completion_time,1.2686260666436635
+physical perturbation sensitivity,sigma_p=20m,Diff,receiver_side_overlap_rate,0.006858585858585858
+physical perturbation sensitivity,sigma_p=40m,Diff,frame_completion_time,1.2995024409208158
+physical perturbation sensitivity,sigma_p=40m,Diff,receiver_side_overlap_rate,0.006849747474747475
+rotating local receiver check,receiver u0,Diff,frame_completion_time,1.2386742547719047
+rotating local receiver check,receiver u0,Diff,original_delivery,0.9475477272727273
+rotating local receiver check,receiver u1,Diff,frame_completion_time,1.236709185866021
+rotating local receiver check,receiver u1,Diff,original_delivery,0.93755
+rotating local receiver check,receiver u2,Diff,frame_completion_time,1.2364079847345026
+rotating local receiver check,receiver u2,Diff,original_delivery,0.9275749999999999
+rotating local receiver check,receiver u3,Diff,frame_completion_time,1.2398260021079435
+rotating local receiver check,receiver u3,Diff,original_delivery,0.9175727272727272
+rotating local receiver check,receiver u4,Diff,frame_completion_time,1.2370200669748477
+rotating local receiver check,receiver u4,Diff,original_delivery,0.90755
+rotating local receiver check,receiver u5,Diff,frame_completion_time,1.2456138177918483
+rotating local receiver check,receiver u5,Diff,original_delivery,0.8975477272727272
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,receiver_side_overlap_rate,0.0029545454545454545
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,frame_completion_time,1.766647983825989
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,guard_overhead,0.4373152608212432
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,receiver_side_overlap_rate,0.004986111111111111
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,frame_completion_time,1.702496259746979
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,guard_overhead,0.22141473297696956
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,receiver_side_overlap_rate,0.0004936868686868687
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,frame_completion_time,1.9097367847553084
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,guard_overhead,0.5191514804769175
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,receiver_side_overlap_rate,0.0069166666666666664
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,frame_completion_time,1.269288145506234
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,guard_overhead,0.1905183240525211
+route-slot decomposition,spatial mismatch,LQ+Prop,original_delivery,0.7108561868686869
+route-slot decomposition,spatial mismatch,LQ+Prop,receiver_side_overlap_rate,0.08977020202020201
+route-slot decomposition,spatial mismatch,LQ+Diff,original_delivery,0.8392791666666667
+route-slot decomposition,spatial mismatch,LQ+Diff,receiver_side_overlap_rate,0.0069166666666666664
+route-slot decomposition,spatial mismatch,DRR+Prop,original_delivery,0.8959912247474747
+route-slot decomposition,spatial mismatch,DRR+Prop,receiver_side_overlap_rate,0.056349747474747476
+route-slot decomposition,spatial mismatch,DRR-RAFO,original_delivery,0.9726125
+route-slot decomposition,spatial mismatch,DRR-RAFO,receiver_side_overlap_rate,0.0069166666666666664
+physical perturbation sensitivity,sigma_p=0m,Diff,frame_completion_time,1.2620492039071596
+physical perturbation sensitivity,sigma_p=0m,Diff,receiver_side_overlap_rate,0.006852272727272728
+physical perturbation sensitivity,sigma_p=5m,Diff,frame_completion_time,1.2635517740051294
+physical perturbation sensitivity,sigma_p=5m,Diff,receiver_side_overlap_rate,0.006905303030303031
+physical perturbation sensitivity,sigma_p=10m,Diff,frame_completion_time,1.2624264640270206
+physical perturbation sensitivity,sigma_p=10m,Diff,receiver_side_overlap_rate,0.006843434343434343
+physical perturbation sensitivity,sigma_p=20m,Diff,frame_completion_time,1.2702110270015206
+physical perturbation sensitivity,sigma_p=20m,Diff,receiver_side_overlap_rate,0.006857323232323232
+physical perturbation sensitivity,sigma_p=40m,Diff,frame_completion_time,1.2989562230643499
+physical perturbation sensitivity,sigma_p=40m,Diff,receiver_side_overlap_rate,0.006847222222222222
+rotating local receiver check,receiver u0,Diff,frame_completion_time,1.2389246982070028
+rotating local receiver check,receiver u0,Diff,original_delivery,0.9475272727272727
+rotating local receiver check,receiver u1,Diff,frame_completion_time,1.239485073344639
+rotating local receiver check,receiver u1,Diff,original_delivery,0.9375659090909091
+rotating local receiver check,receiver u2,Diff,frame_completion_time,1.2395774523907233
+rotating local receiver check,receiver u2,Diff,original_delivery,0.9275159090909091
+rotating local receiver check,receiver u3,Diff,frame_completion_time,1.239849777653219
+rotating local receiver check,receiver u3,Diff,original_delivery,0.9175590909090908
+rotating local receiver check,receiver u4,Diff,frame_completion_time,1.2414798722920144
+rotating local receiver check,receiver u4,Diff,original_delivery,0.9075636363636362
+rotating local receiver check,receiver u5,Diff,frame_completion_time,1.2474355044554837
+rotating local receiver check,receiver u5,Diff,original_delivery,0.8975954545454544
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,receiver_side_overlap_rate,0.0029823232323232325
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,frame_completion_time,1.7635694081054778
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,guard_overhead,0.4320255649892437
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,receiver_side_overlap_rate,0.004835858585858586
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,frame_completion_time,1.7049124983579278
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,guard_overhead,0.22380199300994766
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,receiver_side_overlap_rate,0.0005340909090909091
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,frame_completion_time,1.9085366649647952
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,guard_overhead,0.5164566079193881
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,receiver_side_overlap_rate,0.006859848484848485
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,frame_completion_time,1.2705256468164996
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,guard_overhead,0.1985140622467922
+route-slot decomposition,spatial mismatch,LQ+Prop,original_delivery,0.7111477904040404
+route-slot decomposition,spatial mismatch,LQ+Prop,receiver_side_overlap_rate,0.08958207070707071
+route-slot decomposition,spatial mismatch,LQ+Diff,original_delivery,0.8393672348484849
+route-slot decomposition,spatial mismatch,LQ+Diff,receiver_side_overlap_rate,0.006859848484848485
+route-slot decomposition,spatial mismatch,DRR+Prop,original_delivery,0.8964335227272726
+route-slot decomposition,spatial mismatch,DRR+Prop,receiver_side_overlap_rate,0.05606439393939394
+route-slot decomposition,spatial mismatch,DRR-RAFO,original_delivery,0.9727005681818182
+route-slot decomposition,spatial mismatch,DRR-RAFO,receiver_side_overlap_rate,0.006859848484848485
+physical perturbation sensitivity,sigma_p=0m,Diff,frame_completion_time,1.263944079228056
+physical perturbation sensitivity,sigma_p=0m,Diff,receiver_side_overlap_rate,0.006852272727272728
+physical perturbation sensitivity,sigma_p=5m,Diff,frame_completion_time,1.2613018823074078
+physical perturbation sensitivity,sigma_p=5m,Diff,receiver_side_overlap_rate,0.006843434343434343
+physical perturbation sensitivity,sigma_p=10m,Diff,frame_completion_time,1.2618004123054816
+physical perturbation sensitivity,sigma_p=10m,Diff,receiver_side_overlap_rate,0.006853535353535354
+physical perturbation sensitivity,sigma_p=20m,Diff,frame_completion_time,1.2676893146728814
+physical perturbation sensitivity,sigma_p=20m,Diff,receiver_side_overlap_rate,0.006842171717171717
+physical perturbation sensitivity,sigma_p=40m,Diff,frame_completion_time,1.3009458737625461
+physical perturbation sensitivity,sigma_p=40m,Diff,receiver_side_overlap_rate,0.006851010101010101
+rotating local receiver check,receiver u0,Diff,frame_completion_time,1.2364229595804208
+rotating local receiver check,receiver u0,Diff,original_delivery,0.9475636363636363
+rotating local receiver check,receiver u1,Diff,frame_completion_time,1.2392198770838614
+rotating local receiver check,receiver u1,Diff,original_delivery,0.9375931818181817
+rotating local receiver check,receiver u2,Diff,frame_completion_time,1.2437996092573176
+rotating local receiver check,receiver u2,Diff,original_delivery,0.9275136363636363
+rotating local receiver check,receiver u3,Diff,frame_completion_time,1.2407923544714645
+rotating local receiver check,receiver u3,Diff,original_delivery,0.9175749999999999
+rotating local receiver check,receiver u4,Diff,frame_completion_time,1.243096568591435
+rotating local receiver check,receiver u4,Diff,original_delivery,0.9075568181818181
+rotating local receiver check,receiver u5,Diff,frame_completion_time,1.244108355875173
+rotating local receiver check,receiver u5,Diff,original_delivery,0.8975522727272727
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,receiver_side_overlap_rate,0.002883838383838384
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,frame_completion_time,1.7668588200253295
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,guard_overhead,0.4374394647465112
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,receiver_side_overlap_rate,0.004804292929292929
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,frame_completion_time,1.7026431283221846
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,guard_overhead,0.2218079213826591
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,receiver_side_overlap_rate,0.0005315656565656566
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,frame_completion_time,1.906869220300865
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,guard_overhead,0.5191157177863147
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,receiver_side_overlap_rate,0.006858585858585858
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,frame_completion_time,1.2666844962619452
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,guard_overhead,0.1951756064393779
+route-slot decomposition,spatial mismatch,LQ+Prop,original_delivery,0.7111751893939393
+route-slot decomposition,spatial mismatch,LQ+Prop,receiver_side_overlap_rate,0.08956439393939394
+route-slot decomposition,spatial mismatch,LQ+Diff,original_delivery,0.8393691919191919
+route-slot decomposition,spatial mismatch,LQ+Diff,receiver_side_overlap_rate,0.006858585858585858
+route-slot decomposition,spatial mismatch,DRR+Prop,original_delivery,0.8957583333333333
+route-slot decomposition,spatial mismatch,DRR+Prop,receiver_side_overlap_rate,0.0565
+route-slot decomposition,spatial mismatch,DRR-RAFO,original_delivery,0.9727025252525252
+route-slot decomposition,spatial mismatch,DRR-RAFO,receiver_side_overlap_rate,0.006858585858585858
+physical perturbation sensitivity,sigma_p=0m,Diff,frame_completion_time,1.2634271279135747
+physical perturbation sensitivity,sigma_p=0m,Diff,receiver_side_overlap_rate,0.006849747474747475
+physical perturbation sensitivity,sigma_p=5m,Diff,frame_completion_time,1.262535825928143
+physical perturbation sensitivity,sigma_p=5m,Diff,receiver_side_overlap_rate,0.006853535353535354
+physical perturbation sensitivity,sigma_p=10m,Diff,frame_completion_time,1.2671110604633071
+physical perturbation sensitivity,sigma_p=10m,Diff,receiver_side_overlap_rate,0.006863636363636363
+physical perturbation sensitivity,sigma_p=20m,Diff,frame_completion_time,1.269503563759089
+physical perturbation sensitivity,sigma_p=20m,Diff,receiver_side_overlap_rate,0.006844696969696969
+physical perturbation sensitivity,sigma_p=40m,Diff,frame_completion_time,1.30047105038793
+physical perturbation sensitivity,sigma_p=40m,Diff,receiver_side_overlap_rate,0.0068484848484848485
+rotating local receiver check,receiver u0,Diff,frame_completion_time,1.2371508213983573
+rotating local receiver check,receiver u0,Diff,original_delivery,0.9475454545454545
+rotating local receiver check,receiver u1,Diff,frame_completion_time,1.23892103709306
+rotating local receiver check,receiver u1,Diff,original_delivery,0.9375613636363636
+rotating local receiver check,receiver u2,Diff,frame_completion_time,1.239381805900673
+rotating local receiver check,receiver u2,Diff,original_delivery,0.9275590909090908
+rotating local receiver check,receiver u3,Diff,frame_completion_time,1.2413991825928095
+rotating local receiver check,receiver u3,Diff,original_delivery,0.9175477272727273
+rotating local receiver check,receiver u4,Diff,frame_completion_time,1.2411404912594648
+rotating local receiver check,receiver u4,Diff,original_delivery,0.9075159090909091
+rotating local receiver check,receiver u5,Diff,frame_completion_time,1.2420224933368338
+rotating local receiver check,receiver u5,Diff,original_delivery,0.8975454545454544
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,receiver_side_overlap_rate,0.002830808080808081
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,frame_completion_time,1.7698848378576382
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,guard_overhead,0.44210152662113794
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,receiver_side_overlap_rate,0.004940656565656566
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,frame_completion_time,1.7041274260336194
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,guard_overhead,0.2231787508864598
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,receiver_side_overlap_rate,0.0005214646464646465
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,frame_completion_time,1.9123438224904121
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,guard_overhead,0.5227711386223505
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,receiver_side_overlap_rate,0.0068484848484848485
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,frame_completion_time,1.270033151181023
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,guard_overhead,0.1979325225379791
+route-slot decomposition,spatial mismatch,LQ+Prop,original_delivery,0.7111340909090909
+route-slot decomposition,spatial mismatch,LQ+Prop,receiver_side_overlap_rate,0.0895909090909091
+route-slot decomposition,spatial mismatch,LQ+Diff,original_delivery,0.8393848484848485
+route-slot decomposition,spatial mismatch,LQ+Diff,receiver_side_overlap_rate,0.0068484848484848485
+route-slot decomposition,spatial mismatch,DRR+Prop,original_delivery,0.8964922348484848
+route-slot decomposition,spatial mismatch,DRR+Prop,receiver_side_overlap_rate,0.056026515151515154
+route-slot decomposition,spatial mismatch,DRR-RAFO,original_delivery,0.9727181818181818
+route-slot decomposition,spatial mismatch,DRR-RAFO,receiver_side_overlap_rate,0.0068484848484848485
+physical perturbation sensitivity,sigma_p=0m,Diff,frame_completion_time,1.2624577875290461
+physical perturbation sensitivity,sigma_p=0m,Diff,receiver_side_overlap_rate,0.006861111111111111
+physical perturbation sensitivity,sigma_p=5m,Diff,frame_completion_time,1.2624437594959943
+physical perturbation sensitivity,sigma_p=5m,Diff,receiver_side_overlap_rate,0.006847222222222222
+physical perturbation sensitivity,sigma_p=10m,Diff,frame_completion_time,1.2622944762133539
+physical perturbation sensitivity,sigma_p=10m,Diff,receiver_side_overlap_rate,0.006856060606060606
+physical perturbation sensitivity,sigma_p=20m,Diff,frame_completion_time,1.2679536223290113
+physical perturbation sensitivity,sigma_p=20m,Diff,receiver_side_overlap_rate,0.006847222222222222
+physical perturbation sensitivity,sigma_p=40m,Diff,frame_completion_time,1.3011320605617627
+physical perturbation sensitivity,sigma_p=40m,Diff,receiver_side_overlap_rate,0.006838383838383838
+rotating local receiver check,receiver u0,Diff,frame_completion_time,1.237088988361419
+rotating local receiver check,receiver u0,Diff,original_delivery,0.947575
+rotating local receiver check,receiver u1,Diff,frame_completion_time,1.2380041576754772
+rotating local receiver check,receiver u1,Diff,original_delivery,0.9375522727272727
+rotating local receiver check,receiver u2,Diff,frame_completion_time,1.2405280398171754
+rotating local receiver check,receiver u2,Diff,original_delivery,0.9275477272727273
+rotating local receiver check,receiver u3,Diff,frame_completion_time,1.2368232800448495
+rotating local receiver check,receiver u3,Diff,original_delivery,0.9175818181818182
+rotating local receiver check,receiver u4,Diff,frame_completion_time,1.24034619098388
+rotating local receiver check,receiver u4,Diff,original_delivery,0.9075704545454545
+rotating local receiver check,receiver u5,Diff,frame_completion_time,1.2426915021747922
+rotating local receiver check,receiver u5,Diff,original_delivery,0.8975227272727272
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,receiver_side_overlap_rate,0.002787878787878788
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,frame_completion_time,1.7654851452699472
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,guard_overhead,0.4354248975487358
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,receiver_side_overlap_rate,0.004816919191919192
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,frame_completion_time,1.7019696296973545
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,guard_overhead,0.2208961603912587
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,receiver_side_overlap_rate,0.0005126262626262626
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,frame_completion_time,1.9085141386135187
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,guard_overhead,0.5200358877875942
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,receiver_side_overlap_rate,0.006857323232323232
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,frame_completion_time,1.2668612100680365
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,guard_overhead,0.1946228760061394
+route-slot decomposition,spatial mismatch,LQ+Prop,original_delivery,0.7110616792929293
+route-slot decomposition,spatial mismatch,LQ+Prop,receiver_side_overlap_rate,0.08963762626262627
+route-slot decomposition,spatial mismatch,LQ+Diff,original_delivery,0.839371148989899
+route-slot decomposition,spatial mismatch,LQ+Diff,receiver_side_overlap_rate,0.006857323232323232
+route-slot decomposition,spatial mismatch,DRR+Prop,original_delivery,0.8962945707070706
+route-slot decomposition,spatial mismatch,DRR+Prop,receiver_side_overlap_rate,0.0561540404040404
+route-slot decomposition,spatial mismatch,DRR-RAFO,original_delivery,0.9727044823232323
+route-slot decomposition,spatial mismatch,DRR-RAFO,receiver_side_overlap_rate,0.006857323232323232
+physical perturbation sensitivity,sigma_p=0m,Diff,frame_completion_time,1.2626037726969792
+physical perturbation sensitivity,sigma_p=0m,Diff,receiver_side_overlap_rate,0.006851010101010101
+physical perturbation sensitivity,sigma_p=5m,Diff,frame_completion_time,1.2624274770319035
+physical perturbation sensitivity,sigma_p=5m,Diff,receiver_side_overlap_rate,0.00685479797979798
+physical perturbation sensitivity,sigma_p=10m,Diff,frame_completion_time,1.2661852556130804
+physical perturbation sensitivity,sigma_p=10m,Diff,receiver_side_overlap_rate,0.006852272727272728
+physical perturbation sensitivity,sigma_p=20m,Diff,frame_completion_time,1.2670086443394941
+physical perturbation sensitivity,sigma_p=20m,Diff,receiver_side_overlap_rate,0.006853535353535354
+physical perturbation sensitivity,sigma_p=40m,Diff,frame_completion_time,1.3002270387207024
+physical perturbation sensitivity,sigma_p=40m,Diff,receiver_side_overlap_rate,0.0068484848484848485
+rotating local receiver check,receiver u0,Diff,frame_completion_time,1.2376844341714524
+rotating local receiver check,receiver u0,Diff,original_delivery,0.9475977272727273
+rotating local receiver check,receiver u1,Diff,frame_completion_time,1.237550830752552
+rotating local receiver check,receiver u1,Diff,original_delivery,0.9375704545454545
+rotating local receiver check,receiver u2,Diff,frame_completion_time,1.2396191781822794
+rotating local receiver check,receiver u2,Diff,original_delivery,0.9275431818181817
+rotating local receiver check,receiver u3,Diff,frame_completion_time,1.2412039041156024
+rotating local receiver check,receiver u3,Diff,original_delivery,0.9175386363636363
+rotating local receiver check,receiver u4,Diff,frame_completion_time,1.241073320554898
+rotating local receiver check,receiver u4,Diff,original_delivery,0.9075636363636362
+rotating local receiver check,receiver u5,Diff,frame_completion_time,1.2445100535702198
+rotating local receiver check,receiver u5,Diff,original_delivery,0.8975545454545454
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,receiver_side_overlap_rate,0.002912878787878788
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,frame_completion_time,1.7649633286804787
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,guard_overhead,0.43463936974487366
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,receiver_side_overlap_rate,0.004872474747474748
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,frame_completion_time,1.7020531147053994
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,guard_overhead,0.22126191040673895
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,receiver_side_overlap_rate,0.0005088383838383839
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,frame_completion_time,1.909233963240713
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,guard_overhead,0.5181371114750738
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,receiver_side_overlap_rate,0.006847222222222222
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,frame_completion_time,1.2663895321086636
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,guard_overhead,0.19353509734067312
+route-slot decomposition,spatial mismatch,LQ+Prop,original_delivery,0.7109736111111111
+route-slot decomposition,spatial mismatch,LQ+Prop,receiver_side_overlap_rate,0.08969444444444444
+route-slot decomposition,spatial mismatch,LQ+Diff,original_delivery,0.8393868055555556
+route-slot decomposition,spatial mismatch,LQ+Diff,receiver_side_overlap_rate,0.006847222222222222
+route-slot decomposition,spatial mismatch,DRR+Prop,original_delivery,0.8958170454545454
+route-slot decomposition,spatial mismatch,DRR+Prop,receiver_side_overlap_rate,0.056462121212121213
+route-slot decomposition,spatial mismatch,DRR-RAFO,original_delivery,0.9727201388888889
+route-slot decomposition,spatial mismatch,DRR-RAFO,receiver_side_overlap_rate,0.006847222222222222
+physical perturbation sensitivity,sigma_p=0m,Diff,frame_completion_time,1.2638854423273012
+physical perturbation sensitivity,sigma_p=0m,Diff,receiver_side_overlap_rate,0.006857323232323232
+physical perturbation sensitivity,sigma_p=5m,Diff,frame_completion_time,1.2640611577238194
+physical perturbation sensitivity,sigma_p=5m,Diff,receiver_side_overlap_rate,0.006840909090909091
+physical perturbation sensitivity,sigma_p=10m,Diff,frame_completion_time,1.2644030652958866
+physical perturbation sensitivity,sigma_p=10m,Diff,receiver_side_overlap_rate,0.006838383838383838
+physical perturbation sensitivity,sigma_p=20m,Diff,frame_completion_time,1.2665406998845508
+physical perturbation sensitivity,sigma_p=20m,Diff,receiver_side_overlap_rate,0.006862373737373737
+physical perturbation sensitivity,sigma_p=40m,Diff,frame_completion_time,1.3019902133635775
+physical perturbation sensitivity,sigma_p=40m,Diff,receiver_side_overlap_rate,0.0068484848484848485
+rotating local receiver check,receiver u0,Diff,frame_completion_time,1.2385595413854589
+rotating local receiver check,receiver u0,Diff,original_delivery,0.9475613636363636
+rotating local receiver check,receiver u1,Diff,frame_completion_time,1.2380006814116924
+rotating local receiver check,receiver u1,Diff,original_delivery,0.9375704545454545
+rotating local receiver check,receiver u2,Diff,frame_completion_time,1.2380235658023444
+rotating local receiver check,receiver u2,Diff,original_delivery,0.9275818181818182
+rotating local receiver check,receiver u3,Diff,frame_completion_time,1.239158307793157
+rotating local receiver check,receiver u3,Diff,original_delivery,0.9175545454545454
+rotating local receiver check,receiver u4,Diff,frame_completion_time,1.242691504616363
+rotating local receiver check,receiver u4,Diff,original_delivery,0.9075749999999999
+rotating local receiver check,receiver u5,Diff,frame_completion_time,1.2449509352860997
+rotating local receiver check,receiver u5,Diff,original_delivery,0.897590909090909
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,receiver_side_overlap_rate,0.0028585858585858585
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,frame_completion_time,1.7648744508132603
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,guard_overhead,0.43424553787463466
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,receiver_side_overlap_rate,0.004898989898989899
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,frame_completion_time,1.7011755052589828
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,guard_overhead,0.21967162758682407
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,receiver_side_overlap_rate,0.0005037878787878787
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,frame_completion_time,1.9088291064051461
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,guard_overhead,0.5194504155297286
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,receiver_side_overlap_rate,0.006843434343434343
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,frame_completion_time,1.2672418058235426
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,guard_overhead,0.19501955650531222
+route-slot decomposition,spatial mismatch,LQ+Prop,original_delivery,0.7110303661616162
+route-slot decomposition,spatial mismatch,LQ+Prop,receiver_side_overlap_rate,0.08965782828282828
+route-slot decomposition,spatial mismatch,LQ+Diff,original_delivery,0.8393926767676767
+route-slot decomposition,spatial mismatch,LQ+Diff,receiver_side_overlap_rate,0.006843434343434343
+route-slot decomposition,spatial mismatch,DRR+Prop,original_delivery,0.8962241161616161
+route-slot decomposition,spatial mismatch,DRR+Prop,receiver_side_overlap_rate,0.05619949494949495
+route-slot decomposition,spatial mismatch,DRR-RAFO,original_delivery,0.97272601010101
+route-slot decomposition,spatial mismatch,DRR-RAFO,receiver_side_overlap_rate,0.006843434343434343
+physical perturbation sensitivity,sigma_p=0m,Diff,frame_completion_time,1.2619116774568693
+physical perturbation sensitivity,sigma_p=0m,Diff,receiver_side_overlap_rate,0.006847222222222222
+physical perturbation sensitivity,sigma_p=5m,Diff,frame_completion_time,1.262972038392907
+physical perturbation sensitivity,sigma_p=5m,Diff,receiver_side_overlap_rate,0.006851010101010101
+physical perturbation sensitivity,sigma_p=10m,Diff,frame_completion_time,1.262266134150133
+physical perturbation sensitivity,sigma_p=10m,Diff,receiver_side_overlap_rate,0.006852272727272728
+physical perturbation sensitivity,sigma_p=20m,Diff,frame_completion_time,1.2688295954864897
+physical perturbation sensitivity,sigma_p=20m,Diff,receiver_side_overlap_rate,0.006839646464646465
+physical perturbation sensitivity,sigma_p=40m,Diff,frame_completion_time,1.3003839028007211
+physical perturbation sensitivity,sigma_p=40m,Diff,receiver_side_overlap_rate,0.006847222222222222
+rotating local receiver check,receiver u0,Diff,frame_completion_time,1.2392754011756413
+rotating local receiver check,receiver u0,Diff,original_delivery,0.9475545454545454
+rotating local receiver check,receiver u1,Diff,frame_completion_time,1.2370509473177114
+rotating local receiver check,receiver u1,Diff,original_delivery,0.9375659090909091
+rotating local receiver check,receiver u2,Diff,frame_completion_time,1.2398907967949608
+rotating local receiver check,receiver u2,Diff,original_delivery,0.9275636363636363
+rotating local receiver check,receiver u3,Diff,frame_completion_time,1.2363069164405693
+rotating local receiver check,receiver u3,Diff,original_delivery,0.91755
+rotating local receiver check,receiver u4,Diff,frame_completion_time,1.2449704336079253
+rotating local receiver check,receiver u4,Diff,original_delivery,0.9075886363636363
+rotating local receiver check,receiver u5,Diff,frame_completion_time,1.2429639518945057
+rotating local receiver check,receiver u5,Diff,original_delivery,0.8975772727272726
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,receiver_side_overlap_rate,0.002832070707070707
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,frame_completion_time,1.7687843798362182
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,guard_overhead,0.4404855423749089
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,receiver_side_overlap_rate,0.004907828282828283
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,frame_completion_time,1.7016641047018433
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,guard_overhead,0.2203498173238591
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,receiver_side_overlap_rate,0.0005202020202020202
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,frame_completion_time,1.9101423196722136
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,guard_overhead,0.5204430451842448
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,receiver_side_overlap_rate,0.006847222222222222
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,frame_completion_time,1.2661370425876797
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,guard_overhead,0.19474754765065294
+route-slot decomposition,spatial mismatch,LQ+Prop,original_delivery,0.7111614898989899
+route-slot decomposition,spatial mismatch,LQ+Prop,receiver_side_overlap_rate,0.08957323232323232
+route-slot decomposition,spatial mismatch,LQ+Diff,original_delivery,0.8393868055555556
+route-slot decomposition,spatial mismatch,LQ+Diff,receiver_side_overlap_rate,0.006847222222222222
+route-slot decomposition,spatial mismatch,DRR+Prop,original_delivery,0.8964491792929292
+route-slot decomposition,spatial mismatch,DRR+Prop,receiver_side_overlap_rate,0.056054292929292926
+route-slot decomposition,spatial mismatch,DRR-RAFO,original_delivery,0.9727201388888889
+route-slot decomposition,spatial mismatch,DRR-RAFO,receiver_side_overlap_rate,0.006847222222222222
+physical perturbation sensitivity,sigma_p=0m,Diff,frame_completion_time,1.2625628418794002
+physical perturbation sensitivity,sigma_p=0m,Diff,receiver_side_overlap_rate,0.006856060606060606
+physical perturbation sensitivity,sigma_p=5m,Diff,frame_completion_time,1.2630431248081653
+physical perturbation sensitivity,sigma_p=5m,Diff,receiver_side_overlap_rate,0.006914141414141414
+physical perturbation sensitivity,sigma_p=10m,Diff,frame_completion_time,1.2640003648789122
+physical perturbation sensitivity,sigma_p=10m,Diff,receiver_side_overlap_rate,0.006863636363636363
+physical perturbation sensitivity,sigma_p=20m,Diff,frame_completion_time,1.2684618839396038
+physical perturbation sensitivity,sigma_p=20m,Diff,receiver_side_overlap_rate,0.006856060606060606
+physical perturbation sensitivity,sigma_p=40m,Diff,frame_completion_time,1.298659505093999
+physical perturbation sensitivity,sigma_p=40m,Diff,receiver_side_overlap_rate,0.006845959595959596
+rotating local receiver check,receiver u0,Diff,frame_completion_time,1.2408474423800337
+rotating local receiver check,receiver u0,Diff,original_delivery,0.947575
+rotating local receiver check,receiver u1,Diff,frame_completion_time,1.2387261869354977
+rotating local receiver check,receiver u1,Diff,original_delivery,0.9375749999999999
+rotating local receiver check,receiver u2,Diff,frame_completion_time,1.239733409757937
+rotating local receiver check,receiver u2,Diff,original_delivery,0.9275431818181817
+rotating local receiver check,receiver u3,Diff,frame_completion_time,1.240050213726863
+rotating local receiver check,receiver u3,Diff,original_delivery,0.9175659090909091
+rotating local receiver check,receiver u4,Diff,frame_completion_time,1.241801803629007
+rotating local receiver check,receiver u4,Diff,original_delivery,0.9075522727272727
+rotating local receiver check,receiver u5,Diff,frame_completion_time,1.2448230927817074
+rotating local receiver check,receiver u5,Diff,original_delivery,0.8975249999999999
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,receiver_side_overlap_rate,0.002912878787878788
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,frame_completion_time,1.7651873311548891
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Fixed,guard_overhead,0.43480466962106923
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,receiver_side_overlap_rate,0.0048838383838383835
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,frame_completion_time,1.7018587052911134
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Gaussian,guard_overhead,0.22184289844182448
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,receiver_side_overlap_rate,0.000470959595959596
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,frame_completion_time,1.9091314653878884
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Marginal,guard_overhead,0.519242334665993
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,receiver_side_overlap_rate,0.00685479797979798
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,frame_completion_time,1.2679719003357437
+fixed-route slotting,"sigma=20m, p_nlos=0.10",Diff,guard_overhead,0.19607429767885176
+route-slot decomposition,spatial mismatch,LQ+Prop,original_delivery,0.711304356060606
+route-slot decomposition,spatial mismatch,LQ+Prop,receiver_side_overlap_rate,0.0894810606060606
+route-slot decomposition,spatial mismatch,LQ+Diff,original_delivery,0.8393750631313132
+route-slot decomposition,spatial mismatch,LQ+Diff,receiver_side_overlap_rate,0.00685479797979798
+route-slot decomposition,spatial mismatch,DRR+Prop,original_delivery,0.8962730429292929
+route-slot decomposition,spatial mismatch,DRR+Prop,receiver_side_overlap_rate,0.05616792929292929
+route-slot decomposition,spatial mismatch,DRR-RAFO,original_delivery,0.9727083964646465
+route-slot decomposition,spatial mismatch,DRR-RAFO,receiver_side_overlap_rate,0.00685479797979798
+physical perturbation sensitivity,sigma_p=0m,Diff,frame_completion_time,1.2649519192025231
+physical perturbation sensitivity,sigma_p=0m,Diff,receiver_side_overlap_rate,0.006858585858585858
+physical perturbation sensitivity,sigma_p=5m,Diff,frame_completion_time,1.262265816165304
+physical perturbation sensitivity,sigma_p=5m,Diff,receiver_side_overlap_rate,0.006839646464646465
+physical perturbation sensitivity,sigma_p=10m,Diff,frame_completion_time,1.2658311843173407
+physical perturbation sensitivity,sigma_p=10m,Diff,receiver_side_overlap_rate,0.006851010101010101
+physical perturbation sensitivity,sigma_p=20m,Diff,frame_completion_time,1.2657649673406595
+physical perturbation sensitivity,sigma_p=20m,Diff,receiver_side_overlap_rate,0.00685479797979798
+physical perturbation sensitivity,sigma_p=40m,Diff,frame_completion_time,1.300180490354321
+physical perturbation sensitivity,sigma_p=40m,Diff,receiver_side_overlap_rate,0.006845959595959596
+rotating local receiver check,receiver u0,Diff,frame_completion_time,1.2379869513688428
+rotating local receiver check,receiver u0,Diff,original_delivery,0.9475840909090909
+rotating local receiver check,receiver u1,Diff,frame_completion_time,1.2408373978993759
+rotating local receiver check,receiver u1,Diff,original_delivery,0.9375840909090909
+rotating local receiver check,receiver u2,Diff,frame_completion_time,1.2363711272639644
+rotating local receiver check,receiver u2,Diff,original_delivery,0.9275681818181818
+rotating local receiver check,receiver u3,Diff,frame_completion_time,1.2407995373679948
+rotating local receiver check,receiver u3,Diff,original_delivery,0.91755
+rotating local receiver check,receiver u4,Diff,frame_completion_time,1.2407648957196222
+rotating local receiver check,receiver u4,Diff,original_delivery,0.9075113636363635
+rotating local receiver check,receiver u5,Diff,frame_completion_time,1.2421802829738302
+rotating local receiver check,receiver u5,Diff,original_delivery,0.8975613636363635

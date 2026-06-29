@@ -1,0 +1,31 @@
+# Final Quality Gate Report
+
+latest_full_paper_committed_status = complete
+paper_latest_committed_status = complete
+evidence_matrix_audit_status = complete
+core_theory_evidence_status = partial
+lemma1_evidence_status = strong
+proposition1_evidence_status = strong
+proposition2_evidence_status = strong
+lemma2_evidence_status = moderate
+proposition3_evidence_status = moderate
+directional_asymmetry_statistics_status = complete
+residual_regime_guard_matrix_status = complete
+slot_lower_bound_validation_status = complete
+core_results_ci_status = complete
+symbol_latex_cleanup_status = complete
+proposition3_formalization_status = complete
+reference_deep_audit_status = complete
+metadata_online_verification = partial
+unverified_references = 0
+figure_table_expansion_status = complete
+claim_evidence_map_status = complete
+figures_committed_status = complete
+tables_committed_status = complete
+data_committed_status = complete
+scripts_committed_status = complete
+reports_committed_status = complete
+git_submission_status = complete
+reference_count = 36
+paper_word_count = 7691
+overall_status = complete
