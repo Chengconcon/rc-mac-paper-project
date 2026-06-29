@@ -1,0 +1,9 @@
+latest_paper_path = codex_runs/2026-06-18_v91_manuscript_formalization_citation_closure/paper_RC_FTM_PDM_full_manuscript_v91_formalized.md
+paper_latest_path = paper_latest.md
+reference_audit_committed = yes
+claim_evidence_map_committed = yes
+figures_committed = yes
+tables_committed = yes
+data_committed = yes
+scripts_committed = yes
+reports_committed = yes
