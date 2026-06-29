@@ -1,0 +1,9 @@
+pattern,before_count,after_count
+Q_{1-epsilon},0,0
+Z_{i->j},0,0
+T_o^tx,1,0
+rho(k) text,1,0
+mu_o text,1,0
+Pi_k text,0,0
+C_k^pi text,0,0
+invalid display inline delimiter,9,0

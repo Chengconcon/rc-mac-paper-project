@@ -60,7 +60,7 @@ $$
 c_k = \rho(k),
 $$
 
-where rho(.) may depend on mission phase, topology, link state, or an external coordinator. This paper does not design the network-layer mechanism that computes rho. It assumes that the current frame scheduler already knows the local receiver. The model is local to one scheduled update frame. It does not require a fixed sink.
+where \(\rho(\cdot)\) may depend on mission phase, topology, link state, or an external coordinator. This paper does not design the network-layer mechanism that computes rho. It assumes that the current frame scheduler already knows the local receiver. The model is local to one scheduled update frame. It does not require a fixed sink.
 
 Fig. 1 visualizes this peer-mobile rotating local update frame: the local receiver is highlighted for one frame, while the arrows show simultaneous local many-to-one update opportunities and a frame-local relay candidate. The figure supports the scenario claim that local many-to-one reception can appear without assuming a fixed sink. The local many-to-one frame is only one mode of the peer-mobile mission. In another cycle, the same vehicle can send to a different local receiver, relay a neighbor update, or act as the temporary collector itself. The scheduling problem therefore has to be written in frame-local variables, rather than as a static star topology.
 
@@ -92,7 +92,7 @@ $$
 o=(e_o,\mathcal B_o,L_o,T_o^{\mathrm{tx}}),
 $$
 
-where e_o is a directed acoustic link, B_o is the packet subset carried by the opportunity, L_o is the aggregate payload length, and T_o^tx is the acoustic transmission duration. Slot reuse is allowed only when the receiver-side conflict graph screens the same-slot opportunities as non-conflicting.
+where e_o is a directed acoustic link, B_o is the packet subset carried by the opportunity, L_o is the aggregate payload length, and \(T_o^{\mathrm{tx}}\) is the acoustic transmission duration. Slot reuse is allowed only when the receiver-side conflict graph screens the same-slot opportunities as non-conflicting.
 
 ### E. Payload, Delay State, and Conflict Graph
 
@@ -104,7 +104,7 @@ L_o=L_{\mathrm{hdr}}+\sum_{p\in\mathcal B_o}L_p,
 T_o^{\mathrm{tx}}=T_{\mathrm{pre}}+\frac{L_o}{R}.
 $$
 
-A non-preemptive aggregation assumption is used: all packets in an aggregated opportunity become available for the next hop only after the whole aggregate completes. For each candidate link, the scheduler receives a nominal propagation delay \(\hat\tau_o\), a residual mean mu_o, and residual samples or a residual model for \(\tilde r_o\).
+A non-preemptive aggregation assumption is used: all packets in an aggregated opportunity become available for the next hop only after the whole aggregate completes. For each candidate link, the scheduler receives a nominal propagation delay \(\hat\tau_o\), a residual mean \(\mu_o\), and residual samples or a residual model for \(\tilde r_o\).
 
 The receiver-side conflict set for a candidate order pi is
 
@@ -120,7 +120,7 @@ The default experiments use same-receiver conflict, because local many-to-one re
 
 At the beginning of cycle k, the scheduler obtains the current local receiver c_k, the original update set P_k, the candidate path sets R_p,k, delay-state summaries, residual samples, and the candidate frame family. It then performs four operations. First, it constructs candidate opportunities from direct and one-hop relay paths. Second, it screens same-slot reuse using the receiver-side conflict set. Third, it solves RC-FTM to obtain slot starts and frame length. Fourth, it evaluates packet delay through RC-PDM and selects the frame with the best weighted update objective among feasible candidates.
 
-Routing, packet assignment, organizer selection, and the computation of rho(k) are inputs. They may be produced by higher-layer mission logic or a default candidate generator. The contribution here is the residual-calibrated timing and packet-delay layer that turns a frame-local candidate set into a feasible schedule and a delay estimate.
+Routing, packet assignment, organizer selection, and the computation of \(\rho(k)\) are inputs. They may be produced by higher-layer mission logic or a default candidate generator. The contribution here is the residual-calibrated timing and packet-delay layer that turns a frame-local candidate set into a feasible schedule and a delay estimate.
 
 The protocol can be implemented with either a centralized temporary organizer or a distributed negotiation that produces the same frame-level inputs. The analysis does not depend on how the organizer was elected. What matters for the MAC problem is that, at the instant the frame is built, the scheduler has a current local receiver, a bounded set of original updates, and a bounded set of candidate opportunities. This is a natural abstraction for UUV teams because the acoustic control exchange needed to disseminate a schedule is expensive. It is better to evaluate a compact set of feasible opportunities carefully than to treat the frame as an unbounded route discovery problem.
 
@@ -133,7 +133,7 @@ This boundary also clarifies feedback. After a frame executes, acknowledgments, 
 For a scheduled opportunity i, the receiver-side arrival time is
 
 $$
-A_i=s_i+\hat\tau_i+\mu_i+\\(\tilde r_i\),
+A_i=s_i+\hat{\tau}_i+\mu_i+\tilde r_i,
 $$
 
 and the received packet interval is
@@ -151,15 +151,15 @@ Suppose opportunity i is ordered before opportunity j at the same local receiver
 $$
 s_j-s_i
 \ge
-d_i+(\hat\tau_i-\hat\tau_j)
+d_i+(\hat{\tau}_i-\hat{\tau}_j)
 +(\mu_i-\mu_j)
-+(\\(\tilde r_i\)-\tilde r_j).
++(\tilde r_i-\tilde r_j).
 $$
 
 Define the ordered residual differential
 
 $$
-Z_{i\rightarrow j}=\\(\tilde r_i\)-\tilde r_j.
+Z_{i\rightarrow j}=\tilde r_i-\tilde r_j.
 $$
 
 Let
@@ -175,7 +175,7 @@ If the schedule enforces
 $$
 s_j-s_i
 \ge
-d_i+(\hat\tau_i-\hat\tau_j)
+d_i+(\hat{\tau}_i-\hat{\tau}_j)
 +(\mu_i-\mu_j)
 +g_{i\rightarrow j}^{(\epsilon)},
 $$
@@ -247,7 +247,7 @@ T_s
 \ge
 \left[
 \frac{
-d_m+\hat\tau_m-\hat\tau_n+\mu_m-\mu_n
+d_m+\hat{\tau}_m-\hat{\tau}_n+\mu_m-\mu_n
 +g_{m\rightarrow n}^{(\epsilon)}
 }{\Delta_\pi(m,n)}
 \right]_+.
@@ -264,7 +264,7 @@ T_s^{\mathrm{DRD}}(\pi)
 \max_{(m,n)\in\mathcal C_k^\pi}
 \left[
 \frac{
-d_m+\hat\tau_m-\hat\tau_n+\mu_m-\mu_n
+d_m+\hat{\tau}_m-\hat{\tau}_n+\mu_m-\mu_n
 +g_{m\rightarrow n}^{(\epsilon)}
 }{\Delta_\pi(m,n)}
 \right]_+,
@@ -282,7 +282,7 @@ RC-FTM receives the frame-local opportunity set, receiver-side conflict set, nom
 
 Proposition 3 states that ordered residual-differential guards can change the preferred slot order even when marginal residual statistics are comparable. Consider two feasible orders over the same receiver-side conflict set. If their marginal link tails are similar but one order contains a smaller ordered differential quantile \(Q_{1-\epsilon}(Z_{i\rightarrow j})\) on the dominant adjacent conflict, then Lemma 2 gives that order a smaller slot-length lower bound. This is not a claim that every greedy order is globally optimal. It is a structural implication: the guard is not only a safety margin, but also a scheduling signal that can change the preferred order.
 
-Table 9 reports the formal order example used to support Proposition 3. The table compares a marginal-tail order with a differential order, lists the dominant marginal tail pair, the ordered differential quantile, the slot-length lower bound, and the predicted and observed frame completion. The differential order obtains the shorter lower bound in the representative residual window, so the manuscript now refers to the directional order table rather than the claim-evidence map in Table 1.
+Table 9 reports the rechecked data-derived order example used to support Proposition 3. Both orders are extracted from the fixed-route residual window with seed 1, \(\sigma_p=20\) m, \(p_{\mathrm{nlos}}=0.10\), and \(\epsilon=0.05\). The table adds the source conflict pair, residual-window identifier, and dominant pair so that the example is not mistaken for a purely constructed illustration. The example proves only the intended structural point: order can matter because the dominant ordered differential changes. It does not prove global order optimality over all feasible permutations.
 
 ## V. Packet Delay, Frame Selection, and Complexity
 
@@ -329,7 +329,7 @@ where \(\mathrm{LP}_\pi\) is the cost of solving the timing model and \(H_k\) is
 
 ### A. Experimental Setup and Evidence Levels
 
-Table 1 gives the updated claim-evidence map used to keep theory, figure, table, support level, remaining limitation, and next action aligned. The evaluation now uses an explicit evidence matrix. First, residual characterization compares marginal residuals with ordered residual differentials and computes both the guard asymmetry matrix and the quantitative ordered-pair statistics in Table 6 and Fig. 9. Second, fixed-route slotting holds topology, routes, original packets, hop attempts, nominal delays, packet duration, and residual samples fixed; only slot order and guard policy differ. Third, the residual-regime matrix in Table 7 and Fig. 10 separates positive common-mode correlation, independent residuals, opposed geometry, one-link NLOS bias, and heavy-tailed residuals. Fourth, Table 8 and Fig. 11 validate how the Lemma 2 lower bound tracks the optimized frame completion. Fifth, Table 10 reports 95% confidence intervals for fixed-route slotting, route-slot decomposition, physical perturbation sensitivity, and the rotating-local-receiver check.
+Table 1 gives the updated claim-evidence map used to keep theory, figure, table, support level, remaining limitation, and next action aligned. The evaluation now uses an explicit evidence matrix. First, residual characterization compares marginal residuals with ordered residual differentials and computes both the guard asymmetry matrix and the quantitative ordered-pair statistics in Table 6 and Fig. 9. Second, fixed-route slotting holds topology, routes, original packets, hop attempts, nominal delays, packet duration, and residual samples fixed; only slot order and guard policy differ. Third, the residual-regime matrix in Table 7 and Fig. 10 separates positive common-mode correlation, independent residuals, opposed geometry, one-link NLOS bias, and heavy-tailed residuals. Fourth, Table 8 and Fig. 11 validate how the Lemma 2 lower bound tracks the optimized frame completion. Fifth, Table 10 reports rechecked repeated-window intervals for fixed-route slotting, route-slot decomposition, physical perturbation sensitivity, and the rotating-local-receiver check. These intervals are descriptive summaries over independent residual windows in the controlled experiment, not field-trial population confidence claims.
 
 The evidence status is intentionally mixed rather than overclaimed. Lemma 1, Proposition 1, Proposition 2, the scenario model, route-slot organization, and the native packet-event delivery boundary have strong support under the generated residual windows and packet-event checks. Lemma 2 and Proposition 3 have moderate support because they are validated through representative conflict sets and directional order examples, not through exhaustive proof over every feasible order.
 
@@ -353,23 +353,23 @@ Nonzero entries mean that reversing an ordered pair changes the guard. This is n
 
 Fig. 4 presents the fixed-route overlap-delay Pareto relation; lower-left positions are better because they combine lower receiver-side overlap with shorter frame completion. Fig. 5 converts the same controlled setting into frame-reduction curves at the target-overlap region, making the slot-length implication of the guard visible. Table 3 reports the representative fixed-route numerical values used in the text. The fixed-route experiment is the core mechanism proof. At \(\sigma_p\) = 20 m, \(p_{\mathrm{nlos}}\) = 0.10, and \(\epsilon\) = 0.05, Diff obtains receiver-side overlap rate 0.0069, compared with Fixed at 0.0028 and Marginal at 0.0005. Diff is not claimed to minimize overlap absolutely. Fixed and Marginal can be more conservative and may obtain smaller overlap by spending longer guards. The claim is an overlap-delay tradeoff: Diff reduces guard overhead from 0.443 s to 0.195 s and shortens frame completion from 1.770 s to 1.267 s.
 
-Table 8 and Fig. 11 validate the Lemma 2 lower-bound link more directly. For Diff, the predicted lower bound is 1.26775 s, the optimized frame completion is 1.26549 s, the observed/predicted ratio is 0.9982, and the dominant conflict pair is o11->o0. The y=x comparison in Fig. 11 shows that the lower-bound calculation tracks the frame-timing bottleneck instead of being only a qualitative explanation.
+Table 8 and Fig. 11 are rechecked in v9.3 as a timing-bottleneck validation rather than a strict lower-bound validation. The v9.2 column name was too strong: the reported value was a deterministic estimate based on scheduled starts, nominal propagation, and packet duration; it is not a strict lower bound on the Monte-Carlo mean frame-completion statistic. For Diff, the timing bottleneck estimate is 1.26775 s, the optimized frame completion is 1.26549 s, and the dominant conflict pair is o11->o0. The y=x comparison in Fig. 11 should therefore be read as bottleneck tracking, not as proof that a strict mathematical lower bound was attained.
 
 This result is important because the routes and residual samples are fixed. The improvement does not come from adding a new route or changing the traffic set. It comes from using ordered residual differentials to size pairwise guards and to choose the order in which receiver-side arrivals are protected.
 
 ### D. Route-Slot Mechanism Decomposition
 
-Fig. 6 separates route and slot contributions across the mismatch scenarios, and Table 4 reports the aggregate delivery, overlap, frame completion, and route-failure metrics. The route-slot decomposition compares LQ+Prop, LQ+Diff, DRR+Prop, and DRR-RAFO. LQ+Diff changes overlap from 0.0871 to 0.0070 under the same route basis, showing the slot contribution. DRR+Prop changes route-failed originals from 1.45 to 0.10 under propagation-aware slotting, showing the directed route organization contribution. DRR-RAFO combines the two and reaches original delivery 0.9805. Table 10 adds 95% confidence intervals across the repeated residual seeds. The CI table keeps the mechanism interpretation stable: differential slotting primarily reduces overlap under the same route basis, while directed route organization primarily reduces no-path originals before the two effects are combined in DRR-RAFO.
+Fig. 6 separates route and slot contributions across the mismatch scenarios, and Table 4 reports the aggregate delivery, overlap, frame completion, and route-failure metrics. The route-slot decomposition compares LQ+Prop, LQ+Diff, DRR+Prop, and DRR-RAFO. LQ+Diff changes overlap from 0.0871 to 0.0070 under the same route basis, showing the slot contribution. DRR+Prop changes route-failed originals from 1.45 to 0.10 under propagation-aware slotting, showing the directed route organization contribution. DRR-RAFO combines the two and reaches original delivery 0.9805. Table 10 adds rechecked repeated-window intervals across independent residual seeds. The seed-independence check found distinct residual hashes and nonzero residual-summary variation, so the intervals are useful descriptive uncertainty summaries for the controlled setting. The table keeps the mechanism interpretation stable: differential slotting primarily reduces overlap under the same route basis, while directed route organization primarily reduces no-path originals before the two effects are combined in DRR-RAFO.
 
 DRR-RAFO is not claimed to be the fastest method. It trades frame length for lower overlap and higher original delivery when route/no-path effects are present. This distinction matters because a nominal or propagation-only frame can be short by accepting overlap or route failure. The intended comparison is feasibility and delivery under receiver-side uncertainty.
 
 ### E. Physical Perturbation Sensitivity
 
-Fig. 7 uses position perturbation as a physically interpretable horizontal axis and marks the target-overlap region, so the reader can see how the guard responds as arrival uncertainty increases. The physical sensitivity sweeps replace an abstract sensitivity axis with parameters that have direct acoustic meaning. The position sweep varies \(\sigma_p\) over 0, 5, 10, 20, and 40 m, changing projected range error divided by sound speed. The NLOS sweep varies \(p_{\mathrm{nlos}}\) over 0.00, 0.05, 0.10, 0.20, and 0.30, adding a non-negative heavy-tailed residual when the NLOS event occurs. Diff remains near the target overlap region with lower frame completion than fixed or marginal-tail guard across the representative sweep. Table 10 reports seed-level confidence intervals for the physical perturbation sweep, so the sensitivity claim is tied to repeated residual windows rather than a single plotted trace.
+Fig. 7 uses position perturbation as a physically interpretable horizontal axis and marks the target-overlap region, so the reader can see how the guard responds as arrival uncertainty increases. The physical sensitivity sweeps replace an abstract sensitivity axis with parameters that have direct acoustic meaning. The position sweep varies \(\sigma_p\) over 0, 5, 10, 20, and 40 m, changing projected range error divided by sound speed. The NLOS sweep varies \(p_{\mathrm{nlos}}\) over 0.00, 0.05, 0.10, 0.20, and 0.30, adding a non-negative heavy-tailed residual when the NLOS event occurs. Diff remains near the target overlap region with lower frame completion than fixed or marginal-tail guard across the representative sweep. Table 10 reports seed-level descriptive intervals for the physical perturbation sweep. Repeated residual windows show small variation in this controlled setting, so the sensitivity claim is tied to repeated windows rather than a single plotted trace.
 
 ### F. Rotating Local Receiver Check
 
-Fig. 8 summarizes the rotating-local-receiver check as an overlap-delay scatter plot, where lower-left positions are preferable. Table 5 reports the corresponding overlap, frame completion, guard overhead, original delivery, route-failed originals, and receiver count. The rotating-local-receiver check uses six peer-mobile UUVs and six frames whose local receivers rotate as u0,u2,u4,u1,u3,u5. Each frame has four local many-to-one update opportunities, and each original update has a frame-local candidate set containing a direct path and a one-hop relay candidate. This check answers the scenario concern directly: the local receiver rotates among multiple UUVs, every receiver instance has local many-to-one reception, and route choice stays inside the frame-local candidate set. The same check is also included in Table 10 with confidence intervals over repeated residual seeds and receiver positions, which strengthens the scenario evidence without turning the peer-mobile model into a fixed-sink topology.
+Fig. 8 summarizes the rotating-local-receiver check as an overlap-delay scatter plot, where lower-left positions are preferable. Table 5 reports the corresponding overlap, frame completion, guard overhead, original delivery, route-failed originals, and receiver count. The rotating-local-receiver check uses six peer-mobile UUVs and six frames whose local receivers rotate as u0,u2,u4,u1,u3,u5. Each frame has four local many-to-one update opportunities, and each original update has a frame-local candidate set containing a direct path and a one-hop relay candidate. This check answers the scenario concern directly: the local receiver rotates among multiple UUVs, every receiver instance has local many-to-one reception, and route choice stays inside the frame-local candidate set. The same check is also included in Table 10 with descriptive intervals over repeated residual seeds and receiver positions, which strengthens the scenario evidence without turning the peer-mobile model into a fixed-sink topology.
 
 In the rotating check, Diff obtains overlap 0.0169 with frame completion 0.6277 s. DRR-RAFO obtains overlap 0.0158, frame completion 0.5932 s, and original delivery 0.9378. The check does not replace the fixed-route mechanism proof. It verifies that the peer-mobile local receiver interpretation remains valid when the temporary collector changes over time.
 
@@ -391,7 +391,7 @@ Finally, the method is intended for small peer-mobile teams and local update fra
 
 ## VII. Conclusion
 
-This paper presented a residual-calibrated variable-slot MAC framework for peer-mobile UUV local update and relay frames. The scenario model closes the gap between peer-to-peer mission operation and local many-to-one frame reception by introducing a rotating local receiver \(c_k=\rho(k)\). The theory shows that receiver-side overlap is governed by ordered residual differentials, that directional asymmetry can change the preferred order, and that marginal guards can be conservative when residuals are positively correlated. RC-FTM embeds these guards into cyclic variable-slot timing, while RC-PDM evaluates packet delay and frame selection. The final evidence matrix adds quantitative ordered-pair asymmetry statistics, residual-regime guard comparisons, slot lower-bound validation, a formal direction-order example, and confidence intervals for the core result families.
+This paper presented a residual-calibrated variable-slot MAC framework for peer-mobile UUV local update and relay frames. The scenario model closes the gap between peer-to-peer mission operation and local many-to-one frame reception by introducing a rotating local receiver \(c_k=\rho(k)\). The theory shows that receiver-side overlap is governed by ordered residual differentials, that directional asymmetry can change the preferred order, and that marginal guards can be conservative when residuals are positively correlated. RC-FTM embeds these guards into cyclic variable-slot timing, while RC-PDM evaluates packet delay and frame selection. The final evidence matrix adds quantitative ordered-pair asymmetry statistics, residual-regime guard comparisons, timing-bottleneck validation, a data-derived direction-order example, and descriptive repeated-window intervals for the core result families.
 
 The evaluation integrates the latest mechanism evidence into the full manuscript. Fixed-route slotting isolates the residual-differential guard; route-slot decomposition separates route and slot contributions; physical perturbation sweeps use interpretable uncertainty parameters; rotating local receiver checks confirm that the model is not a fixed-sink star; and native packet-event delivery remains a route/no-path delivery check. The resulting claim is precise: DRR-RAFO is a frame-local organization method that uses ordered residual differentials to obtain a less conservative overlap-delay tradeoff and higher delivery under peer-mobile local update conditions.
 
