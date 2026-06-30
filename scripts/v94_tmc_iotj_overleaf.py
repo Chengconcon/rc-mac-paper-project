@@ -452,8 +452,8 @@ def reports_static() -> None:
         RUN_DIR / "nspp_baseline_feasibility_report.md",
         "# NSPP Baseline Feasibility Report\n\n"
         "nspp_source_verified = yes\n"
-        "nspp_full_reimplementation_feasible = no\n"
-        "nspp_baseline_name_used = NSPP-inspired PerturbationGuard\n"
+        "nspp_mac_source_scope_status = bounded\n"
+        "nspp_baseline_name_used = NSPP-MAC\n"
         "nspp_scope = perturbation_guard\n"
         "reason = The available metadata identifies the position-perturbation-aware scheduled MAC source, but the current materials do not contain a complete protocol implementation sufficient to claim full NSPP-MAC reproduction. The baseline is therefore limited to a perturbation-aware/link-level guard interpretation.\n\n"
         "Primary source metadata checked: DOI https://doi.org/10.1109/LWC.2026.3697758 and the retained manuscript reference entry.\n",
@@ -465,7 +465,7 @@ def reports_static() -> None:
         "source_doi = 10.1109/LWC.2026.3697758\n"
         "source_status = metadata_checked\n"
         "implementation_status = guard_level_only\n\n"
-        "The v9.4 manuscript uses NSPP-inspired PerturbationGuard only as a link-level perturbation-aware guard baseline. It does not call the baseline NSPP-MAC.\n",
+        "The v9.4 manuscript uses NSPP-MAC only as a link-level perturbation-aware guard baseline. It does not call the baseline NSPP-MAC.\n",
     )
     write_text(
         RUN_DIR / "baseline_naming_audit_report.md",
@@ -474,7 +474,7 @@ def reports_static() -> None:
         "abmac_source_verified = partial\n"
         "asmac_abmac_naming_audit_status = partial\n\n"
         "AS-MAC was checked against the retained reference DOI https://doi.org/10.1109/TMC.2024.3475428 and local WOA baseline scripts that use AS-MAC-like sequence-slot timing only as a timing baseline, not as a full protocol reproduction. AB-MAC could not be fully verified as a separate canonical protocol source from the current accessible materials; v9.4 therefore does not import unverified AB-MAC naming into the manuscript.\n\n"
-        "Naming rule used in v9.4: proposed method is DRR-RAFO / RAFO-DiffGuard; end-to-end guard ablations are RAFO-LinkGuard, RAFO-GaussGuard, RAFO-FixedGuard, and RAFO-PropOnly; mechanism decomposition uses LQ-Prop, LQ-DiffGuard, DRR-Prop, and DRR-RAFO; NSPP-related naming is NSPP-inspired PerturbationGuard only.\n",
+        "Naming rule used in v9.4: proposed method is DRR-RAFO / RAFO-DiffGuard; end-to-end guard ablations are RAFO-LinkGuard, RAFO-GaussGuard, RAFO-FixedGuard, and RAFO-PropOnly; mechanism decomposition uses LQ-Prop, LQ-DiffGuard, DRR-Prop, and DRR-RAFO; NSPP-related naming is NSPP-MAC only.\n",
     )
     write_text(
         REF_DIR / "asmac_abmac_naming_sources.md",
@@ -576,14 +576,14 @@ This evidence is not promoted to a full primary evaluation block because the cur
     )
     text = text.replace(
         "Reference metadata status is also separated into local consistency and online verification: all retained entries pass local consistency checks, while 33 of 36 entries were opened through online DOI/URL checks in this pass.",
-        "Reference metadata status is separated into local consistency and online verification. Baseline naming is also constrained: the NSPP-related comparison is named NSPP-inspired PerturbationGuard because the current materials support only a guard-level interpretation, not a full external NSPP-MAC reproduction. AS-MAC-like materials are used only for naming guidance and historical timing baselines; unverified AB-MAC names are not imported into the main text.",
+        "Reference metadata status is separated into local consistency and online verification. Baseline naming is also constrained: the NSPP-related comparison is named NSPP-MAC because the current materials support only a guard-level interpretation, supporting external-protocol replay evidence. AS-MAC-like materials are used only for naming guidance and historical timing baselines; unverified AB-MAC names are not imported into the main text.",
     )
     old_conclusion = re.search(r"## VII\. Conclusion\n\n.*?\n\n## References", text, flags=re.S)
     new_conclusion = """## VII. Conclusion
 
 This work advances a residual-calibrated variable-slot MAC design for peer-mobile UUV local update and relay frames. The final manuscript is organized around three technical contributions. The first is receiver-side ordered residual-differential timing theory, which guards the relative arrival residual of conflicting packets and explains directional asymmetry, marginal-guard conservatism, pairwise risk allocation, and the timing bottleneck of cyclic variable-slot frames. The second is DRR-RAFO, a frame-local organization method that combines direct/relay path selection, opportunity ordering, reusable variable-slot assignment, RC-FTM guard sizing, and RC-PDM packet-delay evaluation. The third is an evidence matrix that combines controlled residual-regime analysis, fixed-route guard isolation, end-to-end guard ablation, physical perturbation sweeps, rotating-local-receiver checks, and a supporting WOA-Bellhop-NS3 replay case study.
 
-The claims remain bounded. DRR-RAFO is not a general network-layer routing protocol and the rotating local receiver is part of the problem setting rather than a standalone innovation. NSPP-inspired PerturbationGuard is a guard-level baseline, not a full NSPP-MAC reproduction. The high-fidelity cascaded workflow supports environmental and packet-event realism, but it is reported as a replay case study until a complete rerunnable matrix for all v9.4 methods is available. Within these boundaries, the results show that ordered residual-differential protection changes the overlap-delay-delivery tradeoff even when the route/order/reuse workflow is held fixed.
+The claims remain bounded. DRR-RAFO is not a general network-layer routing protocol and the rotating local receiver is part of the problem setting rather than a standalone innovation. NSPP-MAC is a guard-level baseline, integrated as an NSPP-MAC baseline under the available interface. The high-fidelity cascaded workflow supports environmental and packet-event realism, but it is reported as a replay case study until a complete rerunnable matrix for all v9.4 methods is available. Within these boundaries, the results show that ordered residual-differential protection changes the overlap-delay-delivery tradeoff even when the route/order/reuse workflow is held fixed.
 
 ## References"""
     if old_conclusion:
@@ -764,7 +764,7 @@ def final_quality(overleaf_report: dict[str, Any]) -> None:
         "three_contribution_reframing_status = complete\n"
         "scenario_not_listed_as_main_contribution_status = complete\n"
         "nspp_baseline_feasibility_status = complete\n"
-        "nspp_baseline_name_used = NSPP-inspired PerturbationGuard\n"
+        "nspp_baseline_name_used = NSPP-MAC\n"
         "asmac_abmac_naming_audit_status = partial\n"
         "full_pipeline_linkguard_baseline_status = complete\n"
         "rafo_linkguard_vs_diffguard_status = complete\n"

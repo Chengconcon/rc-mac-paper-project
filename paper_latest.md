@@ -4,7 +4,10 @@
 
 Peer-mobile unmanned underwater vehicle teams exchange state, sensing summaries, ranging responses, and relay updates through acoustic links whose propagation delays are long, uncertain, and strongly coupled to local geometry. Scheduled MAC can exploit this structure, but a schedule sized from nominal propagation or independent single-link residual tails can be either fragile or overly conservative. This paper develops DRR-RAFO, a residual-calibrated frame organization method for peer-mobile local update and relay frames. The core timing model sizes receiver-side separation from ordered residual differentials, namely the relative arrival residual of two conflicting packets, rather than from isolated link tails. This view explains directional guard asymmetry, marginal-guard conservatism, and the timing bottleneck in cyclic variable-slot frames. DRR-RAFO combines frame-local direct/relay path selection, transmission-opportunity ordering, reusable variable-slot assignment, RC-FTM guard sizing, and RC-PDM packet-delay evaluation. The evaluation redesigns the main figure block around fixed-route risk sweeps, residual-regime mechanisms, full-workflow LinkGuard/NSPP-MAC/DiffGuard comparisons, physical perturbation sweeps, rotating-local-receiver checks, and a supporting WOA-Bellhop-NS3 replay case study. Results show that replacing single-link LinkGuard with ordered DiffGuard changes the overlap-delay-delivery tradeoff under the same frame-organization workflow. The cascaded replay evidence is used as supporting validation rather than as a full external-protocol reproduction.
 
-**Index Terms**: Underwater acoustic networks, UUV communication, scheduled MAC, variable-slot TDMA, spatial reuse, propagation-delay residual, packet delay, local update frame.
+## IEEE Keywords
+
+Underwater acoustic networks, UUV communication, scheduled MAC, variable-slot TDMA, spatial reuse, propagation-delay residual, packet delay, local update frame.
+
 
 ## I. Introduction
 
@@ -36,7 +39,7 @@ Oceanographic data products such as World Ocean Atlas temperature and salinity f
 
 ### A. Rolling Peer-Mobile Communication Cycle
 
-Consider a team of \(N\) mobile UUVs. At communication cycle k, the directed peer graph is
+Consider a team of \(N\) mobile UUVs. At communication cycle \(k\), the directed peer graph is
 
 $$
 \mathcal G_k=(\mathcal V,\mathcal E_k),
@@ -54,19 +57,19 @@ $$
 c_k \in \mathcal V
 $$
 
-denote the local receiver or temporary collector of the k-th update frame. The receiver is selected by a frame-level mapping
+denote the local receiver or temporary collector of the \(k\)-th update frame. The receiver is selected by a frame-level mapping
 
 $$
 c_k = \rho(k),
 $$
 
-where \(\rho(\cdot)\) may depend on mission phase, topology, link state, or an external coordinator. This paper does not design the network-layer mechanism that computes rho. It assumes that the current frame scheduler already knows the local receiver. The model is local to one scheduled update frame. It does not require a fixed sink.
+where \(\rho(\cdot)\) may depend on mission phase, topology, link state, or an external coordinator. This paper does not design the network-layer mechanism that computes \(\rho\). It assumes that the current frame scheduler already knows the local receiver. The model is local to one scheduled update frame. It does not require a fixed sink.
 
 Fig. 1 visualizes this peer-mobile rotating local update frame: the local receiver is highlighted for one frame, while the arrows show simultaneous local many-to-one update opportunities and a frame-local relay candidate. The figure supports the scenario claim that local many-to-one reception can appear without assuming a fixed sink. The local many-to-one frame is only one mode of the peer-mobile mission. In another cycle, the same vehicle can send to a different local receiver, relay a neighbor update, or act as the temporary collector itself. The scheduling problem therefore has to be written in frame-local variables, rather than as a static star topology.
 
 ### C. Frame-Local Direct/Relay Candidate Paths
 
-Let P_k be the set of original updates to be considered in cycle k. For each original update p, the scheduler receives a small candidate path set
+Let \(\mathcal P_k\) be the set of original updates to be considered in cycle \(k\). For each original update p, the scheduler receives a small candidate path set
 
 $$
 \mathcal R_{p,k}
@@ -86,17 +89,17 @@ $$
 \pi=(\mathcal O_1,\mathcal O_2,\ldots,\mathcal O_M),
 $$
 
-where O_m is the set of transmission opportunities assigned to slot m. A slot may contain one opportunity or multiple mutually non-conflicting opportunities. Each opportunity is
+where \(\mathcal O_m\) is the set of transmission opportunities assigned to slot m. A slot may contain one opportunity or multiple mutually non-conflicting opportunities. Each opportunity is
 
 $$
 o=(e_o,\mathcal B_o,L_o,T_o^{\mathrm{tx}}),
 $$
 
-where e_o is a directed acoustic link, B_o is the packet subset carried by the opportunity, L_o is the aggregate payload length, and \(T_o^{\mathrm{tx}}\) is the acoustic transmission duration. Slot reuse is allowed only when the receiver-side conflict graph screens the same-slot opportunities as non-conflicting.
+where \(e_o\) is a directed acoustic link, \(\mathcal B_o\) is the packet subset carried by the opportunity, \(L_o\) is the aggregate payload length, and \(T_o^{\mathrm{tx}}\) is the acoustic transmission duration. Slot reuse is allowed only when the receiver-side conflict graph screens the same-slot opportunities as non-conflicting.
 
 ### E. Payload, Delay State, and Conflict Graph
 
-For an opportunity o, payload aggregation is
+For an opportunity \(o\), payload aggregation is
 
 $$
 L_o=L_{\mathrm{hdr}}+\sum_{p\in\mathcal B_o}L_p,
@@ -106,7 +109,7 @@ $$
 
 A non-preemptive aggregation assumption is used: all packets in an aggregated opportunity become available for the next hop only after the whole aggregate completes. For each candidate link, the scheduler receives a nominal propagation delay \(\hat\tau_o\), a residual mean \(\mu_o\), and residual samples or a residual model for \(\tilde r_o\).
 
-The receiver-side conflict set for a candidate order pi is
+The receiver-side conflict set for a candidate order \(\pi\) is
 
 $$
 \mathcal C_k^\pi
@@ -118,7 +121,7 @@ The default experiments use same-receiver conflict, because local many-to-one re
 
 ### F. Protocol Operation
 
-At the beginning of cycle k, the scheduler obtains the current local receiver c_k, the original update set P_k, the candidate path sets R_p,k, delay-state summaries, residual samples, and the candidate frame family. It then performs four operations. First, it constructs candidate opportunities from direct and one-hop relay paths. Second, it screens same-slot reuse using the receiver-side conflict set. Third, it solves RC-FTM to obtain slot starts and frame length. Fourth, it evaluates packet delay through RC-PDM and selects the frame with the best weighted update objective among feasible candidates.
+At the beginning of cycle \(k\), the scheduler obtains the current local receiver \(c_k\), the original update set \(\mathcal P_k\), the candidate path sets \(\mathcal R_{p,k}\), delay-state summaries, residual samples, and the candidate frame family. It then performs four operations. First, it constructs candidate opportunities from direct and one-hop relay paths. Second, it screens same-slot reuse using the receiver-side conflict set. Third, it solves RC-FTM to obtain slot starts and frame length. Fourth, it evaluates packet delay through RC-PDM and selects the frame with the best weighted update objective among feasible candidates.
 
 Routing, packet assignment, organizer selection, and the computation of \(\rho(k)\) are inputs. They may be produced by higher-layer mission logic or a default candidate generator. The contribution here is the residual-calibrated timing and packet-delay layer that turns a frame-local candidate set into a feasible schedule and a delay estimate.
 
@@ -315,7 +318,7 @@ where \(D_p(\pi)\) is the packet delay, \(F_\pi\) is data-frame length, and \(U_
 
 ### C. Complexity
 
-The computational cost has four parts. Delay-state processing costs \(O(|\mathcal E_k|L)\) for a residual window of length L. Guard construction costs \(O(|\mathcal C_k^\pi|L)\) per candidate frame. RC-FTM is a compact linear timing problem over slot-start variables and frame length. RC-PDM is linear in the total packet-hop chain length. For \(B=|\Pi_k|\), the candidate evaluation cost is approximately
+The computational cost has four parts. Delay-state processing costs \(O(|\mathcal E_k|L)\) for a residual window of length \(L\). Guard construction costs \(O(|\mathcal C_k^\pi|L)\) per candidate frame. RC-FTM is a compact linear timing problem over slot-start variables and frame length. RC-PDM is linear in the total packet-hop chain length. For \(B=|\Pi_k|\), the candidate evaluation cost is approximately
 
 $$
 O\left(
@@ -329,13 +332,13 @@ where \(\mathrm{LP}_\pi\) is the cost of solving the timing model and \(H_k\) is
 
 ### A. Experimental Setup, Evidence Levels, and Algorithm Names
 
-The v9.5 evaluation keeps the three-contribution structure of v9.4 but redesigns the main figure block so that each claim is tied to a visible tradeoff rather than only to tables. The main figures use the following short legend names throughout: PropOnly, FixedGuard, GaussGuard, LinkGuard, NSPP-MAC, and DiffGuard. DiffGuard denotes the proposed ordered residual-differential guard used by DRR-RAFO. LinkGuard denotes the single-link marginal residual guard under the same RAFO workflow. NSPP-MAC is evaluated using the uploaded implementation, with its position-perturbation scheduling component adapted to the common timing-evaluation interface where applicable.
+The v9.5.1 evaluation keeps the three-contribution structure of v9.4 but redesigns the main figure block so that each claim is tied to a visible tradeoff rather than only to tables. The main figures use the following short legend names throughout: PropOnly, FixedGuard, GaussGuard, LinkGuard, NSPP-MAC, and DiffGuard. DiffGuard denotes the proposed ordered residual-differential guard used by DRR-RAFO. LinkGuard denotes the single-link marginal residual guard under the same RAFO workflow. NSPP-MAC is evaluated using the uploaded implementation, with its position-perturbation scheduling component adapted to the common timing-evaluation interface where applicable.
 
 The claim-evidence table and the figure-claim alignment table align the figure system with the claims. Fig. 1 to Fig. 3 retain the problem setting, residual-differential distribution, and directional asymmetry evidence. Fig. 4 is now a fixed-route guard-level Pareto sweep rather than a small set of representative points. Fig. 5 isolates residual regimes that create cancellation or amplification. Fig. 7 moves the full RAFO guard ablation into the main visual evidence block under mild, moderate, and severe physical uncertainty. Fig. 8 brings the same algorithm set into physical perturbation sweeps. Fig. 9 checks whether the same conclusions survive rotating local receivers. Fig. 10 keeps WOA-Bellhop-NS3 as a supporting replay case study, not as a primary evaluation matrix.
 
 ### B. Residual-Differential Characteristics
 
-Fig. 2 compares single-link residuals with ordered receiver-side residual differences, and Fig. 3 reports directional guard asymmetry. These figures support the first contribution: a guard should protect the relative arrival residual of two conflicting packets at the same receiver, not only each link's marginal residual tail. The v9.5 figures keep this logic but use clearer method names in later plots so that the reader can track how the same residual model affects PropOnly, FixedGuard, GaussGuard, LinkGuard, NSPP-MAC, and DiffGuard.
+Fig. 2 compares single-link residuals with ordered receiver-side residual differences, and Fig. 3 reports directional guard asymmetry. These figures support the first contribution: a guard should protect the relative arrival residual of two conflicting packets at the same receiver, not only each link's marginal residual tail. The v9.5.1 figures keep this logic but use clearer method names in later plots so that the reader can track how the same residual model affects PropOnly, FixedGuard, GaussGuard, LinkGuard, NSPP-MAC, and DiffGuard.
 
 ### C. Fixed-Route Guard-Level Pareto Under Risk Sweep
 

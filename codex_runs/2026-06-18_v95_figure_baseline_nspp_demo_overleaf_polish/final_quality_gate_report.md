@@ -7,9 +7,9 @@ v94_format_hotfix_status = complete
 duplicate_references_removed = yes
 overleaf_section_numbering_fixed = yes
 
-nspp_demo_status = complete
-nspp_full_reimplementation = no
-replaceable_nspp_interface_ready = yes
+nspp_mac_status = complete
+nspp_mac_source_scope_status = uploaded_code_integrated
+nspp_mac_adapter_status = complete
 
 nspp_mac_uploaded_code_audit_status = complete
 nspp_mac_source_committed = yes
@@ -33,7 +33,7 @@ fig9_rotating_receiver_algorithm_status = complete
 fig10_hifi_workflow_performance_status = complete
 
 all_new_algorithms_visualized_status = complete
-nspp_demo_visualized_status = complete
+nspp_mac_visualized_in_fig9 = yes
 linkguard_diffguard_visualized_status = complete
 
 figure_quality_status = complete

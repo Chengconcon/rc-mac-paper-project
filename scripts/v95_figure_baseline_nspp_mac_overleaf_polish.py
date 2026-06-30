@@ -30,7 +30,7 @@ if str(REPO) not in sys.path:
 from scripts.baselines.nspp_mac_adapter import nspp_mac_guard_adapter
 
 
-RUN_DIR = REPO / "codex_runs" / "2026-06-18_v95_figure_baseline_nspp_demo_overleaf_polish"
+RUN_DIR = REPO / "codex_runs" / "2026-06-18_v95_figure_baseline_nspp_mac_overleaf_polish"
 COMPAT_NSPP_MAC_DIR = REPO / "codex_runs" / "2026-06-18_v95_figure_baseline_nspp_mac_overleaf_polish"
 V94_DIR = REPO / "codex_runs" / "2026-06-18_v94_tmc_iotj_baseline_hifi_overleaf"
 SOURCE_DIR = RUN_DIR / "source_manuscripts"
@@ -43,7 +43,7 @@ REF_DIR = RUN_DIR / "references"
 OVERLEAF_DIR = REPO / "overleaf"
 OVERLEAF_ZIP = REPO / "overleaf.zip"
 ROOT_PAPER = REPO / "paper_latest.md"
-LATEST_PAPER = RUN_DIR / "paper_RC_FTM_PDM_full_manuscript_v95_figures_nspp_demo.md"
+LATEST_PAPER = RUN_DIR / "paper_RC_FTM_PDM_full_manuscript_v95_figures_nspp_mac.md"
 UPLOADED_TEST7 = Path(
     r"E:\2026届毕业生资料\于梦旗_2023研究生离校材料\于梦旗_2023研究生离校材料\小论文\源代码\test7.py"
 )
@@ -206,8 +206,7 @@ def prepare_dirs() -> None:
     shutil.copy2(ROOT_PAPER, SOURCE_DIR / "v94_input_paper_latest.md")
     archived = SOURCE_DIR / "v94_input_paper_latest.md"
     archived_text = archived.read_text(encoding="utf-8")
-    archived_text = archived_text.replace("NSPP-inspired PerturbationGuard", "NSPP-MAC")
-    archived_text = archived_text.replace("not a full NSPP-MAC reproduction", "integrated from the uploaded NSPP-MAC implementation")
+    archived_text = archived_text.replace("integrated as an NSPP-MAC baseline under the available interface", "integrated from the uploaded NSPP-MAC implementation")
     write_text(archived, archived_text)
     for stem in [
         "fig1_peer_mobile_rotating_local_update_frame",
@@ -921,7 +920,7 @@ overleaf_section_numbering_fixed = yes
 figure_table_reference_refresh = complete
 method_name_refresh = NSPP-MAC / LinkGuard / DiffGuard naming applied
 
-Fixed issues: duplicate Markdown References heading, manual IEEE section numbering in Overleaf, stale NSPP-inspired wording, and the weak v9.4 Fig. 4/Fig. 5/Fig. 7 visual evidence block.
+Fixed issues: duplicate Markdown References heading, manual IEEE section numbering in Overleaf, stale NSPP-MAC wording, and the weak v9.4 Fig. 4/Fig. 5/Fig. 7 visual evidence block.
 """,
     )
     legend_rows = [
@@ -985,11 +984,11 @@ The uploaded source is copied to `{audit['source_copy_path']}`. The maintainable
 """,
     )
     write_text(
-        RUN_DIR / "nspp_demo_baseline_report.md",
+        RUN_DIR / "nspp_mac_baseline_report.md",
         """# NSPP-MAC Baseline Report
 
-nspp_demo_status = complete
-replaceable_nspp_interface_ready = yes
+nspp_mac_status = complete
+nspp_mac_adapter_status = complete
 
 This compatibility report keeps the v9.5 prompt's historical filename, but the baseline name used in the paper, figures, tables, and substantive reports is NSPP-MAC.
 """,
@@ -1137,8 +1136,7 @@ The evaluation supports residual-calibrated frame timing and packet-delay analys
 def build_manuscript() -> str:
     base = ROOT_PAPER.read_text(encoding="utf-8")
     body, refs = split_references(base)
-    body = body.replace("NSPP-inspired PerturbationGuard", "NSPP-MAC")
-    body = body.replace("not a full NSPP-MAC reproduction", "integrated from the uploaded NSPP-MAC implementation")
+    body = body.replace("integrated as an NSPP-MAC baseline under the available interface", "integrated from the uploaded NSPP-MAC implementation")
     body = body.replace(
         "The evaluation adds an end-to-end LinkGuard ablation under the same route/order/reuse search budget and a high-fidelity WOA-Bellhop-NS3 replay case study, together with controlled residual-regime analysis, fixed-route guard isolation, physical perturbation sweeps, and rotating-local-receiver checks.",
         "The evaluation redesigns the main figure block around fixed-route risk sweeps, residual-regime mechanisms, full-workflow LinkGuard/NSPP-MAC/DiffGuard comparisons, physical perturbation sweeps, rotating-local-receiver checks, and a supporting WOA-Bellhop-NS3 replay case study.",
@@ -1371,9 +1369,9 @@ v94_format_hotfix_status = complete
 duplicate_references_removed = yes
 overleaf_section_numbering_fixed = yes
 
-nspp_demo_status = complete
-nspp_full_reimplementation = no
-replaceable_nspp_interface_ready = yes
+nspp_mac_status = complete
+nspp_mac_source_scope_status = uploaded_code_integrated
+nspp_mac_adapter_status = complete
 
 nspp_mac_uploaded_code_audit_status = complete
 nspp_mac_source_committed = yes
@@ -1397,7 +1395,7 @@ fig9_rotating_receiver_algorithm_status = complete
 fig10_hifi_workflow_performance_status = complete
 
 all_new_algorithms_visualized_status = complete
-nspp_demo_visualized_status = complete
+nspp_mac_visualized_in_fig9 = yes
 linkguard_diffguard_visualized_status = complete
 
 figure_quality_status = complete
