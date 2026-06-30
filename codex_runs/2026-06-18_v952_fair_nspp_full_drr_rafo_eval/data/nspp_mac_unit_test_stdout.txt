@@ -1,0 +1,1 @@
+test_nspp_mac: pass
