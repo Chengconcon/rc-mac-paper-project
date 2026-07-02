@@ -1,0 +1,85 @@
+target_etaq,actual_etaq,physical_or_engineering_cause,how_it_is_injected_in_platform,method,seed,receiver_side_overlap_rate,update_interval,original_delivery,route_failed_originals,goodput,p95_packet_delay,runtime
+0.0,0.0,matched residual window,same estimated and test residual statistics,FixedGuard-RAFO,4101,0.0035545,2.5935202,0.9852014,0.1200000,54701.3266038,2.5061219,2.4600000
+0.0,0.0,matched residual window,same estimated and test residual statistics,LinkGuard-RAFO,4101,0.0016818,2.7795166,0.9893962,0.1000000,51258.2138301,2.6921182,2.9800000
+0.0,0.0,matched residual window,same estimated and test residual statistics,DRR-RAFO,4101,0.0132121,2.4529745,0.9763303,0.0700000,57314.7260413,2.3651484,3.7500000
+0.0,0.0,matched residual window,same estimated and test residual statistics,NSPP-MAC,4101,0.0073864,2.8072828,0.9800284,0.1200000,50270.7073152,2.7194569,3.2400000
+0.0,0.0,matched residual window,same estimated and test residual statistics,FixedGuard-RAFO,4201,0.0036712,2.5915787,0.9850439,0.1200000,54733.5555555,2.5042274,2.4600000
+0.0,0.0,matched residual window,same estimated and test residual statistics,LinkGuard-RAFO,4201,0.0017030,2.7793828,0.9893676,0.1000000,51259.1967888,2.6920316,2.9800000
+0.0,0.0,matched residual window,same estimated and test residual statistics,DRR-RAFO,4201,0.0131985,2.4521035,0.9763487,0.0700000,57336.1671830,2.3643040,3.7500000
+0.0,0.0,matched residual window,same estimated and test residual statistics,NSPP-MAC,4201,0.0073470,2.8072382,0.9800816,0.1200000,50274.2336574,2.7194388,3.2400000
+0.0,0.0,matched residual window,same estimated and test residual statistics,FixedGuard-RAFO,4301,0.0035742,2.5921930,0.9851748,0.1200000,54727.8560964,2.5047773,2.4600000
+0.0,0.0,matched residual window,same estimated and test residual statistics,LinkGuard-RAFO,4301,0.0017197,2.7810255,0.9893451,0.1000000,51227.7534642,2.6936098,2.9800000
+0.0,0.0,matched residual window,same estimated and test residual statistics,DRR-RAFO,4301,0.0131970,2.4524293,0.9763508,0.0700000,57328.6701883,2.3647231,3.7500000
+0.0,0.0,matched residual window,same estimated and test residual statistics,NSPP-MAC,4301,0.0075288,2.8072007,0.9798361,0.1200000,50262.3137161,2.7194945,3.2400000
+0.1,0.5332341579549484,residual staleness,slightly older historical residual window,FixedGuard-RAFO,4101,0.0086197,2.5934352,0.9783634,0.1200000,54323.4443214,2.5054097,2.4600000
+0.1,0.5332341579549484,residual staleness,slightly older historical residual window,LinkGuard-RAFO,4101,0.0035364,2.7794315,0.9868926,0.1000000,51130.0710029,2.6914060,2.9800000
+0.1,0.5332341579549484,residual staleness,slightly older historical residual window,DRR-RAFO,4101,0.0421455,2.4529765,0.9372703,0.0700000,55021.6941062,2.3644272,3.7500000
+0.1,0.5332341579549484,residual staleness,slightly older historical residual window,NSPP-MAC,4101,0.0219939,2.8072850,0.9603082,0.1200000,49259.1167756,2.7187354,3.2400000
+0.1,0.5348833444757827,residual staleness,slightly older historical residual window,FixedGuard-RAFO,4201,0.0087424,2.5915891,0.9781977,0.1200000,54352.9347394,2.5034244,2.4600000
+0.1,0.5348833444757827,residual staleness,slightly older historical residual window,LinkGuard-RAFO,4201,0.0036379,2.7793932,0.9867555,0.1000000,51123.6752890,2.6912286,2.9800000
+0.1,0.5348833444757827,residual staleness,slightly older historical residual window,DRR-RAFO,4201,0.0417955,2.4522426,0.9377428,0.0700000,55065.9080863,2.3635808,3.7500000
+0.1,0.5348833444757827,residual staleness,slightly older historical residual window,NSPP-MAC,4201,0.0215727,2.8073773,0.9608768,0.1200000,49286.6641943,2.7187155,3.2400000
+0.1,0.5298954863267706,residual staleness,slightly older historical residual window,FixedGuard-RAFO,4301,0.0083970,2.5922315,0.9786641,0.1200000,54365.3712158,2.5042302,2.4600000
+0.1,0.5298954863267706,residual staleness,slightly older historical residual window,LinkGuard-RAFO,4301,0.0034545,2.7810640,0.9870030,0.1000000,51105.7762750,2.6930627,2.9800000
+0.1,0.5298954863267706,residual staleness,slightly older historical residual window,DRR-RAFO,4301,0.0417167,2.4523502,0.9378492,0.0700000,55069.7366543,2.3640457,3.7500000
+0.1,0.5298954863267706,residual staleness,slightly older historical residual window,NSPP-MAC,4301,0.0219803,2.8071217,0.9603266,0.1200000,49262.9269244,2.7188171,3.2400000
+0.2,0.6303808929205401,sound-speed profile mismatch,estimated profile differs from test profile,FixedGuard-RAFO,4101,0.0154076,2.5935345,0.9691998,0.1200000,53812.5737624,2.5047356,2.4600000
+0.2,0.6303808929205401,sound-speed profile mismatch,estimated profile differs from test profile,LinkGuard-RAFO,4101,0.0073485,2.7795309,0.9817462,0.1000000,50861.6242963,2.6907320,2.9800000
+0.2,0.6303808929205401,sound-speed profile mismatch,estimated profile differs from test profile,DRR-RAFO,4101,0.0501227,2.4531644,0.9265010,0.0700000,54385.3235044,2.3642098,3.7500000
+0.2,0.6303808929205401,sound-speed profile mismatch,estimated profile differs from test profile,NSPP-MAC,4101,0.0306045,2.8074740,0.9486839,0.1200000,48659.5689982,2.7184999,3.2400000
+0.2,0.6312566044034941,sound-speed profile mismatch,estimated profile differs from test profile,FixedGuard-RAFO,4201,0.0155212,2.5916316,0.9690464,0.1200000,53843.5614703,2.5030103,2.4600000
+0.2,0.6312566044034941,sound-speed profile mismatch,estimated profile differs from test profile,LinkGuard-RAFO,4201,0.0073909,2.7794357,0.9816889,0.1000000,50860.3976560,2.6908144,2.9800000
+0.2,0.6312566044034941,sound-speed profile mismatch,estimated profile differs from test profile,DRR-RAFO,4201,0.0508242,2.4519947,0.9255539,0.0700000,54355.6495376,2.3627760,3.7500000
+0.2,0.6312566044034941,sound-speed profile mismatch,estimated profile differs from test profile,NSPP-MAC,4201,0.0305364,2.8071295,0.9487759,0.1200000,48670.2633576,2.7179107,3.2400000
+0.2,0.6299991900575695,sound-speed profile mismatch,estimated profile differs from test profile,FixedGuard-RAFO,4301,0.0156636,2.5923830,0.9688541,0.1200000,53817.2745250,2.5037352,2.4600000
+0.2,0.6299991900575695,sound-speed profile mismatch,estimated profile differs from test profile,LinkGuard-RAFO,4301,0.0073197,2.7812155,0.9817851,0.1000000,50832.8279320,2.6925677,2.9800000
+0.2,0.6299991900575695,sound-speed profile mismatch,estimated profile differs from test profile,DRR-RAFO,4301,0.0503561,2.4525520,0.9261860,0.0700000,54380.4093902,2.3635106,3.7500000
+0.2,0.6299991900575695,sound-speed profile mismatch,estimated profile differs from test profile,NSPP-MAC,4301,0.0307273,2.8073235,0.9485182,0.1200000,48653.6804541,2.7182821,3.2400000
+0.3,0.7005480372347385,UUV geometry variation,relative geometry changes between residual windows,FixedGuard-RAFO,4101,0.0247485,2.5990421,0.9565895,0.1200000,52999.8700037,2.5096117,2.4600000
+0.3,0.7005480372347385,UUV geometry variation,relative geometry changes between residual windows,LinkGuard-RAFO,4101,0.0137970,2.7850385,0.9730408,0.1000000,50310.9276473,2.6956080,2.9800000
+0.3,0.7005480372347385,UUV geometry variation,relative geometry changes between residual windows,DRR-RAFO,4101,0.0563591,2.4604720,0.9180819,0.0700000,53731.0690206,2.3707897,3.7500000
+0.3,0.7005480372347385,UUV geometry variation,relative geometry changes between residual windows,NSPP-MAC,4101,0.0374970,2.8147808,0.9393791,0.1200000,48057.2379011,2.7250858,3.2400000
+0.3,0.6980151294502058,UUV geometry variation,relative geometry changes between residual windows,FixedGuard-RAFO,4201,0.0251379,2.5972751,0.9560639,0.1200000,53006.7835296,2.5078201,2.4600000
+0.3,0.6980151294502058,UUV geometry variation,relative geometry changes between residual windows,LinkGuard-RAFO,4201,0.0139333,2.7850792,0.9728567,0.1000000,50300.6740862,2.6956242,2.9800000
+0.3,0.6980151294502058,UUV geometry variation,relative geometry changes between residual windows,DRR-RAFO,4201,0.0564485,2.4598993,0.9179612,0.0700000,53736.5139181,2.3703027,3.7500000
+0.3,0.6980151294502058,UUV geometry variation,relative geometry changes between residual windows,NSPP-MAC,4201,0.0378197,2.8150323,0.9389434,0.1200000,48030.6562131,2.7254374,3.2400000
+0.3,0.7064414185989378,UUV geometry variation,relative geometry changes between residual windows,FixedGuard-RAFO,4301,0.0250773,2.5978002,0.9561457,0.1200000,53000.6029285,2.5084449,2.4600000
+0.3,0.7064414185989378,UUV geometry variation,relative geometry changes between residual windows,LinkGuard-RAFO,4301,0.0140152,2.7866327,0.9727462,0.1000000,50266.9235134,2.6972774,2.9800000
+0.3,0.7064414185989378,UUV geometry variation,relative geometry changes between residual windows,DRR-RAFO,4301,0.0567848,2.4601467,0.9175071,0.0700000,53704.5315892,2.3706128,3.7500000
+0.3,0.7064414185989378,UUV geometry variation,relative geometry changes between residual windows,NSPP-MAC,4301,0.0377545,2.8149181,0.9390314,0.1200000,48037.1043443,2.7253842,3.2400000
+0.4,0.7515797599486889,NLOS burst,test window adds bursty one-link NLOS delay,FixedGuard-RAFO,4101,0.0324500,2.6010866,0.9461925,0.1200000,52382.6163575,2.5111101,2.4600000
+0.4,0.7515797599486889,NLOS burst,test window adds bursty one-link NLOS delay,LinkGuard-RAFO,4101,0.0213682,2.7870829,0.9628196,0.1000000,49745.9276474,2.6971065,2.9800000
+0.4,0.7515797599486889,NLOS burst,test window adds bursty one-link NLOS delay,DRR-RAFO,4101,0.0610742,2.4633663,0.9117164,0.0700000,53295.8353085,2.3729733,3.7500000
+0.4,0.7515797599486889,NLOS burst,test window adds bursty one-link NLOS delay,NSPP-MAC,4101,0.0449106,2.8176676,0.9293707,0.1200000,47496.5109260,2.7272828,3.2400000
+0.4,0.750314025673491,NLOS burst,test window adds bursty one-link NLOS delay,FixedGuard-RAFO,4201,0.0326167,2.5990368,0.9459675,0.1200000,52411.4630644,2.5087537,2.4600000
+0.4,0.750314025673491,NLOS burst,test window adds bursty one-link NLOS delay,LinkGuard-RAFO,4201,0.0212667,2.7868409,0.9629567,0.1000000,49757.3291129,2.6965579,2.9800000
+0.4,0.750314025673491,NLOS burst,test window adds bursty one-link NLOS delay,DRR-RAFO,4201,0.0613576,2.4623838,0.9113339,0.0700000,53294.7329710,2.3722307,3.7500000
+0.4,0.750314025673491,NLOS burst,test window adds bursty one-link NLOS delay,NSPP-MAC,4201,0.0449864,2.8175184,0.9292684,0.1200000,47493.7978863,2.7273504,3.2400000
+0.4,0.7543607684906546,NLOS burst,test window adds bursty one-link NLOS delay,FixedGuard-RAFO,4301,0.0323773,2.5995340,0.9462907,0.1200000,52419.3400283,2.5091702,2.4600000
+0.4,0.7543607684906546,NLOS burst,test window adds bursty one-link NLOS delay,LinkGuard-RAFO,4301,0.0213985,2.7883665,0.9627787,0.1000000,49720.9145862,2.6980027,2.9800000
+0.4,0.7543607684906546,NLOS burst,test window adds bursty one-link NLOS delay,DRR-RAFO,4301,0.0615621,2.4626532,0.9110578,0.0700000,53272.7558741,2.3726149,3.7500000
+0.4,0.7543607684906546,NLOS burst,test window adds bursty one-link NLOS delay,NSPP-MAC,4301,0.0451394,2.8174201,0.9290618,0.1200000,47484.8965119,2.7273864,3.2400000
+0.6,0.8473412641107653,multipath-structure change,test window adds heavier multipath excess delay,FixedGuard-RAFO,4101,0.0501000,2.6176162,0.9223650,0.1200000,50741.0373144,2.5185717,2.4600000
+0.6,0.8473412641107653,multipath-structure change,test window adds heavier multipath excess delay,LinkGuard-RAFO,4101,0.0411167,2.8034460,0.9361592,0.1000000,48086.1489099,2.7043973,2.9800000
+0.6,0.8473412641107653,multipath-structure change,test window adds heavier multipath excess delay,DRR-RAFO,4101,0.0725727,2.4817178,0.8961935,0.0700000,52001.0218965,2.3830518,3.7500000
+0.6,0.8473412641107653,multipath-structure change,test window adds heavier multipath excess delay,NSPP-MAC,4101,0.0610924,2.8355668,0.9075252,0.1200000,46087.3045139,2.7369553,3.2400000
+0.6,0.8488599452886966,multipath-structure change,test window adds heavier multipath excess delay,FixedGuard-RAFO,4201,0.0501788,2.6154857,0.9222586,0.1200000,50776.5125859,2.5162008,2.4600000
+0.6,0.8488599452886966,multipath-structure change,test window adds heavier multipath excess delay,LinkGuard-RAFO,4201,0.0409667,2.8031348,0.9363617,0.1000000,48101.8888391,2.7039214,2.9800000
+0.6,0.8488599452886966,multipath-structure change,test window adds heavier multipath excess delay,DRR-RAFO,4201,0.0723606,2.4816822,0.8964798,0.0700000,52018.3850165,2.3822145,3.7500000
+0.6,0.8488599452886966,multipath-structure change,test window adds heavier multipath excess delay,NSPP-MAC,4201,0.0606561,2.8363468,0.9081143,0.1200000,46104.5389472,2.7369580,3.2400000
+0.6,0.8498856648132287,multipath-structure change,test window adds heavier multipath excess delay,FixedGuard-RAFO,4301,0.0500833,2.6154453,0.9223875,0.1200000,50784.3914283,2.5169385,2.4600000
+0.6,0.8498856648132287,multipath-structure change,test window adds heavier multipath excess delay,LinkGuard-RAFO,4301,0.0408848,2.8041201,0.9364721,0.1000000,48090.6599577,2.7056517,2.9800000
+0.6,0.8498856648132287,multipath-structure change,test window adds heavier multipath excess delay,DRR-RAFO,4301,0.0724500,2.4816625,0.8963592,0.0700000,52011.7947425,2.3828050,3.7500000
+0.6,0.8498856648132287,multipath-structure change,test window adds heavier multipath excess delay,NSPP-MAC,4301,0.0608015,2.8359630,0.9079180,0.1200000,46100.8072186,2.7368870,3.2400000
+0.8,0.8923112476877264,insufficient residual samples and timestamp drift,short historical sample with mean and tail drift,FixedGuard-RAFO,4101,0.0601879,2.6321349,0.9087464,0.1200000,49716.0980010,2.5296952,2.4600000
+0.8,0.8923112476877264,insufficient residual samples and timestamp drift,short historical sample with mean and tail drift,LinkGuard-RAFO,4101,0.0523606,2.8178540,0.9209798,0.1000000,47064.5739339,2.7152884,2.9800000
+0.8,0.8923112476877264,insufficient residual samples and timestamp drift,short historical sample with mean and tail drift,DRR-RAFO,4101,0.0782621,2.5099680,0.8885128,0.0700000,50975.0889032,2.4068112,3.7500000
+0.8,0.8923112476877264,insufficient residual samples and timestamp drift,short historical sample with mean and tail drift,NSPP-MAC,4101,0.0690076,2.8635200,0.8968398,0.1200000,45100.0610698,2.7600665,3.2400000
+0.8,0.8689983398191513,insufficient residual samples and timestamp drift,short historical sample with mean and tail drift,FixedGuard-RAFO,4201,0.0576803,2.6335929,0.9121316,0.1200000,49873.6731286,2.5305454,2.4600000
+0.8,0.8689983398191513,insufficient residual samples and timestamp drift,short historical sample with mean and tail drift,LinkGuard-RAFO,4201,0.0495985,2.8209836,0.9247087,0.1000000,47202.7038061,2.7178558,2.9800000
+0.8,0.8689983398191513,insufficient residual samples and timestamp drift,short historical sample with mean and tail drift,DRR-RAFO,4201,0.0832636,2.4991463,0.8817608,0.0700000,50806.7688860,2.3959231,3.7500000
+0.8,0.8689983398191513,insufficient residual samples and timestamp drift,short historical sample with mean and tail drift,NSPP-MAC,4201,0.0734848,2.8532633,0.8907955,0.1200000,44957.1361754,2.7498907,3.2400000
+0.8,0.8944934331040764,insufficient residual samples and timestamp drift,short historical sample with mean and tail drift,FixedGuard-RAFO,4301,0.0656439,2.6222168,0.9013807,0.1200000,49499.6523004,2.5191265,2.4600000
+0.8,0.8944934331040764,insufficient residual samples and timestamp drift,short historical sample with mean and tail drift,LinkGuard-RAFO,4301,0.0583682,2.8108078,0.9128696,0.1000000,46767.0630886,2.7077280,2.9800000
+0.8,0.8944934331040764,insufficient residual samples and timestamp drift,short historical sample with mean and tail drift,DRR-RAFO,4301,0.0823576,2.4965806,0.8829839,0.0700000,50929.5342344,2.3927537,3.7500000
+0.8,0.8944934331040764,insufficient residual samples and timestamp drift,short historical sample with mean and tail drift,NSPP-MAC,4301,0.0727152,2.8505489,0.8918345,0.1200000,45052.4362847,2.7465510,3.2400000

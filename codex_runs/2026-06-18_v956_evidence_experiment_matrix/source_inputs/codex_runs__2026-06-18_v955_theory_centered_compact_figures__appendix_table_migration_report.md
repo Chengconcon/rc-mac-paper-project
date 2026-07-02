@@ -1,0 +1,11 @@
+# Appendix Table Migration Report
+
+appendix_table_migration_status = complete
+residual_regime_details_moved = table_residual_regime_mechanism_full
+guard_statistics_moved = table_fig5_guard_route_slot_ablation
+parameter_sweep_moved = table_parameter_fixing_summary
+p95_delay_and_runtime_moved = table_cascaded_full_algorithm_summary
+environmental_robustness_full_moved = table_environmental_robustness_full
+rotating_receiver_boundary_full_moved = table_rotating_receiver_boundary_full
+monte_carlo_seed_and_se_details_moved = yes
+detailed_results_moved_to_tables = yes

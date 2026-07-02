@@ -1,0 +1,13 @@
+# Input File Audit Report
+
+missing_required_paths = none
+actual_paths_read =
+- paper_latest.md
+- overleaf/main.tex
+- codex_runs/2026-06-18_v955_theory_centered_compact_figures/final_quality_gate_report.md
+- codex_runs/2026-06-18_v955_theory_centered_compact_figures/figure_quality_gate_report.md
+- codex_runs/2026-06-18_v955_theory_centered_compact_figures/appendix_table_migration_report.md
+- codex_runs/2026-06-18_v955_theory_centered_compact_figures/main_figure_mapping_v954_to_v955_report.md
+- codex_runs/2026-06-18_v955_theory_centered_compact_figures/paper_RC_FTM_PDM_full_manuscript_v955_compact_figures.md
+nspp_source_copy_path = codex_runs/2026-06-18_v956_evidence_experiment_matrix/source_baselines/nspp_mac_uploaded_test7.py
+input_file_audit_status = complete
