@@ -340,29 +340,29 @@ The baselines in the complete comparison are PropOnly, FixedGuard-RAFO, GaussGua
 
 ### B. Controlled Simulation for Theory and Mechanism
 
-Fig. 3 gives controlled residual-window evidence for the timing variable used by RC-FTM. It contrasts a single-link residual tail with the receiver-side ordered residual differential of two conflicting packets. This explains why a guard derived only from marginal link tails can miss the actual receiver-side conflict random variable.
+Fig. 3 shows why the scheduling guard must be tied to the ordered receiver-side residual differential rather than to two independent marginal residual tails. The first two panels separate marginal residuals from \(Z_{i\to j}\), and the interval panel links that random variable to the receiver-side overlap event. The figure is controlled residual-window evidence; it does not compare complete MAC algorithms.
 
-Fig. 4 isolates ordered pair directionality. The lower bound for \(i\!\to\!j\) differs from the bound for \(j\!\to\!i\) because nominal propagation offsets and residual-differential quantiles both change when the order is reversed. This figure does not compare full protocols; it only supports the ordered-guard theory.
+Fig. 4 isolates ordered pair directionality with one dominant conflict pair. The lower bound for \(i\!\to\!j\) differs from the bound for \(j\!\to\!i\) because nominal propagation offsets and residual-differential quantiles both change when the order is reversed. This figure does not compare full protocols; it only supports the ordered-guard theory.
 
-Fig. 5 separates residual regimes. The common-cancel regime shortens DiffGuard relative to LinkGuard because common-mode residuals cancel in the ordered differential. The anti-correlated and asymmetric bursty NLOS regime expands DiffGuard because the ordered differential tail is amplified. DiffGuard is therefore not uniformly shorter. It shrinks protection under common-mode cancellation and expands it when the ordered differential tail is amplified.
+Fig. 5 separates residual regimes without using repeated guard-cost and frame-time views as the same evidence. The common-cancel regime shortens DiffGuard relative to LinkGuard because common-mode residuals cancel in the ordered differential. The anti-correlated-bursty regime is included as a stress-test boundary, not as the default ocean condition. It represents ordered differential-tail amplification caused by asymmetric NLOS delay and opposite residual shifts across the two conflicting arrivals. DiffGuard is therefore not uniformly shorter: it shrinks protection under common-mode cancellation and expands it when the ordered differential tail is amplified.
 
 ### C. Controlled Simulation for Guard and Route-Slot Decomposition
 
 Fig. 6 reports the fixed-route guard-level Pareto sweep. Route, traffic, packet duration, nominal delay, and residual samples are fixed; only the guard policy and risk budget change. The methods are PropOnly, FixedGuard, GaussGuard, LinkGuard, and DiffGuard, so NSPP-MAC and the full DRR-RAFO workflow are deliberately excluded from this guard-level isolation.
 
-Fig. 7 decomposes route-slot organization before cascaded evaluation. LQ-Prop, LQ-Diff, DRR-Prop, and DRR-Diff separate path/order effects from guard effects and record the fixed settings passed to the cascaded layer: \(\epsilon=0.05\), a residual-window interface, receiver-side reuse screening, and RC-PDM frame selection. This figure is used for parameter fixing, not for the final complete-algorithm comparison.
+Fig. 7 is kept as a compact auxiliary figure. LQ-Prop, LQ-Diff, DRR-Prop, and DRR-Diff separate path/order effects from guard effects and record the fixed settings passed to the cascaded layer: \(\epsilon=0.05\), a residual-window interface, receiver-side reuse screening, and RC-PDM frame selection. This figure is used for parameter fixing, not for the final complete-algorithm comparison.
 
 ### D. Cascaded Platform Full-Algorithm Comparison
 
-Fig. 8 is the main full-algorithm comparison after parameters are fixed. All complete algorithms are evaluated under the same cascaded packet-event interface and the same cost accounting after parameters are fixed by controlled simulation. NSPP-MAC is charged for control exchange, route-map exposure, schedule translation, and packet-event accounting. DRR-RAFO is evaluated with full order search, receiver-side reuse screening, and frame selection.
+Fig. 8 is the main full-algorithm comparison after parameters are fixed. It is drawn as a set of tradeoff plots rather than a collection of winner-take-all bars. All complete algorithms are evaluated under the same cascaded packet-event interface and the same cost accounting after parameters are fixed by controlled simulation. NSPP-MAC is charged for control exchange, route-map exposure, schedule translation, and packet-event accounting. DRR-RAFO is evaluated with full order search, receiver-side reuse screening, and frame selection.
 
-The comparison should be read as a tradeoff rather than a universal dominance claim. NSPP-MAC remains a strong low-delay and goodput baseline in benign schedules. DRR-RAFO is expected to be stronger when receiver-side overlap, route-failed originals, and delivery stability dominate the objective under the complete cost model.
+Fig. 8 is not intended to show universal dominance. NSPP-MAC remains competitive in low-delay and goodput-oriented regions. LinkGuard-RAFO gives conservative overlap protection with longer update cost. DRR-RAFO provides a shorter-frame, lower-route-failure operating point while keeping overlap and delivery within the desired range under the full RAFO frame-selection model.
 
 ### E. Cascaded Robustness and Topology Variation
 
-Fig. 9 evaluates robustness under environmental and physical mismatch profiles exposed through the cascaded WOA/Bellhop/packet-event interface. The plotted metrics are receiver-side overlap, original delivery, update interval, and p95 packet delay for NSPP-MAC, LinkGuard-RAFO, and DRR-RAFO. This is not a parameter-tuning sweep; the parameters fixed by the controlled layer are held constant.
+Fig. 9 evaluates robustness under environmental and physical mismatch profiles exposed through the cascaded WOA/Bellhop/packet-event interface. The plotted metrics are receiver-side overlap, original delivery, update interval, and p95 packet delay for the main comparison methods. This is not a parameter-tuning sweep. The parameters fixed by the controlled layer are held constant.
 
-Fig. 10 rotates the local receiver and changes the tested topology view under the same cascaded packet-event evaluation. It checks that the behavior is not a fixed-sink or static-star artifact. The result is again bounded: it validates frame-local receiver rotation, not a general network-layer routing protocol.
+Fig. 10 checks receiver rotation and topology variation under the same cascaded packet-event evaluation. It verifies that the observed behavior is not a fixed-sink or static-star artifact. It does not claim general network-layer routing; the check remains bounded to frame-local receiver rotation and candidate direct/relay opportunities.
 
 ### F. Validity Boundary
 

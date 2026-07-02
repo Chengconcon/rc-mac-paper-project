@@ -1,12 +1,12 @@
-\begin{tabular}{lcccc}
+\begin{tabular}{lccccccccc}
 \hline
-method & receiver\_side\_overlap\_ra & frame\_completion\_time & original\_delivery & route\_failed\_originals \\
+method & overlap\_rate & frame\_completion\_s & original\_delivery & route\_failed\_originals & goodput\_bps & update\_interval\_s & p95\_packet\_delay\_s & runtime\_ms & sample\_count \\
 \hline
-PropOnly & 0.1091350 & 2.2279552 & 0.8360011 & 0.2000000 \\
-FixedGuard-RAFO & 0.0018208 & 2.5992350 & 0.9875418 & 0.1200000 \\
-GaussGuard-RAFO & 0.0063226 & 2.4344790 & 0.9814646 & 0.1200000 \\
-LinkGuard-RAFO & 0.0010465 & 2.7788603 & 0.9902539 & 0.1000000 \\
-NSPP-MAC & 0.0059012 & 2.7274800 & 0.9820334 & 0.1200000 \\
-DRR-RAFO & 0.0081884 & 2.4058109 & 0.9831124 & 0.0700000 \\
+PropOnly & 0.1091350 & 2.2279552 & 0.8360011 & 0.2000000 & 52073.7926402 & 2.3119552 & 2.2249934 & 2.2000000 & 9 \\
+FixedGuard-RAFO & 0.0018209 & 2.5992350 & 0.9875418 & 0.1200000 & 53075.6143074 & 2.6832350 & 2.5962725 & 2.4600000 & 9 \\
+GaussGuard-RAFO & 0.0063226 & 2.4344790 & 0.9814646 & 0.1200000 & 56169.7367975 & 2.5184790 & 2.4315165 & 2.7200000 & 9 \\
+LinkGuard-RAFO & 0.0010465 & 2.7788603 & 0.9902539 & 0.1000000 & 49952.9810067 & 2.8628603 & 2.7758978 & 2.9800000 & 9 \\
+NSPP-MAC & 0.0059012 & 2.7274800 & 0.9820334 & 0.1200000 & 50333.0831112 & 2.8114800 & 2.7240272 & 3.2400000 & 9 \\
+DRR-RAFO & 0.0081884 & 2.4058109 & 0.9831124 & 0.0700000 & 56917.7765354 & 2.4898109 & 2.4023580 & 3.7500000 & 9 \\
 \hline
 \end{tabular}
