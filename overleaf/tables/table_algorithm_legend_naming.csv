@@ -1,4 +1,5 @@
-method_name_in_paper,figure_name,scope,main_algorithm
-DRR-RAFO,DRR-RAFO,"complete proposed method with direct/relay path choice, bounded order search, reuse screening, RC-FTM guard sizing, and RC-PDM frame selection",yes
-NSPP-MAC,NSPP-MAC,"uploaded position-perturbation scheduled MAC baseline charged with common control, route-map, and schedule-translation costs",baseline
-DiffGuard,DiffGuard,"guard component and controlled mechanism, not the complete method name in cascaded main figures",no
+context,label,meaning
+controlled guard,DiffGuard,guard component only
+route-slot ablation,DRR-Diff,route/order component with DiffGuard
+cascaded full algorithm,DRR-RAFO,"full order, reuse, guard, delay, and frame selection"
+external baseline,NSPP-MAC,"costed NSPP-MAC adapter, not timing-only"

@@ -1,0 +1,5 @@
+context,label,meaning
+controlled guard,DiffGuard,guard component only
+route-slot ablation,DRR-Diff,route/order component with DiffGuard
+cascaded full algorithm,DRR-RAFO,"full order, reuse, guard, delay, and frame selection"
+external baseline,NSPP-MAC,"costed NSPP-MAC adapter, not timing-only"

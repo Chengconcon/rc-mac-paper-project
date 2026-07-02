@@ -1,0 +1,17 @@
+# Input File Audit Report
+
+missing_required_paths = overleaf/tables/table_fig8_cascaded_full_algorithm_summary.tex, overleaf/tables/table_fig5_residual_regime_nonredundant.tex
+actual_paths_read =
+- paper_latest.md
+- overleaf/main.tex
+- codex_runs/2026-06-18_v954_tmc_iotj_figure_polish_main_results/final_quality_gate_report.md
+- codex_runs/2026-06-18_v954_tmc_iotj_figure_polish_main_results/figure_quality_gate_report.md
+- codex_runs/2026-06-18_v954_tmc_iotj_figure_polish_main_results/figure_style_audit_tmc_iotj_report.md
+- codex_runs/2026-06-18_v954_tmc_iotj_figure_polish_main_results/figure_redundancy_audit_report.md
+- codex_runs/2026-06-18_v954_tmc_iotj_figure_polish_main_results/fig8_main_tradeoff_redesign_report.md
+- codex_runs/2026-06-18_v954_tmc_iotj_figure_polish_main_results/fig9_robustness_simplification_report.md
+- codex_runs/2026-06-18_v954_tmc_iotj_figure_polish_main_results/fig10_boundary_check_simplification_report.md
+- codex_runs/2026-06-18_v954_tmc_iotj_figure_polish_main_results/fig5_physical_regime_explanation_report.md
+- overleaf/tables/table_figure_claim_alignment.tex
+
+input_file_audit_status = complete

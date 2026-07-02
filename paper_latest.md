@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Peer-mobile unmanned underwater vehicle teams exchange state, sensing summaries, ranging responses, and relay updates through acoustic links whose propagation delays are long, uncertain, and strongly coupled to local geometry. Scheduled MAC can exploit this structure, but a schedule sized from nominal propagation or independent single-link residual tails can be either fragile or overly conservative. This paper develops DRR-RAFO, a residual-calibrated frame organization method for peer-mobile local update and relay frames. The core timing model sizes receiver-side separation from ordered residual differentials, namely the relative arrival residual of two conflicting packets, rather than from isolated link tails. DRR-RAFO combines frame-local direct/relay path selection, transmission-opportunity ordering, reusable variable-slot assignment, RC-FTM guard sizing, and RC-PDM packet-delay evaluation. The evaluation is organized as a two-level framework: controlled simulations explain the residual-differential timing mechanism, tune parameters, and isolate route-slot components; after parameters are fixed, complete algorithms are compared on a WOA-Bellhop-NS-3 cascaded platform with common packet-event and metric accounting. Results show a costed tradeoff: NSPP-MAC remains a strong low-delay and goodput baseline in benign cases, while DRR-RAFO improves receiver-side overlap control, route-failed originals, and delivery robustness when residual-differential timing and full RAFO frame selection matter.
+Peer-mobile unmanned underwater vehicle teams exchange local updates and relay packets over acoustic links whose delays are long, uncertain, and geometry dependent. This paper develops DRR-RAFO, a residual-calibrated variable-slot MAC method that sizes receiver-side guards from ordered residual differentials, organizes frame-local direct/relay candidates, screens receiver-side reuse, and evaluates delay through RC-FTM and RC-PDM. The revised manuscript centers the evidence around eight main figures: the problem scene, the two-level evaluation platform, the residual-differential theory, the DRR-RAFO frame organization, controlled mechanism ablation, cascaded full-algorithm tradeoff, environmental robustness, and rotating-receiver boundary checks. The results are presented as a costed tradeoff rather than a universal dominance claim: NSPP-MAC remains a strong low-delay and goodput baseline, while DRR-RAFO improves overlap control and route-failure behavior when residual-differential timing and full frame selection matter.
 
 ## IEEE Keywords
 
@@ -130,6 +130,8 @@ The protocol can be implemented with either a centralized temporary organizer or
 This boundary also clarifies feedback. After a frame executes, acknowledgments, ranging messages, or localization updates can refresh residual samples and link feasibility indicators. The next frame may then choose another local receiver or another relay candidate. The residual-calibrated timing layer does not assume that the same receiver, relay, or residual distribution persists forever. It only assumes that the current residual samples are relevant to the next scheduled frame over the short quasi-static interval.
 
 ## IV. Residual-Calibrated Frame Timing
+
+Fig. 3 summarizes the theory behind the ordered residual-differential guard. It first shows that the receiver-side overlap event is governed by the ordered differential residual, then illustrates directional asymmetry under order reversal, and finally shows that DiffGuard can either shrink or expand protection depending on whether common residual components cancel or the differential tail is amplified.
 
 ### A. Arrival-Interval Overlap Model
 
@@ -285,9 +287,11 @@ RC-FTM receives the frame-local opportunity set, receiver-side conflict set, nom
 
 Proposition 3 states that ordered residual-differential guards can change the preferred slot order even when marginal residual statistics are comparable. Consider two feasible orders over the same receiver-side conflict set. If their marginal link tails are similar but one order contains a smaller ordered differential quantile \(Q_{1-\epsilon}(Z_{i\rightarrow j})\) on the dominant adjacent conflict, then Lemma 2 gives that order a smaller slot-length lower bound. This is not a claim that every greedy order is globally optimal. It is a structural implication: the guard is not only a safety margin, but also a scheduling signal that can change the preferred order.
 
-Table 9 reports the rechecked data-derived order example used to support Proposition 3. Both orders are extracted from the fixed-route residual window with seed 1, \(\sigma_p=20\) m, \(p_{\mathrm{nlos}}=0.10\), and \(\epsilon=0.05\). The table adds the source conflict pair, residual-window identifier, and dominant pair so that the example is not mistaken for a purely constructed illustration. The example proves only the intended structural point: order can matter because the dominant ordered differential changes. It does not prove global order optimality over all feasible permutations.
+A rechecked data-derived order example supports Proposition 3. Both orders are extracted from the fixed-route residual window with seed 1, \(\sigma_p=20\) m, \(p_{\mathrm{nlos}}=0.10\), and \(\epsilon=0.05\). The table adds the source conflict pair, residual-window identifier, and dominant pair so that the example is not mistaken for a purely constructed illustration. The example proves only the intended structural point: order can matter because the dominant ordered differential changes. It does not prove global order optimality over all feasible permutations.
 
 ## V. Packet Delay, Frame Selection, and Complexity
+
+Fig. 4 summarizes the DRR-RAFO workflow. It separates candidate direct/relay construction, transmission-opportunity ordering, receiver-side reuse screening, RC-FTM guard sizing, RC-PDM delay evaluation, and frame selection, so DRR-RAFO is not reduced to DiffGuard plus a greedy order.
 
 ### A. RC-PDM
 
@@ -332,49 +336,33 @@ where \(\mathrm{LP}_\pi\) is the cost of solving the timing model and \(H_k\) is
 
 ### A. Two-Level Evaluation Design and Cascaded Platform
 
-Fig. 2 summarizes the two-level evaluation design and the WOA-Bellhop-NS-3 / NS3Factory cascaded platform. Controlled simulations are used to explain the theory, tune parameters, and isolate mechanisms. After the parameters are fixed, full algorithm comparisons are performed on the WOA-Bellhop-NS-3 cascaded platform under a common packet-event and metric interface.
+Fig. 2 summarizes the two-level evaluation design and the WOA-Bellhop-NS-3 / NS3Factory cascaded platform. Controlled simulations are used to explain the theory, tune parameters, and isolate mechanisms. After the parameters are fixed, complete algorithm comparisons are performed on the cascaded packet-event platform under a common metric interface.
 
-The two levels are intentionally separated. The controlled layer provides repeatable residual windows, fixed routes, and controlled perturbations so that RC-FTM guard behavior and RC-PDM delay effects can be inspected without conflating them with packet-event replay. The cascaded layer then evaluates complete algorithms with fixed parameters, common control accounting, route-map cost, schedule translation, receiver-side overlap, update interval, original delivery, route-failed originals, p95 delay, goodput, and runtime. The complete method is denoted DRR-RAFO in the cascaded figures; DiffGuard is only its ordered residual-differential guard component.
+### B. Controlled Mechanism Ablation
 
-The baselines in the complete comparison are PropOnly, FixedGuard-RAFO, GaussGuard-RAFO, LinkGuard-RAFO, NSPP-MAC, and DRR-RAFO. NSPP-MAC uses the v9.5.2 costed adapter, so it is not a timing-only curve. DRR-RAFO uses the v9.5.2 order, reuse, and frame-selection process, so it is not a greedy DiffGuard schedule.
+Fig. 5 compacts the controlled mechanism evidence before the cascaded evaluation. Fig. 5(a) keeps the fixed-route guard-level Pareto view, where only the guard policy and risk budget change. Fig. 5(b) keeps the route-slot decomposition needed to justify the fixed parameters passed to the cascaded platform. NSPP-MAC is deliberately excluded from this guard-level isolation because it is a complete MAC baseline rather than a guard component.
 
-### B. Controlled Simulation for Theory and Mechanism
+### C. Cascaded Full-Algorithm Tradeoff
 
-Fig. 3 shows why the scheduling guard must be tied to the ordered receiver-side residual differential rather than to two independent marginal residual tails. The first two panels separate marginal residuals from \(Z_{i\to j}\), and the interval panel links that random variable to the receiver-side overlap event. The figure is controlled residual-window evidence; it does not compare complete MAC algorithms.
+Fig. 6 is the sole main complete-algorithm performance figure. It compares PropOnly, FixedGuard-RAFO, GaussGuard-RAFO, LinkGuard-RAFO, costed NSPP-MAC, and full DRR-RAFO under fixed parameters. The figure is not intended to show universal dominance. NSPP-MAC remains competitive in low-delay and goodput-oriented regions, LinkGuard-RAFO gives conservative overlap protection with longer update cost, and DRR-RAFO provides a shorter-frame, lower-route-failure operating point while keeping overlap and delivery within the desired range.
 
-Fig. 4 isolates ordered pair directionality with one dominant conflict pair. The lower bound for \(i\!\to\!j\) differs from the bound for \(j\!\to\!i\) because nominal propagation offsets and residual-differential quantiles both change when the order is reversed. This figure does not compare full protocols; it only supports the ordered-guard theory.
+### D. Environmental Robustness
 
-Fig. 5 separates residual regimes without using repeated guard-cost and frame-time views as the same evidence. The common-cancel regime shortens DiffGuard relative to LinkGuard because common-mode residuals cancel in the ordered differential. The anti-correlated-bursty regime is included as a stress-test boundary, not as the default ocean condition. It represents ordered differential-tail amplification caused by asymmetric NLOS delay and opposite residual shifts across the two conflicting arrivals. DiffGuard is therefore not uniformly shorter: it shrinks protection under common-mode cancellation and expands it when the ordered differential tail is amplified.
+Fig. 7 evaluates environmental and physical mismatch through the cascaded WOA/Bellhop/packet-event interface. Fig. 7 is not a parameter-tuning sweep. The parameters fixed by the controlled layer are held constant, and the perturbations are exposed through the cascaded interface rather than retuned for each mismatch level.
 
-### C. Controlled Simulation for Guard and Route-Slot Decomposition
+### E. Rotating Receiver and Topology Boundary
 
-Fig. 6 reports the fixed-route guard-level Pareto sweep. Route, traffic, packet duration, nominal delay, and residual samples are fixed; only the guard policy and risk budget change. The methods are PropOnly, FixedGuard, GaussGuard, LinkGuard, and DiffGuard, so NSPP-MAC and the full DRR-RAFO workflow are deliberately excluded from this guard-level isolation.
-
-Fig. 7 is kept as a compact auxiliary figure. LQ-Prop, LQ-Diff, DRR-Prop, and DRR-Diff separate path/order effects from guard effects and record the fixed settings passed to the cascaded layer: \(\epsilon=0.05\), a residual-window interface, receiver-side reuse screening, and RC-PDM frame selection. This figure is used for parameter fixing, not for the final complete-algorithm comparison.
-
-### D. Cascaded Platform Full-Algorithm Comparison
-
-Fig. 8 is the main full-algorithm comparison after parameters are fixed. It is drawn as a set of tradeoff plots rather than a collection of winner-take-all bars. All complete algorithms are evaluated under the same cascaded packet-event interface and the same cost accounting after parameters are fixed by controlled simulation. NSPP-MAC is charged for control exchange, route-map exposure, schedule translation, and packet-event accounting. DRR-RAFO is evaluated with full order search, receiver-side reuse screening, and frame selection.
-
-Fig. 8 is not intended to show universal dominance. NSPP-MAC remains competitive in low-delay and goodput-oriented regions. LinkGuard-RAFO gives conservative overlap protection with longer update cost. DRR-RAFO provides a shorter-frame, lower-route-failure operating point while keeping overlap and delivery within the desired range under the full RAFO frame-selection model.
-
-### E. Cascaded Robustness and Topology Variation
-
-Fig. 9 evaluates robustness under environmental and physical mismatch profiles exposed through the cascaded WOA/Bellhop/packet-event interface. The plotted metrics are receiver-side overlap, original delivery, update interval, and p95 packet delay for the main comparison methods. This is not a parameter-tuning sweep. The parameters fixed by the controlled layer are held constant.
-
-Fig. 10 checks receiver rotation and topology variation under the same cascaded packet-event evaluation. It verifies that the observed behavior is not a fixed-sink or static-star artifact. It does not claim general network-layer routing; the check remains bounded to frame-local receiver rotation and candidate direct/relay opportunities.
+Fig. 8 checks receiver rotation and topology variation. It does not claim general network-layer routing; the check remains bounded to frame-local receiver rotation and candidate direct/relay opportunities. The purpose is to verify that the main tradeoff is not only a fixed-sink or static-star artifact.
 
 ### F. Validity Boundary
 
-The evaluation uses controlled simulation and cascaded high-fidelity evaluation for different roles. Controlled simulation explains the residual-differential timing mechanism, isolates guard and route-slot components, and fixes parameters. The cascaded platform is used for complete-algorithm comparison, robustness, and rotating-receiver checks after those parameters are fixed.
-
-The study does not claim a full reproduction of AS-MAC or AB-MAC. DRR-RAFO is not a general network-layer routing protocol; it assumes candidate direct and one-hop relay paths are available to the frame scheduler. The cascaded platform provides the fixed-parameter complete-algorithm evaluation layer, but the paper also does not claim that every figure is a cascaded experiment. Finally, DRR-RAFO is not claimed to outperform NSPP-MAC on every metric. The intended claim is a costed tradeoff: NSPP-MAC can be strong on low delay and goodput, while DRR-RAFO improves receiver-side overlap control, route-failed originals, and delivery robustness when the complete RAFO cost model is applied.
+The study borrows figure organization from AS-MAC, AB-MAC, NSPP-MAC, and packet-delay scheduling papers, but it does not claim to reproduce their original numerical results. Controlled simulation and cascaded high-fidelity evaluation are used for different roles: controlled figures explain theory and mechanism, while the cascaded platform supports fixed-parameter complete-algorithm comparison, environmental robustness, and receiver-rotation boundary checks. DRR-RAFO is not claimed to outperform NSPP-MAC on every metric and is not presented as a general network-layer routing protocol.
 
 ## VII. Conclusion
 
-This work advances DRR-RAFO, a residual-calibrated variable-slot MAC design for peer-mobile UUV local update and relay frames. The method guards ordered receiver-side residual differentials, organizes frame-local direct/relay candidates, screens receiver-side reuse, and evaluates packet delay through RC-FTM and RC-PDM. The revised figure system separates the problem setting, the two-level evaluation design, controlled mechanism evidence, and cascaded complete-algorithm results.
+This paper presents DRR-RAFO, a residual-calibrated variable-slot MAC design for peer-mobile UUV local update and relay frames. The compact figure system now follows a clearer evidence chain: problem model, evaluation platform, residual-differential theory, protocol frame organization, controlled mechanism ablation, cascaded tradeoff, environmental robustness, and receiver-rotation boundary checking.
 
-The claims remain bounded. Controlled simulations are used for theory, mechanism isolation, and parameter fixing, while the WOA-Bellhop-NS-3 cascaded platform is used for fixed-parameter complete-algorithm comparison and robustness checks. The paper does not claim full AS-MAC or AB-MAC reproduction, does not present DRR-RAFO as a general network-layer routing protocol, and does not claim universal superiority over NSPP-MAC. Within these boundaries, the evidence shows that residual-differential timing and full RAFO frame selection improve the costed overlap-delivery tradeoff in regimes where receiver-side conflict risk and route-failed originals dominate.
+The conclusions are intentionally bounded. The paper borrows figure organization from AS-MAC, AB-MAC, NSPP-MAC, and scheduled packet-delay studies, but it does not claim full reproduction of those protocols' numerical results. It also does not claim that every experiment is cascaded, that DRR-RAFO is a general network-layer routing protocol, or that DRR-RAFO dominates NSPP-MAC on every metric. Within the stated scope, the evidence supports the main claim: ordered residual-differential timing and full RAFO frame selection improve the costed overlap-delivery-route-failure tradeoff when receiver-side conflict risk and route-failed originals are important.
 
 ## References
 
