@@ -5,26 +5,98 @@
   "switch_time_s": 0.012,
   "history_frames": 48,
   "minimum_transition_samples": 24,
-  "fallback_margin_s": 0.010,
-  "epsilon_values": [0.005, 0.01, 0.02, 0.03, 0.05, 0.08, 0.10, 0.15, 0.20],
-  "transition_risk_requirement": 0.10,
-  "calibration_regimes": ["E2", "E3", "E4", "E6"],
-  "core_seeds": [2026071401, 2026071402, 2026071403, 2026071404, 2026071405, 2026071406, 2026071407, 2026071408, 2026071409, 2026071410],
-  "regimes": ["E1", "E2", "E3", "E4", "E5", "E6"],
-  "methods": ["Fixed-TDMA", "AB-style Det.", "Marginal-Guard", "Gaussian-Differential", "RDVS-MAC"],
+  "fallback_margin_s": 0.01,
+  "epsilon_values": [
+    0.005,
+    0.01,
+    0.02,
+    0.03,
+    0.05,
+    0.08,
+    0.1,
+    0.15,
+    0.2
+  ],
+  "transition_risk_requirement": 0.1,
+  "calibration_regimes": [
+    "E2",
+    "E3",
+    "E4",
+    "E6"
+  ],
+  "core_seeds": [
+    2026071401,
+    2026071402,
+    2026071403,
+    2026071404,
+    2026071405,
+    2026071406,
+    2026071407,
+    2026071408,
+    2026071409,
+    2026071410
+  ],
+  "regimes": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+  ],
+  "methods": [
+    "Fixed-TDMA",
+    "AB-style Det.",
+    "Marginal-Guard",
+    "Gaussian-Differential",
+    "RDVS-MAC"
+  ],
   "environment_node_count": 10,
   "calibration_test_frames": 16,
   "environment_test_frames": 12,
   "ablation_test_frames": 12,
-  "ablation_regimes": ["E2", "E3", "E4", "E6"],
-  "residual_model_regimes": ["E2", "E3", "E4", "E6"],
-  "scale_node_counts": [4, 6, 8, 10, 12, 16, 20],
-  "scale_methods": ["Fixed-TDMA", "AB-style Det.", "Gaussian-Differential", "RDVS-MAC"],
+  "ablation_regimes": [
+    "E2",
+    "E3",
+    "E4",
+    "E6"
+  ],
+  "residual_model_regimes": [
+    "E2",
+    "E3",
+    "E4",
+    "E6"
+  ],
+  "scale_node_counts": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    16,
+    20
+  ],
+  "scale_methods": [
+    "Fixed-TDMA",
+    "AB-style Det.",
+    "Gaussian-Differential",
+    "RDVS-MAC"
+  ],
   "scale_regime": "E4",
   "scale_test_frames": 6,
   "dynamic_node_count": 8,
-  "dynamic_methods": ["Fixed-TDMA", "AB-style Det.", "Gaussian-Differential", "RDVS-MAC"],
-  "dynamic_phase_regimes": ["E1", "E4", "E6", "E1"],
+  "dynamic_methods": [
+    "Fixed-TDMA",
+    "AB-style Det.",
+    "Gaussian-Differential",
+    "RDVS-MAC"
+  ],
+  "dynamic_phase_regimes": [
+    "E1",
+    "E4",
+    "E6",
+    "E1"
+  ],
   "dynamic_phase_cycles": 60,
   "geometry_update_period": 4,
   "control_header_bytes": 24,
@@ -35,5 +107,7 @@
   "exact_solver_max_nodes": 10,
   "heuristic_candidate_limit": 24,
   "heuristic_local_rounds": 4,
-  "bootstrap_resamples": 10000
+  "bootstrap_resamples": 10000,
+  "selected_gaussian_epsilon": 0.03,
+  "selected_empirical_epsilon": 0.05
 }
