@@ -14,8 +14,9 @@ The run is gated. Full paper reconstruction proceeds only if the residual-driven
 
 ## Status
 
-- Branch audit: in progress
-- Broadcast feasibility gate: pending
-- Full experiment matrix: blocked until the gate passes
-- Manuscript rewrite: blocked until the gate passes
+- Branch audit: complete
+- Broadcast feasibility gate: passed
+- Full experiment matrix: in progress
+- Manuscript rewrite: pending full broadcast evidence
 
+The preregistered gate passed for all three tested regimes and node counts. See `reports/broadcast_order_feasibility_gate.md`; no post-hoc parameter amplification or seed removal was used.
