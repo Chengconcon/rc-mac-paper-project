@@ -1,0 +1,23 @@
+{
+  "model": "RC-BFM",
+  "protocol": "RDVS-MAC",
+  "epsilon_star": 0.02,
+  "methods": [
+    "ALOHA-Broadcast",
+    "Fixed-TDMA",
+    "AB-style Det.",
+    "Gaussian-Chance",
+    "RDVS-MAC"
+  ],
+  "regimes": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+  ],
+  "core_seed_count": 10,
+  "packet_event_semantics": "N(N-1) intended receptions per cycle",
+  "legacy_collection_values_reused": false
+}

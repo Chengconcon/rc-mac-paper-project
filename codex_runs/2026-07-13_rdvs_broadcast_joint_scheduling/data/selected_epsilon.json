@@ -1,0 +1,5 @@
+{
+  "epsilon_star": 0.02,
+  "selection_rule": "minimum mean cycle among worst-case transition UCB95 <= requirement",
+  "requirement": 0.1
+}
