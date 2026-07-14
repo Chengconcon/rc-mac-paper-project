@@ -1,0 +1,28 @@
+{
+  "model": "RC-BFM",
+  "protocol": "RDVS-MAC",
+  "selected_risk_parameters": {
+    "Gaussian-Differential": 0.03,
+    "RDVS-MAC": 0.05
+  },
+  "methods": [
+    "Fixed-TDMA",
+    "AB-style Det.",
+    "Marginal-Guard",
+    "Gaussian-Differential",
+    "RDVS-MAC"
+  ],
+  "regimes": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+  ],
+  "core_seed_count": 10,
+  "packet_event_semantics": "continuous-cycle N(N-1) target receptions",
+  "residual_history_semantics": "successful reception or detectable preamble only",
+  "native_ns3_execution": false,
+  "legacy_collection_values_reused": false
+}
