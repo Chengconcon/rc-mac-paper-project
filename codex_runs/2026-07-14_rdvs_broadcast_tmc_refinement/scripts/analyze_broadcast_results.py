@@ -1,184 +1,458 @@
 #!/usr/bin/env python3
-"""Produce paired statistics, LaTeX tables, and evidence reports."""
+"""Analyze refined broadcast evidence and generate paper tables/reports."""
 
 from __future__ import annotations
 
 import csv
-import hashlib
 import json
+import sys
 from pathlib import Path
-from typing import Any
+from typing import Iterable
 
 import numpy as np
+import pandas as pd
 
 RUN_ROOT = Path(__file__).resolve().parents[1]
-METHODS = ["ALOHA-Broadcast", "Fixed-TDMA", "AB-style Det.", "Gaussian-Chance", "RDVS-MAC"]
-REGIMES = ["E1", "E2", "E3", "E4", "E5", "E6"]
+sys.path.insert(0, str(RUN_ROOT / "scripts"))
+
+from broadcast_transition_model import (  # noqa: E402
+    BellhopArrivalDatabase,
+    formation_geometry,
+    generate_link_residuals,
+    materialize_directed_links,
+)
+from run_broadcast_experiment_matrix import control_overhead_s  # noqa: E402
 
 
-def read_csv(name: str) -> list[dict[str, str]]:
-    with (RUN_ROOT / "data" / name).open(newline="", encoding="utf-8") as handle:
-        return list(csv.DictReader(handle))
-
-
-def bootstrap_ci(values: list[float], seed: int, resamples: int = 10000) -> tuple[float, float]:
-    array = np.asarray(values, dtype=float)
+def paired_bootstrap(
+    values: Iterable[float], seed: int, resamples: int = 10000
+) -> tuple[float, float]:
+    array = np.asarray(tuple(values), dtype=float)
     rng = np.random.default_rng(seed)
     means = np.mean(rng.choice(array, (resamples, len(array)), replace=True), axis=1)
     return float(np.quantile(means, 0.025)), float(np.quantile(means, 0.975))
 
 
-def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fields = list(rows[0])
+def write_csv(path: Path, rows: list[dict[str, object]]) -> None:
+    if not rows:
+        raise ValueError(f"No rows for {path}")
+    fields: list[str] = []
+    for row in rows:
+        for key in row:
+            if key not in fields:
+                fields.append(key)
     with path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         writer.writerows(rows)
 
 
-def paired_environment_findings(rows: list[dict[str, str]]) -> list[dict[str, Any]]:
-    findings = []
-    for regime_index, regime in enumerate(REGIMES):
-        subset = [row for row in rows if row["regime"] == regime]
-        throughput_means = {
-            method: np.mean([float(row["reliable_broadcast_throughput_bps"]) for row in subset if row["method"] == method])
-            for method in METHODS if method != "RDVS-MAC"
-        }
-        strongest = max(throughput_means, key=throughput_means.get)
-        seeds = sorted({int(row["seed"]) for row in subset})
-        differences = []
-        relative = []
-        for seed in seeds:
-            rdvs = next(float(row["reliable_broadcast_throughput_bps"]) for row in subset if row["method"] == "RDVS-MAC" and int(row["seed"]) == seed)
-            baseline = next(float(row["reliable_broadcast_throughput_bps"]) for row in subset if row["method"] == strongest and int(row["seed"]) == seed)
-            differences.append(rdvs - baseline)
-            relative.append(100.0 * (rdvs - baseline) / max(baseline, 1e-12))
-        low, high = bootstrap_ci(differences, 22000 + regime_index)
-        rel_low, rel_high = bootstrap_ci(relative, 23000 + regime_index)
-        findings.append(
-            {
-                "regime": regime,
-                "strongest_baseline": strongest,
-                "sample_count": len(seeds),
-                "rdvs_mean_throughput_bps": float(np.mean([float(row["reliable_broadcast_throughput_bps"]) for row in subset if row["method"] == "RDVS-MAC"])),
-                "baseline_mean_throughput_bps": throughput_means[strongest],
-                "paired_mean_difference_bps": float(np.mean(differences)),
-                "paired_difference_ci95_low_bps": low,
-                "paired_difference_ci95_high_bps": high,
-                "paired_relative_difference_pct": float(np.mean(relative)),
-                "paired_relative_ci95_low_pct": rel_low,
-                "paired_relative_ci95_high_pct": rel_high,
-                "statistically_distinguishable": "yes" if low > 0.0 or high < 0.0 else "no",
-            }
+def tex_escape(value: object) -> str:
+    return str(value).replace("_", r"\_").replace("%", r"\%")
+
+
+def write_tex_table(
+    path: Path,
+    headers: list[str],
+    rows: list[list[object]],
+    alignment: str,
+) -> None:
+    lines = [
+        r"\begin{tabular}{" + alignment + "}",
+        r"\hline",
+        " & ".join(headers) + r" \\",
+        r"\hline",
+    ]
+    lines.extend(" & ".join(tex_escape(value) for value in row) + r" \\" for row in rows)
+    lines.extend([r"\hline", r"\end{tabular}", ""])
+    path.write_text("\n".join(lines), encoding="utf-8")
+
+
+def calibration_report(
+    summary: pd.DataFrame, selected: dict[str, float]
+) -> None:
+    lines = ["# Matched Risk Calibration", ""]
+    for method, epsilon in selected.items():
+        row = summary[
+            (summary["method"] == method) & (summary["epsilon"] == epsilon)
+        ].iloc[0]
+        lines.append(
+            f"- {method}: epsilon={epsilon:.3f}, worst-regime transition-risk "
+            f"UCB95={100*row['worst_case_transition_violation_ucb95']:.2f}%, "
+            f"mean receiver overlap={100*row['mean_receiver_overlap_rate']:.3f}%, "
+            f"mean cycle={row['mean_cycle_length_s']:.3f} s."
         )
-    return findings
+    lines.extend(
+        [
+            "",
+            "The two selected empirical tail indices differ because a Gaussian fit and "
+            "an empirical quantile do not map the same nominal index to the same held-out risk.",
+        ]
+    )
+    (RUN_ROOT / "reports" / "risk_calibration_report.md").write_text(
+        "\n".join(lines) + "\n", encoding="utf-8"
+    )
 
 
-def ablation_decomposition(rows: list[dict[str, str]]) -> list[dict[str, Any]]:
-    metrics = ["cycle_length_s", "receiver_overlap_rate", "broadcast_reception_ratio", "reliable_broadcast_throughput_bps"]
-    output = []
-    for regime in ("E2", "E4", "E6"):
-        subset = [row for row in rows if row["regime"] == regime]
-        for metric in metrics:
-            means = {
-                variant: float(np.mean([float(row[metric]) for row in subset if row["variant"] == variant]))
-                for variant in sorted({row["variant"] for row in subset})
-            }
-            v0 = means["V0 deterministic + fixed"]
-            v1 = means["V1 residual + fixed"]
-            v2 = means["V2 deterministic + optimized"]
-            v3 = means["V3 residual + optimized"]
-            output.append(
+def paired_environment_findings(environment: pd.DataFrame) -> pd.DataFrame:
+    metrics = {
+        "cycle_length_s": "cycle",
+        "receiver_overlap_rate": "overlap",
+        "aggregate_delivered_reception_goodput_bps": "goodput",
+        "all_destination_broadcast_success_ratio": "all_destination_success",
+    }
+    rows = []
+    for regime in sorted(environment["regime"].unique()):
+        target = environment[
+            (environment["regime"] == regime)
+            & (environment["method"] == "RDVS-MAC")
+        ].set_index("seed")
+        for baseline in (
+            "Fixed-TDMA",
+            "AB-style Det.",
+            "Marginal-Guard",
+            "Gaussian-Differential",
+        ):
+            other = environment[
+                (environment["regime"] == regime)
+                & (environment["method"] == baseline)
+            ].set_index("seed")
+            for metric, label in metrics.items():
+                diff = target[metric] - other[metric]
+                low, high = paired_bootstrap(
+                    diff.values, 31000 + len(rows) * 17
+                )
+                relative = 100.0 * diff / np.maximum(np.abs(other[metric]), 1e-12)
+                rel_low, rel_high = paired_bootstrap(
+                    relative.values, 32000 + len(rows) * 19
+                )
+                rows.append(
+                    {
+                        "regime": regime,
+                        "baseline": baseline,
+                        "metric": label,
+                        "sample_count": len(diff),
+                        "paired_mean_difference": float(diff.mean()),
+                        "paired_ci95_low": low,
+                        "paired_ci95_high": high,
+                        "paired_relative_difference_pct": float(relative.mean()),
+                        "paired_relative_ci95_low_pct": rel_low,
+                        "paired_relative_ci95_high_pct": rel_high,
+                    }
+                )
+    return pd.DataFrame(rows)
+
+
+def common_receiver_decomposition(
+    config: dict[str, object], selected_empirical: float
+) -> pd.DataFrame:
+    database = BellhopArrivalDatabase(
+        RUN_ROOT
+        / "source_inputs"
+        / "bellhop"
+        / "woa23_april_18n150e_native_arrivals.json"
+    )
+    node_count = int(config["environment_node_count"])
+    _, nominal, windows, _ = materialize_directed_links(
+        database, formation_geometry(node_count)
+    )
+    rows = []
+    epsilon = selected_empirical
+    tail = max(epsilon / 2.0, 1e-6)
+    for regime in config["residual_model_regimes"]:
+        for seed in config["core_seeds"]:
+            history = generate_link_residuals(
+                regime, int(config["history_frames"]), nominal, windows, int(seed)
+            )
+            centers = np.zeros((node_count, node_count), dtype=float)
+            for tx in range(node_count):
+                for rx in range(node_count):
+                    if tx != rx:
+                        centers[tx, rx] = float(
+                            np.median(history[:, tx, rx][np.isfinite(history[:, tx, rx])])
+                        )
+            centered = history - centers.reshape(1, node_count, node_count)
+            paired_values = []
+            marginal_values = []
+            for left in range(node_count):
+                for right in range(node_count):
+                    if left == right:
+                        continue
+                    for receiver in range(node_count):
+                        if receiver in (left, right):
+                            continue
+                        left_values = centered[:, left, receiver]
+                        right_values = centered[:, right, receiver]
+                        paired = left_values - right_values
+                        paired_values.append(
+                            float(np.quantile(paired[np.isfinite(paired)], 1.0 - epsilon))
+                        )
+                        marginal_values.append(
+                            float(
+                                np.quantile(
+                                    left_values[np.isfinite(left_values)], 1.0 - tail
+                                )
+                                + np.quantile(
+                                    -right_values[np.isfinite(right_values)], 1.0 - tail
+                                )
+                            )
+                        )
+            rows.append(
                 {
                     "regime": regime,
-                    "metric": metric,
-                    "v0": v0,
-                    "v1": v1,
-                    "v2": v2,
-                    "v3": v3,
-                    "residual_effect_fixed": v1 - v0,
-                    "deterministic_order_effect": v2 - v0,
-                    "residual_effect_optimized": v3 - v2,
-                    "factor_interaction": (v3 - v2) - (v1 - v0),
+                    "seed": seed,
+                    "mean_empirical_paired_margin_s": float(np.mean(paired_values)),
+                    "mean_independent_marginal_margin_s": float(
+                        np.mean(marginal_values)
+                    ),
+                    "marginal_excess_s": float(
+                        np.mean(marginal_values) - np.mean(paired_values)
+                    ),
                 }
             )
-    return output
+    return pd.DataFrame(rows)
 
 
-def latex_escape(value: str) -> str:
-    return value.replace("_", r"\_").replace("%", r"\%")
+def order_decomposition(cross: pd.DataFrame) -> pd.DataFrame:
+    pivot = cross.pivot_table(
+        index=["regime", "seed"],
+        columns="order_type",
+        values="empirical_reevaluated_cycle_s",
+    ).reset_index()
+    denominator = pivot["empirical optimal"]
+    pivot["G_geom"] = (
+        pivot["fixed nominal"] - pivot["deterministic optimal"]
+    ) / denominator
+    pivot["G_residual_order"] = (
+        pivot["deterministic optimal"] - pivot["empirical optimal"]
+    ) / denominator
+    pivot["G_gaussian_to_empirical_order"] = (
+        pivot["Gaussian optimal"] - pivot["empirical optimal"]
+    ) / denominator
+    return pivot
 
 
-def write_tables(calibration: list[dict[str, str]], environment: list[dict[str, str]], findings: list[dict[str, Any]], decomposition: list[dict[str, Any]]) -> None:
-    tables = RUN_ROOT / "tables"
-    tables.mkdir(parents=True, exist_ok=True)
-    selected = json.loads((RUN_ROOT / "data" / "selected_epsilon.json").read_text(encoding="utf-8"))["epsilon_star"]
-    lines = [r"\begin{tabular}{rrrr}", r"\hline", r"$\epsilon$ & Transition UCB$_{95}$ & Overlap (\%) & Cycle (s) \\", r"\hline"]
-    for row in calibration:
-        mark = r"$^\star$" if abs(float(row["epsilon"]) - float(selected)) < 1e-12 else ""
-        lines.append(f"{float(row['epsilon']):.3f}{mark} & {100*float(row['worst_case_transition_violation_ucb95']):.2f} & {100*float(row['mean_receiver_overlap_rate']):.2f} & {float(row['mean_cycle_length_s']):.2f} \\")
-    lines.extend([r"\hline", r"\end{tabular}", ""])
-    (tables / "table_epsilon_calibration.tex").write_text("\n".join(lines), encoding="utf-8")
+def dynamic_recovery(dynamic: pd.DataFrame, phase_length: int) -> pd.DataFrame:
+    rows = []
+    recovery_start = 3 * phase_length
+    for (method, seed), group in dynamic.groupby(["method", "seed"]):
+        group = group.sort_values("frame_index").copy()
+        baseline = group[
+            (group["frame_index"] >= phase_length - 20)
+            & (group["frame_index"] < phase_length)
+        ]["receiver_failure_rate"].mean()
+        group["rolling_failure"] = (
+            group["receiver_failure_rate"].rolling(5, min_periods=5).mean()
+        )
+        candidates = group[
+            (group["frame_index"] >= recovery_start)
+            & (group["rolling_failure"] <= baseline + 0.05)
+            & (group["fallback_rate"] <= 0.10)
+        ]
+        recovery_cycles = (
+            int(candidates.iloc[0]["frame_index"] - recovery_start + 1)
+            if len(candidates)
+            else np.nan
+        )
+        rows.append(
+            {
+                "method": method,
+                "seed": seed,
+                "stable_reference_failure_rate": baseline,
+                "recovery_cycles": recovery_cycles,
+                "recovered_within_phase": int(np.isfinite(recovery_cycles)),
+            }
+        )
+    return pd.DataFrame(rows)
 
-    lines = [r"\begin{tabular}{llrrrr}", r"\hline", r"Regime & Method & Cycle (s) & Overlap (\%) & BRR (\%) & Throughput (kb/s) \\", r"\hline"]
-    for regime in REGIMES:
-        for method in METHODS:
-            row = next(item for item in environment if item["regime"] == regime and item["method"] == method)
-            lines.append(f"{regime} & {latex_escape(method)} & {float(row['mean_cycle_length_s']):.2f} & {100*float(row['mean_receiver_overlap_rate']):.2f} & {100*float(row['mean_broadcast_reception_ratio']):.2f} & {0.001*float(row['mean_reliable_broadcast_throughput_bps']):.2f} \\")
-    lines.extend([r"\hline", r"\end{tabular}", ""])
-    (tables / "table_environment_metrics.tex").write_text("\n".join(lines), encoding="utf-8")
 
-    lines = [r"\begin{tabular}{llrrrr}", r"\hline", r"Regime & Baseline & Difference (b/s) & Relative (\%) & 95\% CI (\%) & $n$ \\", r"\hline"]
-    for row in findings:
-        lines.append(f"{row['regime']} & {latex_escape(row['strongest_baseline'])} & {row['paired_mean_difference_bps']:.1f} & {row['paired_relative_difference_pct']:.2f} & [{row['paired_relative_ci95_low_pct']:.2f}, {row['paired_relative_ci95_high_pct']:.2f}] & {row['sample_count']} \\")
-    lines.extend([r"\hline", r"\end{tabular}", ""])
-    (tables / "table_paired_throughput_findings.tex").write_text("\n".join(lines), encoding="utf-8")
+def control_sensitivity(
+    scale_summary: pd.DataFrame, config: dict[str, object]
+) -> pd.DataFrame:
+    rows = []
+    rdvs = scale_summary[scale_summary["method"] == "RDVS-MAC"]
+    for _, row in rdvs.iterrows():
+        node_count = int(row["node_count"])
+        cycle = float(row["mean_cycle_length_s"])
+        for update_period in (1, 2, 4, 8):
+            altered = dict(config)
+            altered["schedule_update_period"] = update_period
+            overhead = control_overhead_s(node_count, altered)
+            rows.append(
+                {
+                    "node_count": node_count,
+                    "schedule_update_period": update_period,
+                    "control_overhead_s": overhead,
+                    "control_overhead_ratio": overhead / cycle,
+                }
+            )
+    return pd.DataFrame(rows)
 
-    lines = [r"\begin{tabular}{llrrrrr}", r"\hline", r"Regime & Metric & V0 & V1 & V2 & V3 & Interaction \\", r"\hline"]
-    for row in decomposition:
-        lines.append(f"{row['regime']} & {latex_escape(row['metric'])} & {row['v0']:.3f} & {row['v1']:.3f} & {row['v2']:.3f} & {row['v3']:.3f} & {row['factor_interaction']:.3f} \\")
-    lines.extend([r"\hline", r"\end{tabular}", ""])
-    (tables / "table_two_factor_ablation.tex").write_text("\n".join(lines), encoding="utf-8")
+
+def write_environment_table() -> None:
+    rows = [
+        ["E1", "stable low residual", "low", "low", "low", "none"],
+        ["E2", "receiver-common mismatch", "moderate", "low", "low", "common mode"],
+        ["E3", "independent Gaussian residual", "moderate", "low", "moderate", "stationary"],
+        ["E4", "late-ray Markov switching", "high", "moderate", "moderate", "mixture shift"],
+        ["E5", "stratified slow drift", "moderate", "low", "periodic", "slow drift"],
+        ["E6", "persistent NLOS and bursts", "high", "high", "high", "heavy-tail shift"],
+    ]
+    write_csv(
+        RUN_ROOT / "data" / "environmental_residual_conditions.csv",
+        [
+            {
+                "condition": row[0],
+                "mechanism": row[1],
+                "sound_speed_profile_mismatch": row[2],
+                "nlos_probability": row[3],
+                "multipath_excess_delay_spread": row[4],
+                "residual_distribution_shift": row[5],
+            }
+            for row in rows
+        ],
+    )
+    write_tex_table(
+        RUN_ROOT / "tables" / "table_environmental_residual_conditions.tex",
+        ["Case", "Residual mechanism", "SSP", "NLOS", "Multipath", "Shift"],
+        rows,
+        "llllll",
+    )
 
 
 def main() -> None:
-    calibration = read_csv("fig3_calibration_summary.csv")
-    environment_summary = read_csv("fig5_environment_summary.csv")
-    environment_runs = read_csv("fig5_environment_runs.csv")
-    ablation_runs = read_csv("fig6_ablation_runs.csv")
-    findings = paired_environment_findings(environment_runs)
-    decomposition = ablation_decomposition(ablation_runs)
-    write_csv(RUN_ROOT / "data" / "paired_environment_findings.csv", findings)
-    write_csv(RUN_ROOT / "data" / "ablation_factor_decomposition.csv", decomposition)
-    write_tables(calibration, environment_summary, findings, decomposition)
-
-    selected = json.loads((RUN_ROOT / "data" / "selected_epsilon.json").read_text(encoding="utf-8"))["epsilon_star"]
-    calibration_row = next(row for row in calibration if abs(float(row["epsilon"]) - float(selected)) < 1e-12)
-    (RUN_ROOT / "reports" / "risk_budget_calibration_report.md").write_text(
-        "# Risk-Budget Calibration\n\n"
-        f"The preregistered rule selected epsilon*={selected}. At this point, the worst-regime transition-violation UCB95 is {100*float(calibration_row['worst_case_transition_violation_ucb95']):.2f}%, mean receiver overlap is {100*float(calibration_row['mean_receiver_overlap_rate']):.2f}%, and mean cycle length is {float(calibration_row['mean_cycle_length_s']):.3f} s. Calibration and test residual traces use independent random streams.\n",
-        encoding="utf-8",
+    config = json.loads(
+        (RUN_ROOT / "configs" / "broadcast_experiment.json").read_text(
+            encoding="utf-8"
+        )
     )
-    finding_lines = ["# Matched Broadcast Comparison", "", "Same-seed paired RDVS-MAC throughput differences against the strongest mean external baseline in each residual regime:", ""]
-    for row in findings:
-        qualifier = "paired CI excludes zero" if row["statistically_distinguishable"] == "yes" else "highest/lower mean is not statistically distinguishable"
-        finding_lines.append(f"- {row['regime']}: {row['paired_relative_difference_pct']:.2f}% [{row['paired_relative_ci95_low_pct']:.2f}%, {row['paired_relative_ci95_high_pct']:.2f}%] vs {row['strongest_baseline']} (n={row['sample_count']}; {qualifier}).")
-    (RUN_ROOT / "reports" / "full_algorithm_comparison_report.md").write_text("\n".join(finding_lines) + "\n", encoding="utf-8")
+    selected = json.loads(
+        (RUN_ROOT / "data" / "selected_risk_parameters.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    calibration = pd.read_csv(RUN_ROOT / "data" / "fig3_calibration_summary.csv")
+    environment = pd.read_csv(RUN_ROOT / "data" / "fig4_environment_runs.csv")
+    cross = pd.read_csv(RUN_ROOT / "data" / "fig6_cross_order_runs.csv")
+    dynamic = pd.read_csv(RUN_ROOT / "data" / "fig8_dynamic_frames.csv")
+    scale_summary = pd.read_csv(RUN_ROOT / "data" / "fig7_scale_summary.csv")
 
-    ablation_lines = ["# Two-Factor Ablation", "", "The decomposition keeps transition protection and cyclic order as separate factors. Positive/negative signs follow each raw metric and are not converted into a universal benefit score.", ""]
-    for row in decomposition:
-        if row["metric"] == "cycle_length_s":
-            ablation_lines.append(f"- {row['regime']}: deterministic ordering changes cycle length by {row['deterministic_order_effect']:.3f} s; residual protection under optimized order changes it by {row['residual_effect_optimized']:.3f} s; interaction={row['factor_interaction']:.3f} s.")
-    (RUN_ROOT / "reports" / "two_factor_ablation_report.md").write_text("\n".join(ablation_lines) + "\n", encoding="utf-8")
+    calibration_report(calibration, selected)
+    paired = paired_environment_findings(environment)
+    paired.to_csv(
+        RUN_ROOT / "data" / "paired_environment_findings.csv", index=False
+    )
+    common = common_receiver_decomposition(config, selected["RDVS-MAC"])
+    common.to_csv(
+        RUN_ROOT / "data" / "fig5_common_receiver_decomposition.csv", index=False
+    )
+    orders = order_decomposition(cross)
+    orders.to_csv(
+        RUN_ROOT / "data" / "fig6_order_gain_decomposition.csv", index=False
+    )
+    recovery = dynamic_recovery(dynamic, int(config["dynamic_phase_cycles"]))
+    recovery.to_csv(RUN_ROOT / "data" / "fig8_recovery_summary.csv", index=False)
+    control = control_sensitivity(scale_summary, config)
+    control.to_csv(
+        RUN_ROOT / "data" / "control_overhead_sensitivity.csv", index=False
+    )
+    write_environment_table()
 
-    source_rows = []
-    for path in sorted((RUN_ROOT / "source_inputs").rglob("*")):
-        if path.is_file():
-            source_rows.append({"file": str(path.relative_to(RUN_ROOT)).replace("\\", "/"), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "bytes": path.stat().st_size})
-    write_csv(RUN_ROOT / "reports" / "source_input_hash_manifest.csv", source_rows)
+    order_summary = orders.groupby("regime")[
+        ["G_geom", "G_residual_order", "G_gaussian_to_empirical_order"]
+    ].mean()
+    lines = [
+        "# Geometry and Residual Order Value",
+        "",
+        "All orders are re-evaluated on the same empirical transition-cost matrix.",
+        "",
+    ]
+    for regime, row in order_summary.iterrows():
+        lines.append(
+            f"- {regime}: geometry gain={100*row['G_geom']:.2f}%, "
+            f"residual-order gain={100*row['G_residual_order']:.2f}%, "
+            f"Gaussian-to-empirical order gap={100*row['G_gaussian_to_empirical_order']:.2f}%."
+        )
+    (RUN_ROOT / "reports" / "order_value_decomposition_report.md").write_text(
+        "\n".join(lines) + "\n", encoding="utf-8"
+    )
+
+    recovery_summary = recovery.groupby("method").agg(
+        mean_recovery_cycles=("recovery_cycles", "mean"),
+        recovery_probability=("recovered_within_phase", "mean"),
+    )
+    dynamic_lines = [
+        "# Observable-History Dynamic Adaptation",
+        "",
+        "Each environmental phase lasts 60 cycles, exceeding the 48-cycle history window. "
+        "Residuals enter history only after successful decoding or detectable preamble.",
+        "",
+    ]
+    for method, row in recovery_summary.iterrows():
+        dynamic_lines.append(
+            f"- {method}: recovery probability={100*row['recovery_probability']:.1f}%, "
+            f"mean recovery={row['mean_recovery_cycles']:.1f} cycles among recovered seeds."
+        )
+    (RUN_ROOT / "reports" / "dynamic_mobility_report.md").write_text(
+        "\n".join(dynamic_lines) + "\n", encoding="utf-8"
+    )
+
+    env_summary = pd.read_csv(RUN_ROOT / "data" / "fig4_environment_summary.csv")
+    table_rows = []
+    for _, row in env_summary.iterrows():
+        table_rows.append(
+            [
+                row["regime"],
+                row["method"],
+                f"{row['mean_cycle_length_s']:.2f}",
+                f"{100*row['mean_receiver_overlap_rate']:.2f}",
+                f"{100*row['mean_broadcast_reception_ratio']:.2f}",
+                f"{row['mean_aggregate_delivered_reception_goodput_bps']/1000:.2f}",
+            ]
+        )
+    write_tex_table(
+        RUN_ROOT / "tables" / "table_full_algorithm_metrics.tex",
+        ["Case", "Method", "Cycle (s)", "Overlap (%)", "BRR (%)", "Goodput (kb/s)"],
+        table_rows,
+        "llrrrr",
+    )
+    calibration_rows = []
+    for method, epsilon in selected.items():
+        row = calibration[
+            (calibration["method"] == method)
+            & (calibration["epsilon"] == epsilon)
+        ].iloc[0]
+        calibration_rows.append(
+            [
+                method,
+                f"{epsilon:.3f}",
+                f"{100*row['worst_case_transition_violation_ucb95']:.2f}",
+                f"{100*row['mean_receiver_overlap_rate']:.3f}",
+                f"{row['mean_cycle_length_s']:.2f}",
+            ]
+        )
+    write_tex_table(
+        RUN_ROOT / "tables" / "table_risk_calibration.tex",
+        ["Model", "Tail index", "Risk UCB (%)", "Overlap (%)", "Cycle (s)"],
+        calibration_rows,
+        "lrrrr",
+    )
+    write_tex_table(
+        RUN_ROOT / "tables" / "table_order_gain_decomposition.tex",
+        ["Case", "Geometry gain (%)", "Residual-order gain (%)", "Gauss-emp. gap (%)"],
+        [
+            [
+                regime,
+                f"{100*row['G_geom']:.2f}",
+                f"{100*row['G_residual_order']:.2f}",
+                f"{100*row['G_gaussian_to_empirical_order']:.2f}",
+            ]
+            for regime, row in order_summary.iterrows()
+        ],
+        "lrrr",
+    )
+    print("[analysis] complete")
 
 
 if __name__ == "__main__":
     main()
-
