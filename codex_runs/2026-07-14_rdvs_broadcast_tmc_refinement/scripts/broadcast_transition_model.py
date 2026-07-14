@@ -112,6 +112,26 @@ def formation_geometry(node_count: int) -> np.ndarray:
     return np.column_stack((x, y, depths))
 
 
+def moving_formation_geometry(base_geometry: np.ndarray, cycle_index: int) -> np.ndarray:
+    """Slow rotation and bounded deformation; geometry is fixed within a cycle."""
+
+    geometry = np.asarray(base_geometry, dtype=float).copy()
+    angle = 0.004 * float(cycle_index)
+    rotation = np.asarray(
+        [[math.cos(angle), -math.sin(angle)], [math.sin(angle), math.cos(angle)]]
+    )
+    geometry[:, :2] = geometry[:, :2] @ rotation.T
+    node_phase = 2.0 * np.pi * np.arange(len(geometry)) / len(geometry)
+    deformation = 1.0 + 0.025 * np.sin(
+        2.0 * np.pi * cycle_index / 80.0 + node_phase
+    )
+    geometry[:, :2] *= deformation.reshape(-1, 1)
+    geometry[:, 2] += 8.0 * np.sin(
+        2.0 * np.pi * cycle_index / 96.0 + node_phase
+    )
+    return geometry
+
+
 def materialize_directed_links(
     database: BellhopArrivalDatabase,
     geometry: np.ndarray,
@@ -240,7 +260,8 @@ def transition_required_samples(
     for tx in range(node_count):
         for rx in range(node_count):
             if tx != rx:
-                centers[tx, rx] = float(np.nanmedian(history[:, tx, rx]))
+                finite = history[:, tx, rx][np.isfinite(history[:, tx, rx])]
+                centers[tx, rx] = float(np.median(finite)) if finite.size else 0.0
     centered = history - centers.reshape(1, node_count, node_count)
     corrected = nominal_delay_s + centers
     return _required_samples_from_centered(
@@ -267,17 +288,19 @@ def _required_samples_from_centered(
             if left == right:
                 continue
             terms = [np.full(centered.shape[0], base)]
-            terms.append(
+            half_duplex = (
                 packet_duration_s
                 + window_extension_s[left, right]
                 + corrected_delay_s[left, right]
                 + centered[:, left, right]
                 + switch_time_s
             )
+            terms.append(half_duplex)
+            valid = np.isfinite(half_duplex)
             for receiver in range(node_count):
                 if receiver in (left, right):
                     continue
-                terms.append(
+                common_receiver = (
                     packet_duration_s
                     + window_extension_s[left, receiver]
                     + corrected_delay_s[left, receiver]
@@ -285,7 +308,11 @@ def _required_samples_from_centered(
                     + centered[:, left, receiver]
                     - centered[:, right, receiver]
                 )
-            samples[:, left, right] = np.nanmax(np.vstack(terms), axis=0)
+                terms.append(common_receiver)
+                valid &= np.isfinite(common_receiver)
+            edge_samples = np.nanmax(np.vstack(terms), axis=0)
+            edge_samples[~valid] = np.nan
+            samples[:, left, right] = edge_samples
     return samples
 
 
@@ -356,6 +383,113 @@ def deterministic_transition_cost_matrix(
     costs = samples[0]
     np.fill_diagonal(costs, np.inf)
     return costs
+
+
+def marginal_transition_cost_matrix(
+    residual_history_s: np.ndarray,
+    nominal_delay_s: np.ndarray,
+    window_extension_s: np.ndarray,
+    packet_duration_s: float,
+    switch_time_s: float,
+    epsilon: float,
+    min_samples: int = 24,
+    fallback_margin_s: float = 0.010,
+) -> TransitionCostResult:
+    """Protect marginal residual tails without exploiting paired differences."""
+
+    if not 0.0 < epsilon < 1.0:
+        raise ValueError("epsilon must lie in (0,1)")
+    history = np.asarray(residual_history_s, dtype=float)
+    node_count = history.shape[1]
+    centers = np.zeros((node_count, node_count), dtype=float)
+    centered = np.full_like(history, np.nan)
+    for tx in range(node_count):
+        for rx in range(node_count):
+            if tx == rx:
+                continue
+            finite = history[:, tx, rx][np.isfinite(history[:, tx, rx])]
+            if finite.size:
+                centers[tx, rx] = float(np.median(finite))
+                centered[:, tx, rx] = history[:, tx, rx] - centers[tx, rx]
+    corrected = nominal_delay_s + centers
+    deterministic = deterministic_transition_cost_matrix(
+        corrected, window_extension_s, packet_duration_s, switch_time_s
+    )
+    costs = np.full((node_count, node_count), np.inf)
+    counts = np.zeros((node_count, node_count), dtype=int)
+    fallback_samples = transition_required_samples(
+        history,
+        nominal_delay_s,
+        window_extension_s,
+        packet_duration_s,
+        switch_time_s,
+    )[0]
+    all_finite = fallback_samples[np.isfinite(fallback_samples)]
+    fallback = (
+        float(np.quantile(all_finite, 1.0 - epsilon) + fallback_margin_s)
+        if all_finite.size
+        else packet_duration_s + switch_time_s + fallback_margin_s
+    )
+    fallback_count = 0
+    marginal_tail = max(epsilon / 2.0, 1e-6)
+    for left in range(node_count):
+        for right in range(node_count):
+            if left == right:
+                continue
+            required_links = [(left, right)]
+            for receiver in range(node_count):
+                if receiver not in (left, right):
+                    required_links.extend(((left, receiver), (right, receiver)))
+            counts[left, right] = min(
+                int(np.sum(np.isfinite(centered[:, tx, rx])))
+                for tx, rx in required_links
+            )
+            if counts[left, right] < min_samples:
+                costs[left, right] = fallback
+                fallback_count += 1
+                continue
+            terms = [packet_duration_s + switch_time_s]
+            half_tail = float(
+                np.quantile(
+                    centered[:, left, right][
+                        np.isfinite(centered[:, left, right])
+                    ],
+                    1.0 - epsilon,
+                )
+            )
+            terms.append(
+                packet_duration_s
+                + window_extension_s[left, right]
+                + corrected[left, right]
+                + half_tail
+                + switch_time_s
+            )
+            for receiver in range(node_count):
+                if receiver in (left, right):
+                    continue
+                left_values = centered[:, left, receiver]
+                right_values = centered[:, right, receiver]
+                left_tail = float(
+                    np.quantile(
+                        left_values[np.isfinite(left_values)], 1.0 - marginal_tail
+                    )
+                )
+                negative_right_tail = float(
+                    np.quantile(
+                        -right_values[np.isfinite(right_values)],
+                        1.0 - marginal_tail,
+                    )
+                )
+                terms.append(
+                    packet_duration_s
+                    + window_extension_s[left, receiver]
+                    + corrected[left, receiver]
+                    - corrected[right, receiver]
+                    + left_tail
+                    + negative_right_tail
+                )
+            costs[left, right] = max(terms)
+    return TransitionCostResult(costs, centers, counts, fallback_count)
 
 
 def actual_transition_violations(

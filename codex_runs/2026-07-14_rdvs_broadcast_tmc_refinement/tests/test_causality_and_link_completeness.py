@@ -17,6 +17,7 @@ from broadcast_transition_model import (  # noqa: E402
     materialize_directed_links,
 )
 from run_broadcast_experiment_matrix import build_schedule  # noqa: E402
+from run_broadcast_experiment_matrix import _masked_observation  # noqa: E402
 
 
 def _config():
@@ -56,3 +57,15 @@ def test_current_residual_no_leakage():
     assert first.order == second.order
     assert np.array_equal(first.starts_s, second.starts_s)
 
+
+def test_unobserved_true_residual_is_written_as_missing():
+    residual = np.asarray(
+        [[np.nan, 0.1, 0.2], [0.3, np.nan, 0.4], [0.5, 0.6, np.nan]]
+    )
+    events = [
+        {"source_node": 0, "rx_id": 1, "residual_observed": True},
+        {"source_node": 0, "rx_id": 2, "residual_observed": False},
+    ]
+    observed = _masked_observation(residual, events, 3)
+    assert observed[0, 1] == residual[0, 1]
+    assert np.isnan(observed[0, 2])

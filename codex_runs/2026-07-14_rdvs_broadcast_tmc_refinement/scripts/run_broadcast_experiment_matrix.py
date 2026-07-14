@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the matched WOA-Bellhop packet-level broadcast experiment matrix."""
+"""Run the refined matched broadcast experiment matrix for the TMC draft."""
 
 from __future__ import annotations
 
@@ -8,10 +8,10 @@ import json
 import math
 import sys
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from pathlib import Path
 from statistics import NormalDist
-from typing import Any
+from typing import Any, Iterable
 
 import numpy as np
 
@@ -19,6 +19,7 @@ RUN_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RUN_ROOT / "scripts"))
 
 from broadcast_packet_evaluator import (  # noqa: E402
+    _target_overlap_incidence,
     evaluate_broadcast_frames,
     metrics_dict,
 )
@@ -32,11 +33,14 @@ from broadcast_scheduler import (  # noqa: E402
 )
 from broadcast_transition_model import (  # noqa: E402
     BellhopArrivalDatabase,
+    TransitionCostResult,
     actual_transition_violations,
     deterministic_transition_cost_matrix,
     formation_geometry,
     generate_link_residuals,
+    marginal_transition_cost_matrix,
     materialize_directed_links,
+    moving_formation_geometry,
     transition_cost_matrix,
     transition_required_samples,
 )
@@ -52,6 +56,7 @@ class ScheduleState:
     runtime_ms: float
     residual_centers_s: np.ndarray
     fallback_count: int
+    minimum_sample_count: int
 
 
 def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
@@ -69,11 +74,45 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
         writer.writerows(rows)
 
 
-def bootstrap_ci(values: list[float], seed: int, resamples: int = 5000) -> tuple[float, float]:
-    array = np.asarray(values, dtype=float)
+def bootstrap_ci(
+    values: Iterable[float], seed: int, resamples: int = 5000
+) -> tuple[float, float]:
+    array = np.asarray(tuple(values), dtype=float)
     rng = np.random.default_rng(seed)
     means = np.mean(rng.choice(array, (resamples, len(array)), replace=True), axis=1)
     return float(np.quantile(means, 0.025)), float(np.quantile(means, 0.975))
+
+
+def ucb95(values: Iterable[float]) -> float:
+    array = np.asarray(tuple(values), dtype=float)
+    if len(array) < 2:
+        return float(array[0])
+    return float(np.mean(array) + 1.96 * np.std(array, ddof=1) / math.sqrt(len(array)))
+
+
+def control_overhead_s(node_count: int, config: dict[str, Any]) -> float:
+    bits = 8.0 * (
+        float(config["control_header_bytes"])
+        + node_count * float(config["schedule_item_bytes"])
+        + node_count
+        * (node_count - 1)
+        * float(config["residual_report_bytes"])
+        / float(config["schedule_update_period"])
+    )
+    return bits / float(config["control_rate_bps"])
+
+
+def _fallback_value(
+    samples: np.ndarray,
+    packet_duration_s: float,
+    switch_time_s: float,
+    epsilon: float,
+    margin_s: float,
+) -> float:
+    finite = samples[np.isfinite(samples)]
+    if finite.size:
+        return float(np.quantile(finite, 1.0 - epsilon) + margin_s)
+    return packet_duration_s + switch_time_s + margin_s
 
 
 def gaussian_transition_costs(
@@ -83,24 +122,36 @@ def gaussian_transition_costs(
     packet_duration_s: float,
     switch_time_s: float,
     epsilon: float,
-) -> tuple[np.ndarray, np.ndarray]:
+    min_samples: int,
+    fallback_margin_s: float,
+) -> TransitionCostResult:
     samples, centers = transition_required_samples(
         history, nominal, windows, packet_duration_s, switch_time_s
     )
     z_value = NormalDist().inv_cdf(1.0 - epsilon)
     node_count = nominal.shape[0]
     costs = np.full((node_count, node_count), np.inf)
+    counts = np.zeros((node_count, node_count), dtype=int)
+    fallback = _fallback_value(
+        samples, packet_duration_s, switch_time_s, epsilon, fallback_margin_s
+    )
+    fallback_count = 0
     for left in range(node_count):
         for right in range(node_count):
             if left == right:
                 continue
             edge = samples[:, left, right]
             edge = edge[np.isfinite(edge)]
-            costs[left, right] = max(
-                packet_duration_s + switch_time_s,
-                float(np.mean(edge) + z_value * np.std(edge, ddof=1)),
-            )
-    return costs, centers
+            counts[left, right] = edge.size
+            if edge.size < min_samples:
+                costs[left, right] = fallback
+                fallback_count += 1
+            else:
+                costs[left, right] = max(
+                    packet_duration_s + switch_time_s,
+                    float(np.mean(edge) + z_value * np.std(edge, ddof=1)),
+                )
+    return TransitionCostResult(costs, centers, counts, fallback_count)
 
 
 def _optimize_cycle(
@@ -108,7 +159,7 @@ def _optimize_cycle(
     nominal: np.ndarray,
     config: dict[str, Any],
 ) -> CycleSolution:
-    if costs.shape[0] <= 10:
+    if costs.shape[0] <= int(config["exact_solver_max_nodes"]):
         return solve_exact_held_karp(costs)
     return solve_heuristic(
         costs,
@@ -116,6 +167,11 @@ def _optimize_cycle(
         candidate_limit=int(config["heuristic_candidate_limit"]),
         max_local_rounds=int(config["heuristic_local_rounds"]),
     )
+
+
+def _minimum_off_diagonal(values: np.ndarray) -> int:
+    finite = values[np.isfinite(values)]
+    return int(np.min(finite)) if finite.size else 0
 
 
 def build_schedule(
@@ -127,23 +183,19 @@ def build_schedule(
     config: dict[str, Any],
     *,
     optimize_order: bool | None = None,
-    residual_transition: bool | None = None,
+    order_override: tuple[int, ...] | None = None,
 ) -> ScheduleState:
     started = time.perf_counter()
     node_count = nominal.shape[0]
     fixed = fixed_nominal_order(nominal)
     packet_duration = float(config["packet_duration_s"])
     switch_time = float(config["switch_time_s"])
+    min_samples = int(config["minimum_transition_samples"])
+    margin = float(config["fallback_margin_s"])
     centers = np.zeros_like(nominal)
     fallback_count = 0
+    minimum_sample_count = history.shape[0]
 
-    if residual_transition is None:
-        residual_transition = method in {"Gaussian-Chance", "RDVS-MAC"}
-    if optimize_order is None:
-        optimize_order = method in {"AB-style Det.", "Gaussian-Chance", "RDVS-MAC"}
-
-    if method == "ALOHA-Broadcast":
-        raise ValueError("ALOHA schedules are generated per frame")
     if method == "Fixed-TDMA":
         deterministic = deterministic_transition_cost_matrix(
             nominal, windows, packet_duration, switch_time
@@ -161,29 +213,67 @@ def build_schedule(
             1000.0 * (time.perf_counter() - started),
             centers,
             0,
+            history.shape[0],
         )
 
-    if method == "Gaussian-Chance":
-        costs, centers = gaussian_transition_costs(
-            history, nominal, windows, packet_duration, switch_time, epsilon
-        )
-    elif residual_transition:
-        transition = transition_cost_matrix(
-            history, nominal, windows, packet_duration, switch_time, epsilon
-        )
-        costs = transition.costs_s
-        centers = transition.residual_centers_s
-        fallback_count = transition.fallback_count
-    else:
+    if method == "AB-style Det.":
         costs = deterministic_transition_cost_matrix(
             nominal, windows, packet_duration, switch_time
         )
-
-    if optimize_order:
-        solution = _optimize_cycle(costs, nominal, config)
-        order = solution.order
+    elif method == "Marginal-Guard":
+        result = marginal_transition_cost_matrix(
+            history,
+            nominal,
+            windows,
+            packet_duration,
+            switch_time,
+            epsilon,
+            min_samples=min_samples,
+            fallback_margin_s=margin,
+        )
+        costs = result.costs_s
+        centers = result.residual_centers_s
+        fallback_count = result.fallback_count
+        minimum_sample_count = _minimum_off_diagonal(result.sample_counts)
+    elif method == "Gaussian-Differential":
+        result = gaussian_transition_costs(
+            history,
+            nominal,
+            windows,
+            packet_duration,
+            switch_time,
+            epsilon,
+            min_samples,
+            margin,
+        )
+        costs = result.costs_s
+        centers = result.residual_centers_s
+        fallback_count = result.fallback_count
+        minimum_sample_count = _minimum_off_diagonal(result.sample_counts)
+    elif method == "RDVS-MAC":
+        result = transition_cost_matrix(
+            history,
+            nominal,
+            windows,
+            packet_duration,
+            switch_time,
+            epsilon,
+            min_samples=min_samples,
+            fallback_margin_s=margin,
+        )
+        costs = result.costs_s
+        centers = result.residual_centers_s
+        fallback_count = result.fallback_count
+        minimum_sample_count = _minimum_off_diagonal(result.sample_counts)
     else:
-        order = fixed
+        raise ValueError(f"Unknown scheduled method: {method}")
+
+    if order_override is not None:
+        order = tuple(order_override)
+    else:
+        if optimize_order is None:
+            optimize_order = True
+        order = _optimize_cycle(costs, nominal, config).order if optimize_order else fixed
     starts, allocations, frame = starts_for_cycle(order, costs)
     return ScheduleState(
         method,
@@ -194,75 +284,58 @@ def build_schedule(
         1000.0 * (time.perf_counter() - started),
         centers,
         fallback_count,
+        minimum_sample_count,
     )
 
 
-def aloha_schedules(
-    node_count: int,
-    frame_count: int,
-    seed: int,
-    packet_duration_s: float,
-) -> list[ScheduleState]:
-    rng = np.random.default_rng(seed + 4049)
-    window = max(2.0 * packet_duration_s, 0.78 * node_count * packet_duration_s)
-    schedules = []
-    for _ in range(frame_count):
-        starts = rng.uniform(0.0, window, size=node_count)
-        order = tuple(int(node) for node in np.argsort(starts))
-        starts = starts - float(np.min(starts))
-        ordered_starts = [float(starts[node]) for node in order]
-        edges = [
-            ordered_starts[index + 1] - ordered_starts[index]
-            for index in range(node_count - 1)
-        ]
-        cycle = window + packet_duration_s
-        edges.append(cycle - ordered_starts[-1] + ordered_starts[0])
-        schedules.append(
-            ScheduleState(
-                "ALOHA-Broadcast", order, starts, cycle, tuple(edges), 0.02,
-                np.zeros((node_count, node_count)), 0,
-            )
-        )
-    return schedules
-
-
 def transition_violation_rate(
-    schedules: list[ScheduleState],
+    schedule: ScheduleState,
     truth: np.ndarray,
     nominal: np.ndarray,
     windows: np.ndarray,
     config: dict[str, Any],
 ) -> float:
-    hits = 0
-    total = 0
-    grouped = len({(item.order, item.edge_allocations_s) for item in schedules}) == 1
-    if grouped:
-        schedule = schedules[0]
-        values = actual_transition_violations(
-            schedule.order,
-            schedule.edge_allocations_s,
-            truth,
-            schedule.residual_centers_s,
-            nominal,
-            windows,
-            float(config["packet_duration_s"]),
-            float(config["switch_time_s"]),
+    values = actual_transition_violations(
+        schedule.order,
+        schedule.edge_allocations_s,
+        truth,
+        schedule.residual_centers_s,
+        nominal,
+        windows,
+        float(config["packet_duration_s"]),
+        float(config["switch_time_s"]),
+    )
+    return float(np.mean(values))
+
+
+def timing_overlap_rate(
+    schedule: ScheduleState,
+    truth: np.ndarray,
+    nominal: np.ndarray,
+    windows: np.ndarray,
+    config: dict[str, Any],
+) -> float:
+    frame_count = truth.shape[0]
+    starts = [schedule.starts_s] * frame_count
+    cycles = [schedule.cycle_length_s] * frame_count
+    nominal_frames = np.repeat(nominal.reshape(1, *nominal.shape), frame_count, axis=0)
+    window_frames = np.repeat(windows.reshape(1, *windows.shape), frame_count, axis=0)
+    return float(
+        np.mean(
+            [
+                _target_overlap_incidence(
+                    starts_by_frame=starts,
+                    cycle_lengths_s=cycles,
+                    residuals_s=truth,
+                    nominal_delays_s=nominal_frames,
+                    window_extensions_s=window_frames,
+                    packet_duration_s=float(config["packet_duration_s"]),
+                    frame_index=index,
+                )
+                for index in range(frame_count)
+            ]
         )
-        return float(np.mean(values))
-    for frame_index, schedule in enumerate(schedules):
-        values = actual_transition_violations(
-            schedule.order,
-            schedule.edge_allocations_s,
-            truth[frame_index:frame_index + 1],
-            schedule.residual_centers_s,
-            nominal,
-            windows,
-            float(config["packet_duration_s"]),
-            float(config["switch_time_s"]),
-        )
-        hits += int(np.sum(values))
-        total += values.size
-    return hits / max(total, 1)
+    )
 
 
 def run_case(
@@ -276,9 +349,7 @@ def run_case(
     database: BellhopArrivalDatabase,
     config: dict[str, Any],
     optimize_order: bool | None = None,
-    residual_transition: bool | None = None,
-    collect_events: bool = False,
-) -> tuple[dict[str, Any], list[dict[str, object]]]:
+) -> dict[str, Any]:
     geometry = formation_geometry(node_count)
     _, nominal, windows, powers = materialize_directed_links(database, geometry)
     history = generate_link_residuals(
@@ -287,28 +358,20 @@ def run_case(
     truth = generate_link_residuals(
         regime, frames, nominal, windows, seed + 1000003
     )
-    if method == "ALOHA-Broadcast":
-        schedules = aloha_schedules(
-            node_count, frames, seed, float(config["packet_duration_s"])
-        )
-    else:
-        schedule = build_schedule(
-            method,
-            history,
-            nominal,
-            windows,
-            epsilon,
-            config,
-            optimize_order=optimize_order,
-            residual_transition=residual_transition,
-        )
-        schedules = [schedule] * frames
-    violation = transition_violation_rate(schedules, truth, nominal, windows, config)
-    control = float(config["control_base_s"]) + node_count * float(config["control_per_node_s"])
-    metrics, events = evaluate_broadcast_frames(
+    schedule = build_schedule(
+        method,
+        history,
+        nominal,
+        windows,
+        epsilon,
+        config,
+        optimize_order=optimize_order,
+    )
+    control = control_overhead_s(node_count, config)
+    metrics, _ = evaluate_broadcast_frames(
         method=method,
-        starts_by_frame=[item.starts_s for item in schedules],
-        cycle_lengths_s=[item.cycle_length_s for item in schedules],
+        starts_by_frame=[schedule.starts_s] * frames,
+        cycle_lengths_s=[schedule.cycle_length_s] * frames,
         true_residuals_s=truth,
         nominal_delays_s=nominal,
         window_extensions_s=windows,
@@ -317,230 +380,125 @@ def run_case(
         packet_duration_s=float(config["packet_duration_s"]),
         packet_size_bytes=int(config["packet_size_bytes"]),
         control_overhead_s=control,
+        switch_time_s=float(config["switch_time_s"]),
         seed=seed,
-        collect_events=collect_events,
     )
-    first = schedules[0]
-    row = {
+    return {
         "method": method,
         "regime": regime,
         "node_count": node_count,
         "seed": seed,
         "frames": frames,
         "epsilon": epsilon,
-        "broadcast_transition_violation_rate": violation,
-        "scheduler_runtime_ms": float(np.mean([item.runtime_ms for item in schedules])),
-        "fallback_count": int(np.max([item.fallback_count for item in schedules])),
-        "order": "-".join(map(str, first.order)),
+        "broadcast_transition_violation_rate": transition_violation_rate(
+            schedule, truth, nominal, windows, config
+        ),
+        "scheduler_runtime_ms": schedule.runtime_ms,
+        "fallback_count": schedule.fallback_count,
+        "fallback_rate": schedule.fallback_count / (node_count * (node_count - 1)),
+        "minimum_transition_sample_count": schedule.minimum_sample_count,
+        "control_overhead_s": control,
+        "control_overhead_ratio": control / (schedule.cycle_length_s + control),
+        "order": "-".join(map(str, schedule.order)),
         **metrics_dict(metrics),
     }
-    return row, events
-
-
-def ucb95(values: list[float]) -> float:
-    array = np.asarray(values, dtype=float)
-    if len(array) < 2:
-        return float(array[0])
-    return float(np.mean(array) + 1.96 * np.std(array, ddof=1) / math.sqrt(len(array)))
 
 
 def run_calibration(
     database: BellhopArrivalDatabase,
     config: dict[str, Any],
-) -> tuple[float, list[dict[str, Any]], list[dict[str, Any]]]:
-    rows = []
+) -> tuple[dict[str, float], list[dict[str, Any]], list[dict[str, Any]]]:
+    rows: list[dict[str, Any]] = []
     node_count = int(config["environment_node_count"])
-    for epsilon in config["epsilon_values"]:
-        for regime in config["regimes"]:
-            for seed in config["core_seeds"]:
-                row, _ = run_case(
-                    method="RDVS-MAC", regime=regime, node_count=node_count,
-                    seed=seed, frames=int(config["calibration_test_frames"]),
-                    epsilon=float(epsilon), database=database, config=config,
-                )
-                rows.append(row)
-        print(f"[calibration] epsilon={epsilon}", flush=True)
-    summary = []
-    for epsilon in config["epsilon_values"]:
-        subset = [row for row in rows if row["epsilon"] == epsilon]
-        case_ucbs = {}
-        for regime in config["regimes"]:
-            values = [
-                float(row["broadcast_transition_violation_rate"])
-                for row in subset if row["regime"] == regime
-            ]
-            case_ucbs[regime] = ucb95(values)
-        summary.append(
-            {
-                "epsilon": epsilon,
-                "mean_cycle_length_s": float(np.mean([float(row["cycle_length_s"]) for row in subset])),
-                "mean_receiver_overlap_rate": float(np.mean([float(row["receiver_overlap_rate"]) for row in subset])),
-                "mean_transition_violation_rate": float(np.mean([float(row["broadcast_transition_violation_rate"]) for row in subset])),
-                "worst_case_transition_violation_ucb95": max(case_ucbs.values()),
-                **{f"{key}_transition_ucb95": value for key, value in case_ucbs.items()},
-            }
-        )
-    requirement = float(config["transition_risk_requirement"])
-    feasible = [
-        row for row in summary
-        if float(row["worst_case_transition_violation_ucb95"]) <= requirement
-    ]
-    if not feasible:
-        raise RuntimeError("No epsilon satisfies the preregistered transition risk requirement")
-    selected = min(feasible, key=lambda row: float(row["mean_cycle_length_s"]))
-    return float(selected["epsilon"]), rows, summary
-
-
-def run_scale_and_environment(
-    database: BellhopArrivalDatabase,
-    config: dict[str, Any],
-    epsilon: float,
-) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    scale = []
-    for node_count in config["scale_node_counts"]:
-        for regime in config["regimes"]:
-            for seed in config["core_seeds"]:
-                for method in config["methods"]:
-                    row, _ = run_case(
-                        method=method, regime=regime, node_count=node_count,
-                        seed=seed, frames=int(config["scale_test_frames"]),
-                        epsilon=epsilon, database=database, config=config,
+    methods = ("Gaussian-Differential", "RDVS-MAC")
+    for method in methods:
+        for epsilon in config["epsilon_values"]:
+            for regime in config["calibration_regimes"]:
+                for seed in config["core_seeds"]:
+                    geometry = formation_geometry(node_count)
+                    _, nominal, windows, _ = materialize_directed_links(database, geometry)
+                    history = generate_link_residuals(
+                        regime, int(config["history_frames"]), nominal, windows, seed
                     )
-                    scale.append(row)
-        print(f"[scale] N={node_count}", flush=True)
-    environment = []
-    node_count = int(config["environment_node_count"])
-    for regime in config["regimes"]:
-        for seed in config["core_seeds"]:
-            for method in config["methods"]:
-                row, _ = run_case(
-                    method=method, regime=regime, node_count=node_count,
-                    seed=seed, frames=int(config["environment_test_frames"]),
-                    epsilon=epsilon, database=database, config=config,
-                )
-                environment.append(row)
-        print(f"[environment] {regime}", flush=True)
-    return scale, environment
-
-
-def run_ablation(
-    database: BellhopArrivalDatabase,
-    config: dict[str, Any],
-    epsilon: float,
-) -> list[dict[str, Any]]:
-    variants = {
-        "V0 deterministic + fixed": ("AB-style Det.", False, False),
-        "V1 residual + fixed": ("RDVS-MAC", False, True),
-        "V2 deterministic + optimized": ("AB-style Det.", True, False),
-        "V3 residual + optimized": ("RDVS-MAC", True, True),
-    }
-    rows = []
-    for regime in ("E2", "E4", "E6"):
-        for seed in config["core_seeds"]:
-            for variant, (method, optimize, residual) in variants.items():
-                row, _ = run_case(
-                    method=method, regime=regime,
-                    node_count=int(config["environment_node_count"]), seed=seed,
-                    frames=int(config["ablation_test_frames"]), epsilon=epsilon,
-                    database=database, config=config, optimize_order=optimize,
-                    residual_transition=residual,
-                )
-                row["variant"] = variant
-                rows.append(row)
-        print(f"[ablation] {regime}", flush=True)
-    return rows
-
-
-def run_dynamic(
-    database: BellhopArrivalDatabase,
-    config: dict[str, Any],
-    epsilon: float,
-) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    node_count = int(config["environment_node_count"])
-    frames_per = int(config["dynamic_frames_per_regime"])
-    geometry = formation_geometry(node_count)
-    _, nominal, windows, powers = materialize_directed_links(database, geometry)
-    control = float(config["control_base_s"]) + node_count * float(config["control_per_node_s"])
-    frame_rows: list[dict[str, Any]] = []
-    burst_rows: list[dict[str, Any]] = []
-    for seed in config["core_seeds"]:
-        warm_history = generate_link_residuals(
-            "E1", int(config["history_frames"]), nominal, windows, seed + 300000
-        )
-        truth_parts = [
-            generate_link_residuals(regime, frames_per, nominal, windows, seed + 400000 + index * 1000)
-            for index, regime in enumerate(config["regimes"])
-        ]
-        truth = np.concatenate(truth_parts, axis=0)
-        for method in config["methods"]:
-            history = warm_history.copy()
-            ages = np.zeros((node_count, node_count), dtype=float)
-            failure_begins: dict[tuple[int, int], float] = {}
-            elapsed = 0.0
-            for frame_index, residual in enumerate(truth):
-                regime_index = frame_index // frames_per
-                regime = config["regimes"][regime_index]
-                if method == "ALOHA-Broadcast":
-                    schedule = aloha_schedules(
-                        node_count, 1, seed + frame_index,
-                        float(config["packet_duration_s"]),
-                    )[0]
-                else:
+                    truth = generate_link_residuals(
+                        regime,
+                        int(config["calibration_test_frames"]),
+                        nominal,
+                        windows,
+                        seed + 1000003,
+                    )
                     schedule = build_schedule(
-                        method, history, nominal, windows, epsilon, config
+                        method,
+                        history,
+                        nominal,
+                        windows,
+                        float(epsilon),
+                        config,
                     )
-                metrics, events = evaluate_broadcast_frames(
-                    method=method,
-                    starts_by_frame=[schedule.starts_s],
-                    cycle_lengths_s=[schedule.cycle_length_s],
-                    true_residuals_s=residual.reshape(1, node_count, node_count),
-                    nominal_delays_s=nominal,
-                    window_extensions_s=windows,
-                    receive_powers_db=powers,
-                    regime=regime,
-                    packet_duration_s=float(config["packet_duration_s"]),
-                    packet_size_bytes=int(config["packet_size_bytes"]),
-                    control_overhead_s=control,
-                    seed=seed,
-                    collect_events=True,
+                    rows.append(
+                        {
+                            "method": method,
+                            "epsilon": epsilon,
+                            "regime": regime,
+                            "seed": seed,
+                            "cycle_length_s": schedule.cycle_length_s,
+                            "receiver_overlap_rate": timing_overlap_rate(
+                                schedule, truth, nominal, windows, config
+                            ),
+                            "broadcast_transition_violation_rate": transition_violation_rate(
+                                schedule, truth, nominal, windows, config
+                            ),
+                        }
+                    )
+            print(f"[calibration] {method} epsilon={epsilon}", flush=True)
+    summary: list[dict[str, Any]] = []
+    selected: dict[str, float] = {}
+    requirement = float(config["transition_risk_requirement"])
+    for method in methods:
+        candidates = []
+        for epsilon in config["epsilon_values"]:
+            subset = [
+                row
+                for row in rows
+                if row["method"] == method and row["epsilon"] == epsilon
+            ]
+            regime_ucbs = {
+                regime: ucb95(
+                    row["broadcast_transition_violation_rate"]
+                    for row in subset
+                    if row["regime"] == regime
                 )
-                cycle = schedule.cycle_length_s + control
-                success_map = {(int(row["tx_id"]), int(row["rx_id"])): bool(row["success"]) for row in events}
-                for tx in range(node_count):
-                    for rx in range(node_count):
-                        if tx == rx:
-                            continue
-                        key = (tx, rx)
-                        if success_map[key]:
-                            if key in failure_begins:
-                                burst_rows.append(
-                                    {"method": method, "seed": seed, "duration_s": elapsed - failure_begins.pop(key)}
-                                )
-                            ages[tx, rx] = float(
-                                next(row["end_to_end_delay_s"] for row in events if row["tx_id"] == tx and row["rx_id"] == rx)
-                            )
-                        else:
-                            failure_begins.setdefault(key, elapsed)
-                            ages[tx, rx] += cycle
-                frame_rows.append(
-                    {
-                        "method": method,
-                        "seed": seed,
-                        "frame_index": frame_index,
-                        "regime": regime,
-                        "cycle_length_s": cycle,
-                        "rolling_input_failure_rate": 1.0 - metrics.broadcast_reception_ratio,
-                        "mean_state_age_s": float(np.sum(ages) / (node_count * (node_count - 1))),
-                    }
-                )
-                elapsed += cycle
-                history = np.concatenate((history[1:], residual.reshape(1, node_count, node_count)), axis=0)
-            for key, begin in failure_begins.items():
-                burst_rows.append(
-                    {"method": method, "seed": seed, "duration_s": elapsed - begin, "right_censored": 1}
-                )
-        print(f"[dynamic] seed={seed}", flush=True)
-    return frame_rows, burst_rows
+                for regime in config["calibration_regimes"]
+            }
+            item = {
+                "method": method,
+                "epsilon": epsilon,
+                "mean_cycle_length_s": float(
+                    np.mean([row["cycle_length_s"] for row in subset])
+                ),
+                "mean_receiver_overlap_rate": float(
+                    np.mean([row["receiver_overlap_rate"] for row in subset])
+                ),
+                "mean_transition_violation_rate": float(
+                    np.mean(
+                        [row["broadcast_transition_violation_rate"] for row in subset]
+                    )
+                ),
+                "worst_case_transition_violation_ucb95": max(regime_ucbs.values()),
+                **{
+                    f"{regime}_transition_ucb95": value
+                    for regime, value in regime_ucbs.items()
+                },
+            }
+            summary.append(item)
+            if item["worst_case_transition_violation_ucb95"] <= requirement:
+                candidates.append(item)
+        if not candidates:
+            raise RuntimeError(f"No calibrated epsilon is feasible for {method}")
+        selected[method] = float(
+            min(candidates, key=lambda item: item["mean_cycle_length_s"])["epsilon"]
+        )
+    return selected, rows, summary
 
 
 def summarize_rows(
@@ -551,12 +509,18 @@ def summarize_rows(
     groups = sorted({tuple(row[key] for key in group_keys) for row in rows})
     output = []
     for group_index, group in enumerate(groups):
-        subset = [row for row in rows if tuple(row[key] for key in group_keys) == group]
+        subset = [
+            row
+            for row in rows
+            if tuple(row[key] for key in group_keys) == group
+        ]
         item = dict(zip(group_keys, group))
         item["sample_count"] = len(subset)
         for metric_index, metric in enumerate(metrics):
             values = [float(row[metric]) for row in subset]
-            low, high = bootstrap_ci(values, 18000 + group_index * 37 + metric_index)
+            low, high = bootstrap_ci(
+                values, 22000 + group_index * 37 + metric_index
+            )
             item[f"mean_{metric}"] = float(np.mean(values))
             item[f"ci95_low_{metric}"] = low
             item[f"ci95_high_{metric}"] = high
@@ -564,58 +528,476 @@ def summarize_rows(
     return output
 
 
-def main() -> None:
-    config = json.loads((RUN_ROOT / "configs" / "broadcast_experiment.json").read_text(encoding="utf-8"))
-    database = BellhopArrivalDatabase(
-        RUN_ROOT / "source_inputs" / "bellhop" / "woa23_april_18n150e_native_arrivals.json"
-    )
-    epsilon, calibration, calibration_summary = run_calibration(database, config)
-    write_csv(RUN_ROOT / "data" / "fig3_calibration_runs.csv", calibration)
-    write_csv(RUN_ROOT / "data" / "fig3_calibration_summary.csv", calibration_summary)
-    (RUN_ROOT / "data" / "selected_epsilon.json").write_text(
-        json.dumps({"epsilon_star": epsilon, "selection_rule": "minimum mean cycle among worst-case transition UCB95 <= requirement", "requirement": config["transition_risk_requirement"]}, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    print(f"[selected] epsilon={epsilon}", flush=True)
+CORE_METRICS = (
+    "cycle_length_s",
+    "receiver_overlap_rate",
+    "broadcast_reception_ratio",
+    "all_destination_broadcast_success_ratio",
+    "aggregate_delivered_reception_goodput_bps",
+    "p95_reception_delay_s",
+    "scheduler_runtime_ms",
+    "broadcast_transition_violation_rate",
+    "residual_observation_ratio",
+    "fallback_rate",
+    "control_overhead_ratio",
+)
 
-    scale, environment = run_scale_and_environment(database, config, epsilon)
-    write_csv(RUN_ROOT / "data" / "fig4_scale_runs.csv", scale)
-    write_csv(RUN_ROOT / "data" / "fig5_environment_runs.csv", environment)
-    metric_names = (
-        "cycle_length_s", "receiver_overlap_rate", "broadcast_reception_ratio",
-        "reliable_broadcast_throughput_bps", "scheduler_runtime_ms",
-        "broadcast_transition_violation_rate",
-    )
-    scale_seed_average = []
-    for node_count in config["scale_node_counts"]:
-        for method in config["methods"]:
-            for seed in config["core_seeds"]:
-                subset = [row for row in scale if row["node_count"] == node_count and row["method"] == method and row["seed"] == seed]
-                scale_seed_average.append(
-                    {"node_count": node_count, "method": method, "seed": seed, **{metric: float(np.mean([float(row[metric]) for row in subset])) for metric in metric_names}}
+
+def run_full_comparison(
+    database: BellhopArrivalDatabase,
+    config: dict[str, Any],
+    epsilons: dict[str, float],
+) -> list[dict[str, Any]]:
+    rows = []
+    node_count = int(config["environment_node_count"])
+    for regime in config["regimes"]:
+        for seed in config["core_seeds"]:
+            for method in config["methods"]:
+                epsilon = (
+                    epsilons["Gaussian-Differential"]
+                    if method == "Gaussian-Differential"
+                    else epsilons["RDVS-MAC"]
                 )
-    scale_summary = summarize_rows(scale_seed_average, ("node_count", "method"), metric_names)
-    environment_summary = summarize_rows(environment, ("regime", "method"), metric_names)
-    write_csv(RUN_ROOT / "data" / "fig4_scale_summary.csv", scale_summary)
-    write_csv(RUN_ROOT / "data" / "fig5_environment_summary.csv", environment_summary)
+                rows.append(
+                    run_case(
+                        method=method,
+                        regime=regime,
+                        node_count=node_count,
+                        seed=seed,
+                        frames=int(config["environment_test_frames"]),
+                        epsilon=epsilon,
+                        database=database,
+                        config=config,
+                    )
+                )
+        print(f"[environment] {regime}", flush=True)
+    return rows
 
-    ablation = run_ablation(database, config, epsilon)
-    ablation_summary = summarize_rows(ablation, ("regime", "variant"), metric_names[:-1])
-    write_csv(RUN_ROOT / "data" / "fig6_ablation_runs.csv", ablation)
-    write_csv(RUN_ROOT / "data" / "fig6_ablation_summary.csv", ablation_summary)
 
-    dynamic, bursts = run_dynamic(database, config, epsilon)
+def run_scale(
+    database: BellhopArrivalDatabase,
+    config: dict[str, Any],
+    epsilons: dict[str, float],
+) -> list[dict[str, Any]]:
+    rows = []
+    for node_count in config["scale_node_counts"]:
+        for seed in config["core_seeds"]:
+            for method in config["scale_methods"]:
+                epsilon = (
+                    epsilons["Gaussian-Differential"]
+                    if method == "Gaussian-Differential"
+                    else epsilons["RDVS-MAC"]
+                )
+                rows.append(
+                    run_case(
+                        method=method,
+                        regime=str(config["scale_regime"]),
+                        node_count=int(node_count),
+                        seed=int(seed),
+                        frames=int(config["scale_test_frames"]),
+                        epsilon=epsilon,
+                        database=database,
+                        config=config,
+                    )
+                )
+        print(f"[scale] N={node_count}", flush=True)
+    return rows
+
+
+def run_joint_ablation(
+    database: BellhopArrivalDatabase,
+    config: dict[str, Any],
+    epsilon: float,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    metric_rows: list[dict[str, Any]] = []
+    order_rows: list[dict[str, Any]] = []
+    node_count = int(config["environment_node_count"])
+    for regime in config["ablation_regimes"]:
+        for seed in config["core_seeds"]:
+            geometry = formation_geometry(node_count)
+            _, nominal, windows, _ = materialize_directed_links(database, geometry)
+            history = generate_link_residuals(
+                regime, int(config["history_frames"]), nominal, windows, seed
+            )
+            deterministic_costs = deterministic_transition_cost_matrix(
+                nominal,
+                windows,
+                float(config["packet_duration_s"]),
+                float(config["switch_time_s"]),
+            )
+            gaussian = gaussian_transition_costs(
+                history,
+                nominal,
+                windows,
+                float(config["packet_duration_s"]),
+                float(config["switch_time_s"]),
+                float(config["selected_gaussian_epsilon"]),
+                int(config["minimum_transition_samples"]),
+                float(config["fallback_margin_s"]),
+            )
+            empirical = transition_cost_matrix(
+                history,
+                nominal,
+                windows,
+                float(config["packet_duration_s"]),
+                float(config["switch_time_s"]),
+                epsilon,
+                min_samples=int(config["minimum_transition_samples"]),
+                fallback_margin_s=float(config["fallback_margin_s"]),
+            )
+            fixed_order = fixed_nominal_order(nominal)
+            det_order = _optimize_cycle(deterministic_costs, nominal, config).order
+            gauss_order = _optimize_cycle(gaussian.costs_s, nominal, config).order
+            emp_order = _optimize_cycle(empirical.costs_s, nominal, config).order
+            cross_orders = {
+                "fixed nominal": fixed_order,
+                "deterministic optimal": det_order,
+                "Gaussian optimal": gauss_order,
+                "empirical optimal": emp_order,
+            }
+            for order_name, order in cross_orders.items():
+                order_rows.append(
+                    {
+                        "regime": regime,
+                        "seed": seed,
+                        "order_type": order_name,
+                        "empirical_reevaluated_cycle_s": cycle_length(
+                            order, empirical.costs_s
+                        ),
+                        "order": "-".join(map(str, order)),
+                    }
+                )
+            variants = {
+                "V0 deterministic + fixed": ("AB-style Det.", False),
+                "V1 empirical slot + fixed": ("RDVS-MAC", False),
+                "V2 deterministic + optimized": ("AB-style Det.", True),
+                "V3 empirical + optimized": ("RDVS-MAC", True),
+            }
+            for variant, (method, optimize) in variants.items():
+                row = run_case(
+                    method=method,
+                    regime=regime,
+                    node_count=node_count,
+                    seed=seed,
+                    frames=int(config["ablation_test_frames"]),
+                    epsilon=epsilon,
+                    database=database,
+                    config=config,
+                    optimize_order=optimize,
+                )
+                row["variant"] = variant
+                metric_rows.append(row)
+        print(f"[ablation] {regime}", flush=True)
+    return metric_rows, order_rows
+
+
+def _masked_observation(
+    residual: np.ndarray,
+    events: list[dict[str, object]],
+    node_count: int,
+) -> np.ndarray:
+    observed = np.full((node_count, node_count), np.nan)
+    for event in events:
+        if bool(event["residual_observed"]):
+            tx = int(event["source_node"])
+            rx = int(event["rx_id"])
+            observed[tx, rx] = residual[tx, rx]
+    return observed
+
+
+def _evaluate_pending_dynamic(
+    *,
+    target_index: int,
+    schedules: list[ScheduleState],
+    residuals: list[np.ndarray],
+    nominals: list[np.ndarray],
+    windows: list[np.ndarray],
+    powers: list[np.ndarray],
+    regimes: list[str],
+    method: str,
+    config: dict[str, Any],
+    seed: int,
+) -> tuple[Any, list[dict[str, object]]]:
+    final = len(schedules) - 1
+    previous = max(0, target_index - 1)
+    following = min(final, target_index + 1)
+    indices = [previous, target_index, following]
+    return evaluate_broadcast_frames(
+        method=method,
+        starts_by_frame=[schedules[index].starts_s for index in indices],
+        cycle_lengths_s=[schedules[index].cycle_length_s for index in indices],
+        true_residuals_s=np.asarray([residuals[index] for index in indices]),
+        nominal_delays_s=np.asarray([nominals[index] for index in indices]),
+        window_extensions_s=np.asarray([windows[index] for index in indices]),
+        receive_powers_db=np.asarray([powers[index] for index in indices]),
+        regime=[regimes[index] for index in indices],
+        packet_duration_s=float(config["packet_duration_s"]),
+        packet_size_bytes=int(config["packet_size_bytes"]),
+        control_overhead_s=control_overhead_s(
+            int(config["dynamic_node_count"]), config
+        ),
+        switch_time_s=float(config["switch_time_s"]),
+        seed=seed + target_index * 1009,
+        collect_events=True,
+        evaluation_indices=[1],
+    )
+
+
+def run_dynamic(
+    database: BellhopArrivalDatabase,
+    config: dict[str, Any],
+    epsilons: dict[str, float],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    node_count = int(config["dynamic_node_count"])
+    phase_length = int(config["dynamic_phase_cycles"])
+    phase_regimes = list(config["dynamic_phase_regimes"])
+    total_frames = phase_length * len(phase_regimes)
+    base_geometry = formation_geometry(node_count)
+    nominals: list[np.ndarray] = []
+    windows: list[np.ndarray] = []
+    powers: list[np.ndarray] = []
+    geometry_rows: list[dict[str, Any]] = []
+    nominal = window = power = None
+    update_period = int(config["geometry_update_period"])
+    for frame_index in range(total_frames):
+        if frame_index % update_period == 0:
+            geometry = moving_formation_geometry(base_geometry, frame_index)
+            _, nominal, window, power = materialize_directed_links(database, geometry)
+        assert nominal is not None and window is not None and power is not None
+        nominals.append(nominal)
+        windows.append(window)
+        powers.append(power)
+        if frame_index % update_period == 0:
+            for node in range(node_count):
+                geometry_rows.append(
+                    {
+                        "frame_index": frame_index,
+                        "node": node,
+                        "x_m": geometry[node, 0],
+                        "y_m": geometry[node, 1],
+                        "depth_m": geometry[node, 2],
+                    }
+                )
+
+    frame_rows: list[dict[str, Any]] = []
+    for seed in config["core_seeds"]:
+        residuals: list[np.ndarray] = []
+        regimes: list[str] = []
+        for phase_index, regime in enumerate(phase_regimes):
+            start = phase_index * phase_length
+            part = generate_link_residuals(
+                regime,
+                phase_length,
+                nominals[start],
+                windows[start],
+                seed + 400000 + phase_index * 1000,
+            )
+            residuals.extend([part[index] for index in range(phase_length)])
+            regimes.extend([regime] * phase_length)
+        for method in config["dynamic_methods"]:
+            epsilon = (
+                epsilons["Gaussian-Differential"]
+                if method == "Gaussian-Differential"
+                else epsilons["RDVS-MAC"]
+            )
+            history = generate_link_residuals(
+                "E1",
+                int(config["history_frames"]),
+                nominals[0],
+                windows[0],
+                seed + 300000,
+            )
+            schedules: list[ScheduleState] = []
+            ages = np.zeros((node_count, node_count), dtype=float)
+            for frame_index in range(total_frames):
+                schedule = build_schedule(
+                    method,
+                    history,
+                    nominals[frame_index],
+                    windows[frame_index],
+                    epsilon,
+                    config,
+                )
+                schedules.append(schedule)
+                if frame_index == 0:
+                    continue
+                target = frame_index - 1
+                metrics, events = _evaluate_pending_dynamic(
+                    target_index=target,
+                    schedules=schedules,
+                    residuals=residuals,
+                    nominals=nominals,
+                    windows=windows,
+                    powers=powers,
+                    regimes=regimes,
+                    method=method,
+                    config=config,
+                    seed=seed,
+                )
+                cycle = schedules[target].cycle_length_s + control_overhead_s(
+                    node_count, config
+                )
+                event_map = {
+                    (int(event["source_node"]), int(event["rx_id"])): event
+                    for event in events
+                }
+                for tx in range(node_count):
+                    for rx in range(node_count):
+                        if tx == rx:
+                            continue
+                        event = event_map[(tx, rx)]
+                        if bool(event["success"]):
+                            ages[tx, rx] = float(event["end_to_end_delay_s"])
+                        else:
+                            ages[tx, rx] += cycle
+                frame_rows.append(
+                    {
+                        "method": method,
+                        "seed": seed,
+                        "frame_index": target,
+                        "phase": target // phase_length + 1,
+                        "regime": regimes[target],
+                        "receiver_failure_rate": 1.0
+                        - metrics.broadcast_reception_ratio,
+                        "mean_state_information_age_s": float(
+                            np.nansum(ages) / (node_count * (node_count - 1))
+                        ),
+                        "fallback_rate": schedules[target].fallback_count
+                        / (node_count * (node_count - 1)),
+                        "residual_observation_ratio": metrics.residual_observation_ratio,
+                        "cycle_length_s": cycle,
+                    }
+                )
+                observed = _masked_observation(
+                    residuals[target], events, node_count
+                )
+                history = np.concatenate((history[1:], observed.reshape(1, node_count, node_count)))
+
+            target = total_frames - 1
+            metrics, events = _evaluate_pending_dynamic(
+                target_index=target,
+                schedules=schedules,
+                residuals=residuals,
+                nominals=nominals,
+                windows=windows,
+                powers=powers,
+                regimes=regimes,
+                method=method,
+                config=config,
+                seed=seed,
+            )
+            cycle = schedules[target].cycle_length_s + control_overhead_s(
+                node_count, config
+            )
+            event_map = {
+                (int(event["source_node"]), int(event["rx_id"])): event
+                for event in events
+            }
+            for tx in range(node_count):
+                for rx in range(node_count):
+                    if tx == rx:
+                        continue
+                    event = event_map[(tx, rx)]
+                    if bool(event["success"]):
+                        ages[tx, rx] = float(event["end_to_end_delay_s"])
+                    else:
+                        ages[tx, rx] += cycle
+            frame_rows.append(
+                {
+                    "method": method,
+                    "seed": seed,
+                    "frame_index": target,
+                    "phase": len(phase_regimes),
+                    "regime": regimes[target],
+                    "receiver_failure_rate": 1.0
+                    - metrics.broadcast_reception_ratio,
+                    "mean_state_information_age_s": float(
+                        np.nansum(ages) / (node_count * (node_count - 1))
+                    ),
+                    "fallback_rate": schedules[target].fallback_count
+                    / (node_count * (node_count - 1)),
+                    "residual_observation_ratio": metrics.residual_observation_ratio,
+                    "cycle_length_s": cycle,
+                }
+            )
+        print(f"[dynamic] seed={seed}", flush=True)
+    return frame_rows, geometry_rows
+
+
+def main() -> None:
+    config_path = RUN_ROOT / "configs" / "broadcast_experiment.json"
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    database = BellhopArrivalDatabase(
+        RUN_ROOT
+        / "source_inputs"
+        / "bellhop"
+        / "woa23_april_18n150e_native_arrivals.json"
+    )
+    selected, calibration, calibration_summary = run_calibration(database, config)
+    config["selected_gaussian_epsilon"] = selected["Gaussian-Differential"]
+    config["selected_empirical_epsilon"] = selected["RDVS-MAC"]
+    config_path.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
+    write_csv(RUN_ROOT / "data" / "fig3_calibration_runs.csv", calibration)
+    write_csv(
+        RUN_ROOT / "data" / "fig3_calibration_summary.csv", calibration_summary
+    )
+    (RUN_ROOT / "data" / "selected_risk_parameters.json").write_text(
+        json.dumps(selected, indent=2) + "\n", encoding="utf-8"
+    )
+    print(f"[selected] {selected}", flush=True)
+
+    environment = run_full_comparison(database, config, selected)
+    environment_summary = summarize_rows(
+        environment, ("regime", "method"), CORE_METRICS
+    )
+    write_csv(RUN_ROOT / "data" / "fig4_environment_runs.csv", environment)
+    write_csv(
+        RUN_ROOT / "data" / "fig4_environment_summary.csv", environment_summary
+    )
+    residual_subset = [
+        row
+        for row in environment
+        if row["regime"] in config["residual_model_regimes"]
+        and row["method"]
+        in ("Marginal-Guard", "Gaussian-Differential", "RDVS-MAC")
+    ]
+    write_csv(RUN_ROOT / "data" / "fig5_residual_model_runs.csv", residual_subset)
+    write_csv(
+        RUN_ROOT / "data" / "fig5_residual_model_summary.csv",
+        summarize_rows(residual_subset, ("regime", "method"), CORE_METRICS),
+    )
+
+    ablation, cross_orders = run_joint_ablation(
+        database, config, selected["RDVS-MAC"]
+    )
+    write_csv(RUN_ROOT / "data" / "fig6_joint_ablation_runs.csv", ablation)
+    write_csv(
+        RUN_ROOT / "data" / "fig6_joint_ablation_summary.csv",
+        summarize_rows(ablation, ("regime", "variant"), CORE_METRICS),
+    )
+    write_csv(RUN_ROOT / "data" / "fig6_cross_order_runs.csv", cross_orders)
+
+    scale = run_scale(database, config, selected)
+    write_csv(RUN_ROOT / "data" / "fig7_scale_runs.csv", scale)
+    write_csv(
+        RUN_ROOT / "data" / "fig7_scale_summary.csv",
+        summarize_rows(scale, ("node_count", "method"), CORE_METRICS),
+    )
+
+    dynamic, geometry = run_dynamic(database, config, selected)
     write_csv(RUN_ROOT / "data" / "fig8_dynamic_frames.csv", dynamic)
-    write_csv(RUN_ROOT / "data" / "fig8_failure_bursts.csv", bursts)
+    write_csv(RUN_ROOT / "data" / "fig8_moving_geometry.csv", geometry)
 
     manifest = {
         "model": "RC-BFM",
         "protocol": "RDVS-MAC",
-        "epsilon_star": epsilon,
+        "selected_risk_parameters": selected,
         "methods": config["methods"],
         "regimes": config["regimes"],
         "core_seed_count": len(config["core_seeds"]),
-        "packet_event_semantics": "N(N-1) intended receptions per cycle",
+        "packet_event_semantics": "continuous-cycle N(N-1) target receptions",
+        "residual_history_semantics": "successful reception or detectable preamble only",
+        "native_ns3_execution": False,
         "legacy_collection_values_reused": False,
     }
     (RUN_ROOT / "experiment_manifest.json").write_text(
@@ -625,4 +1007,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

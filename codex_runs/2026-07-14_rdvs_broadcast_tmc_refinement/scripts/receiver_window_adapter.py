@@ -36,6 +36,7 @@ class Transmission:
     generation_time_s: float = 0.0
     deadline_s: float | None = None
     route_choice: str = ""
+    physical_tx_id: int | None = None
 
 
 @dataclass(frozen=True)
@@ -49,6 +50,7 @@ class ReceiverModelConfig:
     seed: int = 20260709
     stochastic_per: bool = True
     half_duplex: bool = True
+    pre_tx_switch_s: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -188,7 +190,7 @@ def settle_receptions(
     )
     tx_windows = {
         packet.packet_id: (
-            packet.tx_start_s,
+            packet.tx_start_s - max(0.0, config.pre_tx_switch_s),
             packet.tx_start_s + packet.duration_s,
         )
         for packet in packets
@@ -206,7 +208,11 @@ def settle_receptions(
                 ReceptionResult(
                     packet_id=desired.packet_id,
                     flow_id=desired.flow_id,
-                    tx_id=desired.tx_id,
+                    tx_id=(
+                        desired.physical_tx_id
+                        if desired.physical_tx_id is not None
+                        else desired.tx_id
+                    ),
                     rx_id=desired.rx_id,
                     tx_start_s=desired.tx_start_s,
                     rx_start_s=rx_start,
@@ -255,7 +261,12 @@ def settle_receptions(
         half_duplex_conflict = False
         if config.half_duplex:
             for other in packets:
-                if other.tx_id != desired.rx_id:
+                physical_tx = (
+                    other.physical_tx_id
+                    if other.physical_tx_id is not None
+                    else other.tx_id
+                )
+                if physical_tx != desired.rx_id:
                     continue
                 if _overlap(desired_window, tx_windows[other.packet_id]) > 0.0:
                     half_duplex_conflict = True
@@ -318,7 +329,11 @@ def settle_receptions(
             ReceptionResult(
                 packet_id=desired.packet_id,
                 flow_id=desired.flow_id,
-                tx_id=desired.tx_id,
+                tx_id=(
+                    desired.physical_tx_id
+                    if desired.physical_tx_id is not None
+                    else desired.tx_id
+                ),
                 rx_id=desired.rx_id,
                 tx_start_s=desired.tx_start_s,
                 rx_start_s=desired_window[0],
@@ -338,4 +353,3 @@ def settle_receptions(
             )
         )
     return results
-

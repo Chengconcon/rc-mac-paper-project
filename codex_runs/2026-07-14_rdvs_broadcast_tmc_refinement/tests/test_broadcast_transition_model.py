@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from broadcast_transition_model import (  # noqa: E402
     deterministic_transition_cost_matrix,
+    marginal_transition_cost_matrix,
     transition_cost_matrix,
     transition_required_samples,
 )
@@ -76,3 +77,32 @@ def test_fallback_is_counted():
     )
     assert result.fallback_count == 6
 
+
+def test_missing_required_link_does_not_become_base_only_sample():
+    nominal, windows = _matrices(3)
+    history = np.zeros((48, 3, 3))
+    history[:, np.arange(3), np.arange(3)] = np.nan
+    history[:, 0, 2] = np.nan
+    result = transition_cost_matrix(
+        history, nominal, windows, 0.20, 0.01, 0.05, min_samples=24
+    )
+    assert result.sample_counts[0, 1] == 0
+    assert result.fallback_count > 0
+
+
+def test_marginal_guard_does_not_cancel_receiver_common_tail():
+    nominal, windows = _matrices(4)
+    nominal[np.isfinite(nominal)] = 0.05
+    windows[np.isfinite(windows)] = 0.005
+    rng = np.random.default_rng(19)
+    history = rng.normal(0.0, 0.001, size=(96, 4, 4))
+    history[:, np.arange(4), np.arange(4)] = np.nan
+    history += rng.normal(0.0, 0.04, size=(96, 1, 4))
+    history[:, np.arange(4), np.arange(4)] = np.nan
+    empirical = transition_cost_matrix(
+        history, nominal, windows, 0.20, 0.01, 0.05
+    )
+    marginal = marginal_transition_cost_matrix(
+        history, nominal, windows, 0.20, 0.01, 0.05
+    )
+    assert marginal.costs_s[0, 1] > empirical.costs_s[0, 1]
