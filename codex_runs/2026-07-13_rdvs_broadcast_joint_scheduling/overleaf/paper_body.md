@@ -32,7 +32,7 @@ WOA temperature and salinity products support sound-speed construction [24]-[26]
 
 ## System Model
 
-### A. Broadcast Transaction
+### Broadcast Transaction
 
 Let \(\mathcal V=\{1,\ldots,N\}\). In cycle \(q\), each node \(i\) produces one fixed \(B\)-byte state packet and broadcasts it once to
 
@@ -48,7 +48,7 @@ A schedule is
 
 where \(\boldsymbol\pi_q=(\pi_1,\ldots,\pi_N)\) is a cyclic transmitter order, \(s_i\) is node \(i\)'s transmission start, and \(F_q\) is the cycle length. At most one node starts an opportunity at a time, but acoustic packets already in propagation may coexist. Each source packet therefore produces exactly \(N-1\) intended reception events and each complete cycle produces \(N(N-1)\).
 
-### B. Directed Propagation Residual
+### Directed Propagation Residual
 
 For every \(i\ne k\), the organizer has a nominal directed delay \(\widehat{\tau}_{ik,q}\). The measured delay is \(\breve{\tau}_{ik,t}\), and its residual before cycle \(q\) is
 
@@ -71,7 +71,7 @@ The scheduler input is
 
 Thus the state dimension is \(H\times N\times N\), with diagonal links excluded. Current-cycle residuals are used only for held-out packet settlement and never for the current schedule.
 
-### C. Receiver Intervals and Packet Outcome
+### Receiver Intervals and Packet Outcome
 
 If node \(i\) starts at \(s_i\), its packet begins at receiver \(k\) at
 
@@ -89,7 +89,7 @@ where \(T_p\) is packet airtime. A packet is not treated as a point arrival. Eac
 
 ## Residual-Calibrated Broadcast-Frame Model
 
-### A. Common-Receiver Constraint
+### Common-Receiver Constraint
 
 Suppose \(j\) follows \(i\). At every common receiver \(k\in\mathcal V\setminus\{i,j\}\), the end of \(i\)'s interval must precede the start of \(j\)'s:
 
@@ -107,7 +107,7 @@ Z_{ij}^{(k)}=\xi_{ik}-\xi_{jk}.
 
 Common receiver-clock, sound-speed, or environmental components can cancel in \(Z_{ij}^{(k)}\). An isolated late path or NLOS delay enlarges its upper tail. In general, the upper tails of \(Z_{ij}^{(k)}\) and \(Z_{ji}^{(k)}\) differ, which is the physical source of cost asymmetry.
 
-### B. Half-Duplex Constraint
+### Half-Duplex Constraint
 
 Node \(j\) must finish receiving \(i\)'s state before switching to transmit:
 
@@ -121,7 +121,7 @@ The minimum transmitter separation also requires
 s_j-s_i\ge T_p+T_{\rm sw}.
 \]
 
-### C. Empirical Directed Transition Cost
+### Empirical Directed Transition Cost
 
 For historical sample \(t\), combine all constraints:
 
@@ -146,7 +146,7 @@ c_{ij}^{(\epsilon)}
 
 where \(\epsilon\) is the ordered broadcast-transition violation-risk budget. It is not an NLOS probability, location error, or traffic parameter. Invalid or insufficient histories invoke a recorded conservative fallback; the evaluated full histories did not require current-cycle substitution.
 
-### D. Fixed-Order Optimum
+### Fixed-Order Optimum
 
 For order \(\boldsymbol\pi\), set \(s_{\pi_1}=0\) and recurse
 
@@ -196,7 +196,7 @@ The first measures the optimization space inherent in the order; the second meas
 
 ## Evaluation
 
-### A. Platform, Fairness, and Residual Regimes
+### Platform, Fairness, and Residual Regimes
 
 Fig. 1 depicts the all-member broadcast transaction and multi-receiver timing constraint. Fig. 2 shows the evidence chain. WOA-derived sound-speed input and Bellhop arrival tables provide geometry-dependent directed nominal delays, transmission losses, and receive-window extensions. The local packet adapter then creates one receiver event for every intended directed pair and applies the same SINR, capture, PER, and half-duplex settlement to every MAC.
 
@@ -208,23 +208,23 @@ The compared methods are ALOHA-Broadcast, Fixed-TDMA, AB-style Det., Gaussian-Ch
 
 Six controlled mechanisms are used: E1 stable small residual; E2 receiver-common-mode error \(r_{ik,t}=b_{k,t}+u_{ik,t}\); E3 independent Gaussian link residual; E4 Bellhop late-ray-driven Markov switching; E5 stratified periodic and slow link drift; and E6 persistent NLOS with exponential excess delay and common bursts. E1-E6 are mechanism tests, not occurrence probabilities for a particular ocean.
 
-### B. Preregistered Order-Value Gate
+### Preregistered Order-Value Gate
 
 Before the full matrix, \(N=\{5,7,9\}\), E2/E4/E6, and ten independent seeds were tested. Mean \(G_{\rm order}\) was 15.36%, 12.48%, and 7.57% in E2, E4, and E6. Pooled paired 95% bootstrap lower bounds were 7.18%, 9.71%, and 14.15% for \(N=5,7,9\). The heuristic matched the exact solution in all 90 pilot instances. The preregistered gate therefore passed. This establishes order value for the evaluated matrices; it does not prove zero heuristic gap for arbitrary ATSP instances.
 
-### C. Risk-Budget Calibration
+### Risk-Budget Calibration
 
-Fig. 3 evaluates \(\epsilon\in\{0.005,0.01,0.02,0.03,0.05,0.08,0.10,0.15\}\) on held-out cycles. The selection rule minimizes mean cycle length subject to the worst-regime 95% upper confidence bound on transition violations not exceeding 10%. The selected \(\epsilon^\star=0.02\) has a 9.37% worst-regime upper bound, 0.021% mean receiver overlap, and a 26.54-s cycle. Larger values shorten the cycle but violate the preregistered risk requirement. This figure calibrates a model parameter and is not an algorithm comparison.
+Fig. 3 evaluates eight \(\epsilon\) values from 0.005 to 0.15 on held-out cycles. The selection rule minimizes mean cycle length subject to the worst-regime 95% upper confidence bound on transition violations not exceeding 10%. The selected \(\epsilon^\star=0.02\) has a 9.37% worst-regime upper bound, 0.021% mean receiver overlap, and a 26.54-s cycle. Larger values shorten the cycle but violate the preregistered risk requirement. This figure calibrates a model parameter and is not an algorithm comparison.
 
 ![Held-out calibration of the ordered transition-risk budget.](../figures/fig3_epsilon_calibration.pdf)
 
-### D. Formation Scale
+### Formation Scale
 
 Fig. 4 reports cycle length, receiver overlap, BRR, reliable throughput, and scheduler runtime for \(N=4,6,8,10,12,16,20\). Under the matched scale regime, RDVS-MAC grows from 11.02 s at \(N=4\) to 54.65 s at \(N=20\), while keeping mean overlap at or below 0.06%. Its runtime grows from 1.39 ms to 487.52 ms; at \(N=20\), this is below 0.9% of the scheduled cycle. AB-style Det. has shorter cycles and higher throughput, but mean overlap reaches 0.71% at \(N=4\) and 0.42% at \(N=20\). The scale experiment therefore quantifies the protection-efficiency tradeoff and online computational cost.
 
 ![Formation-scale behavior under matched directed links and packet settlement.](../figures/fig4_node_scale.pdf)
 
-### E. Full Environment Comparison
+### Full Environment Comparison
 
 Fig. 5 presents all metrics separately in E1-E6 rather than averaging unlike mechanisms. In E1-E3 and E5, RDVS-MAC and Gaussian-Chance have similar cycle lengths, overlap, BRR, and throughput. Same-seed RDVS throughput differences versus the strongest mean external baseline are -0.13% in E1, -0.05% in E2, -0.01% in E3, and -0.14% in E5; the E2 and E3 paired 95% intervals cross zero.
 
@@ -234,19 +234,19 @@ The model distinction appears most clearly in risk indicators. In E4, AB-style D
 
 ALOHA-Broadcast is included as an unscheduled reference. Its short nominal cycle is accompanied by about 29% receiver overlap and only 10%-11% BRR, illustrating why raw cycle duration alone is not a useful objective.
 
-### F. Two-Factor Ablation
+### Two-Factor Ablation
 
 Fig. 6 crosses deterministic versus residual transition costs with fixed versus optimized order: V0 deterministic/fixed, V1 residual/fixed, V2 deterministic/optimized, and V3 residual/optimized. Order optimization alone reduces the cycle by 3.363 s in E2, E4, and E6. Relative to V2, residual protection changes the V3 cycle by +0.142 s, +8.201 s, and +32.365 s, respectively, while reducing overlap and transition violations in the difficult regimes. The interaction is 0, -0.110 s, and -1.565 s, showing that reordering recovers part of the residual-protection cost when directional tails are heterogeneous. This is the direct evidence for a joint model: protection supplies robustness; ordering reduces the cycle implied by that protection.
 
 ![Two-factor decomposition of residual protection and cyclic order optimization.](../figures/fig6_two_factor_ablation.pdf)
 
-### G. Optimality and Runtime
+### Optimality and Runtime
 
 Fig. 7 separates \(G_{\rm order}\), \(G_{\rm heur}\), and runtime. Order value remains positive across all pilot combinations and is not a solver artifact. The heuristic matched Held-Karp in all 90 pilot cases, so measured \(G_{\rm heur}=0\) there. Exact optimization is retained for \(N\le10\); the heuristic supports the larger scale points. The result validates the implementation on tested small cases but is not a general approximation-ratio theorem.
 
 ![Order value, small-case heuristic gap, and solver runtime.](../figures/fig7_order_value_optimality_runtime.pdf)
 
-### H. Causal Dynamic Adaptation
+### Causal Dynamic Adaptation
 
 Fig. 8 concatenates E1-E6 for 20 cycles each while carrying history forward, for 120 cycles total. The first panel shows a causal trailing failure-rate mean, the second state age in seconds, and the third the CCDF of consecutive failure duration. Background boundaries coincide with the 20-cycle regimes. RDVS-MAC tracks changing residual tails without current-cycle leakage. In E6, age continues to rise within the final 20-cycle segment; the experiment therefore demonstrates persistence under a severe ending regime, not completed convergence or recovery.
 
@@ -254,7 +254,7 @@ Fig. 8 concatenates E1-E6 for 20 cycles each while carrying history forward, for
 
 Across the complete trace, mean reception-failure rates are approximately 11.6% for Fixed-TDMA, 13.0% for AB-style Det., 11.9% for Gaussian-Chance, and 11.8% for RDVS-MAC. Mean ages are 60.6, 42.1, 49.9, and 51.6 s, respectively. The time-domain evidence complements stationary means: a shorter cycle can reduce age even with more failures, while long failure runs can dominate freshness.
 
-### I. Validity and Claim Boundaries
+### Validity and Claim Boundaries
 
 The evaluation uses a packet-level research adapter compatible with NS-3-style receive events; it does not claim that the complete matrix was executed by an unmodified native NS-3 binary. The adapter is unit-tested for event cardinality, half duplex, interference, and directed-link completeness. The WOA/Bellhop source artifacts are hashed and not modified.
 

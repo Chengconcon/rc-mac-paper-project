@@ -207,7 +207,7 @@ receiver-specific packet outcomes.
 
 \section{System Model}\label{system-model}
 
-\subsection{A. Broadcast Transaction}\label{a.-broadcast-transaction}
+\subsection{Broadcast Transaction}\label{a.-broadcast-transaction}
 
 Let \(\mathcal V=\{1,\ldots,N\}\). In cycle \(q\), each node \(i\)
 produces one fixed \(B\)-byte state packet and broadcasts it once to
@@ -229,7 +229,7 @@ acoustic packets already in propagation may coexist. Each source packet
 therefore produces exactly \(N-1\) intended reception events and each
 complete cycle produces \(N(N-1)\).
 
-\subsection{B. Directed Propagation
+\subsection{Directed Propagation
 Residual}\label{b.-directed-propagation-residual}
 
 For every \(i\ne k\), the organizer has a nominal directed delay
@@ -257,7 +257,7 @@ Thus the state dimension is \(H\times N\times N\), with diagonal links
 excluded. Current-cycle residuals are used only for held-out packet
 settlement and never for the current schedule.
 
-\subsection{C. Receiver Intervals and Packet
+\subsection{Receiver Intervals and Packet
 Outcome}\label{c.-receiver-intervals-and-packet-outcome}
 
 If node \(i\) starts at \(s_i\), its packet begins at receiver \(k\) at
@@ -284,7 +284,7 @@ time.
 \section{Residual-Calibrated Broadcast-Frame
 Model}\label{residual-calibrated-broadcast-frame-model}
 
-\subsection{A. Common-Receiver
+\subsection{Common-Receiver
 Constraint}\label{a.-common-receiver-constraint}
 
 Suppose \(j\) follows \(i\). At every common receiver
@@ -308,7 +308,7 @@ cancel in \(Z_{ij}^{(k)}\). An isolated late path or NLOS delay enlarges
 its upper tail. In general, the upper tails of \(Z_{ij}^{(k)}\) and
 \(Z_{ji}^{(k)}\) differ, which is the physical source of cost asymmetry.
 
-\subsection{B. Half-Duplex Constraint}\label{b.-half-duplex-constraint}
+\subsection{Half-Duplex Constraint}\label{b.-half-duplex-constraint}
 
 Node \(j\) must finish receiving \(i\)'s state before switching to
 transmit:
@@ -323,11 +323,12 @@ The minimum transmitter separation also requires
 s_j-s_i\ge T_p+T_{\rm sw}.
 \]
 
-\subsection{C. Empirical Directed Transition
+\subsection{Empirical Directed Transition
 Cost}\label{c.-empirical-directed-transition-cost}
 
 For historical sample \(t\), combine all constraints:
 
+{\small
 \[
 \begin{aligned}
 Y_{ij,t}=\max\{&
@@ -339,6 +340,7 @@ T_p+T_{\rm sw},\\
 \}.
 \end{aligned}
 \]
+}
 
 The residual-calibrated directed cost is
 
@@ -353,7 +355,7 @@ parameter. Invalid or insufficient histories invoke a recorded
 conservative fallback; the evaluated full histories did not require
 current-cycle substitution.
 
-\subsection{D. Fixed-Order Optimum}\label{d.-fixed-order-optimum}
+\subsection{Fixed-Order Optimum}\label{d.-fixed-order-optimum}
 
 For order \(\boldsymbol\pi\), set \(s_{\pi_1}=0\) and recurse
 
@@ -425,7 +427,7 @@ second measures solver error. They are not interchangeable.
 
 \section{Evaluation}\label{evaluation}
 
-\subsection{A. Platform, Fairness, and Residual
+\subsection{Platform, Fairness, and Residual
 Regimes}\label{a.-platform-fairness-and-residual-regimes}
 
 Fig. 1 depicts the all-member broadcast transaction and multi-receiver
@@ -464,7 +466,7 @@ stratified periodic and slow link drift; and E6 persistent NLOS with
 exponential excess delay and common bursts. E1-E6 are mechanism tests,
 not occurrence probabilities for a particular ocean.
 
-\subsection{B. Preregistered Order-Value
+\subsection{Preregistered Order-Value
 Gate}\label{b.-preregistered-order-value-gate}
 
 Before the full matrix, \(N=\{5,7,9\}\), E2/E4/E6, and ten independent
@@ -476,12 +478,11 @@ therefore passed. This establishes order value for the evaluated
 matrices; it does not prove zero heuristic gap for arbitrary ATSP
 instances.
 
-\subsection{C. Risk-Budget
+\subsection{Risk-Budget
 Calibration}\label{c.-risk-budget-calibration}
 
-Fig. 3 evaluates
-\(\epsilon\in\{0.005,0.01,0.02,0.03,0.05,0.08,0.10,0.15\}\) on held-out
-cycles. The selection rule minimizes mean cycle length subject to the
+Fig. 3 evaluates eight \(\epsilon\) values from 0.005 to 0.15 on
+held-out cycles. The selection rule minimizes mean cycle length subject to the
 worst-regime 95\% upper confidence bound on transition violations not
 exceeding 10\%. The selected \(\epsilon^\star=0.02\) has a 9.37\%
 worst-regime upper bound, 0.021\% mean receiver overlap, and a 26.54-s
@@ -495,7 +496,7 @@ algorithm comparison.
 \caption{Held-out calibration of the ordered transition-risk budget.}
 \end{figure*}
 
-\subsection{D. Formation Scale}\label{d.-formation-scale}
+\subsection{Formation Scale}\label{d.-formation-scale}
 
 Fig. 4 reports cycle length, receiver overlap, BRR, reliable throughput,
 and scheduler runtime for \(N=4,6,8,10,12,16,20\). Under the matched
@@ -514,7 +515,7 @@ and online computational cost.
 packet settlement.}
 \end{figure*}
 
-\subsection{E. Full Environment
+\subsection{Full Environment
 Comparison}\label{e.-full-environment-comparison}
 
 Fig. 5 presents all metrics separately in E1-E6 rather than averaging
@@ -548,7 +549,7 @@ nominal cycle is accompanied by about 29\% receiver overlap and only
 10\%-11\% BRR, illustrating why raw cycle duration alone is not a useful
 objective.
 
-\subsection{F. Two-Factor Ablation}\label{f.-two-factor-ablation}
+\subsection{Two-Factor Ablation}\label{f.-two-factor-ablation}
 
 Fig. 6 crosses deterministic versus residual transition costs with fixed
 versus optimized order: V0 deterministic/fixed, V1 residual/fixed, V2
@@ -569,7 +570,7 @@ robustness; ordering reduces the cycle implied by that protection.
 order optimization.}
 \end{figure*}
 
-\subsection{G. Optimality and Runtime}\label{g.-optimality-and-runtime}
+\subsection{Optimality and Runtime}\label{g.-optimality-and-runtime}
 
 Fig. 7 separates \(G_{\rm order}\), \(G_{\rm heur}\), and runtime. Order
 value remains positive across all pilot combinations and is not a solver
@@ -585,7 +586,7 @@ approximation-ratio theorem.
 \caption{Order value, small-case heuristic gap, and solver runtime.}
 \end{figure*}
 
-\subsection{H. Causal Dynamic
+\subsection{Causal Dynamic
 Adaptation}\label{h.-causal-dynamic-adaptation}
 
 Fig. 8 concatenates E1-E6 for 20 cycles each while carrying history
@@ -612,7 +613,7 @@ for Gaussian-Chance, and 11.8\% for RDVS-MAC. Mean ages are 60.6, 42.1,
 stationary means: a shorter cycle can reduce age even with more
 failures, while long failure runs can dominate freshness.
 
-\subsection{I. Validity and Claim
+\subsection{Validity and Claim
 Boundaries}\label{i.-validity-and-claim-boundaries}
 
 The evaluation uses a packet-level research adapter compatible with
@@ -756,5 +757,6 @@ Temperature}. NOAA Atlas NESDIS 89, 2024.
 Salinity}. NOAA Atlas NESDIS 90, 2024.
 
 \end{document}
+
 
 

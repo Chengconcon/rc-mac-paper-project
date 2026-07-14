@@ -1,0 +1,24 @@
+{
+  "created": "2026-07-14",
+  "branch": "codex/round-rdvs-broadcast-joint-scheduling-20260713",
+  "evidence_commit_before_quality_gate": "4a39e737b8eff16e66a22a8d3b0c9c150872fea3",
+  "feasibility_gate": "pass",
+  "selected_epsilon": 0.02,
+  "seeds_per_core_condition": 10,
+  "source_csv_count": 15,
+  "unit_tests": {"passed": 15, "failed": 0},
+  "paper_sha256": "3849c2786daa72e2ee29666570c7e33bf7476eb85c9c314bfa40477353809d6c",
+  "compiled_pdf_sha256": "a94ff5f4dcce6e2d9da3802e58ce67021a66e8677c9d3bb9c511303ab3d69bb3",
+  "commands": [
+    "python -m pytest codex_runs/2026-07-13_rdvs_broadcast_joint_scheduling/tests -q",
+    "python codex_runs/2026-07-13_rdvs_broadcast_joint_scheduling/scripts/run_broadcast_feasibility_gate.py",
+    "python codex_runs/2026-07-13_rdvs_broadcast_joint_scheduling/scripts/run_broadcast_experiment_matrix.py",
+    "python codex_runs/2026-07-13_rdvs_broadcast_joint_scheduling/scripts/analyze_broadcast_results.py",
+    "python codex_runs/2026-07-13_rdvs_broadcast_joint_scheduling/scripts/plot_broadcast_paper_figures.py",
+    "pdflatex --interaction=nonstopmode --halt-on-error main.tex"
+  ],
+  "packet_settlement": "local NS-3-style receiver-event adapter",
+  "native_ns3_full_matrix": false,
+  "source_hash_manifest": "reports/source_input_hash_manifest.csv",
+  "figure_hash_manifest": "reports/figure_hash_manifest.csv"
+}

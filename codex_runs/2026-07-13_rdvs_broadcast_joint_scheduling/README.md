@@ -1,22 +1,42 @@
-# RDVS-MAC Broadcast Joint Scheduling Study
+# RDVS Broadcast Joint-Scheduling Study
 
-This run rebuilds the previous many-to-one collection study as periodic all-member one-hop state broadcast in one mobile UUV formation.
+Status: completed evidence run, manuscript rewrite, and quality-gate pass on 2026-07-14.
 
-The immutable research boundary is:
+## Scope
 
-- every member generates one equal-length state packet per cycle;
-- every packet is transmitted once and is intended for all other members;
-- one temporary organizer publishes the cyclic order and variable slot starts;
-- propagation in water may overlap, while receive windows at every receiver must be separated;
-- no relay, routing, multi-cluster coordination, traffic priority, or spatial reuse is optimized.
+The active study is one mobile UUV formation with \(N\) members. Every member broadcasts one equal-length state packet once per cycle to the other \(N-1\) members. A temporary organizer publishes a direct one-hop cyclic schedule. The model does not introduce relays, routing, traffic priorities, clustering, or spatial reuse.
 
-The run is gated. Full paper reconstruction proceeds only if the residual-driven cyclic ordering has measurable value under the preregistered N=5/7/9 and E2/E4/E6 pilot matrix.
+## Main Result
 
-## Status
+The preregistered order-value gate passed. Held-out calibration selected \(\epsilon=0.02\). RDVS-MAC controlled transition violations and receiver overlap in non-Gaussian E4/E6 residual regimes, but the protection lengthened the cycle and did not maximize reliable throughput there. This risk-cycle boundary is retained in the paper.
 
-- Branch audit: complete
-- Broadcast feasibility gate: passed
-- Full experiment matrix: in progress
-- Manuscript rewrite: pending full broadcast evidence
+## Reproduction
 
-The preregistered gate passed for all three tested regimes and node counts. See `reports/broadcast_order_feasibility_gate.md`; no post-hoc parameter amplification or seed removal was used.
+From the repository root:
+
+~~~powershell
+python -m pytest codex_runs/2026-07-13_rdvs_broadcast_joint_scheduling/tests -q
+python codex_runs/2026-07-13_rdvs_broadcast_joint_scheduling/scripts/run_broadcast_feasibility_gate.py
+python codex_runs/2026-07-13_rdvs_broadcast_joint_scheduling/scripts/run_broadcast_experiment_matrix.py
+python codex_runs/2026-07-13_rdvs_broadcast_joint_scheduling/scripts/analyze_broadcast_results.py
+python codex_runs/2026-07-13_rdvs_broadcast_joint_scheduling/scripts/plot_broadcast_paper_figures.py
+~~~
+
+Compile the independent Overleaf package from overleaf/:
+
+~~~powershell
+pdflatex --interaction=nonstopmode --halt-on-error main.tex
+pdflatex --interaction=nonstopmode --halt-on-error main.tex
+~~~
+
+## Entry Points
+
+- Manuscript: manuscript/paper_RDVS_Broadcast.md
+- Compiled IEEE draft: overleaf/main.pdf
+- Figures: figures/
+- Source CSV: data/
+- LaTeX tables: tables/
+- Reports: reports/
+- Frozen old collection evidence: legacy_collection_case/
+
+The packet evaluator implements NS-3-style receive events locally. The complete matrix is not represented as execution by an unmodified native NS-3 binary.
