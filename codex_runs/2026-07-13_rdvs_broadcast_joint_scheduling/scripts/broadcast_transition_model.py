@@ -1,0 +1,392 @@
+#!/usr/bin/env python3
+"""Residual-calibrated transition costs for one-hop formation broadcast."""
+
+from __future__ import annotations
+
+import json
+import math
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Iterable
+
+import numpy as np
+
+
+@dataclass(frozen=True)
+class DirectedLinkEvidence:
+    tx: int
+    rx: int
+    range_m: float
+    source_depth_m: float
+    receiver_depth_m: float
+    sampled_range_m: float
+    sampled_source_depth_m: float
+    sampled_receiver_depth_m: float
+    nominal_delay_s: float
+    received_power_db: float
+    multipath_spread_s: float
+    direct_ray_present: bool
+    arrival_count: int
+
+
+@dataclass(frozen=True)
+class TransitionCostResult:
+    costs_s: np.ndarray
+    residual_centers_s: np.ndarray
+    sample_counts: np.ndarray
+    fallback_count: int
+
+
+class BellhopArrivalDatabase:
+    """Read-only sampler for the persisted WOA/Bellhop arrival grid."""
+
+    def __init__(self, path: Path) -> None:
+        self.path = Path(path)
+        payload = json.loads(self.path.read_text(encoding="utf-8"))
+        self.frequency_hz = float(payload["frequency_hz"])
+        self.source_level_db = float(payload["source_level_db"])
+        self.source_depths_m = np.asarray(payload["source_depths_m"], dtype=float)
+        self.receiver_depths_m = np.asarray(payload["receiver_depths_m"], dtype=float)
+        self.ranges_m = np.asarray(payload["ranges_m"], dtype=float)
+        self._arrivals = payload["arrivals"]
+
+    def sample(
+        self,
+        tx: int,
+        rx: int,
+        range_m: float,
+        source_depth_m: float,
+        receiver_depth_m: float,
+    ) -> DirectedLinkEvidence:
+        source_index = int(np.argmin(np.abs(self.source_depths_m - source_depth_m)))
+        receiver_index = int(
+            np.argmin(np.abs(self.receiver_depths_m - receiver_depth_m))
+        )
+        range_index = int(np.argmin(np.abs(self.ranges_m - range_m)))
+        components = self._arrivals[source_index][receiver_index][range_index]
+        if components:
+            powers = np.asarray(
+                [10.0 ** (float(item["amp_db"]) / 10.0) for item in components]
+            )
+            delays = np.asarray([float(item["delay_s"]) for item in components])
+            nominal_delay = float(np.min(delays))
+            received_power = float(10.0 * np.log10(np.sum(powers)))
+            spread = float(np.max(delays) - np.min(delays))
+            direct = any(
+                int(item["sb"]) == 0 and int(item["bb"]) == 0
+                for item in components
+            )
+        else:
+            nominal_delay = float(range_m / 1500.0)
+            received_power = -999.0
+            spread = 0.0
+            direct = False
+        return DirectedLinkEvidence(
+            tx=tx,
+            rx=rx,
+            range_m=float(range_m),
+            source_depth_m=float(source_depth_m),
+            receiver_depth_m=float(receiver_depth_m),
+            sampled_range_m=float(self.ranges_m[range_index]),
+            sampled_source_depth_m=float(self.source_depths_m[source_index]),
+            sampled_receiver_depth_m=float(self.receiver_depths_m[receiver_index]),
+            nominal_delay_s=nominal_delay,
+            received_power_db=received_power,
+            multipath_spread_s=spread,
+            direct_ray_present=direct,
+            arrival_count=len(components),
+        )
+
+
+def formation_geometry(node_count: int) -> np.ndarray:
+    """Deterministic compact formation within the persisted Bellhop grid."""
+
+    if node_count < 3:
+        raise ValueError("Broadcast formation requires at least three members")
+    angles = 2.0 * np.pi * np.arange(node_count, dtype=float) / node_count
+    radial = 1250.0 + 180.0 * np.sin(3.0 * angles) + 90.0 * np.cos(5.0 * angles)
+    x = radial * np.cos(angles)
+    y = 0.78 * radial * np.sin(angles)
+    depth_grid = np.asarray([500.0, 550.0, 600.0, 650.0, 700.0])
+    depths = depth_grid[np.arange(node_count) % len(depth_grid)]
+    return np.column_stack((x, y, depths))
+
+
+def materialize_directed_links(
+    database: BellhopArrivalDatabase,
+    geometry: np.ndarray,
+) -> tuple[list[DirectedLinkEvidence], np.ndarray, np.ndarray, np.ndarray]:
+    node_count = int(geometry.shape[0])
+    nominal = np.full((node_count, node_count), np.nan, dtype=float)
+    windows = np.full((node_count, node_count), np.nan, dtype=float)
+    powers = np.full((node_count, node_count), np.nan, dtype=float)
+    rows: list[DirectedLinkEvidence] = []
+    for tx in range(node_count):
+        for rx in range(node_count):
+            if tx == rx:
+                continue
+            horizontal = float(np.linalg.norm(geometry[tx, :2] - geometry[rx, :2]))
+            vertical = float(geometry[tx, 2] - geometry[rx, 2])
+            distance = math.hypot(horizontal, vertical)
+            link = database.sample(
+                tx,
+                rx,
+                distance,
+                float(geometry[tx, 2]),
+                float(geometry[rx, 2]),
+            )
+            rows.append(link)
+            nominal[tx, rx] = link.nominal_delay_s
+            windows[tx, rx] = link.multipath_spread_s
+            powers[tx, rx] = link.received_power_db
+    expected = node_count * (node_count - 1)
+    if len(rows) != expected or np.sum(np.isfinite(nominal)) != expected:
+        raise RuntimeError("Directed Bellhop link materialization is incomplete")
+    return rows, nominal, windows, powers
+
+
+def _markov_states(
+    rng: np.random.Generator,
+    length: int,
+    enter: float,
+    leave: float,
+    initial: bool = False,
+) -> np.ndarray:
+    states = np.zeros(length, dtype=bool)
+    states[0] = initial
+    for index in range(1, length):
+        if states[index - 1]:
+            states[index] = rng.random() >= leave
+        else:
+            states[index] = rng.random() < enter
+    return states
+
+
+def generate_link_residuals(
+    regime: str,
+    frames: int,
+    nominal_s: np.ndarray,
+    window_s: np.ndarray,
+    seed: int,
+) -> np.ndarray:
+    """Generate physically bounded directed-link residual histories."""
+
+    rng = np.random.default_rng(seed)
+    node_count = nominal_s.shape[0]
+    values = np.full((frames, node_count, node_count), np.nan, dtype=float)
+    time = np.arange(frames, dtype=float)
+    finite_windows = window_s[np.isfinite(window_s)]
+    spread_scale = max(float(np.quantile(finite_windows, 0.75)), 0.004)
+    receiver_common = rng.normal(0.0, 0.0035, size=(frames, node_count))
+    source_common = rng.normal(0.0, 0.0015, size=(frames, node_count))
+    global_drift = 0.0025 * np.sin(2.0 * np.pi * time / 31.0)
+
+    for tx in range(node_count):
+        for rx in range(node_count):
+            if tx == rx:
+                continue
+            link_noise = rng.normal(0.0, 0.002, size=frames)
+            if regime == "E1":
+                trace = 0.35 * receiver_common[:, rx] + 0.4 * link_noise
+            elif regime == "E2":
+                # Receiver-common mismatch cancels in r_ik-r_jk.
+                trace = 2.2 * receiver_common[:, rx] + 0.45 * link_noise
+            elif regime == "E3":
+                trace = rng.normal(0.0, 0.0075, size=frames)
+            elif regime == "E4":
+                state = _markov_states(rng, frames, enter=0.10, leave=0.28)
+                late_ray = state * rng.lognormal(
+                    mean=np.log(max(1.8 * spread_scale, 0.010)), sigma=0.28, size=frames
+                )
+                trace = receiver_common[:, rx] + link_noise + late_ray
+            elif regime == "E5":
+                spatial = 0.003 * ((tx - rx) / max(node_count - 1, 1))
+                slow = 0.004 * np.sin(2.0 * np.pi * time / (37.0 + tx + rx))
+                trace = global_drift + spatial + slow + receiver_common[:, rx] + link_noise
+            elif regime == "E6":
+                state = _markov_states(rng, frames, enter=0.13, leave=0.12)
+                excess = state * rng.exponential(
+                    scale=max(2.6 * spread_scale, 0.018), size=frames
+                )
+                burst = _markov_states(rng, frames, enter=0.06, leave=0.25)
+                common_burst = burst * rng.exponential(0.012, size=frames)
+                trace = (
+                    receiver_common[:, rx]
+                    + source_common[:, tx]
+                    + link_noise
+                    + excess
+                    + common_burst
+                )
+            else:
+                raise ValueError(f"Unknown residual regime: {regime}")
+            values[:, tx, rx] = trace
+    return values
+
+
+def transition_required_samples(
+    residual_history_s: np.ndarray,
+    nominal_delay_s: np.ndarray,
+    window_extension_s: np.ndarray,
+    packet_duration_s: float,
+    switch_time_s: float,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Return Y_ij,t samples and per-link residual centers."""
+
+    history = np.asarray(residual_history_s, dtype=float)
+    if history.ndim != 3 or history.shape[1] != history.shape[2]:
+        raise ValueError("Residual history must have shape H x N x N")
+    node_count = history.shape[1]
+    centers = np.zeros((node_count, node_count), dtype=float)
+    for tx in range(node_count):
+        for rx in range(node_count):
+            if tx != rx:
+                centers[tx, rx] = float(np.nanmedian(history[:, tx, rx]))
+    centered = history - centers.reshape(1, node_count, node_count)
+    corrected = nominal_delay_s + centers
+    return _required_samples_from_centered(
+        centered,
+        corrected,
+        window_extension_s,
+        packet_duration_s,
+        switch_time_s,
+    ), centers
+
+
+def _required_samples_from_centered(
+    centered: np.ndarray,
+    corrected_delay_s: np.ndarray,
+    window_extension_s: np.ndarray,
+    packet_duration_s: float,
+    switch_time_s: float,
+) -> np.ndarray:
+    node_count = centered.shape[1]
+    samples = np.full((centered.shape[0], node_count, node_count), np.nan)
+    base = packet_duration_s + switch_time_s
+    for left in range(node_count):
+        for right in range(node_count):
+            if left == right:
+                continue
+            terms = [np.full(centered.shape[0], base)]
+            terms.append(
+                packet_duration_s
+                + window_extension_s[left, right]
+                + corrected_delay_s[left, right]
+                + centered[:, left, right]
+                + switch_time_s
+            )
+            for receiver in range(node_count):
+                if receiver in (left, right):
+                    continue
+                terms.append(
+                    packet_duration_s
+                    + window_extension_s[left, receiver]
+                    + corrected_delay_s[left, receiver]
+                    - corrected_delay_s[right, receiver]
+                    + centered[:, left, receiver]
+                    - centered[:, right, receiver]
+                )
+            samples[:, left, right] = np.nanmax(np.vstack(terms), axis=0)
+    return samples
+
+
+def transition_cost_matrix(
+    residual_history_s: np.ndarray,
+    nominal_delay_s: np.ndarray,
+    window_extension_s: np.ndarray,
+    packet_duration_s: float,
+    switch_time_s: float,
+    epsilon: float,
+    min_samples: int = 24,
+    fallback_margin_s: float = 0.010,
+) -> TransitionCostResult:
+    if not 0.0 < epsilon < 1.0:
+        raise ValueError("epsilon must lie in (0,1)")
+    samples, centers = transition_required_samples(
+        residual_history_s,
+        nominal_delay_s,
+        window_extension_s,
+        packet_duration_s,
+        switch_time_s,
+    )
+    node_count = samples.shape[1]
+    costs = np.full((node_count, node_count), np.inf)
+    counts = np.zeros((node_count, node_count), dtype=int)
+    all_finite = samples[np.isfinite(samples)]
+    fallback = (
+        float(np.quantile(all_finite, 1.0 - epsilon) + fallback_margin_s)
+        if all_finite.size
+        else packet_duration_s + switch_time_s + fallback_margin_s
+    )
+    fallback_count = 0
+    for left in range(node_count):
+        for right in range(node_count):
+            if left == right:
+                continue
+            edge_samples = samples[:, left, right]
+            edge_samples = edge_samples[np.isfinite(edge_samples)]
+            counts[left, right] = edge_samples.size
+            if edge_samples.size < min_samples:
+                costs[left, right] = fallback
+                fallback_count += 1
+            else:
+                costs[left, right] = max(
+                    packet_duration_s + switch_time_s,
+                    float(np.quantile(edge_samples, 1.0 - epsilon)),
+                )
+    return TransitionCostResult(costs, centers, counts, fallback_count)
+
+
+def deterministic_transition_cost_matrix(
+    nominal_delay_s: np.ndarray,
+    window_extension_s: np.ndarray,
+    packet_duration_s: float,
+    switch_time_s: float,
+) -> np.ndarray:
+    node_count = nominal_delay_s.shape[0]
+    zero_history = np.zeros((1, node_count, node_count), dtype=float)
+    for node in range(node_count):
+        zero_history[:, node, node] = np.nan
+    samples, _ = transition_required_samples(
+        zero_history,
+        nominal_delay_s,
+        window_extension_s,
+        packet_duration_s,
+        switch_time_s,
+    )
+    costs = samples[0]
+    np.fill_diagonal(costs, np.inf)
+    return costs
+
+
+def actual_transition_violations(
+    order: Iterable[int],
+    edge_allocations_s: Iterable[float],
+    test_residual_s: np.ndarray,
+    calibration_centers_s: np.ndarray,
+    nominal_delay_s: np.ndarray,
+    window_extension_s: np.ndarray,
+    packet_duration_s: float,
+    switch_time_s: float,
+) -> np.ndarray:
+    order_tuple = tuple(int(node) for node in order)
+    allocations = tuple(float(value) for value in edge_allocations_s)
+    if len(order_tuple) != len(allocations):
+        raise ValueError("One allocation is required for every cyclic edge")
+    corrected = nominal_delay_s + calibration_centers_s
+    centered_test = test_residual_s - calibration_centers_s.reshape(
+        1, *calibration_centers_s.shape
+    )
+    actual_samples = _required_samples_from_centered(
+        centered_test,
+        corrected,
+        window_extension_s,
+        packet_duration_s,
+        switch_time_s,
+    )
+    violations = np.zeros((test_residual_s.shape[0], len(order_tuple)), dtype=bool)
+    for edge_index, left in enumerate(order_tuple):
+        right = order_tuple[(edge_index + 1) % len(order_tuple)]
+        violations[:, edge_index] = (
+            actual_samples[:, left, right] > allocations[edge_index] + 1e-12
+        )
+    return violations
