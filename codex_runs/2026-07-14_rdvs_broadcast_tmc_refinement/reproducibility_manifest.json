@@ -1,0 +1,27 @@
+{
+  "run_id": "2026-07-14_rdvs_broadcast_tmc_refinement",
+  "paper_title": "Residual-Differential Variable-Slot MAC for Periodic State Broadcast in Mobile UUV Formations",
+  "model": "RC-BFM",
+  "protocol": "RDVS-MAC",
+  "seed_count": 10,
+  "history_cycles": 48,
+  "dynamic_cycles": 240,
+  "selected_tail_indices": {
+    "Gaussian-Differential": 0.03,
+    "RDVS-MAC": 0.05
+  },
+  "commands": [
+    "python scripts/run_broadcast_experiment_matrix.py",
+    "python scripts/analyze_broadcast_results.py",
+    "python scripts/plot_broadcast_paper_figures.py",
+    "python -m pytest tests -q",
+    "python scripts/build_overleaf_package.py"
+  ],
+  "expected_figures": 8,
+  "expected_tests": 20,
+  "packet_semantics": "three continuous cycle copies with target-cycle metric retention",
+  "history_semantics": "successful reception or detectable preamble only",
+  "native_ns3_execution": false,
+  "source_hashes": "reports/source_hash_manifest.csv",
+  "figure_hashes": "reports/figure_hash_manifest.csv"
+}
