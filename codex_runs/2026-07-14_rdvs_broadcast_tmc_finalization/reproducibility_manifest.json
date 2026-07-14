@@ -1,0 +1,38 @@
+{
+  "run_id": "2026-07-14_rdvs_broadcast_tmc_finalization",
+  "paper_title": "Risk-Constrained Residual-Differential Variable-Slot MAC for Periodic State Broadcast in Mobile UUV Formations",
+  "protocol": "RDVS-MAC",
+  "transaction": "direct periodic all-member broadcast",
+  "input_model": "WOA 2023 profile plus persisted Bellhop directed arrivals",
+  "packet_model": "continuous-time local packet event layer with half duplex, SINR, capture, multipath window, and stochastic PER",
+  "node_count_default": 10,
+  "history_cycles": 48,
+  "minimum_transition_samples": 24,
+  "dynamic_cycles": 240,
+  "calibration_seeds": [2026071501, 2026071502, 2026071503, 2026071504, 2026071505, 2026071506, 2026071507, 2026071508, 2026071509, 2026071510],
+  "evaluation_seeds": [2026071601, 2026071602, 2026071603, 2026071604, 2026071605, 2026071606, 2026071607, 2026071608, 2026071609, 2026071610],
+  "dynamic_seeds": [2026071701, 2026071702, 2026071703, 2026071704, 2026071705, 2026071706, 2026071707, 2026071708, 2026071709, 2026071710],
+  "seed_sets_are_pairwise_disjoint": true,
+  "selected_risk_parameters": {
+    "Gaussian-Differential": 0.0001,
+    "RDVS-MAC": 0.005
+  },
+  "methods": ["Fixed-TDMA", "AB-MAC (adapted)", "Gaussian-Differential", "RDVS-MAC"],
+  "conditions": ["E1", "E2", "E3", "E4", "E5", "E6"],
+  "scale_node_counts": [4, 6, 8, 10, 12, 16, 20],
+  "commands": [
+    "python scripts/run_broadcast_experiment_matrix.py --config configs/broadcast_experiment.json --output-dir data",
+    "python scripts/analyze_broadcast_results.py",
+    "python scripts/plot_broadcast_paper_figures.py",
+    "python -m pytest tests -q",
+    "python scripts/build_overleaf_package.py"
+  ],
+  "expected_figures": 8,
+  "expected_tests": 22,
+  "packet_semantics": "previous/current/next continuous cycle settlement with current-cycle metric retention",
+  "history_semantics": "successful reception or detectable preamble, with causal reporting delay",
+  "control_semantics": "cycle duration equals data frame plus modeled control stage",
+  "native_ns3_execution": false,
+  "source_hashes": "reports/source_hash_manifest.csv",
+  "figure_hashes": "reports/figure_hash_manifest.csv"
+}

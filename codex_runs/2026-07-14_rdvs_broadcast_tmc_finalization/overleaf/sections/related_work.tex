@@ -1,0 +1,14 @@
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Underwater Contention and Scheduled MAC}
+
+The long and heterogeneous propagation delays of underwater acoustic channels weaken carrier sensing and make contention resolution expensive \cite{akyildiz2005challenges,jiang2018survey}. ALOHA variants, Slotted FAMA, and delay-aware opportunistic MAC protocols improve access without requiring a global frame, but their collision and handshake costs increase with offered load and formation size \cite{chirdchoo2007aloha,molins2006fama,noh2014dots}. Scheduled MAC protocols reserve transmission opportunities and can exploit propagation differences. Super-TDMA, graph-based TDMA, packet-level slot scheduling, and spatial-reuse methods compress schedules by predicting where receptions occur \cite{lmai2017supertdma,zhang2018graph,liu2021packet,diamant2011spatial}. Their primary variables are slots or conflict-free transmission sets.
+
+Formation broadcast adds a specific constraint: every packet is intended for all peers. Adaptive space-time TDMA and AB-MAC use formation geometry to construct shorter broadcast schedules \cite{burrowes2013adaptive,liu2023abmac}. AB-MAC is the closest deterministic reference for the transaction in this paper because it adapts both interval lengths and broadcast order to propagation delay. We implement an adapted AB-MAC baseline with its own deterministic propagation matrix and order; it does not reuse RDVS residual quantiles or the RDVS order.
+
+\subsection{Uncertainty-Aware Acoustic Scheduling}
+
+Propagation-aware schedules are sensitive to delay-estimation errors. Robust spatial reuse and node-position-perturbation methods add uncertainty protection to deterministic constraints \cite{diamant2014robust,yu2026nspp}. A Gaussian model is attractive when residuals are stationary and light-tailed because a mean and variance provide a compact guard. Underwater residuals can also contain late multipath, persistent NLOS states, receiver-common disturbances, and slow drift \cite{stojanovic2009channels,domingo2008models}. These mechanisms create skewness, temporal persistence, and dependence that are not fully described by independent marginal variances.
+
+RDVS-MAC first constructs the required separation from paired residuals observed at the same time and receiver, and then estimates the upper tail of that physical transition variable. The Gaussian-Differential comparison uses the same causal history, transition definition, optimization, solver, and fallback rule. Their only modeling difference is the upper-tail estimator. This controlled comparison identifies the contribution of the empirical residual model independently of geometry and scheduling machinery.

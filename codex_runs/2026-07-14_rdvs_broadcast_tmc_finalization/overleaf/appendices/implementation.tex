@@ -1,0 +1,8 @@
+\section{Quantiles, Missing Samples, and Solvers}
+\label{app:implementation}
+
+The implementation uses a linear empirical quantile on finite aligned samples. Median centering separates persistent link bias from the transition tail while preserving differences through corrected nominal delays. Calibration computes realized transition violations for every seed and condition. A one-sided Wilson UCB is applied to pooled Bernoulli transition outcomes within each condition; the largest condition UCB determines feasibility. Bootstrap confidence intervals resample independent seed-level statistics.
+
+An observation enters history after a successful decode or when the nominal received signal exceeds the preamble-detection threshold without a half-duplex conflict. A transition sample requires every term in \eqref{eq:transition} to be finite at the same history index. Below $H_{min}$, \eqref{eq:fallback} combines the deterministic edge cost and pooled empirical upper tail. Fallback count is reported as a fraction of all $N(N-1)$ directed transitions.
+
+Held--Karp fixes one node as the cyclic origin and stores the minimum directed path cost for each visited subset and terminal node. Closing each full path to the origin yields the exact ATSP cycle. The heuristic starts from directed nearest-neighbor tours, the nominal geometry order and its reversal, and row-statistic orders. Each candidate undergoes directed segment reversal, single-node relocation, and two- or three-node Or-opt moves until the round limit or no improvement. Every returned tour is reconstructed into starts and verified against its cyclic edge sum.

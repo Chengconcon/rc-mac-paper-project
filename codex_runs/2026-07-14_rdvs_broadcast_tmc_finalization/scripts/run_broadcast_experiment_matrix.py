@@ -447,7 +447,8 @@ def run_calibration(
                             "epsilon": epsilon,
                             "regime": regime,
                             "seed": seed,
-                            "cycle_length_s": schedule.cycle_length_s,
+                            "cycle_length_s": schedule.cycle_length_s
+                            + control_overhead_s(node_count, config),
                             "receiver_overlap_rate": timing_overlap_rate(
                                 schedule, truth, nominal, windows, config
                             ),
@@ -606,7 +607,11 @@ def run_common_mode_scan(
                             math.sqrt(ratio) * common[:, rx]
                             + math.sqrt(1.0 - ratio) * independent[:, tx, rx]
                         )
-            centers = np.nanmedian(history, axis=0)
+            centers = np.zeros((node_count, node_count), dtype=float)
+            for tx in range(node_count):
+                for rx in range(node_count):
+                    if tx != rx:
+                        centers[tx, rx] = float(np.median(history[:, tx, rx]))
             centered = history - centers.reshape(1, node_count, node_count)
             method_margins = {
                 "Marginal-Guard": [],
@@ -925,6 +930,9 @@ def run_joint_ablation(
                         "regime": regime,
                         "seed": seed,
                         "order_type": order_name,
+                        "deterministic_reevaluated_cycle_s": cycle_length(
+                            order, deterministic_costs
+                        ),
                         "empirical_reevaluated_cycle_s": cycle_length(
                             order, empirical.costs_s
                         ),
@@ -1249,7 +1257,15 @@ def main() -> None:
     write_csv(
         RUN_ROOT / "data" / "fig5_tail_evaluation_summary.csv",
         summarize_rows(
-            tail_evaluation, ("tail_severity", "method"), CORE_METRICS
+            tail_evaluation,
+            ("tail_severity", "method"),
+            (
+                "cycle_length_s",
+                "receiver_overlap_rate",
+                "packet_delivery_ratio",
+                "aggregate_delivered_reception_goodput_bps",
+                "broadcast_transition_violation_rate",
+            ),
         ),
     )
 

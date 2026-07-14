@@ -1,0 +1,52 @@
+\documentclass[10pt,journal,compsoc]{IEEEtran}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+\graphicspath{{figures/}}
+\newcommand{\method}{RDVS-MAC}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\setcounter{dbltopnumber}{2}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\renewcommand{\textfraction}{0.05}
+
+\title{Risk-Constrained Residual-Differential Variable-Slot MAC for Periodic State Broadcast in Mobile UUV Formations}
+
+\author{Anonymous Authors%
+\thanks{Manuscript submitted for review.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Periodic state broadcast in a mobile unmanned underwater vehicle (UUV) formation requires each member to deliver one fresh packet directly to every other member within every communication cycle. Long acoustic propagation delays, link-dependent multipath windows, and time-varying delay residuals make a schedule derived from nominal geometry vulnerable to receiver-window overlap. This paper presents residual-differential variable-slot MAC (RDVS-MAC), a risk-constrained scheduling method that jointly determines the cyclic transmission order and the interval assigned to each adjacent transmitter pair. For every directed transition, RDVS-MAC forms causal samples of the maximum separation required by all common receivers and by the half-duplex state of the next transmitter. An empirical upper quantile converts the chance constraints into an asymmetric transition-cost matrix. The fixed-order optimum reduces to a cyclic cost sum, yielding an asymmetric traveling-salesman problem solved exactly for small formations and by directed local search at larger scales. Independent calibration, evaluation, and dynamic seeds prevent parameter selection from reusing test realizations. A WOA--Bellhop and packet-level event cascade evaluates six propagation-residual conditions. At a matched held-out transition-risk requirement, RDVS-MAC shortens the cycle relative to a Gaussian differential model by 4.89\% in link-specific late multipath and 4.40\% in persistent NLOS, while maintaining packet-delivery ratios of 84.95\% and 52.05\%, respectively. Dynamic results further quantify fallback activation, information age, and recovery after the observable history changes.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Underwater acoustic networks, unmanned underwater vehicles, medium access control, broadcast scheduling, chance constraints, empirical quantiles.
+\end{IEEEkeywords}
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/system_model}
+\input{sections/method}
+\input{sections/evaluation}
+\input{sections/conclusion}
+
+\appendices
+\input{appendices/proofs}
+\input{appendices/implementation}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

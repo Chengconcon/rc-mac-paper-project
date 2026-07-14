@@ -1,0 +1,59 @@
+﻿[calibration] Gaussian-Differential epsilon=0.0001
+[calibration] Gaussian-Differential epsilon=0.00025
+[calibration] Gaussian-Differential epsilon=0.0005
+[calibration] Gaussian-Differential epsilon=0.001
+[calibration] Gaussian-Differential epsilon=0.002
+[calibration] Gaussian-Differential epsilon=0.005
+[calibration] Gaussian-Differential epsilon=0.01
+[calibration] Gaussian-Differential epsilon=0.02
+[calibration] Gaussian-Differential epsilon=0.03
+[calibration] Gaussian-Differential epsilon=0.05
+[calibration] Gaussian-Differential epsilon=0.08
+[calibration] Gaussian-Differential epsilon=0.1
+[calibration] RDVS-MAC epsilon=0.0001
+[calibration] RDVS-MAC epsilon=0.00025
+[calibration] RDVS-MAC epsilon=0.0005
+[calibration] RDVS-MAC epsilon=0.001
+[calibration] RDVS-MAC epsilon=0.002
+[calibration] RDVS-MAC epsilon=0.005
+[calibration] RDVS-MAC epsilon=0.01
+[calibration] RDVS-MAC epsilon=0.02
+[calibration] RDVS-MAC epsilon=0.03
+[calibration] RDVS-MAC epsilon=0.05
+[calibration] RDVS-MAC epsilon=0.08
+[calibration] RDVS-MAC epsilon=0.1
+[selected] {'Gaussian-Differential': 0.0001, 'RDVS-MAC': 0.005}
+[environment] E1
+[environment] E2
+[environment] E3
+[environment] E4
+[environment] E5
+[environment] E6
+[tail-scan] severity=0.0
+[tail-scan] severity=0.2
+[tail-scan] severity=0.4
+[tail-scan] severity=0.6
+[tail-scan] severity=0.8
+[tail-scan] severity=1.0
+[ablation] E2
+[ablation] E3
+[ablation] E4
+[ablation] E6
+[scale] N=4
+[scale] N=6
+[scale] N=8
+[scale] N=10
+[scale] N=12
+[scale] N=16
+[scale] N=20
+[dynamic] seed=2026071701
+[dynamic] seed=2026071702
+[dynamic] seed=2026071703
+[dynamic] seed=2026071704
+[dynamic] seed=2026071705
+[dynamic] seed=2026071706
+[dynamic] seed=2026071707
+[dynamic] seed=2026071708
+[dynamic] seed=2026071709
+[dynamic] seed=2026071710
+
