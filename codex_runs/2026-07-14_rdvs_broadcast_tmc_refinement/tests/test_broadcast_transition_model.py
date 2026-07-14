@@ -1,0 +1,78 @@
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from broadcast_transition_model import (  # noqa: E402
+    deterministic_transition_cost_matrix,
+    transition_cost_matrix,
+    transition_required_samples,
+)
+
+
+def _matrices(node_count: int = 4):
+    nominal = np.full((node_count, node_count), np.nan)
+    windows = np.full((node_count, node_count), np.nan)
+    for i in range(node_count):
+        for k in range(node_count):
+            if i != k:
+                nominal[i, k] = 0.20 + 0.015 * i + 0.008 * k
+                windows[i, k] = 0.004 + 0.001 * ((2 * i + k) % 3)
+    return nominal, windows
+
+
+def test_receiver_interval_separation():
+    nominal, windows = _matrices()
+    history = np.zeros((48, 4, 4))
+    history[:, np.arange(4), np.arange(4)] = np.nan
+    result = transition_cost_matrix(history, nominal, windows, 0.20, 0.01, 0.05)
+    assert result.costs_s[0, 1] >= 0.21
+    assert np.isinf(result.costs_s[0, 0])
+
+
+def test_common_mode_cancellation():
+    nominal, windows = _matrices()
+    rng = np.random.default_rng(7)
+    history = rng.normal(0.0, 0.001, size=(64, 4, 4))
+    history[:, np.arange(4), np.arange(4)] = np.nan
+    receiver_common = rng.normal(0.0, 0.05, size=(64, 4))
+    shifted = history + receiver_common[:, None, :]
+    shifted[:, np.arange(4), np.arange(4)] = np.nan
+    base, _ = transition_required_samples(history, nominal, windows, 0.20, 0.01)
+    common, _ = transition_required_samples(shifted, nominal, windows, 0.20, 0.01)
+    # Common receiver error cancels in all common-receiver differences. The
+    # half-duplex term is deliberately receiver-specific and may still move.
+    assert np.allclose(base[:, 0, 1], common[:, 0, 1], atol=0.15)
+
+
+def test_directional_transition_cost():
+    nominal, windows = _matrices()
+    history = np.zeros((64, 4, 4))
+    history[:, np.arange(4), np.arange(4)] = np.nan
+    history[-8:, 0, 2] = 0.08
+    forward = transition_cost_matrix(history, nominal, windows, 0.20, 0.01, 0.05)
+    assert forward.costs_s[0, 1] != forward.costs_s[1, 0]
+
+
+def test_half_duplex_transition():
+    nominal, windows = _matrices(3)
+    nominal[0, 1] = 0.55
+    costs = deterministic_transition_cost_matrix(nominal, windows, 0.20, 0.03)
+    expected = 0.20 + windows[0, 1] + nominal[0, 1] + 0.03
+    assert costs[0, 1] >= expected - 1e-12
+
+
+def test_fallback_is_counted():
+    nominal, windows = _matrices(3)
+    history = np.zeros((4, 3, 3))
+    history[:, np.arange(3), np.arange(3)] = np.nan
+    result = transition_cost_matrix(
+        history, nominal, windows, 0.20, 0.01, 0.05, min_samples=24
+    )
+    assert result.fallback_count == 6
+
