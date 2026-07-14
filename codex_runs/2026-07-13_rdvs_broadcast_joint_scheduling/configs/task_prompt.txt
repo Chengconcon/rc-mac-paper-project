@@ -1,0 +1,1224 @@
+你现在继续在论文仓库：
+
+```text
+Chengconcon/rc-mac-paper-project
+```
+
+中工作。
+
+当前讨论分支为：
+
+```bash
+codex/rc-cfm-discussion-20260713
+```
+
+请从该分支创建新分支：
+
+```bash
+git checkout codex/rc-cfm-discussion-20260713
+git pull
+git checkout -b codex/round-rdvs-broadcast-joint-scheduling-20260713
+```
+
+本轮任务不是在当前一跳多对一状态汇聚稿件上做局部修补，而是将论文场景收敛为：
+
+```text
+单一移动 UUV 编队中的周期全员状态广播
+```
+
+在不引入中继、路由、多协调组、业务优先级和空间复用的前提下，建立真正由传播残差同时驱动广播顺序和非均匀时隙的联合调度协议。
+
+本轮目标是形成一篇在问题定义、数学模型、协议流程、基线公平性、包级实验和理论—证据闭环方面达到 AB-MAC 同等级完整度的论文，而不是追求虚假的大幅性能提升。
+
+---
+
+# 0. 不可违反的研究边界
+
+主场景固定为：
+
+```text
+1. 一个移动 UUV 编队；
+2. N 个成员；
+3. 每个成员每个广播周期生成一个等长状态包；
+4. 每个状态包由其源节点一次广播给其余 N-1 个成员；
+5. 一个临时组织节点负责计算并发布调度，但不是固定 Sink；
+6. 每个时刻只启动一个广播发送机会；
+7. 允许不同数据包在水中的传播过程重叠；
+8. 各接收节点上的有效接收窗口必须满足时序分离；
+9. 所有链路均为一跳；
+10. 不选择中继；
+11. 不优化路由；
+12. 不划分多个局部协调组；
+13. 不引入业务权重、状态年龄优先级或人为截止期来制造排序收益；
+14. 顺序和时隙的差异必须来自传播时延、接收窗口和历史残差本身。
+```
+
+禁止将当前广播问题扩张为：
+
+```text
+路由与 MAC 联合优化；
+中继选择；
+多跳传输；
+多协调节点组间调度；
+业务优先级调度；
+空间复用冲突图大模型；
+深度强化学习调度；
+无法解释的大规模多目标优化。
+```
+
+基于残差的链路质量与路由优化保留为下一篇论文，不进入本轮。
+
+---
+
+# 1. 当前分支审计与旧版本冻结
+
+首先完整阅读：
+
+```text
+inferpaper/论文定稿版_RDVS_MAC_RC_CFM.md
+inferpaper/论文完善版_RC_FTM_PDM_WOA_only_logic_closed.md
+inferpaper/提示词.md
+
+review_snapshot/2026-07-13_rc_cfm_unified_final/
+```
+
+重点检查：
+
+```text
+paper_latest.md
+DISCUSSION_DECISION_PLAN.md
+data/
+figures/
+reports/
+```
+
+同时定位生成当前 Fig. 3–Fig. 14 的所有源代码、配置文件、平台接口和原始输入。
+
+生成：
+
+```text
+codex_runs/2026-07-13_rdvs_broadcast_joint_scheduling/reports/current_branch_inventory.md
+```
+
+必须列明：
+
+```text
+可直接复用的代码；
+需要从 H×N 升级为 H×N×N 的代码；
+必须重新实现的代码；
+无法定位生成脚本的数据或图；
+当前 Bellhop 数据是否包含全部有向节点对；
+当前 NS-3 接口是否支持一个广播包对应多个目标接收事件；
+当前各图的数据—脚本—论文引用关系。
+```
+
+将当前多对一汇聚结果复制或引用到：
+
+```text
+codex_runs/2026-07-13_rdvs_broadcast_joint_scheduling/legacy_collection_case/
+```
+
+不得删除当前成果，也不得将当前汇聚场景的数值结果继续作为新广播论文的主证据。
+
+---
+
+# 2. 新论文暂定名称和方法名称
+
+论文暂定题目：
+
+```text
+Residual-Differential Variable-Slot MAC for Periodic State Broadcast in Mobile UUV Formations
+```
+
+中文理解：
+
+```text
+面向移动 UUV 编队周期状态广播的残差差分变时隙 MAC
+```
+
+模型名称：
+
+```text
+Residual-Calibrated Broadcast-Frame Model，RC-BFM
+```
+
+协议名称：
+
+```text
+Residual-Differential Variable-Slot MAC，RDVS-MAC
+```
+
+保留 RDVS-MAC 名称，但将应用对象从 state collection 改为 periodic state broadcast。
+
+不得在未完成实验前写入任何具体提升百分比。
+
+---
+
+# 3. 广播系统模型
+
+## 3.1 节点和广播事务
+
+设：
+
+[
+\mathcal V={1,\ldots,N}.
+]
+
+在广播周期 (q) 中，每个节点 (i) 生成一个固定长度为 (B) 的状态包，并广播给：
+
+[
+\mathcal R_i=\mathcal V\setminus{i}.
+]
+
+一个调度为：
+
+[
+\mathcal S_q=(\boldsymbol\pi_q,\mathbf s_q,F_q),
+]
+
+其中：
+
+[
+\boldsymbol\pi_q=(\pi_1,\ldots,\pi_N)
+]
+
+为循环广播顺序，(\mathbf s_q) 为广播起点，(F_q) 为周期帧长度。
+
+数据包在每个周期只广播一次，不使用重传路由和中继。
+
+## 3.2 链路传播状态
+
+对于所有有向链路 (i\rightarrow k)，维护：
+
+[
+\widehat{\tau}_{ik,q}
+]
+
+作为调度器侧名义传播时延。
+
+历史实际时延残差为：
+
+[
+r_{ik,t}
+========
+
+## \breve{\tau}_{ik,t}
+
+\widehat{\tau}_{ik,t},
+\qquad t<q.
+]
+
+计算残差中心：
+
+[
+\mu_{ik,q}
+]
+
+和中心化残差：
+
+[
+\xi_{ik,t}
+==========
+
+r_{ik,t}-\mu_{ik,q}.
+]
+
+校正传播时延为：
+
+[
+\widetilde{\tau}_{ik,q}
+=======================
+
+\widehat{\tau}*{ik,q}
++
+\mu*{ik,q}.
+]
+
+残差历史必须为：
+
+[
+\mathcal H_q
+============
+
+{r_{ik,t}:i\neq k,\ q-H\le t\le q-1}.
+]
+
+当前周期的真实残差绝不能进入当前周期调度。
+
+## 3.3 接收窗口
+
+节点 (i) 在 (s_i) 广播后，其数据包在节点 (k) 的接收起点为：
+
+[
+a_{ik,t}
+========
+
+s_i
++
+\widetilde{\tau}*{ik,q}
++
+\xi*{ik,t}.
+]
+
+Bellhop 给出的多径窗口扩展记为：
+
+[
+w_{ik,q}\ge 0.
+]
+
+接收区间为：
+
+[
+\mathcal I_{ik,t}
+=================
+
+[
+a_{ik,t},
+a_{ik,t}+T_p+w_{ik,q}
+].
+]
+
+不能把广播包简化为点到达。
+
+---
+
+# 4. 有向残差广播转换代价
+
+## 4.1 共同接收节点约束
+
+若广播节点 (i) 后面是广播节点 (j)，则对任意：
+
+[
+k\in\mathcal V\setminus{i,j},
+]
+
+需要：
+
+[
+s_j-s_i
+\ge
+T_p+w_{ik}
++
+\widetilde{\tau}_{ik}
+---------------------
+
+\widetilde{\tau}*{jk}
++
+\xi*{ik}
+--------
+
+\xi_{jk}.
+]
+
+定义接收节点 (k) 上的有向残差差分：
+
+[
+Z_{ij}^{(k)}
+============
+
+\xi_{ik}-\xi_{jk}.
+]
+
+必须在正文中解释：
+
+```text
+当两条到达链路共享接收机时钟误差、共同声速偏差或共同环境漂移时，
+共同项能够在 Z_ij^(k) 中抵消；
+当某一广播链路出现晚到多径或 NLOS 时，
+有向差分尾部会增大；
+Z_ij^(k) 与 Z_ji^(k) 的上尾一般不相同。
+```
+
+## 4.2 下一广播节点的半双工约束
+
+节点 (j) 在自身发送前应完成对节点 (i) 状态包的接收：
+
+[
+s_j-s_i
+\ge
+T_p+w_{ij}
++
+\widetilde{\tau}*{ij}
++
+\xi*{ij}
++
+T_{\mathrm{sw}}.
+]
+
+同时保留最小发送起点间隔：
+
+[
+s_j-s_i\ge T_p+T_{\mathrm{sw}}.
+]
+
+## 4.3 历史样本所需转换间隔
+
+对历史样本 (t)，构造：
+
+[
+Y_{ij,t}
+========
+
+\max
+\left{
+T_p+T_{\mathrm{sw}},
+;
+T_p+w_{ij}
++\widetilde{\tau}*{ij}
++\xi*{ij,t}
++T_{\mathrm{sw}},
+;
+\max_{k\in\mathcal V\setminus{i,j}}
+\left[
+T_p+w_{ik}
++\widetilde{\tau}*{ik}
+-\widetilde{\tau}*{jk}
++\xi_{ik,t}-\xi_{jk,t}
+\right]
+\right}.
+]
+
+定义残差校准有向转换代价：
+
+[
+c_{ij}^{(\epsilon)}
+===================
+
+Q_{1-\epsilon}
+\left(
+{Y_{ij,t}}_{t\in\mathcal H_q}
+\right).
+]
+
+这里的 (\epsilon) 定义为：
+
+```text
+ordered broadcast-transition violation-risk budget
+有序广播转换违约风险预算
+```
+
+它不是：
+
+```text
+环境参数；
+NLOS 概率；
+位置误差；
+声速失配强度；
+业务参数。
+```
+
+如果历史样本数量不足、链路记录未对齐或分位数无效，必须使用已记录的保守 fallback，并统计 fallback 次数。
+
+---
+
+# 5. 固定顺序时隙递推与联合优化
+
+给定循环顺序：
+
+[
+\boldsymbol\pi
+==============
+
+(\pi_1,\ldots,\pi_N),
+]
+
+定义：
+
+[
+s_{\pi_1}=0,
+]
+
+[
+s_{\pi_{\ell+1}}
+================
+
+s_{\pi_\ell}
++
+c_{\pi_\ell\pi_{\ell+1}}^{(\epsilon)}.
+]
+
+周期边界满足：
+
+[
+F+s_{\pi_1}-s_{\pi_N}
+\ge
+c_{\pi_N\pi_1}^{(\epsilon)}.
+]
+
+必须证明：
+
+[
+F(\boldsymbol\pi)
+=================
+
+\sum_{\ell=1}^{N}
+c_{\pi_\ell\pi_{\ell+1}}^{(\epsilon)},
+\qquad
+\pi_{N+1}=\pi_1
+]
+
+是给定顺序下的最短可行周期帧长度。
+
+联合顺序—时隙优化为：
+
+[
+\boldsymbol\pi^\star
+====================
+
+\arg\min_{\boldsymbol\pi\in\Pi_N}
+\sum_{\ell=1}^{N}
+c_{\pi_\ell\pi_{\ell+1}}^{(\epsilon)}.
+]
+
+必须明确指出：
+
+```text
+该问题是由残差校准有向转换代价矩阵诱导的非对称 Hamilton 周期问题；
+时隙长度和广播顺序由同一残差模型共同决定；
+不是业务优先级排序；
+不是路由优化；
+不是人为增加权重后的通用调度。
+```
+
+---
+
+# 6. 求解方法
+
+## 6.1 精确解
+
+对于小规模：
+
+```text
+N <= 10
+```
+
+实现 Held–Karp 动态规划或经验证的精确枚举。
+
+输出：
+
+```text
+exact cycle length
+exact order
+exact runtime
+```
+
+不得把启发式接近精确解误写成排序收益。
+
+## 6.2 大规模启发式
+
+实现有向代价矩阵上的：
+
+```text
+多起点最近邻；
+名义传播时延升序和降序种子；
+最小出边种子；
+有向 2-opt / relocate / Or-opt 局部改进；
+去重；
+固定候选上限。
+```
+
+启发式复杂度、候选数和终止条件必须明确。
+
+分别定义：
+
+[
+G_{\mathrm{order}}
+==================
+
+\frac{F_{\mathrm{fixed}}-F_{\mathrm{exact}}}
+{F_{\mathrm{exact}}},
+]
+
+[
+G_{\mathrm{heur}}
+=================
+
+\frac{F_{\mathrm{heur}}-F_{\mathrm{exact}}}
+{F_{\mathrm{exact}}}.
+]
+
+前者衡量排序问题本身的可优化空间，后者衡量启发式求解误差。
+
+---
+
+# 7. 先执行广播排序可行性门
+
+在重写整篇论文和运行全部矩阵前，先执行：
+
+```text
+N = 5, 7, 9
+residual regimes = E2, E4, E6
+至少 10 个独立种子
+```
+
+比较：
+
+```text
+fixed nominal-delay order
+exact residual order
+heuristic residual order
+```
+
+生成：
+
+```text
+reports/broadcast_order_feasibility_gate.md
+data/broadcast_order_feasibility_runs.csv
+data/broadcast_order_feasibility_summary.csv
+figures/fig_pilot_order_value.pdf
+```
+
+通过条件：
+
+```text
+1. 至少两个残差环境中，平均 G_order >= 2%；
+2. 至少两个节点规模中，fixed order 与 exact order 的配对 95% CI 下界 > 0；
+3. heuristic 与 exact 的误差明显小于 fixed 与 exact 的差距；
+4. 结果不能只由单个离群种子产生；
+5. 残差驱动顺序不能仅在人工夸大的参数下有效。
+```
+
+输出：
+
+```text
+order_value_gate_pass = yes / no
+```
+
+若为 `no`：
+
+```text
+立即停止全面重构；
+不得伪造或调整参数扩大收益；
+不得写入“联合顺序—时隙优化具有显著优势”；
+生成 human_intervention_gate_report.md；
+提交当前试验代码、数据、报告和失败原因。
+```
+
+若为 `yes`，继续后续任务。
+
+---
+
+# 8. E1–E6 链路级残差模型
+
+将当前成员级残差升级为全部有向链路残差：
+
+[
+r_{ik,t}.
+]
+
+保留六类物理机制：
+
+```text
+E1：稳定水声传播和小残差；
+E2：接收端共同模式误差；
+E3：独立高斯链路残差；
+E4：Bellhop 晚到声线驱动的 Markov 路径切换；
+E5：空间分层偏差、周期环境漂移和慢变链路漂移；
+E6：持续 NLOS 状态、指数超额时延和共同突发。
+```
+
+E2 必须采用可解释结构：
+
+[
+r_{ik,t}
+========
+
+b_{k,t}
++
+u_{ik,t},
+]
+
+验证同一接收节点上的共同项在：
+
+[
+r_{ik,t}-r_{jk,t}
+]
+
+中抵消。
+
+E4、E6 的幅值必须由 Bellhop 到达扩展、路径延迟差或当前平台的物理量约束，不能任意设置。
+
+---
+
+# 9. Bellhop 和 NS-3 数据完整性门
+
+首先检查当前源数据是否覆盖：
+
+[
+N(N-1)
+]
+
+条有向广播链路。
+
+不得通过以下方式伪造广播数据：
+
+```text
+把到同一协调节点的残差复制到其他接收节点；
+将一条 Bellhop 链路重复映射到多个节点对；
+使用与几何无关的随机链路延迟代替 Bellhop；
+用定时重叠直接推断包交付成功。
+```
+
+如果当前 Bellhop 输入没有全链路数据：
+
+```text
+重新为全部有向节点对运行 Bellhop；
+记录环境文件、节点坐标、频率、深度、命令和输出哈希；
+不得修改外部平台原始输入树；
+所有新结果写入本轮 run 目录。
+```
+
+NS-3/NS3Factory 包级结算必须对每个源包生成：
+
+```text
+N-1 个目标接收事件；
+接收功率；
+跨链路干扰；
+EESM-SINR；
+capture；
+length-scaled PER；
+half-duplex failure；
+successful reception；
+drop reason。
+```
+
+---
+
+# 10. 比较方法
+
+主文比较方法建议为：
+
+```text
+ALOHA-Broadcast
+Fixed-TDMA
+AB-MAC 或 AB-MAC-style deterministic broadcast scheduling
+NSPP-style Gaussian chance scheduling
+RDVS-MAC
+```
+
+严格执行命名规则：
+
+```text
+只有完整复现原论文模型、输入、约束和求解过程时，才能直接命名为 AB-MAC 或 NSPP-MAC；
+只借鉴其确定性变时隙或高斯机会约束思想时，必须使用 AB-MAC-style、NSPP-style 或清晰的新基线名称；
+AS-MAC 场景若无法与全员广播公平匹配，只放入 Related Work，不强行放入主图。
+```
+
+所有方法必须共享：
+
+```text
+相同节点轨迹；
+相同广播包；
+相同 Bellhop 链路；
+相同当前周期真实残差；
+相同干扰结算；
+相同 PER；
+相同半双工规则；
+相同控制开销模型；
+相同种子；
+相同测试帧。
+```
+
+调度器只能使用当前帧之前的残差历史。
+
+---
+
+# 11. 实验矩阵
+
+## Experiment 1：风险预算定参
+
+取：
+
+```text
+epsilon =
+0.005, 0.01, 0.02, 0.03, 0.05, 0.08, 0.10, 0.15
+```
+
+使用独立校准集和测试集。
+
+指标：
+
+```text
+broadcast-transition violation rate
+receiver-side overlap rate
+broadcast cycle length
+```
+
+选择规则：
+
+[
+\epsilon^\star
+==============
+
+\arg\min_\epsilon \overline F(\epsilon)
+]
+
+满足：
+
+[
+\max_e
+\operatorname{UCB}*{95}
+[
+\widehat\rho*{\mathrm{transition}}^{(e)}
+]
+\le
+\rho_{\mathrm{req}}.
+]
+
+生成 Fig. 3。
+
+## Experiment 2：节点规模
+
+取：
+
+```text
+N = 4, 6, 8, 10, 12, 16, 20
+```
+
+指标：
+
+```text
+broadcast cycle length
+receiver-side overlap rate
+broadcast reception ratio
+reliable broadcast throughput
+scheduler runtime
+```
+
+主文用一个多子图 Fig. 4，不拆成四张重复图。
+
+## Experiment 3：E1–E6 完整算法对比
+
+固定：
+
+```text
+N = 10 或 N = 12
+```
+
+分别展示：
+
+```text
+cycle length
+overlap rate
+broadcast reception ratio
+reliable throughput
+```
+
+生成一个多子图 Fig. 5。
+
+不得只展示六环境平均值。
+
+## Experiment 4：二因素消融
+
+四个版本：
+
+```text
+V0：deterministic transition + fixed nominal order
+V1：residual transition + fixed nominal order
+V2：deterministic transition + optimized order
+V3：residual transition + optimized order
+```
+
+报告：
+
+```text
+cycle length
+receiver-side overlap
+broadcast reception ratio
+reliable throughput
+interaction gain
+```
+
+生成 Fig. 6。
+
+必须清楚区分：
+
+```text
+残差保护收益；
+确定性排序收益；
+残差信息对排序的额外贡献；
+联合设计交互收益。
+```
+
+## Experiment 5：最优性、运行时间和动态适应
+
+Fig. 7：
+
+```text
+G_order
+G_heur
+exact runtime
+heuristic runtime
+```
+
+Fig. 8：
+
+```text
+E1–E6 连续动态切换；
+每个条件至少持续 20 个广播周期；
+总长度至少 120 个周期；
+滚动广播接收失败率；
+平均状态年龄（秒）；
+连续失败持续时间 CCDF。
+```
+
+不得把 Fig. 7 和 Fig. 8 的问题混为一张图。
+
+---
+
+# 12. 统计要求
+
+核心实验至少使用：
+
+```text
+10 个独立种子
+```
+
+或在计算成本过高时提供明确的功效和方差说明。
+
+必须使用：
+
+```text
+same-seed paired comparison
+paired bootstrap 95% confidence interval
+```
+
+报告每个主要增益的：
+
+```text
+mean difference
+relative difference
+95% CI
+sample count
+```
+
+禁止：
+
+```text
+仅根据两条独立置信区间是否重叠判断显著性；
+把最高平均值写成统计显著；
+只报告最有利场景；
+删除不利种子；
+将 E1–E6 视为真实海洋发生频率。
+```
+
+若配对置信区间跨越 0，应写：
+
+```text
+achieves the highest mean value, but the paired difference is not statistically distinguishable under the evaluated seeds
+```
+
+不得写：
+
+```text
+significantly outperforms
+```
+
+---
+
+# 13. 论文重写结构
+
+只有 feasibility gate 通过后，重写论文。
+
+## Title
+
+```text
+Residual-Differential Variable-Slot MAC for Periodic State Broadcast in Mobile UUV Formations
+```
+
+## Abstract
+
+摘要必须依次包含：
+
+```text
+广播场景；
+名义传播调度的问题；
+多接收端残差差分；
+广播转换代价；
+联合顺序—时隙问题；
+WOA–Bellhop–NS-3 包级验证；
+真实实验结论；
+明确适用边界。
+```
+
+不得沿用旧汇聚论文的数值。
+
+## Introduction
+
+逻辑：
+
+```text
+UUV 编队需要周期状态广播；
+长传播时延可以被调度利用；
+实际传播残差使确定性广播时序失效；
+单链路独立保护忽略同一接收节点上的共同误差抵消；
+多接收节点使每个广播转换具有接收端相关的有向代价；
+该代价同时决定广播顺序和时隙长度；
+提出 RC-BFM 和 RDVS-MAC。
+```
+
+## Contributions
+
+限制为三项：
+
+```text
+1. 多接收端残差差分广播转换模型；
+2. 残差驱动的循环顺序—变时隙联合调度及可扩展求解；
+3. WOA–Bellhop–NS-3 全链路包级闭环验证。
+```
+
+路由潜力只能在 Discussion/Future Work 中说明。
+
+## Related Work
+
+分为：
+
+```text
+underwater contention and scheduled MAC；
+formation broadcast and AB-MAC；
+uncertainty-aware scheduling and NSPP；
+residual information from localization/synchronization；
+本文与已有方法的区别。
+```
+
+## System Model
+
+包含：
+
+```text
+广播事务；
+链路残差历史；
+多径接收窗口；
+半双工；
+广播成功和失败定义；
+控制开销。
+```
+
+## Method
+
+包含：
+
+```text
+共同接收端约束；
+半双工约束；
+Y_ij 历史样本；
+c_ij(epsilon)；
+固定顺序最短帧命题；
+ATSP 化；
+精确与启发式算法；
+复杂度；
+完整协议循环。
+```
+
+## Evaluation
+
+只保留能够回答独立研究问题的图。
+
+## Conclusion
+
+不得写普遍最优，只能写：
+
+```text
+在评估的广播链路、残差机制和编队规模下，
+残差差分转换代价能够改善接收风险—广播周期折中，
+并在排序可优化空间存在时为联合顺序—时隙设计提供收益。
+```
+
+---
+
+# 14. 图表规划
+
+最终主文图控制为：
+
+```text
+Fig. 1：周期状态广播场景与多接收端时间线，非证据图；
+Fig. 2：WOA–Bellhop–NS-3 全链路广播验证平台，非证据图；
+Fig. 3：epsilon 定参；
+Fig. 4：节点规模多指标；
+Fig. 5：E1–E6 完整比较；
+Fig. 6：二因素消融；
+Fig. 7：排序可优化空间、启发式误差与运行时间；
+Fig. 8：120 周期动态适应。
+```
+
+所有证据图必须具备：
+
+```text
+PDF
+SVG
+PNG
+源 CSV
+生成脚本
+图注
+数据哈希
+```
+
+不使用双 y 轴，不使用 3D 图，不使用主观工程区域图。
+
+---
+
+# 15. 单元测试和理论一致性检查
+
+至少实现以下测试：
+
+```text
+test_receiver_interval_separation
+test_common_mode_cancellation
+test_directional_transition_cost
+test_half_duplex_transition
+test_cyclic_boundary_constraint
+test_fixed_order_recursion_matches_lp
+test_held_karp_matches_enumeration
+test_heuristic_never_beats_exact_numerically
+test_scheduler_uses_history_only
+test_current_residual_no_leakage
+test_all_directed_links_present
+test_packet_event_count_equals_N_times_N_minus_1
+test_same_seed_baseline_fairness
+```
+
+生成：
+
+```text
+reports/math_consistency_report.md
+reports/no_leakage_report.md
+reports/baseline_fairness_report.md
+reports/unit_test_report.md
+reports/theory_evidence_closure.md
+```
+
+---
+
+# 16. 质量门
+
+最终质量门必须检查：
+
+```text
+场景是否始终为单编队全员一跳广播；
+是否混入中继或路由；
+是否存在当前真实残差泄漏；
+是否每个主要理论点有独立实验；
+是否将排序可优化空间和求解误差混淆；
+是否直接冒用 AB-MAC / NSPP-MAC 名称；
+是否存在未重新运行就沿用的旧汇聚数值；
+是否所有图可复现；
+是否所有图在正文被引用；
+是否全部公式符号一致；
+是否完成真实 LaTeX 编译；
+是否存在 overfull box、缺图、缺引用、重复引用；
+是否所有量化结论能够追溯到 CSV。
+```
+
+输出：
+
+```text
+reports/final_quality_gate_report.md
+reports/figure_quality_gate_report.md
+reports/claim_boundary_report.md
+reports/latex_compile_report.md
+reports/reproducibility_manifest.json
+```
+
+---
+
+# 17. 输出目录
+
+所有新成果写入：
+
+```text
+codex_runs/2026-07-13_rdvs_broadcast_joint_scheduling/
+```
+
+至少包含：
+
+```text
+README.md
+paper_latest.md
+manuscript/
+overleaf/
+figures/
+data/
+tables/
+scripts/
+configs/
+logs/
+reports/
+tests/
+source_inputs/
+legacy_collection_case/
+```
+
+同时同步：
+
+```text
+paper_latest.md
+inferpaper/论文定稿版_RDVS_Broadcast.md
+```
+
+Overleaf 包必须能够独立编译。
+
+---
+
+# 18. Git 提交规则
+
+本轮完成后，必须提交并推送完整最新成果，包括：
+
+```text
+完整论文；
+paper_latest.md；
+Overleaf 工程；
+全部主文和补充图；
+原始运行数据；
+汇总 CSV；
+LaTeX 表格；
+全部实验脚本；
+配置文件；
+单元测试；
+执行日志；
+质量门报告；
+数据和图形 manifest；
+源输入哈希；
+旧汇聚场景归档说明。
+```
+
+不得只提交：
+
+```text
+论文正文；
+图片；
+摘要报告；
+无法复现的汇总结果。
+```
+
+至少形成以下提交：
+
+```text
+1. Audit current collection branch and add broadcast feasibility gate
+2. Implement residual-calibrated broadcast transition model
+3. Add exact and heuristic cyclic broadcast schedulers
+4. Run matched WOA-Bellhop-NS3 broadcast evaluation
+5. Rewrite manuscript and synchronize evidence figures
+6. Complete statistical, reproducibility, and LaTeX quality gates
+```
+
+最终推送：
+
+```bash
+git add .
+git commit -m "Complete residual-differential joint order-slot broadcast MAC study"
+git push -u origin codex/round-rdvs-broadcast-joint-scheduling-20260713
+```
+
+最终报告必须给出：
+
+```text
+branch name
+latest commit SHA
+feasibility gate result
+selected epsilon
+main quantitative findings
+claim boundaries
+LaTeX compile status
+reproducibility status
+remaining human decisions
+```
