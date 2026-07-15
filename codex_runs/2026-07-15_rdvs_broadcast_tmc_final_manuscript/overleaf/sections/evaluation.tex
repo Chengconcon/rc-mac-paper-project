@@ -1,0 +1,147 @@
+\section{Experimental Methodology}
+\label{sec:methodology}
+
+\subsection{Physical Cascade and Conditions}
+
+The evaluation uses a World Ocean Atlas 2023 temperature--salinity profile, Bellhop ray arrivals, and a continuous-time packet-event layer. Bellhop supplies directed first-arrival delay, received power, direct-ray status, arrival count, and multipath spread for every ordered pair. The event layer settles receptions across adjacent cycles and applies half duplex, SINR capture, multipath-window overlap, and stochastic packet-error decisions.
+
+The default formation contains ten members. A 256-byte packet at 2 kbit/s gives $T_p=1.024$ s, and $T_{sw}=12$ ms. Residual histories contain 192 cycles; a transition requires at least 24 aligned samples. Each stationary condition uses 60 evaluated cycles and ten independent realizations. Scale tests use 30 cycles at $N\in\{4,6,8,10,12,16,20\}$, and the dynamic test contains four 60-cycle phases.
+
+\begin{table}[t]
+\centering
+\caption{Propagation-residual conditions}
+\label{tab:conditions}
+\begin{tabular}{cll}
+\toprule
+Case & Mechanism & Physical construction \\
+\midrule
+E1 & Stable & Weak stationary mismatch \\
+E2 & Common & Shared receiver-side error \\
+E3 & Gaussian & Independent Gaussian residual \\
+E4 & Late path & Bellhop spread and Markov switching \\
+E5 & Slow drift & Delay/window-dependent drift \\
+E6 & NLOS burst & Link NLOS and receiver-common bursts \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Baselines and Tail-Parameter Calibration}
+
+Fixed-TDMA uses equal deterministic slots and a fixed order. AB-MAC (adapted) derives deterministic propagation-aware intervals and a cyclic order from nominal delays and Bellhop windows. Gaussian-Differential shares the RDVS transition definition, causal history, solver, sparse-history reserve, and control model but uses \eqref{eq:gaussian}. RDVS-MAC uses \eqref{eq:empirical}. The original NSPP formulation addresses sensor-to-sink scheduling under position uncertainty; changing its transaction and optimizer to direct all-member broadcast would not provide a faithful protocol comparison.
+
+The tail parameter is selected on independent calibration traces. For each candidate, the transition indicator $\mathbb{1}\{Y_{ij}>c_{ij}(\alpha)\}$ is averaged within every propagation realization. The calibration statistic uses a block-bootstrap upper bound over the largest condition--edge mean among all $N(N-1)$ directed transitions. Gaussian-Differential and RDVS-MAC use the same target $\tau_{cal}=0.10$ and 10,000 resamples. The selected value is
+\begin{equation}
+\alpha^*=\arg\min_{\alpha}\ \overline T_{cyc}(\alpha)
+\quad\mathrm{s.t.}\quad U_{\max,0.95}(\alpha)\le\tau_{cal}.
+\label{eq:calibration}
+\end{equation}
+Calibration traces select $\alpha$; separate evaluation traces quantify the resulting schedule. We report both the all-edge statistic for the complete directed matrix and the scheduled-edge statistic for the $N$ transitions executed by the final cyclic order.
+
+\begin{table}[t]
+\centering
+\caption{Principal evaluation metrics}
+\label{tab:metrics}
+\begin{tabular}{lp{4.6cm}}
+\toprule
+Metric & Definition \\
+\midrule
+Complete cycle & $F+T_{ctrl}$ \\
+Scheduling loss & Collision or half-duplex losses / intended receptions \\
+PDR & Successful / intended receptions \\
+Aggregate goodput & Delivered receiver-copy bits / total cycle time \\
+Transition violation & $Y_{ij}>c_{ij}(\alpha)$ \\
+Observation ratio & Observable residuals / directed links \\
+Information age & Time since the last decoded source update \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results and Analysis}
+\label{sec:results}
+
+\subsection{Reliability--Cycle Calibration}
+
+Fig.~\ref{fig:calibration} shows the simultaneous all-edge calibration statistic and mean cycle. Gaussian-Differential selects $\alpha=0.005$, with a 30.197-s cycle and a 9.83\% calibration statistic. RDVS-MAC selects $\alpha=0.03$, with a 29.557-s cycle and a 9.17\% statistic. The corresponding scheduled-edge values are 10.83\% and 8.67\%, respectively. The parameters are fixed before all subsequent evaluation.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{fig2_tail_parameter_calibration.pdf}
+\caption{Reliability--cycle calibration of the tail parameter. Open markers identify the shortest-cycle candidates meeting the common calibration target.}
+\label{fig:calibration}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Selected tail parameters}
+\label{tab:calibration}
+\input{tables/table_tail_parameter_calibration.tex}
+\end{table*}
+
+\subsection{Complete-Method Comparison}
+
+Fig.~\ref{fig:complete} compares four complete methods. AB-MAC (adapted) retains a 19.919-s deterministic cycle but incurs 10.14\% and 19.24\% scheduling loss in E4 and E6. In E4, RDVS-MAC uses a 29.417-s cycle, reaches 85.13\% PDR and 5.334 kbit/s goodput, and limits scheduling loss to 0.50\%. Its cycle is 1.95\% shorter than Gaussian-Differential. In E6, its 48.834-s cycle is 3.10\% shorter, with 52.05\% PDR and 0.41\% scheduling loss.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{fig3_full_algorithm_comparison.pdf}
+\caption{Complete-method comparison. Bars are realization means and error bars are 95\% bootstrap confidence intervals.}
+\label{fig:complete}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Complete-method metrics and scheduled-edge transition statistics in E4 and E6}
+\label{tab:transition-statistics}
+\input{tables/table_transition_statistics.tex}
+\end{table*}
+
+Table~\ref{tab:transition-statistics} reports the statistic of the actually executed cycle. In E4, scheduled-edge upper values are 7.67\% for Gaussian-Differential and 10.17\% for RDVS-MAC; in E6 they are 6.17\% and 9.00\%. These held-out values describe the selected schedules and are not used to revise $\alpha$.
+
+\subsection{Residual Modeling and Directed Order}
+
+At a common-mode ratio of 0.95, Fig.~\ref{fig:data-driven}(a) gives a 4.66-ms empirical differential margin, compared with 33.50 ms for separate marginal protection, a reduction of 86.10\%. Panels (b)--(c) use the same held-out traces at each compound-tail severity and the $\alpha$ selected on corresponding calibration traces. At severity 0.8, RDVS-MAC uses a 32.259-s cycle, 2.02\% shorter than Gaussian-Differential, while their mean per-realization scheduled-edge maxima are 10.50\% and 9.33\%. At severity 1.0, RDVS-MAC uses a 38.813-s cycle and reduces the scheduled-edge maximum from 11.50\% to 10.67\%. Empirical and Gaussian tails therefore select different reliability--cycle points as the propagation tail changes.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{fig4_data_driven_residual_validation.pdf}
+\caption{Residual-model evidence: common-receiver cancellation, held-out cycle time, and held-out scheduled-edge transition violation under compound-tail severity. Bands are 95\% confidence intervals across propagation realizations.}
+\label{fig:data-driven}
+\end{figure*}
+
+Fig.~\ref{fig:ablation} separates interval and order effects. V0 uses deterministic intervals and a fixed order; V1 uses empirical intervals with that fixed order; V2 optimizes the deterministic order; and V3 jointly uses empirical intervals and the residual-aware order. Residual-driven order gain is nearly zero in E2--E3, rises to 3.92\% in E4, and reaches 13.62\% in E6. Table~\ref{tab:asymmetry} shows the corresponding increase in directed cost asymmetry.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{fig5_joint_slot_order_ablation.pdf}
+\caption{Joint interval--order ablation. Panel (d) reports geometry-driven and residual-driven order gains with seed-level 95\% confidence intervals.}
+\label{fig:ablation}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Directed cost asymmetry and residual-order gain}
+\label{tab:asymmetry}
+\input{tables/table_asymmetric_cost_evidence.tex}
+\end{table*}
+
+\subsection{Scale and Online Adaptation}
+
+Fig.~\ref{fig:scale} evaluates $N=4$ to 20. Exact Held--Karp solutions are used through ten members and directed local search thereafter. Cycle time grows approximately linearly with formation size. Runtime exposes the exponential exact-solver region and the bounded heuristic region, while the measured control-overhead ratio remains below 2\% at 20 members.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{fig6_scale_runtime_control.pdf}
+\caption{Formation-size scaling of cycle time, scheduler runtime, and control-overhead ratio.}
+\label{fig:scale}
+\end{figure*}
+
+Fig.~\ref{fig:dynamic} follows E1--E4--E6--E1. The initial E1 phase establishes stable residual history. E4 introduces link-specific late-arrival tails while residual observations remain largely available. E6 combines persistent NLOS and receiver-common disturbances, causing substantial observation loss. The final E1 phase measures history reconstruction and schedule recovery. E2, E3, and E5 are evaluated under stationary conditions; the dynamic trace focuses on distribution change, observation loss, and recovery.
+
+RDVS-MAC (frozen history) uses the same initial history as RDVS-MAC but appends no subsequent residual observations. In E6, online updating raises mean PDR from 46.87\% to 48.11\%, reduces mean state-information age from 46.67 s to 45.31 s, and raises the observation ratio from 65.69\% to 66.93\%. On return to E1, online RDVS-MAC reaches 99.48\% PDR and a 99.60\% observation ratio. Curves use a five-cycle trailing causal mean within each realization and 95\% confidence bands across realizations.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{fig7_dynamic_observable_adaptation.pdf}
+\caption{Online adaptation under E1--E4--E6--E1. RDVS-MAC is compared with adapted AB-MAC and RDVS-MAC using frozen residual history.}
+\label{fig:dynamic}
+\end{figure*}

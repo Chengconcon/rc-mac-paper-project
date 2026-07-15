@@ -1,0 +1,74 @@
+\section{Calibration, Missing Samples, and Solvers}
+\label{app:implementation}
+
+\subsection{Simultaneous Transition Statistic}
+
+For each candidate $\alpha$, complete propagation realizations form bootstrap blocks. Within a bootstrap replicate, the frame-averaged violation rate is computed for every calibration condition and directed edge, followed by the maximum across those columns. The one-sided 95th percentile of 10,000 replicate maxima gives $U_{\max,0.95}(\alpha)$. Resampling complete realizations retains dependence among conditions and directed edges. Calibration and evaluation use separate propagation traces.
+
+The all-edge statistic contains the complete $N(N-1)$ transition matrix. The scheduled-edge statistic contains the $N$ transitions executed by the optimized cyclic order. Because the selected order may change among propagation realizations, the scheduled statistic is formed from schedule positions and is reported separately from the fixed-edge matrix statistic.
+
+\begin{table*}[t]
+\centering
+\caption{All-edge transition statistics across evaluation conditions}
+\label{tab:all-edge}
+\input{tables/table_all_edge_transition_statistics.tex}
+\end{table*}
+
+\subsection{Residual History and Tail-Severity Mapping}
+
+The implementation uses a linear empirical quantile on finite aligned samples. Median centering separates persistent link bias from the transition tail while retaining the corrected nominal propagation delay. An observation enters history after successful decoding or when the nominal received signal exceeds the preamble-detection threshold without a half-duplex conflict. A transition sample requires every term in \eqref{eq:transition} to be finite at the same history index. Below $H_{min}$, \eqref{eq:reserve} combines the deterministic edge cost with the pooled empirical upper tail.
+
+Compound-tail severity controls linked late-ray, NLOS, receiver-common burst, and slow-drift components. Table~\ref{tab:tail-mapping} records the Markov entry and exit probabilities and common-burst scale used in Fig.~\ref{fig:data-driven}; late-ray lognormal scale, NLOS excess scale, and slow drift also grow continuously with severity as defined by the released experiment script.
+
+\begin{table*}[t]
+\centering
+\caption{Compound-tail severity mapping}
+\label{tab:tail-mapping}
+\input{tables/table_tail_severity_mapping.tex}
+\end{table*}
+
+\subsection{Solver and Control Sensitivity}
+
+Held--Karp fixes one node as the cyclic origin and stores the minimum directed path cost for each visited subset and terminal node. Closing each full path to the origin gives the exact ATSP cycle. The heuristic starts from directed nearest-neighbor tours, the nominal geometry order and its reversal, and row-statistic orders. Each candidate undergoes directed segment reversal, single-node relocation, and Or-opt moves until the round limit or no improvement.
+
+\begin{table*}[t]
+\centering
+\caption{Solver and control-update sensitivity}
+\begin{minipage}[t]{0.47\textwidth}
+\centering
+\textit{(a) Heuristic gap against the exact solver}\par\medskip
+\begin{tabular}{ccc}
+\toprule
+$N$ & Mean gap (\%) & Maximum gap (\%) \\
+\midrule
+4 & 0 & 0 \\
+6 & 0 & 0 \\
+8 & 0 & 0 \\
+10 & 0.0167 & 0.1669 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\centering
+\textit{(b) Control-update-period sensitivity at $N=10$ in E4}\par\medskip
+\begin{tabular}{ccc}
+\toprule
+Period & Control (ms) & Control ratio (\%) \\
+\midrule
+1 & 618.7 & 2.07 \\
+2 & 309.3 & 1.05 \\
+4 & 154.7 & 0.53 \\
+8 & 77.3 & 0.26 \\
+16 & 38.7 & 0.13 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{appendix_broadcast_evaluation_pipeline.pdf}
+\caption{Causal WOA--Bellhop and packet-level evaluation pipeline. Only observable past residuals update a subsequent schedule.}
+\label{fig:pipeline}
+\end{figure*}

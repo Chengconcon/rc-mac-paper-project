@@ -1,0 +1,10 @@
+[command] python scripts/run_broadcast_experiment_matrix.py
+[calibration] all N(N-1) directed transitions; 10 independent realizations; 10000 seed-block bootstrap resamples
+[selected] Gaussian-Differential alpha=0.005, worst directed UCB=0.0933333333333333
+[selected] RDVS-MAC alpha=0.03, worst directed UCB=0.0816666666666666
+[environment] E1 E2 E3 E4 E5 E6 complete
+[tail-scan] severities 0.0 0.2 0.4 0.6 0.8 1.0 complete and risk feasible
+[ablation] E2 E3 E4 E6 complete; corrected residual-order denominator rerun complete
+[scale] N=4 6 8 10 12 16 20 complete
+[dynamic] 10 independent E1-E4-E6-E1 traces complete
+[status] complete

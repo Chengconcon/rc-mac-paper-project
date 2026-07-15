@@ -1,0 +1,51 @@
+\documentclass[10pt,journal,compsoc]{IEEEtran}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+\graphicspath{{figures/}}
+\newcommand{\method}{RDVS-MAC}
+\newcommand{\E}{\mathbb{E}}
+\setcounter{dbltopnumber}{2}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\renewcommand{\textfraction}{0.05}
+
+\title{Residual-Differential Variable-Slot MAC for Periodic State Broadcast in Mobile UUV Formations}
+
+\author{Anonymous Authors%
+\thanks{Manuscript submitted for review.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Periodic state broadcast in a mobile unmanned underwater vehicle (UUV) formation requires every member to deliver one fresh packet directly to all peers in each cycle. Deterministic propagation schedules are vulnerable to receiver-window overlap when multipath, non-line-of-sight propagation, and time-varying delay residuals coexist. This paper presents residual-differential variable-slot MAC (RDVS-MAC). Aligned residual observations form the maximum separation required by common receivers and by the half-duplex state of the next transmitter. Empirical upper quantiles assign a nonuniform interval to each ordered transmitter pair, and the resulting directed costs support joint cyclic-order and interval optimization. WOA--Bellhop evidence and continuous-time packet-level experiments show that RDVS-MAC reduces scheduling loss from 10.14\% to 0.50\% in E4 and from 19.24\% to 0.41\% in E6 relative to adapted AB-MAC. Its cycles are 1.95\% and 3.10\% shorter than Gaussian-Differential in the same conditions, while residual-aware ordering recovers 13.62\% in E6. The results show that residual-quantile intervals suppress scheduling conflicts under multipath and NLOS conditions, while directed residual costs recover additional cycle efficiency through order optimization.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Underwater acoustic networks, unmanned underwater vehicles, medium access control, broadcast scheduling, empirical quantiles, variable-slot scheduling.
+\end{IEEEkeywords}
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/system_model}
+\input{sections/method}
+\input{sections/evaluation}
+\input{sections/conclusion}
+
+\appendices
+\input{appendices/proofs}
+\input{appendices/implementation}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

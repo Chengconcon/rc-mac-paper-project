@@ -1,0 +1,98 @@
+\section{Residual-Differential Joint Scheduling}
+\label{sec:method}
+
+\subsection{Causal Transition Samples}
+
+Each successfully decoded packet, or a packet with a detectable preamble, supplies a timestamp residual for its directed link. At schedule update $u$, the history contains only observations available before that update. A one-cycle reporting delay prevents the current realization from entering its own schedule. RDVS-MAC subtracts the sample median $\widehat m_{ik}$ from each directed-link history and corrects the nominal delay to $d_{ik}+\widehat m_{ik}$. Residuals sharing the same receiver and history index are substituted into \eqref{eq:transition}, yielding aligned transition samples $y^{(h)}_{ij}$, $h=1,\ldots,H_{ij}$.
+
+\subsection{Residual-Quantile Transition Costs}
+
+For tail parameter $\alpha$, the empirical transition cost is
+\begin{equation}
+c^{E}_{ij}(\alpha)=\max\!\left\{T_p+T_{sw},
+\widehat Q_{1-\alpha}\!\left(\{y^{(h)}_{ij}\}_{h=1}^{H_{ij}}\right)\right\},
+\label{eq:empirical}
+\end{equation}
+where $\widehat Q$ is the empirical upper quantile. The parameter $\alpha$ controls the reliability--cycle operating point: a smaller value selects a more extreme sample quantile and generally increases the interval. It is selected through independent reliability--cycle calibration in Section~\ref{sec:methodology}.
+
+Gaussian-Differential forms the same samples but assigns
+\begin{equation}
+c^{G}_{ij}(\alpha)=
+\max\{T_p+T_{sw},\widehat\mu_{ij}+z_{1-\alpha}\widehat\sigma_{ij}\}.
+\label{eq:gaussian}
+\end{equation}
+Thus, \eqref{eq:empirical} and \eqref{eq:gaussian} differ only in upper-tail estimation.
+
+When $H_{ij}<H_{min}$, a sparse-history reserve is used:
+\begin{equation}
+c^{R}_{ij}=\max\{c^{det}_{ij},
+\widehat Q_{1-\alpha}(\mathcal Y_{pool})+\delta_R\},
+\label{eq:reserve}
+\end{equation}
+where $c^{det}_{ij}$ is the deterministic propagation cost and $\mathcal Y_{pool}$ contains the finite transition samples available at that update. This rule preserves the deterministic physical lower bound until the aligned edge history reaches $H_{min}$.
+
+\subsection{Minimum-Cycle Joint Scheduling}
+
+For either empirical or Gaussian costs, let $c_{ij}(\alpha)$ denote the selected deterministic transition cost. The joint design is
+\begin{subequations}\label{prob:p1}
+\begin{align}
+\mathcal P_1(\alpha):\quad
+\min_{\boldsymbol\pi,\mathbf s,F}\;&F \label{prob:p1a}\\
+\mathrm{s.t.}\quad
+&\boldsymbol\pi\in\Pi(\mathcal V),\quad s_{\pi_1}=0, \label{prob:p1b}\\
+&s_{\pi_{m+1}}-s_{\pi_m}\ge
+c_{\pi_m\pi_{m+1}}(\alpha),\quad m<N, \label{prob:p1c}\\
+&F+s_{\pi_1}-s_{\pi_N}\ge
+c_{\pi_N\pi_1}(\alpha), \label{prob:p1d}\\
+&0\le s_i<F,\quad i\in\mathcal V. \label{prob:p1e}
+\end{align}
+\end{subequations}
+Here $\Pi(\mathcal V)$ is the set of cyclic permutations. The wrap constraint covers the transition from the last transmitter to the first transmitter of the next cycle.
+
+\subsection{Fixed-Order Optimum and Directed Order Search}
+
+\textbf{Proposition 1.} For a fixed cyclic order $\boldsymbol\pi$, the minimum frame length is
+\begin{equation}
+F^*(\boldsymbol\pi,\alpha)=
+\sum_{m=1}^{N}c_{\pi_m\pi_{m+1}}(\alpha),
+\qquad \pi_{N+1}=\pi_1.
+\label{eq:fixed-opt}
+\end{equation}
+
+\emph{Proof sketch:} Summing the interval inequalities in \eqref{prob:p1} cancels the start variables. Equality is attained by setting $s_{\pi_1}=0$ and recursively assigning each following start at the preceding directed cost. Appendix~\ref{app:proof} gives the complete argument.
+
+Eliminating $\mathbf s$ gives
+\begin{equation}
+\mathcal P_2(\alpha):\quad
+\min_{\boldsymbol\pi\in\Pi(\mathcal V)}
+\sum_{m=1}^{N}c_{\pi_m\pi_{m+1}}(\alpha).
+\label{prob:p2}
+\end{equation}
+The matrix $C(\alpha)=[c_{ij}(\alpha)]$ is directed because residual upper and lower tails, nominal propagation, multipath windows, half-duplex terms, and the dominant common receiver can differ between $i\!\to\!j$ and $j\!\to\!i$. Its asymmetry is summarized by
+\begin{equation}
+A_C=\frac{\sum_{i<j}|c_{ij}-c_{ji}|}
+{\sum_{i<j}(c_{ij}+c_{ji})}.
+\label{eq:asymmetry}
+\end{equation}
+Problem~\eqref{prob:p2} is an ATSP. After selecting the cyclic order, \eqref{eq:fixed-opt} assigns every interval directly.
+
+\subsection{Schedule Update and Complexity}
+
+\begin{algorithm}[t]
+\caption{RDVS-MAC schedule update}
+\label{alg:rdvs}
+\begin{algorithmic}[1]
+\REQUIRE Directed $d_{ik}$, $w_{ik}$, causal residual histories
+\STATE Retain the latest $H$ observable samples and median-center each link.
+\FOR{each directed transition $i\ne j$}
+\STATE Form aligned samples of $Y_{ij}$ with \eqref{eq:transition}.
+\STATE Apply \eqref{eq:empirical} if $H_{ij}\ge H_{min}$; otherwise apply \eqref{eq:reserve}.
+\ENDFOR
+\STATE Solve \eqref{prob:p2} exactly for $N\le N_{exact}$ or by directed local search.
+\STATE Recover starts recursively with \eqref{eq:fixed-opt}.
+\STATE Disseminate schedule metadata and use $F+T_{ctrl}$ as the cycle.
+\STATE Append decoded or preamble-detectable residuals after packet settlement.
+\end{algorithmic}
+\end{algorithm}
+
+Held--Karp requires $O(N^2 2^N)$ time and $O(N2^N)$ memory. For larger formations, bounded directed local search evaluates a configured set of initial tours and move rounds. Control duration includes a header, one schedule item per node, and one residual report per directed link; it is divided by the control-channel rate and amortized over the schedule update period.
