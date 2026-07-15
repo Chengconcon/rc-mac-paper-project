@@ -1,0 +1,121 @@
+\section{Experimental Methodology}
+\label{sec:methodology}
+
+\subsection{Physical Cascade and Conditions}
+The evaluation uses a World Ocean Atlas 2023 temperature--salinity profile, Bellhop ray arrivals, and a continuous-time packet-event layer. Bellhop supplies directed first-arrival delay, received power, direct-ray status, arrival count, and multipath spread for every ordered pair. The event layer settles receptions across adjacent cycles and applies half duplex, SINR capture, multipath-window overlap, and stochastic packet-error decisions.
+
+The default formation contains ten members. A 256-byte packet at 2 kbit/s gives $T_p=1.024$ s, and $T_{sw}=12$ ms. Residual histories contain 192 cycles; a transition requires at least 24 aligned samples. Each condition uses 60 evaluated cycles and ten independent realizations. Scale tests use 30 cycles at $N\in\{4,6,8,10,12,16,20\}$, and the dynamic test uses four 60-cycle phases.
+
+\begin{table}[t]
+\centering
+\caption{Propagation-residual conditions}
+\label{tab:conditions}
+\begin{tabular}{cll}
+\toprule
+Case & Mechanism & Physical construction \\
+\midrule
+E1 & Stable & Weak stationary mismatch \\
+E2 & Common & Shared receiver-side error \\
+E3 & Gaussian & Independent Gaussian residual \\
+E4 & Late path & Bellhop spread and Markov switching \\
+E5 & Slow drift & Delay/window-dependent drift \\
+E6 & NLOS burst & Link NLOS and receiver-common bursts \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Baselines and Risk Calibration}
+Fixed-TDMA uses equal deterministic slots and a fixed order. AB-MAC (adapted) independently derives deterministic propagation-aware intervals and order from nominal delays and Bellhop windows. Gaussian-Differential shares the RDVS transition definition, causal history, solver, fallback, and control model, but uses the Gaussian tail in \eqref{eq:gaussian}. RDVS-MAC uses \eqref{eq:empirical}. The original NSPP formulation is not included because its sensor-to-sink positional-uncertainty problem cannot be mapped to direct all-member broadcast without changing its transaction and optimizer.
+
+Calibration, evaluation, and dynamic realizations are disjoint. For each differential method, candidate $\alpha$, condition, and ordered pair $(i,j)$, the indicator $\mathbb{1}\{Y_{ij}>c_{ij}(\alpha)\}$ is averaged within each realization. A one-sided 95\% seed-block bootstrap UCB is computed from 10,000 resamples. A candidate is feasible only when the maximum UCB over all conditions and all $N(N-1)$ directed transitions does not exceed $\rho=0.1$. The feasible candidate with minimum mean complete cycle time is selected.
+
+\begin{table}[t]
+\centering
+\caption{Principal evaluation metrics}
+\label{tab:metrics}
+\begin{tabular}{lp{4.5cm}}
+\toprule
+Metric & Definition \\
+\midrule
+Complete cycle & $F+T_{ctrl}$ \\
+Scheduling loss & Collision or half-duplex losses / intended receptions \\
+PDR & Successful / intended receptions \\
+Aggregate goodput & Delivered receiver-copy bits / total cycle time \\
+Directed risk & $\Pr\{Y_{ij}>c_{ij}(\alpha)\}$ \\
+Observation ratio & Observable residuals / directed links \\
+Fallback rate & Fallback transitions / $N(N-1)$ \\
+Information age & Time since the last decoded source update \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results and Analysis}
+\label{sec:results}
+
+\subsection{All-Edge Risk Calibration}
+Fig.~\ref{fig:calibration} evaluates all directed transitions. Gaussian-Differential selects $\alpha=0.005$, with a 30.197-s mean cycle and a 9.33\% worst-edge UCB. RDVS-MAC selects $\alpha=0.03$, with a 29.557-s mean cycle and an 8.17\% worst-edge UCB. Both satisfy the common requirement, and neither parameter is re-fitted during evaluation.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.84\textwidth]{fig2_risk_constrained_calibration.pdf}
+\caption{Calibration under a common scheduling-risk requirement. Markers identify the shortest-cycle feasible operating points.}
+\label{fig:calibration}
+\end{figure*}
+
+\subsection{Complete-Method Comparison}
+Fig.~\ref{fig:complete} compares the four complete methods. Fixed-TDMA maintains high PDR with long cycles; AB-MAC (adapted) uses short deterministic cycles but incurs 10.14\% and 19.24\% scheduling loss in E4 and E6. In E4, RDVS-MAC uses a 29.417-s cycle, reaches 85.13\% PDR and 5.334 kbit/s goodput, and limits scheduling loss to 0.50\%. Its cycle is 1.95\% shorter than the independently calibrated Gaussian schedule. In E6, its 48.834-s cycle is 3.10\% shorter, with 52.05\% PDR and 0.41\% scheduling loss.
+\begin{table}[t]
+\centering
+\caption{Worst evaluation risk over E1--E6}
+\label{tab:evaluation-risk}
+\begin{tabular}{lccc}
+\toprule
+Method & Condition & UCB (\%) & $\le\rho$ \\
+\midrule
+Fixed-TDMA & E6 & 89.00 & no \\
+AB-MAC (adapted) & E6 & 97.17 & no \\
+Gaussian-Differential & E4 & 10.83 & no \\
+RDVS-MAC & E4 & 10.67 & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+The two differential methods are calibration-feasible (Fig.~\ref{fig:calibration}) and miss the held-out E4 threshold by 0.83 and 0.67 percentage points, respectively. This distinction is retained rather than treating calibration feasibility as an evaluation guarantee.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.84\textwidth]{fig3_full_algorithm_comparison.pdf}
+\caption{Complete-method comparison. Bars are realization means and error bars are 95\% seed-block bootstrap confidence intervals.}
+\label{fig:complete}
+\end{figure*}
+
+\subsection{Residual Modeling and Directed Order}
+At common-mode ratio 0.95, Fig.~\ref{fig:data-driven}(a) gives a 4.66-ms RDVS margin, compared with 6.51 ms for Gaussian-Differential and 33.50 ms for marginal protection. Panels (b)--(c) repeat all-edge calibration as compound-tail severity increases. At severity 0.8, the RDVS cycle is 2.02\% shorter than the Gaussian cycle while both satisfy $\rho$. At severity 1.0, RDVS uses a longer cycle and lowers the worst-edge UCB to 8.00\%, compared with 9.67\% for Gaussian-Differential.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.84\textwidth]{fig4_data_driven_residual_validation.pdf}
+\caption{Common-receiver protection margin and compound-tail cycle--risk behavior.}
+\label{fig:data-driven}
+\end{figure*}
+
+Fig.~\ref{fig:ablation} separates interval and order effects. Residual-driven order gain is negligible in E2--E3, 3.92\% in E4, and 13.62\% in E6. The corresponding mean $A_C$ rises from 0.00027--0.00031 to 0.00938 and 0.05217. Thus, the contribution of order adaptation grows with directed cost asymmetry.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.84\textwidth]{fig5_joint_slot_order_ablation.pdf}
+\caption{Joint interval/order ablation. Panel (d) includes seed-level 95\% bootstrap intervals.}
+\label{fig:ablation}
+\end{figure*}
+
+\subsection{Scale and Dynamic Adaptation}
+Fig.~\ref{fig:scale} evaluates $N=4$ to 20. Exact Held--Karp solutions are used through ten members and directed local search thereafter. Cycle time grows approximately linearly, while runtime exposes the exact-solver increase. The control ratio remains below 2\% at 20 members.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.84\textwidth]{fig6_scale_runtime_control.pdf}
+\caption{Formation-size scaling of cycle time, scheduler runtime, and control-overhead ratio.}
+\label{fig:scale}
+\end{figure*}
+
+Fig.~\ref{fig:dynamic} follows E1--E4--E6--E1. A five-cycle trailing mean is applied within each realization before forming across-realization confidence bands. RDVS PDR changes from 99.29\% to 78.60\% and 48.11\%; information age changes from 9.50 s to 17.54 s and 45.31 s. The observation ratio falls from 99.45\% to 92.25\% and 66.93\%. The 192-cycle history keeps every edge above the minimum sample count during the 60-cycle disturbances, so fallback remains zero. On return to E1, PDR and observation ratio recover to 99.48\% and 99.60\%.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.84\textwidth]{fig7_dynamic_observable_adaptation.pdf}
+\caption{Dynamic E1--E4--E6--E1 response with trailing causal smoothing and 95\% across-realization bootstrap confidence intervals. Panel (c) combines observation ratio and fallback activation.}
+\label{fig:dynamic}
+\end{figure*}

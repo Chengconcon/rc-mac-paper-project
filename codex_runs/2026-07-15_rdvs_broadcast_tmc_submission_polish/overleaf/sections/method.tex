@@ -1,0 +1,87 @@
+\section{Residual-Differential Joint Scheduling}
+\label{sec:method}
+
+\subsection{Causal Transition Samples}
+
+Each successfully decoded packet, or a packet with a detectable preamble, supplies a timestamp residual for its directed link. At schedule update $u$, the history contains only observations available before that update. A one-cycle reporting delay prevents the current realization from entering its own schedule. For each directed link, RDVS-MAC subtracts the sample median $\widehat m_{ik}$ and corrects the nominal delay to $d_{ik}+\widehat m_{ik}$. Aligned observations are substituted into \eqref{eq:transition}, yielding samples $y^{(h)}_{ij}$, $h=1,\ldots,H_{ij}$.
+
+The empirical transition cost is
+\begin{equation}
+c^{E}_{ij}(\alpha)=\max\!\left\{T_p+T_{sw},
+\widehat Q_{1-\alpha}\!\left(\{y^{(h)}_{ij}\}_{h=1}^{H_{ij}}\right)\right\},
+\label{eq:empirical}
+\end{equation}
+where $\widehat Q$ is the upper empirical quantile and $\alpha$ is a tail-model parameter, not the risk requirement. A finite history does not make \eqref{eq:empirical} a distribution-free guarantee; $\alpha$ is therefore selected on independent realizations using the all-edge test in Section~\ref{sec:methodology}.
+
+For the controlled parametric baseline, Gaussian-Differential forms the same $y^{(h)}_{ij}$ samples but uses
+\begin{equation}
+c^{G}_{ij}(\alpha)=
+\max\{T_p+T_{sw},\widehat\mu_{ij}+z_{1-\alpha}\widehat\sigma_{ij}\}.
+\label{eq:gaussian}
+\end{equation}
+Equations~\eqref{eq:empirical} and \eqref{eq:gaussian} differ only in tail estimation.
+
+When $H_{ij}<H_{min}$, the transition uses
+\begin{equation}
+c^{fb}_{ij}=\max\{c^{det}_{ij},
+\widehat Q_{1-\alpha}(\mathcal Y_{pool})+\delta_{fb}\},
+\label{eq:fallback}
+\end{equation}
+where $c^{det}_{ij}$ is the nominal deterministic cost, $\mathcal Y_{pool}$ contains all finite transition samples available at that update, and $\delta_{fb}$ is a fixed margin. Equation~\eqref{eq:fallback} prevents sparse-history fallback from becoming shorter than its deterministic physical constraint. Held-out evaluation establishes its realized behavior.
+
+\subsection{Deterministic Equivalent and Fixed-Order Optimum}
+
+Replacing each chance constraint in \eqref{prob:p0} by its calibrated transition cost gives
+\begin{subequations}\label{prob:p1}
+\begin{align}
+\mathcal P_1:\quad
+\min_{\boldsymbol\pi,\mathbf s,F}\;&F \label{prob:p1a}\\
+\mathrm{s.t.}\quad
+&s_{\pi_{m+1}}-s_{\pi_m}\ge c_{\pi_m\pi_{m+1}},
+\quad m<N, \label{prob:p1b}\\
+&F+s_{\pi_1}-s_{\pi_N}\ge c_{\pi_N\pi_1}. \label{prob:p1c}
+\end{align}
+\end{subequations}
+
+\textbf{Proposition 1.} For a fixed cyclic order $\boldsymbol\pi$, the minimum frame length is
+\begin{equation}
+F^*(\boldsymbol\pi)=\sum_{m=1}^{N}c_{\pi_m\pi_{m+1}},
+\qquad \pi_{N+1}=\pi_1.
+\label{eq:fixed-opt}
+\end{equation}
+
+\emph{Proof sketch:} Summing all inequalities in \eqref{prob:p1} cancels the start variables and gives $F\ge\sum_m c_{\pi_m\pi_{m+1}}$. Equality is attained by setting $s_{\pi_1}=0$ and recursively assigning $s_{\pi_{m+1}}=s_{\pi_m}+c_{\pi_m\pi_{m+1}}$. Appendix~\ref{app:proof} gives the complete argument.
+
+Eliminating $\mathbf s$ yields
+\begin{equation}
+\mathcal P_2:\quad
+\min_{\boldsymbol\pi\in\Pi(\mathcal V)}
+\sum_{m=1}^{N}c_{\pi_m\pi_{m+1}}.
+\label{prob:p2}
+\end{equation}
+The asymmetric residual-calibrated matrix $C(\alpha)=[c_{ij}(\alpha)]$ transforms the joint design into an ATSP. After an order is selected, \eqref{eq:fixed-opt} assigns every variable interval directly. Directional structure is quantified by
+\begin{equation}
+A_C=\frac{\sum_{i<j}|c_{ij}-c_{ji}|}{\sum_{i<j}(c_{ij}+c_{ji})}.
+\label{eq:asymmetry}
+\end{equation}
+
+\subsection{Schedule Update and Complexity}
+
+\begin{algorithm}[t]
+\caption{RDVS-MAC schedule update}
+\label{alg:rdvs}
+\begin{algorithmic}[1]
+\REQUIRE Directed $d_{ik}$, $w_{ik}$, causal residual histories
+\STATE Retain the latest $H$ observable samples and median-center each link.
+\FOR{each directed transition $i\ne j$}
+\STATE Form aligned samples of $Y_{ij}$ with \eqref{eq:transition}.
+\STATE Apply \eqref{eq:empirical} if $H_{ij}\ge H_{min}$; otherwise apply \eqref{eq:fallback}.
+\ENDFOR
+\STATE Solve \eqref{prob:p2} exactly for $N\le N_{exact}$ or by directed local search.
+\STATE Recover starts recursively with \eqref{eq:fixed-opt}.
+\STATE Disseminate schedule metadata and use $F+T_{ctrl}$ as the cycle.
+\STATE Append decoded or preamble-detectable residuals after settlement.
+\end{algorithmic}
+\end{algorithm}
+
+Held--Karp requires $O(N^2 2^N)$ time and $O(N2^N)$ memory. The bounded local-search implementation evaluates a configured number of initial tours and rounds, giving polynomial work per update for the tested formation sizes. Control duration is computed from a header, one schedule item per node, and one residual report per directed link, divided by the control-channel rate and amortized over the schedule update period.

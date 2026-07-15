@@ -1,0 +1,72 @@
+\section{System Model and Problem Formulation}
+\label{sec:system}
+
+\subsection{Periodic Direct All-Member Broadcast}
+
+Consider a formation $\mathcal V=\{1,\ldots,N\}$. In each cycle, node $i$ generates one $L$-bit state packet and transmits it once. Every node $k\ne i$ is an intended receiver. Nodes are half duplex, and one acoustic transmission occupies $T_p=L/R$ seconds at data rate $R$. The switching allowance is $T_{sw}$. A schedule consists of a cyclic permutation $\boldsymbol\pi=(\pi_1,\ldots,\pi_N)$, transmission starts $\mathbf s=(s_1,\ldots,s_N)$, and frame length $F$. We set $s_{\pi_1}=0$ without loss of generality. A control stage of measured duration $T_{ctrl}$ follows the data frame, so the actual cycle duration is
+\begin{equation}
+T_{cyc}=F+T_{ctrl}.
+\label{eq:cycle}
+\end{equation}
+The control duration enters adjacent-cycle packet settlement and all time-normalized metrics. Because $T_{ctrl}$ is fixed for a given formation and update period, minimizing $F$ also minimizes $T_{cyc}$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig1_broadcast_scenario.pdf}
+\caption{Periodic direct all-member broadcast. Consecutive transmitters create common-receiver window-separation constraints and a half-duplex constraint at the next transmitter.}
+\label{fig:scenario}
+\end{figure*}
+
+\subsection{Directed Propagation and Reception Windows}
+
+Let $d_{ik}$ be the nominal first-arrival delay from $i$ to $k$, obtained from the current geometry and acoustic propagation model. Let $w_{ik}\ge0$ be the link-specific multipath extension. The realized delay in cycle $t$ is
+\begin{equation}
+\widetilde d_{ik,t}=d_{ik}+r_{ik,t},
+\label{eq:residual}
+\end{equation}
+where $r_{ik,t}$ is the directed residual. The reception interval at $k$ for node $i$ is
+\begin{equation}
+\mathcal I_{ik,t}=
+[s_i+\widetilde d_{ik,t},\;s_i+\widetilde d_{ik,t}+T_p+w_{ik}].
+\label{eq:window}
+\end{equation}
+
+For adjacent transmitters $i$ and $j$, define $\Delta_{ij}=s_j-s_i$ within the unwrapped cycle. At a common receiver $k\notin\{i,j\}$, placing $j$'s reception after $i$'s requires
+\begin{align}
+\Delta_{ij}&\ge T_p+w_{ik}+d_{ik}-d_{jk}
++r_{ik,t}-r_{jk,t}\nonumber\\
+&\triangleq Y^{(k)}_{ij,t}.
+\label{eq:common}
+\end{align}
+Node $j$ must also finish receiving node $i$'s packet before switching to transmission:
+\begin{equation}
+\Delta_{ij}\ge T_p+w_{ij}+d_{ij}+r_{ij,t}+T_{sw}
+\triangleq Y^{(hd)}_{ij,t}.
+\label{eq:hd}
+\end{equation}
+Hardware additionally imposes $\Delta_{ij}\ge T_p+T_{sw}$. The complete random transition requirement is
+\begin{equation}
+Y_{ij,t}=\max\!\left\{T_p+T_{sw},Y^{(hd)}_{ij,t},
+\max_{k\in\mathcal V\setminus\{i,j\}}Y^{(k)}_{ij,t}\right\}.
+\label{eq:transition}
+\end{equation}
+Equation~\eqref{eq:transition} preserves the dependence among all constraints associated with one transition. A receiver-common component in $r_{ik,t}$ and $r_{jk,t}$ cancels in \eqref{eq:common}; estimating the two links independently loses this cancellation.
+
+\subsection{Risk-Constrained Joint Optimization}
+
+Let $\rho$ be the external per-transition scheduling-risk requirement. For a cyclic order $\boldsymbol\pi$, every adjacent transition, including the wrap from $\pi_N$ to $\pi_1$ in the next cycle, satisfies a chance constraint. The original optimization is
+\begin{subequations}\label{prob:p0}
+\begin{align}
+\mathcal P_0:\quad
+\min_{\boldsymbol\pi,\mathbf s,F}\;&F \label{prob:p0a}\\
+\mathrm{s.t.}\quad
+&\boldsymbol\pi\in\Pi(\mathcal V),\quad s_{\pi_1}=0, \label{prob:p0b}\\
+&\Prb\{s_{\pi_{m+1}}-s_{\pi_m}\ge Y_{\pi_m\pi_{m+1}}\}
+\ge1-\rho,\nonumber\\[-1mm]
+&\hspace{43mm}m=1,\ldots,N-1, \label{prob:p0c}\\
+&\Prb\{F+s_{\pi_1}-s_{\pi_N}\ge Y_{\pi_N\pi_1}\}
+\ge1-\rho, \label{prob:p0d}\\
+&0\le s_i<F,\quad i\in\mathcal V. \label{prob:p0e}
+\end{align}
+\end{subequations}
+Here $\Pi(\mathcal V)$ is the set of cyclic permutations. The transition risk is distinct from packet error caused by low signal-to-interference-plus-noise ratio (SINR). Problem~\eqref{prob:p0} controls scheduling-induced receiver overlap and half-duplex conflict. The packet-level evaluation separately applies SINR, capture, multipath, and packet-error decisions, allowing propagation loss and schedule loss to be reported independently.

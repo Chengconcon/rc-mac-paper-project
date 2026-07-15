@@ -1,0 +1,162 @@
+{
+  "packet_size_bytes": 256,
+  "data_rate_bps": 2000.0,
+  "packet_duration_s": 1.024,
+  "switch_time_s": 0.012,
+  "history_frames": 192,
+  "minimum_transition_samples": 24,
+  "fallback_margin_s": 0.01,
+  "tail_parameter_values": [
+    1e-06,
+    2.5e-06,
+    5e-06,
+    1e-05,
+    2.5e-05,
+    5e-05,
+    0.0001,
+    0.00025,
+    0.0005,
+    0.001,
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.03,
+    0.05,
+    0.08,
+    0.1
+  ],
+  "transition_risk_requirement": 0.1,
+  "calibration_regimes": [
+    "E2",
+    "E3",
+    "E4",
+    "E6"
+  ],
+  "calibration_seeds": [
+    2026071501,
+    2026071502,
+    2026071503,
+    2026071504,
+    2026071505,
+    2026071506,
+    2026071507,
+    2026071508,
+    2026071509,
+    2026071510
+  ],
+  "evaluation_seeds": [
+    2026071601,
+    2026071602,
+    2026071603,
+    2026071604,
+    2026071605,
+    2026071606,
+    2026071607,
+    2026071608,
+    2026071609,
+    2026071610
+  ],
+  "dynamic_seeds": [
+    2026071701,
+    2026071702,
+    2026071703,
+    2026071704,
+    2026071705,
+    2026071706,
+    2026071707,
+    2026071708,
+    2026071709,
+    2026071710
+  ],
+  "regimes": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+  ],
+  "methods": [
+    "Fixed-TDMA",
+    "AB-MAC (adapted)",
+    "Gaussian-Differential",
+    "RDVS-MAC"
+  ],
+  "environment_node_count": 10,
+  "calibration_test_frames": 60,
+  "environment_test_frames": 60,
+  "ablation_test_frames": 60,
+  "ablation_regimes": [
+    "E2",
+    "E3",
+    "E4",
+    "E6"
+  ],
+  "residual_model_regimes": [
+    "E2",
+    "E3",
+    "E4",
+    "E6"
+  ],
+  "common_mode_ratios": [
+    0.0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    0.95
+  ],
+  "tail_severity_values": [
+    0.0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0
+  ],
+  "tail_scan_frames": 60,
+  "scale_node_counts": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    16,
+    20
+  ],
+  "scale_methods": [
+    "Fixed-TDMA",
+    "AB-MAC (adapted)",
+    "Gaussian-Differential",
+    "RDVS-MAC"
+  ],
+  "scale_regime": "E4",
+  "scale_test_frames": 30,
+  "dynamic_node_count": 8,
+  "dynamic_methods": [
+    "Fixed-TDMA",
+    "AB-MAC (adapted)",
+    "Gaussian-Differential",
+    "RDVS-MAC"
+  ],
+  "dynamic_phase_regimes": [
+    "E1",
+    "E4",
+    "E6",
+    "E1"
+  ],
+  "dynamic_phase_cycles": 60,
+  "geometry_update_period": 4,
+  "control_header_bytes": 24,
+  "schedule_item_bytes": 8,
+  "residual_report_bytes": 4,
+  "schedule_update_period": 4,
+  "control_rate_bps": 6000.0,
+  "exact_solver_max_nodes": 10,
+  "heuristic_candidate_limit": 24,
+  "heuristic_local_rounds": 4,
+  "bootstrap_resamples": 10000,
+  "selected_gaussian_alpha": 0.005,
+  "selected_empirical_alpha": 0.03
+}

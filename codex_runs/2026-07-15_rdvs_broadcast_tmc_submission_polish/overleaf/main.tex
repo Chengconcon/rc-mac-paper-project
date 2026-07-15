@@ -1,0 +1,54 @@
+\documentclass[10pt,journal,compsoc]{IEEEtran}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+\graphicspath{{figures/}}
+\newcommand{\method}{RDVS-MAC}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\setcounter{dbltopnumber}{2}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\renewcommand{\textfraction}{0.05}
+
+\title{Risk-Constrained Residual-Differential Variable-Slot MAC for Periodic State Broadcast in Mobile UUV Formations}
+
+\author{Anonymous Authors%
+\thanks{Manuscript submitted for review.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Periodic state broadcast in a mobile unmanned underwater vehicle (UUV) formation requires every member to deliver one fresh packet directly to all peers in each cycle. Long acoustic delays, link-dependent multipath windows, and time-varying delay residuals make nominal-geometry schedules vulnerable to receiver-window overlap. This paper presents residual-differential variable-slot MAC (RDVS-MAC), which forms causal samples of the maximum separation required by all common receivers and by the half-duplex state of the next transmitter. Empirical upper quantiles produce a directed transition-cost matrix, and fixed-order optimality yields joint order-and-interval optimization on an asymmetric graph. The tail parameter is selected under a common scheduling-risk requirement by assessing every directed transition with a one-sided seed-block bootstrap upper confidence bound. A WOA--Bellhop and packet-level event cascade evaluates four complete methods under six propagation-residual conditions, formation scaling, and an E1--E4--E6--E1 dynamic sequence.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Underwater acoustic networks, unmanned underwater vehicles, medium access control, broadcast scheduling, chance constraints, empirical quantiles.
+\end{IEEEkeywords}
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/system_model}
+\input{sections/method}
+\input{sections/evaluation}
+\clearpage
+\raggedbottom
+\input{sections/conclusion}
+
+\appendices
+\input{appendices/proofs}
+\input{appendices/implementation}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

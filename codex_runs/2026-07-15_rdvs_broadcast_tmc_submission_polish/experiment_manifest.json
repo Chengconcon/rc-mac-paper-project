@@ -1,0 +1,32 @@
+{
+  "model": "RC-BFM",
+  "protocol": "RDVS-MAC",
+  "scheduling_risk_requirement_rho": 0.1,
+  "selected_tail_parameters_alpha": {
+    "Gaussian-Differential": 0.005,
+    "RDVS-MAC": 0.03
+  },
+  "methods": [
+    "Fixed-TDMA",
+    "AB-MAC (adapted)",
+    "Gaussian-Differential",
+    "RDVS-MAC"
+  ],
+  "regimes": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+  ],
+  "calibration_seed_count": 10,
+  "evaluation_seed_count": 10,
+  "dynamic_seed_count": 10,
+  "packet_event_semantics": "continuous-cycle N(N-1) target receptions",
+  "residual_history_semantics": "successful reception or detectable preamble only",
+  "control_timeline_semantics": "cycle start separation equals frame plus control time",
+  "seed_sets_are_disjoint": true,
+  "native_ns3_execution": false,
+  "legacy_collection_values_reused": false
+}

@@ -1,10 +1,10 @@
-﻿# Risk-Constrained Residual-Differential Variable-Slot MAC for Periodic State Broadcast in Mobile UUV Formations
+# Risk-Constrained Residual-Differential Variable-Slot MAC for Periodic State Broadcast in Mobile UUV Formations
 
 **Anonymous Authors**
 
 ## Abstract
 
-Periodic state broadcast in a mobile unmanned underwater vehicle (UUV) formation requires each member to deliver one fresh packet directly to every other member within every communication cycle. Long acoustic propagation delays, link-dependent multipath windows, and time-varying delay residuals make a schedule derived from nominal geometry vulnerable to receiver-window overlap. This paper presents residual-differential variable-slot MAC (RDVS-MAC), a risk-constrained scheduling method that jointly determines the cyclic transmission order and the interval assigned to each adjacent transmitter pair. For every directed transition, RDVS-MAC forms causal samples of the maximum separation required by all common receivers and by the half-duplex state of the next transmitter. An empirical upper quantile converts the chance constraints into an asymmetric transition-cost matrix. The fixed-order optimum reduces to a cyclic cost sum, yielding an asymmetric traveling-salesman problem solved exactly for small formations and by directed local search at larger scales. Independent calibration, evaluation, and dynamic seeds prevent parameter selection from reusing test realizations. A WOA-Bellhop and packet-level event cascade evaluates six propagation-residual conditions. At a matched held-out transition-risk requirement, RDVS-MAC shortens the cycle relative to a Gaussian differential model by 4.89% in link-specific late multipath and 4.40% in persistent NLOS, while maintaining packet-delivery ratios of 84.95% and 52.05%, respectively. Dynamic results further quantify fallback activation, information age, and recovery after the observable history changes.
+Periodic state broadcast in a mobile unmanned underwater vehicle (UUV) formation requires every member to deliver one fresh packet directly to all peers in each communication cycle. Long acoustic delays, link-dependent multipath windows, and time-varying delay residuals make nominal-geometry schedules vulnerable to receiver-window overlap. This paper presents residual-differential variable-slot MAC (RDVS-MAC), which forms causal samples of the maximum separation required by all common receivers and by the half-duplex state of the next transmitter. Empirical upper quantiles produce a directed transition-cost matrix, and the fixed-order optimum reduces to a cyclic cost sum, yielding a joint order-and-interval problem on an asymmetric graph. The tail parameter is selected on independent realizations under a common scheduling-risk requirement: every directed transition is assessed with a one-sided seed-block bootstrap upper confidence bound. A WOA--Bellhop and packet-level event cascade then evaluates four complete methods under six propagation-residual conditions, formation scaling, and an E1--E4--E6--E1 dynamic sequence. The results quantify the cycle, delivery, goodput, asymmetric-order, and observable-history effects of residual-differential scheduling.
 
 <div class="IEEEkeywords">
 
@@ -26,13 +26,11 @@ This construction yields a continuous optimization chain. The original problem m
 
 The contributions are as follows.
 
-- We formulate periodic direct all-member broadcast as a risk-constrained minimum-cycle problem. The transition variable jointly represents common-receiver window separation and next-transmitter half duplex, including the wrap between consecutive cycles.
+- We derive residual-differential variable intervals for periodic direct all-member broadcast. One transition variable jointly represents common-receiver window separation and next-transmitter half duplex, preserving receiver-side dependence while cancelling shared arrival error before guard selection.
 
-- We develop a causal residual-differential estimator based on aligned directed-link histories. Empirical upper quantiles retain receiver-side dependence and asymmetric tails, while an observation-aware fallback combines deterministic and pooled-tail protection when samples are sparse.
+- We formulate directed asymmetric joint order-and-interval optimization under an external scheduling-risk requirement. Empirical and Gaussian tail models are calibrated independently over every directed transition, and fixed-order optimality reduces the final design to a directed cyclic-cost problem.
 
-- We prove that the fixed-order optimum is the sum of directed transition costs and reduce joint order-and-slot scheduling to an ATSP. Held&ndash;Karp dynamic programming gives exact schedules for formations of at most ten nodes, and directed local search supports larger formations.
-
-- We evaluate the method with disjoint calibration, evaluation, and dynamic seeds in a WOA&ndash;Bellhop and packet-level cascade. The experiments isolate common-mode cancellation, compound-tail behavior, geometry-driven and residual-driven order value, scale, control duration, missing observations, and dynamic recovery.
+- We provide physical packet-level validation through a WOA--Bellhop cascade with continuous-cycle reception, SINR, packet-error, half-duplex, delayed observations, and fallback. The experiments connect common-mode cancellation, asymmetric ordering, complete-method performance, scale, and dynamic adaptation to the preceding model.
 
 The rest of the paper is organized as follows. Section&nbsp;<a href="#sec:related" data-reference-type="ref" data-reference="sec:related">2</a> reviews underwater MAC scheduling and uncertainty-aware design. Section&nbsp;<a href="#sec:system" data-reference-type="ref" data-reference="sec:system">3</a> defines the broadcast transaction and the chance-constrained problem. Section&nbsp;<a href="#sec:method" data-reference-type="ref" data-reference="sec:method">4</a> derives RDVS-MAC. Sections&nbsp;<a href="#sec:methodology" data-reference-type="ref" data-reference="sec:methodology">5</a> and <a href="#sec:results" data-reference-type="ref" data-reference="sec:results">6</a> present the experimental method and results. Section&nbsp;<a href="#sec:conclusion" data-reference-type="ref" data-reference="sec:conclusion">7</a> concludes the paper.
 
@@ -115,7 +113,7 @@ Equation&nbsp;<a href="#eq:transition" data-reference-type="eqref" data-referenc
 
 ### Risk-Constrained Joint Optimization
 
-Let $\epsilon$ be the per-transition risk budget. For a cyclic order $\boldsymbol\pi$, every adjacent transition, including the wrap from $\pi_N$ to $\pi_1$ in the next cycle, satisfies a chance constraint. The original optimization is
+Let $\rho$ denote the external per-transition scheduling-risk requirement. For a cyclic order $\boldsymbol\pi$, every adjacent transition, including the wrap from $\pi_N$ to $\pi_1$ in the next cycle, satisfies a chance constraint. The original optimization is
 ``` math
 \label{prob:p0}
 \begin{align}
@@ -124,10 +122,10 @@ Let $\epsilon$ be the per-transition risk budget. For a cyclic order $\boldsymbo
 \mathrm{s.t.}\quad
 &\boldsymbol\pi\in\Pi(\mathcal V),\quad s_{\pi_1}=0, \label{prob:p0b}\\
 &\mathbb{P}\{s_{\pi_{m+1}}-s_{\pi_m}\ge Y_{\pi_m\pi_{m+1}}\}
-\ge1-\epsilon,\nonumber\\[-1mm]
+\ge1-\rho,\nonumber\\[-1mm]
 &\hspace{43mm}m=1,\ldots,N-1, \label{prob:p0c}\\
 &\mathbb{P}\{F+s_{\pi_1}-s_{\pi_N}\ge Y_{\pi_N\pi_1}\}
-\ge1-\epsilon, \label{prob:p0d}\\
+\ge1-\rho, \label{prob:p0d}\\
 &0\le s_i<F,\quad i\in\mathcal V. \label{prob:p0e}
 \end{align}
 ```
@@ -142,18 +140,18 @@ Each successfully decoded packet, or a packet with a detectable preamble, suppli
 The empirical transition cost is
 ``` math
 \begin{equation}
-c^{E}_{ij}(\epsilon)=\max\!\left\{T_p+T_{sw},
-\widehat Q_{1-\epsilon}\!\left(\{y^{(h)}_{ij}\}_{h=1}^{H_{ij}}\right)\right\},
+c^{E}_{ij}(\alpha)=\max\!\left\{T_p+T_{sw},
+\widehat Q_{1-\alpha}\!\left(\{y^{(h)}_{ij}\}_{h=1}^{H_{ij}}\right)\right\},
 \label{eq:empirical}
 \end{equation}
 ```
-where $\widehat Q$ is the upper empirical quantile. A finite history does not make <a href="#eq:empirical" data-reference-type="eqref" data-reference="eq:empirical">[eq:empirical]</a> a distribution-free guarantee. We select $\epsilon$ on calibration seeds and report a one-sided 95% upper confidence bound (UCB) of realized transition violations. Thus, $\epsilon$ is a calibrated design parameter with an explicit held-out risk test.
+where $\widehat Q$ is the upper empirical quantile and $\alpha$ is a tail-model parameter, not the risk requirement. A finite history does not make <a href="#eq:empirical" data-reference-type="eqref" data-reference="eq:empirical">[eq:empirical]</a> a distribution-free guarantee. Section V therefore selects $\alpha$ on independent calibration realizations and accepts it only when every directed transition satisfies the common requirement $\rho$ under a one-sided 95% seed-block bootstrap UCB.
 
 For the controlled parametric baseline, Gaussian-Differential forms the same $y^{(h)}_{ij}$ samples but uses
 ``` math
 \begin{equation}
-c^{G}_{ij}(\epsilon)=
-\max\{T_p+T_{sw},\widehat\mu_{ij}+z_{1-\epsilon}\widehat\sigma_{ij}\}.
+c^{G}_{ij}(\alpha)=
+\max\{T_p+T_{sw},\widehat\mu_{ij}+z_{1-\alpha}\widehat\sigma_{ij}\}.
 \label{eq:gaussian}
 \end{equation}
 ```
@@ -163,16 +161,11 @@ When $H_{ij}<H_{min}$, the transition uses
 ``` math
 \begin{equation}
 c^{fb}_{ij}=\max\{c^{det}_{ij},
-\widehat Q_{1-\epsilon}(\mathcal Y_{pool})+\delta_{fb}\},
+\widehat Q_{1-\alpha}(\mathcal Y_{pool})+\delta_{fb}\},
 \label{eq:fallback}
 \end{equation}
 ```
 where $c^{det}_{ij}$ is the nominal deterministic cost, $\mathcal Y_{pool}$ contains all finite transition samples available at that update, and $\delta_{fb}$ is a fixed margin. Equation&nbsp;<a href="#eq:fallback" data-reference-type="eqref" data-reference="eq:fallback">[eq:fallback]</a> prevents sparse-history fallback from becoming shorter than its deterministic physical constraint. Held-out evaluation establishes its realized behavior.
-
-<figure id="fig:pipeline" data-latex-placement="t">
-<embed src="../figures/fig2_broadcast_evaluation_pipeline.pdf" style="width:97.0%" />
-<figcaption>Causal WOA&#x2013;Bellhop and packet-level evaluation pipeline. Calibration, evaluation, and dynamic seeds are disjoint; only observable past residuals enter a schedule.</figcaption>
-</figure>
 
 ### Deterministic Equivalent and Fixed-Order Optimum
 
@@ -209,7 +202,14 @@ Eliminating $\mathbf s$ yields
 \label{prob:p2}
 \end{equation}
 ```
-The asymmetric residual-calibrated matrix $C=[c_{ij}]$ transforms the joint design into an ATSP. After an order is selected, <a href="#eq:fixed-opt" data-reference-type="eqref" data-reference="eq:fixed-opt">[eq:fixed-opt]</a> assigns every variable interval directly.
+The asymmetric residual-calibrated matrix $C(\alpha)=[c_{ij}(\alpha)]$ transforms the joint design into an ATSP. After an order is selected, <a href="#eq:fixed-opt" data-reference-type="eqref" data-reference="eq:fixed-opt">[eq:fixed-opt]</a> assigns every variable interval directly. We quantify directional structure by
+``` math
+\begin{equation}
+A_C=\frac{\sum_{i<j}|c_{ij}-c_{ji}|}{\sum_{i<j}(c_{ij}+c_{ji})},
+\label{eq:asymmetry}
+\end{equation}
+```
+and report its seed-level confidence interval together with the residual-driven order gain.
 
 ### Schedule Update and Complexity
 
@@ -231,7 +231,7 @@ Held&ndash;Karp requires $O(N^2 2^N)$ time and $O(N2^N)$ memory. The bounded loc
 
 The evaluation uses a read-only World Ocean Atlas (WOA) 2023 temperature and salinity profile (NOAA National Centers for Environmental Information 2024; <span class="nocase">Mishonov et al.</span> 2024; <span class="nocase">Boyer et al.</span> 2024), Bellhop ray arrivals (Porter and Bucker 1987), and a local packet-level continuous-time event layer. Bellhop supplies directed first-arrival delay, received power, direct-ray status, arrival count, and multipath spread for every ordered node pair. The event layer settles receptions across the previous, current, and next cycles and applies half duplex, SINR capture, multipath-window overlap, and stochastic packet-error decisions (Brueninghaus et al. 2005). This interface exercises the continuous-time timing and receiver behavior required by the paper.
 
-The default formation contains ten nodes. Packets contain 256 bytes and use a 2-kbit/s acoustic data rate, giving $T_p=1.024$&nbsp;s. The switching allowance is 12&nbsp;ms. Residual histories contain 48 cycles, and a transition requires at least 24 aligned samples before a fitted cost replaces fallback. Each condition is evaluated for 60 cycles and ten independent seeds. Scale experiments use 30 cycles at $N\in\{4,6,8,10,12,16,20\}$. Dynamic experiments contain four 60-cycle phases.
+The default formation contains ten nodes. Packets contain 256 bytes and use a 2-kbit/s acoustic data rate, giving $T_p=1.024$&nbsp;s. The switching allowance is 12&nbsp;ms. Residual histories contain 192 cycles, and a transition requires at least 24 aligned samples before a fitted cost replaces fallback. Each condition is evaluated for 60 cycles and ten independent realizations. Scale experiments use 30 cycles at $N\in\{4,6,8,10,12,16,20\}$. Dynamic experiments contain four 60-cycle phases.
 
 <div id="tab:conditions">
 
@@ -258,11 +258,29 @@ The first two are external deterministic baselines. The Gaussian comparison isol
 
 ### Data Partition and Risk Calibration
 
-Calibration seeds 2026071501&ndash;2026071510, evaluation seeds 2026071601&ndash;2026071610, and dynamic seeds 2026071701&ndash;2026071710 are pairwise disjoint. For each differential method, calibration searches a fixed $\epsilon$ grid over E2, E3, E4, and E6. A candidate is feasible when the worst-condition one-sided 95% UCB of transition-violation probability is at most 10%. The feasible candidate with the shortest mean continuous cycle is selected. All complete-comparison results use evaluation seeds only. The compound-tail scan repeats calibration independently at each tail severity before evaluation.
+Calibration, evaluation, and dynamic realizations are pairwise disjoint. For each differential method, calibration searches a fixed $\alpha$ grid over E2, E3, E4, and E6. For every method, $\alpha$, condition, and ordered pair $(i,j)$, the frame-level indicator $\mathbb{1}\{Y_{ij}>c_{ij}(\alpha)\}$ is averaged within each independent realization. A one-sided 95% seed-block bootstrap UCB is then computed from 10,000 resamples. A candidate is feasible only if the largest UCB over all conditions and all $N(N-1)$ directed transitions is at most $\rho=0.1$. Among feasible candidates, the one with the shortest mean complete cycle is selected. The compound-tail scan repeats the same procedure at each severity.
 
 ### Metrics and Statistical Reporting
 
-Receiver overlap rate is the fraction of intended current-cycle reception windows intersected by any other reception from the previous, current, or next cycle. Scheduling-induced packet-loss rate is the fraction lost to collision or half duplex. Packet-delivery ratio (PDR) is successful intended receptions divided by generated intended receptions. All-destination broadcast success is the fraction of source packets decoded by every peer. Aggregate delivered-reception goodput is delivered payload bits divided by complete cycle time. The 95th-percentile reception delay includes propagation and packet settlement. Residual-observation ratio counts successful decodes and detectable preambles. Fallback rate is the fraction of directed transitions lacking the minimum aligned history. Information age is the elapsed time since a receiver last decoded a source update, and availability is the fraction of source&ndash;receiver states with age below the operating bound.
+<div id="tab:metrics">
+
+| Metric | Definition | Role |
+|:--|:--|:--|
+| Complete cycle time | $F+T_{ctrl}$ | Scheduling efficiency |
+| Receiver overlap rate | Overlapped intended windows / intended windows | Timing conflict |
+| Scheduling loss | Collision or half-duplex losses / intended receptions | MAC-induced loss |
+| PDR | Successful intended receptions / generated intended receptions | Delivery reliability |
+| Aggregate goodput | Delivered receiver-copy payload bits / total cycle time | Useful network rate |
+| Directed transition risk | $\Pr\{Y_{ij}>c_{ij}(\alpha)\}$ | Constraint verification |
+| Residual observation ratio | Decoded or preamble-detectable links / directed links | History observability |
+| Fallback rate | Fallback transitions / $N(N-1)$ | Sparse-history response |
+| Mean information age | Time since the last decoded source update | Dynamic freshness |
+
+Evaluation metrics and their roles
+
+</div>
+
+Receiver overlap accounts for packets from the previous, current, and next cycle. Scheduling loss separates collision and half-duplex effects from low-SINR packet errors. Information age is updated for every ordered source--receiver pair.
 
 Means and 95% bootstrap confidence intervals use 10,000 resamples over the ten independent seeds. Paired comparisons use common evaluation seeds.
 
@@ -270,75 +288,80 @@ Means and 95% bootstrap confidence intervals use 10,000 resamples over the ten i
 
 ### Matched Risk Calibration
 
-Fig.&nbsp;<a href="#fig:calibration" data-reference-type="ref" data-reference="fig:calibration">3</a> reports the calibration sweep. Gaussian-Differential requires $\epsilon=0.0001$ to keep the worst-condition transition-risk UCB below 10%; its selected mean cycle is 31.821&nbsp;s and worst UCB is 9.29%. RDVS-MAC selects $\epsilon=0.005$, with a 31.070-s mean cycle and an 8.68% worst UCB. The different numerical indices reflect different tail estimators, so the held-out risk criterion establishes the matched comparison. Evaluation seeds do not participate in this selection.
+Fig.&nbsp;<a href="#fig:calibration" data-reference-type="ref" data-reference="fig:calibration">2</a> reports calibration over all directed transitions. Gaussian-Differential selects $\alpha=0.005$, with a 30.197-s mean cycle and a 9.33% worst-edge UCB. RDVS-MAC selects $\alpha=0.03$, with a 29.557-s mean cycle and an 8.17% worst-edge UCB. Both satisfy the common $\rho=0.1$ requirement, and neither parameter is re-fitted on the evaluation realizations.
 
 <figure id="fig:calibration" data-latex-placement="t">
-<embed src="../figures/fig3_risk_constrained_calibration.pdf" style="width:84.0%" />
-<figcaption>Risk-constrained calibration of Gaussian-Differential and RDVS-MAC. Cycle duration includes the control stage; feasibility uses the worst-condition one-sided 95% transition-risk UCB.</figcaption>
+<embed src="../figures/fig2_risk_constrained_calibration.pdf" style="width:84.0%" />
+<figcaption>Calibration under a common scheduling-risk requirement. The marked operating points minimize mean complete cycle time subject to the worst one-sided 95% UCB over all conditions and directed transitions not exceeding $\rho=0.1$.</figcaption>
 </figure>
 
 ### Complete Algorithm Comparison
 
-Fig.&nbsp;<a href="#fig:complete" data-reference-type="ref" data-reference="fig:complete">4</a> compares all methods over E1&ndash;E6. In stable E1&ndash;E3, Gaussian-Differential and RDVS-MAC occupy similar operating points because their transition tails are close to light-tailed behavior. The deterministic methods either reserve longer intervals or expose more scheduling loss.
+Fig.&nbsp;<a href="#fig:complete" data-reference-type="ref" data-reference="fig:complete">3</a> compares the four complete methods over E1--E6. Fixed-TDMA maintains high PDR with long cycles, whereas AB-MAC (adapted) uses short deterministic cycles but incurs 10.14% and 19.24% scheduling loss in E4 and E6. The differential methods suppress this loss while retaining complete physical packet-error effects.
 
-In E4, AB-MAC reaches a 7.74% receiver-overlap rate and 76.84% PDR. RDVS-MAC reduces overlap to 0.096%, raises PDR to 84.95%, and uses a 29.215-s cycle. Relative to the risk-calibrated Gaussian schedule, the cycle is 4.89% shorter and delivered-reception goodput is 5.360&nbsp;kbit/s versus 5.107&nbsp;kbit/s.
+In E4, RDVS-MAC uses a 29.417-s cycle, reaches 85.13% PDR and 5.334 kbit/s aggregate goodput, and limits scheduling loss to 0.50%. Its cycle is 1.95% shorter than the independently calibrated Gaussian schedule with nearly identical PDR. In E6, RDVS-MAC reaches 52.05% PDR with 0.41% scheduling loss; its 48.834-s cycle is 3.10% shorter than Gaussian-Differential. These results identify the gain as shorter scheduling at the calibration-feasible operating point rather than a change to the physical packet-error model.
 
-Persistent NLOS in E6 lowers PDR for every method through SINR and packet-error loss in addition to scheduling conflicts. AB-MAC reaches 22.60% overlap and 46.36% PDR. RDVS-MAC reaches 0.615% overlap and 52.05% PDR. Its 53.705-s cycle is 4.40% shorter than Gaussian-Differential&rsquo;s 56.178&nbsp;s, while Gaussian-Differential has a lower overlap rate of 0.382%. The empirical schedule preserves delivery while allocating less cycle time under a directional, persistent residual process.
+| Method | Worst evaluation condition | Worst directed-risk UCB | $\le\rho$ |
+|:--|:--:|--:|:--:|
+| Fixed-TDMA | E6 | 89.00% | no |
+| AB-MAC (adapted) | E6 | 97.17% | no |
+| Gaussian-Differential | E4 | 10.83% | no |
+| RDVS-MAC | E4 | 10.67% | no |
+
+Worst evaluation risk over E1--E6
+
+The two differential methods are calibration-feasible in Fig. 2 and miss the held-out E4 threshold by 0.83 and 0.67 percentage points, respectively. Calibration feasibility is therefore reported separately from held-out risk rather than presented as an evaluation guarantee.
 
 <figure id="fig:complete" data-latex-placement="t">
-<embed src="../figures/fig4_full_algorithm_comparison.pdf" style="width:84.0%" />
-<figcaption>Complete algorithm comparison under six propagation-residual conditions. Points show means and bars show 95% bootstrap confidence intervals.</figcaption>
+<embed src="../figures/fig3_full_algorithm_comparison.pdf" style="width:84.0%" />
+<figcaption>Complete-method comparison under six propagation-residual conditions. Bars are realization means and error bars are 95% seed-block bootstrap confidence intervals.</figcaption>
 </figure>
 
 ### Value of Data-Driven Residual Modeling
 
-Fig.&nbsp;<a href="#fig:data-driven" data-reference-type="ref" data-reference="fig:data-driven">5</a>(a) separates receiver-common uncertainty from independent marginal protection. Increasing the common-mode ratio leaves the marginal guard near 35&nbsp;ms because it protects each link separately. The RDVS paired margin falls from 24.2&nbsp;ms at zero common mode to 5.43&nbsp;ms at 0.95, an 84.47% reduction relative to the marginal guard at that endpoint. This confirms the cancellation in <a href="#eq:common" data-reference-type="eqref" data-reference="eq:common">[eq:common]</a>. The complete transition still takes the maximum with half duplex, so cancellation acts where a common-receiver constraint is active.
+Fig.&nbsp;<a href="#fig:data-driven" data-reference-type="ref" data-reference="fig:data-driven">4</a>(a) isolates receiver-common uncertainty. At common-mode ratio 0.95, RDVS-MAC requires a 4.66-ms mean common-receiver margin, compared with 6.51 ms for Gaussian-Differential and 33.50 ms for independent marginal protection. The 86.10% reduction relative to the marginal guard verifies the cancellation in <a href="#eq:common" data-reference-type="eqref" data-reference="eq:common">[eq:common]</a> before the maximum with half duplex is taken.
 
-Fig.&nbsp;<a href="#fig:data-driven" data-reference-type="ref" data-reference="fig:data-driven">5</a>(b) increases a compound-tail severity controlling Bellhop-scaled late rays, NLOS persistence, shared bursts, and slow drift. Each method is recalibrated at each severity and evaluated independently. At severity 0.8, RDVS-MAC uses a 29.925-s cycle, 2.49% below the Gaussian cycle, with comparable PDR. At severity 1.0, RDVS-MAC allocates 4.60% more cycle time but lowers overlap from 1.02% to 0.83% and realized transition violations from 9.63% to 7.30%. Empirical tail estimation adapts the selected risk&ndash;cycle point to the observed non-Gaussian tail.
+Panels (b)--(c) increase compound-tail severity and repeat all-edge calibration at each point. At severity 0.8, the RDVS cycle is 32.259 s, 2.02% shorter than the Gaussian cycle, while both worst-edge UCBs remain below 10%. At severity 1.0, RDVS uses a longer 38.813-s cycle and lowers its worst-edge UCB to 8.00%, compared with 9.67% for Gaussian-Differential. The empirical model therefore changes interval length in response to the observed tail while preserving the same external risk criterion.
 
 <figure id="fig:data-driven" data-latex-placement="t">
-<embed src="../figures/fig5_data_driven_residual_validation.pdf" style="width:84.0%" />
-<figcaption>Data-driven residual validation: receiver-common cancellation and compound-tail risk&#x2013;cycle behavior.</figcaption>
+<embed src="../figures/fig4_data_driven_residual_validation.pdf" style="width:84.0%" />
+<figcaption>Residual-model validation: common-receiver protection margin, complete cycle time under compound tails, and the corresponding worst directed-transition risk UCB.</figcaption>
 </figure>
 
 ### Joint Slot and Order Contributions
 
-Fig.&nbsp;<a href="#fig:ablation" data-reference-type="ref" data-reference="fig:ablation">6</a> compares four scheduling variants on the same evaluation realizations. Empirical slots sharply reduce scheduling-induced loss in E4 and E6. In E4, deterministic optimized slots produce 10.14% scheduling loss and 76.84% PDR, whereas the complete empirical schedule reaches 0.78% scheduling loss and 84.95% PDR. In E6, scheduling loss falls from 19.24% to 0.40%, and PDR rises from 46.36% to 52.05%.
+Fig.&nbsp;<a href="#fig:ablation" data-reference-type="ref" data-reference="fig:ablation">5</a> compares deterministic/fixed, empirical/fixed, deterministic/optimized, and empirical/optimized schedules on paired realizations. Empirical intervals reduce scheduling loss to 0.50% in E4 and 0.41% in E6, yielding 85.13% and 52.05% PDR in the complete design.
 
-Order value has two sources. Optimizing the deterministic geometry matrix instead of retaining the fixed nominal order reduces the cycle by 17.00% in E2, 17.02% in E3, 11.89% in E4, and 4.18% in E6. Re-optimizing after empirical residual calibration adds 0.01%&ndash;0.02% in E2&ndash;E3, 0.71% in E4, and 4.04% in E6. The growing contribution under E4 and E6 follows from their directionally asymmetric late-path and NLOS tails. This decomposition connects order value directly to the asymmetric cost matrix in <a href="#prob:p2" data-reference-type="eqref" data-reference="prob:p2">[prob:p2]</a>.
+The order panel separates geometry-driven and residual-driven gains. The residual contribution is negligible in E2--E3, rises to 3.92% in E4, and reaches 13.62% in E6. Correspondingly, the mean asymmetric-cost index $A_C$ increases from 0.00027--0.00031 in E2--E3 to 0.00938 in E4 and 0.05217 in E6. The seed-level intervals in panel (d) and the accompanying table establish that order adaptation becomes material when the learned transition matrix is directionally asymmetric.
 
 <figure id="fig:ablation" data-latex-placement="t">
-<embed src="../figures/fig6_joint_slot_order_ablation.pdf" style="width:84.0%" />
-<figcaption>Joint slot/order ablation and decomposition of geometry-driven and residual-driven order gains. Scheduling loss is collision plus half-duplex loss.</figcaption>
+<embed src="../figures/fig5_joint_slot_order_ablation.pdf" style="width:84.0%" />
+<figcaption>Joint interval/order ablation. Panel (d) reports geometry-driven and residual-driven order gains with seed-level 95% bootstrap intervals.</figcaption>
 </figure>
 
 ### Scale, Runtime, and Control Duration
 
-Fig.&nbsp;<a href="#fig:scale" data-reference-type="ref" data-reference="fig:scale">7</a> evaluates $N=4$ to 20 in E4. The exact Held&ndash;Karp and heuristic solvers return identical cycle lengths for every tested seed at $N\le10$, giving zero measured optimality gap. For $N>10$, directed local search maintains the residual-calibrated schedule with bounded runtime. The plot reports heuristic results without assigning an unmeasured optimality gap. The control ratio increases with directed residual-report metadata but remains included in packet settlement and goodput. Control-duration sensitivity shows the resulting change in the complete cycle.
+Fig.&nbsp;<a href="#fig:scale" data-reference-type="ref" data-reference="fig:scale">6</a> evaluates $N=4$ to 20 in E4. Exact Held--Karp solutions are used through ten nodes and directed local search thereafter. Cycle time grows approximately linearly over the tested range, whereas scheduler runtime shows the expected exact-solver increase before the heuristic regime. The control ratio remains below 2% at 20 members and is included in every complete-cycle and goodput calculation.
 
 <figure id="fig:scale" data-latex-placement="t">
-<embed src="../figures/fig7_scale_runtime_control.pdf" style="width:84.0%" />
-<figcaption>Formation scale, scheduling runtime, exact/heuristic validation, and control-duration sensitivity. Exact solutions are used through ten nodes.</figcaption>
+<embed src="../figures/fig6_scale_runtime_control.pdf" style="width:84.0%" />
+<figcaption>Formation-size scaling of complete cycle time, scheduler runtime, and control-overhead ratio. Exact solutions are used through ten members.</figcaption>
 </figure>
 
 ### Dynamic Observable-History Adaptation
 
-Fig.&nbsp;<a href="#fig:dynamic" data-reference-type="ref" data-reference="fig:dynamic">8</a> follows a moving eight-node formation through E1, E4, E6, and recovery to E1, with each phase lasting 60 cycles. Geometry is updated every four cycles. The 48-cycle history and one-cycle reporting delay make adaptation visible in time. Stable E1 gives RDVS-MAC 99.16% PDR, 9.52-s mean age, and 99.32% availability. During E4, PDR is 81.94%, mean age is 17.76&nbsp;s, availability is 94.89%, and fallback reaches 23.97%. During E6, propagation and decoding loss reduce PDR to 51.79%, increase mean age to 56.22&nbsp;s, lower availability to 71.61%, and raise fallback to 83.93% because many aligned residual pairs are no longer observable.
+Fig.&nbsp;<a href="#fig:dynamic" data-reference-type="ref" data-reference="fig:dynamic">7</a> follows a moving eight-node formation through E1--E4--E6--E1, with each phase lasting 60 cycles and geometry updated every four cycles. Curves first apply a five-cycle trailing mean within each realization; bands are then formed across independent realizations, so no future sample enters a plotted point.
 
-After return to E1, PDR rises to 99.56% and availability to 99.68%. The fitted methods require approximately 26 cycles to satisfy the recovery criterion because at least 24 aligned samples must be collected after the severe phase, followed by causal reporting and schedule update. Fallback marks the fraction of the transition matrix using pooled protective evidence while link-specific histories rebuild.
+For RDVS-MAC, mean PDR changes from 99.29% in the first E1 phase to 78.60% in E4 and 48.11% in E6, while mean state-information age changes from 9.50 s to 17.54 s and 45.31 s. The residual observation ratio falls from 99.45% to 92.25% and 66.93%, directly exposing the loss of usable timing evidence. The 192-cycle history keeps every transition above the minimum aligned-sample count during these 60-cycle disturbances, so fallback activation remains zero; after return to E1, PDR and observation ratio recover to 99.48% and 99.60%.
 
 <figure id="fig:dynamic" data-latex-placement="t">
-<embed src="../figures/fig8_dynamic_observable_adaptation.pdf" style="width:84.0%" />
-<figcaption>Dynamic PDR, information age, availability, and fallback through E1&#x2013;E4&#x2013;E6&#x2013;E1. Curves are seed means and bands show 95% confidence intervals.</figcaption>
+<embed src="../figures/fig7_dynamic_observable_adaptation.pdf" style="width:84.0%" />
+<figcaption>Dynamic E1--E4--E6--E1 response. Curves use trailing causal smoothing; bands are 95% bootstrap confidence intervals across independent realizations. Panel (c) combines residual observation ratio (solid, left axis) and fallback activation (dashed, right axis).</figcaption>
 </figure>
-
-### Evidence Scope
-
-The experiments establish a MAC scheduling result for direct periodic all-member broadcast. RDVS-MAC controls scheduling risk through receiver-window and half-duplex constraints; SINR and stochastic packet errors remain separate physical causes of packet loss. WOA&ndash;Bellhop inputs provide link-specific acoustic evidence, and the event layer evaluates the required continuous-time packet interactions. Longer observation windows improve tail estimation but increase adaptation time, as demonstrated in Fig.&nbsp;<a href="#fig:dynamic" data-reference-type="ref" data-reference="fig:dynamic">8</a>.
 
 ## VII. Conclusion
 
-This paper developed RDVS-MAC for periodic direct state broadcast in mobile UUV formations. A transition random variable combines all common-receiver window constraints with next-transmitter half duplex. Empirical quantiles convert causal residual histories into an asymmetric cost matrix, and the fixed-order optimum converts joint variable-slot and cyclic-order design into an ATSP. Independent risk calibration selects the operating point before evaluation. WOA&ndash;Bellhop packet-level results show that residual differencing removes shared receiver uncertainty, empirical tails improve the risk&ndash;cycle operating point in late-multipath and persistent-NLOS conditions, and residual-aware ordering becomes valuable when propagation tails are directionally asymmetric. Scale experiments quantify solver and control costs, while the dynamic experiment links missing observations to fallback and recovery. The resulting physical-to-statistical-to-scheduling chain provides risk-controlled underwater formation broadcast under time-varying propagation.
+This paper developed RDVS-MAC for periodic direct state broadcast in mobile UUV formations. A transition random variable combines all common-receiver window constraints with next-transmitter half duplex. Empirical quantiles convert causal residual histories into an asymmetric cost matrix, and fixed-order optimality converts joint variable-interval and cyclic-order design into an ATSP. Independent all-edge calibration selects the tail parameter under a common scheduling-risk requirement. WOA--Bellhop packet-level results show that residual differencing removes shared receiver uncertainty, empirical tails change the attainable risk--cycle point under compound propagation tails, and residual-aware ordering becomes valuable as directed cost asymmetry grows. Scale and dynamic experiments further quantify computation, control cost, observation loss, information age, and recovery.
 
 ## Appendix A: Fixed-Order Optimality
 
@@ -352,11 +375,18 @@ Set every $x_m$ equal to its lower bound. Starts constructed recursively from $s
 
 ## Appendix B: Quantiles, Missing Samples, and Solvers
 
-The implementation uses a linear empirical quantile on finite aligned samples. Median centering separates persistent link bias from the transition tail while preserving differences through corrected nominal delays. Calibration computes realized transition violations for every seed and condition. A one-sided Wilson UCB is applied to pooled Bernoulli transition outcomes within each condition; the largest condition UCB determines feasibility. Bootstrap confidence intervals resample independent seed-level statistics.
+The implementation uses a linear empirical quantile on finite aligned samples. Median centering separates persistent link bias from the transition tail while preserving differences through corrected nominal delays. Calibration computes a frame-averaged violation rate for every independent realization, condition, and directed transition. A one-sided 95% seed-block bootstrap UCB is computed with 10,000 resamples, and the largest UCB over conditions and directed transitions determines feasibility. Other confidence intervals also resample independent realization-level statistics.
 
 An observation enters history after a successful decode or when the nominal received signal exceeds the preamble-detection threshold without a half-duplex conflict. A transition sample requires every term in <a href="#eq:transition" data-reference-type="eqref" data-reference="eq:transition">[eq:transition]</a> to be finite at the same history index. Below $H_{min}$, <a href="#eq:fallback" data-reference-type="eqref" data-reference="eq:fallback">[eq:fallback]</a> combines the deterministic edge cost and pooled empirical upper tail. Fallback count is reported as a fraction of all $N(N-1)$ directed transitions.
 
 Held&ndash;Karp fixes one node as the cyclic origin and stores the minimum directed path cost for each visited subset and terminal node. Closing each full path to the origin yields the exact ATSP cycle. The heuristic starts from directed nearest-neighbor tours, the nominal geometry order and its reversal, and row-statistic orders. Each candidate undergoes directed segment reversal, single-node relocation, and two- or three-node Or-opt moves until the round limit or no improvement. Every returned tour is reconstructed into starts and verified against its cyclic edge sum.
+
+## Appendix C: Causal Evaluation Pipeline
+
+<figure id="fig:pipeline" data-latex-placement="t">
+<embed src="../figures/appendix_broadcast_evaluation_pipeline.pdf" style="width:97.0%" />
+<figcaption>Causal WOA--Bellhop and packet-level evaluation pipeline. Calibration, evaluation, and dynamic realizations are disjoint, and only observable past residuals update a subsequent schedule.</figcaption>
+</figure>
 
 ## References
 
@@ -509,8 +539,3 @@ Zhang, Rui, Xiuzhen Cheng, X. Cheng, and L. Yang. 2018. &ldquo;Interference-Free
 </div>
 
 [^1]: Manuscript submitted for review.
-
-
-
-
-

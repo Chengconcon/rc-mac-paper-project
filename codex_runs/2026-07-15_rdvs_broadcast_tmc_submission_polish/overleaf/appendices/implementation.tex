@@ -1,0 +1,46 @@
+\section{Quantiles, Missing Samples, and Solvers}
+\label{app:implementation}
+
+The implementation uses a linear empirical quantile on finite aligned samples. Median centering separates persistent link bias from the transition tail while preserving differences through corrected nominal delays. Calibration computes frame-averaged violations for every independent realization, condition, and directed transition. A one-sided 95\% seed-block bootstrap UCB uses 10,000 resamples; the largest UCB over all conditions and ordered pairs determines feasibility.
+
+An observation enters history after a successful decode or when the nominal received signal exceeds the preamble-detection threshold without a half-duplex conflict. A transition sample requires every term in \eqref{eq:transition} to be finite at the same history index. Below $H_{min}$, \eqref{eq:fallback} combines the deterministic edge cost and pooled empirical upper tail. Fallback count is reported as a fraction of all $N(N-1)$ directed transitions.
+
+Held--Karp fixes one node as the cyclic origin and stores the minimum directed path cost for each visited subset and terminal node. Closing each full path to the origin yields the exact ATSP cycle. The heuristic starts from directed nearest-neighbor tours, the nominal geometry order and its reversal, and row-statistic orders. Each candidate undergoes directed segment reversal, single-node relocation, and two- or three-node Or-opt moves until the round limit or no improvement. Every returned tour is reconstructed into starts and verified against its cyclic edge sum.
+
+\begin{table}[t]
+\centering
+\caption{Heuristic gap against the exact solver}
+\begin{tabular}{ccc}
+\toprule
+$N$ & Mean gap (\%) & Maximum gap (\%) \\
+\midrule
+4 & 0 & 0 \\
+6 & 0 & 0 \\
+8 & 0 & 0 \\
+10 & 0.0167 & 0.1669 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Control-update-period sensitivity at $N=10$ in E4}
+\begin{tabular}{ccc}
+\toprule
+Period & Control (ms) & Control ratio (\%) \\
+\midrule
+1 & 618.7 & 2.07 \\
+2 & 309.3 & 1.05 \\
+4 & 154.7 & 0.53 \\
+8 & 77.3 & 0.26 \\
+16 & 38.7 & 0.13 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.97\textwidth]{appendix_broadcast_evaluation_pipeline.pdf}
+\caption{Causal WOA--Bellhop and packet-level evaluation pipeline. Only observable past residuals update a subsequent schedule.}
+\label{fig:pipeline}
+\end{figure*}
