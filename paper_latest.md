@@ -4,7 +4,7 @@
 
 ## Abstract
 
-Periodic state broadcast in a mobile unmanned underwater vehicle (UUV) formation requires every member to deliver one fresh packet directly to all peers in each cycle. Deterministic propagation schedules are vulnerable to receiver-window overlap when multipath, non-line-of-sight propagation, and time-varying delay residuals coexist. This paper presents residual-differential variable-slot MAC (RDVS-MAC). Aligned residual observations form the maximum separation required by common receivers and by the half-duplex state of the next transmitter. Empirical upper quantiles assign a nonuniform interval to each ordered transmitter pair, and the resulting directed costs support joint cyclic-order and interval optimization. WOA-Bellhop evidence and continuous-time packet-level experiments show that RDVS-MAC reduces scheduling loss from 10.14% to 0.50% in E4 and from 19.24% to 0.41% in E6 relative to adapted AB-MAC. Its cycles are 1.95% and 3.10% shorter than Gaussian-Differential in the same conditions, while residual-aware ordering recovers 13.62% in E6. The results show that residual-quantile intervals suppress scheduling conflicts under multipath and NLOS conditions, while directed residual costs recover additional cycle efficiency through order optimization.
+Periodic state broadcast in a mobile unmanned underwater vehicle (UUV) formation requires every member to deliver one fresh packet directly to all peers in each cycle. Deterministic propagation schedules are vulnerable to timing mismatch when multipath, non-line-of-sight propagation, and time-varying delay residuals coexist. This paper presents residual-differential variable-slot MAC (RDVS-MAC). Aligned residual observations define directed transition samples, empirical upper quantiles assign nonuniform intervals, and the resulting costs support joint cyclic-order and interval optimization. WOA-Bellhop evidence and continuous-time packet experiments compare RDVS-MAC with Aloha, Fixed-TDMA, and AST-TDMA and AB-MAC scheduling cores using standard MAC metrics. At 20 nodes and residual severity $\eta=0.6$, RDVS-MAC reduces collision from 5.88% to 0.60% and raises PDR from 93.97% to 99.35% relative to AB-MAC scheduling core, while its update interval increases from 43.42 to 50.18 s. Across the tested severity range, RDVS keeps collision below 0.7% and PDR near 99.3%; residual-aware order shortens empirical-cost frames by 6.82% in Late-Multipath and 14.06% in Persistent-NLOS relative to geometry order. The results establish a reliability-oriented operating point and quantify its conservative cycle-time cost.
 
 **Index Terms:** Underwater acoustic networks, unmanned underwater vehicles, medium access control, broadcast scheduling, empirical quantiles, variable-slot scheduling.
 
@@ -26,7 +26,7 @@ The contributions are as follows.
 
 - We exploit the directional asymmetry of residual-quantile transition costs to jointly optimize cyclic transmission order and variable intervals. For a fixed order, the minimum cycle is obtained by assigning each transition its directed cost, which reduces the joint design to a cyclic asymmetric optimization problem.
 
-- We evaluate RDVS-MAC using WOA–Bellhop propagation evidence and continuous-time packet-level reception modeling. Controlled experiments examine deterministic-model mismatch, common-receiver cancellation, non-Gaussian tail estimation, residual-aware ordering, formation scale, and online adaptation to changing propagation conditions.
+- We evaluate RDVS-MAC using WOA–Bellhop propagation evidence and continuous-time packet-level reception modeling. Full Aloha, Fixed-TDMA, AST-TDMA scheduling-core, and AB-MAC scheduling-core comparisons use standard throughput, update-interval, collision, and PDR metrics; isolated experiments attribute interval-estimator and residual-aware-order effects.
 
 The rest of the paper is organized as follows. Section <a href="#sec:related" data-reference-type="ref" data-reference="sec:related">2</a> reviews underwater MAC scheduling and uncertainty-aware design. Section <a href="#sec:system" data-reference-type="ref" data-reference="sec:system">3</a> defines the broadcast transaction and transition variable. Section <a href="#sec:method" data-reference-type="ref" data-reference="sec:method">4</a> derives RDVS-MAC. Sections <a href="#sec:methodology" data-reference-type="ref" data-reference="sec:methodology">5</a> and <a href="#sec:results" data-reference-type="ref" data-reference="sec:results">6</a> present the experimental method and results. Section <a href="#sec:conclusion" data-reference-type="ref" data-reference="sec:conclusion">7</a> concludes the paper.
 
@@ -36,7 +36,7 @@ The rest of the paper is organized as follows. Section <a href="#sec:related" d
 
 The long and heterogeneous propagation delays of underwater acoustic channels weaken carrier sensing and make contention resolution expensive (Akyildiz et al. 2005; Jiang 2018). ALOHA variants, Slotted FAMA, and delay-aware opportunistic MAC protocols improve access without requiring a global frame, but their collision and handshake costs increase with offered load and formation size (Chirdchoo et al. 2007; Molins and Stojanovic 2006; Noh et al. 2014). Scheduled MAC protocols reserve transmission opportunities and can exploit propagation differences. Super-TDMA, graph-based TDMA, packet-level slot scheduling, and spatial-reuse methods compress schedules by predicting where receptions occur (Lmai et al. 2017; Zhang et al. 2018; Liu et al. 2021; Diamant and Lampe 2011). Their primary variables are slots or conflict-free transmission sets.
 
-Formation broadcast adds a specific constraint: every packet is intended for all peers. Adaptive space-time TDMA and AB-MAC use formation geometry to construct shorter broadcast schedules (Burrowes et al. 2013; Liu et al. 2023). AB-MAC is the closest deterministic reference for the transaction in this paper because it adapts both interval lengths and broadcast order to propagation delay. The adapted AB-MAC baseline derives its intervals and cyclic order from the nominal propagation matrix.
+Formation broadcast adds a specific constraint: every packet is intended for all peers. Adaptive space-time TDMA and AB-MAC use formation geometry to construct shorter broadcast schedules (Burrowes et al. 2013; Liu et al. 2023). AB-MAC is the closest deterministic reference for the transaction in this paper because it adapts both interval lengths and broadcast order to propagation delay. Our AB-MAC scheduling-core implementation derives deterministic intervals and a cyclic order from the nominal Bellhop propagation matrix; it is named as a scheduling core because the original rotating-controller and control-loss recovery procedures are outside this common packet-event abstraction.
 
 ## Uncertainty-Aware Acoustic Scheduling
 
@@ -58,7 +58,7 @@ T_{cyc}=F+T_{ctrl}.
 The control duration enters adjacent-cycle packet settlement and all time-normalized metrics. Because $`T_{ctrl}`$ is fixed for a given formation and update period, minimizing $`F`$ also minimizes $`T_{cyc}`$.
 
 <figure id="fig:scenario" data-latex-placement="t">
-<embed src="fig1_broadcast_scenario.pdf" style="width:96.0%" />
+<embed src="codex_runs/2026-07-16_rdvs_broadcast_abmac_experiment_redesign/figures/fig1_broadcast_scenario.pdf" style="width:96.0%" />
 <figcaption>Periodic direct all-member broadcast. Consecutive transmitters create common-receiver window-separation constraints and a half-duplex constraint at the next transmitter.</figcaption>
 </figure>
 
@@ -217,155 +217,107 @@ Held–Karp requires $`O(N^2 2^N)`$ time and $`O(N2^N)`$ memory. For larger form
 
 # Experimental Methodology
 
-## Physical Cascade and Conditions
+## Physical Cascade and Residual Conditions
 
-The evaluation uses a World Ocean Atlas 2023 temperature–salinity profile, Bellhop ray arrivals, and a continuous-time packet-event layer. Bellhop supplies directed first-arrival delay, received power, direct-ray status, arrival count, and multipath spread for every ordered pair. The event layer settles receptions across adjacent cycles and applies half duplex, SINR capture, multipath-window overlap, and stochastic packet-error decisions.
+The evaluation couples a World Ocean Atlas 2023 temperature–salinity profile, Bellhop ray arrivals, and a continuous-time packet-event layer. Bellhop supplies a directed first-arrival delay, received power, direct-ray status, arrival count, and multipath spread for every ordered node pair. The packet layer includes adjacent-cycle arrivals, half-duplex switching, SINR capture, multipath-extended receive windows, and stochastic packet errors. It assigns every expected reception exactly one outcome: success, half-duplex conflict, failed collision capture, low SINR, packet-error drop, or no arrival.
 
-The default formation contains ten members. A 256-byte packet at 2 kbit/s gives $`T_p=1.024`$ s, and $`T_{sw}=12`$ ms. Residual histories contain 192 cycles; a transition requires at least 24 aligned samples. Each stationary condition uses 60 evaluated cycles and ten independent realizations. Scale tests use 30 cycles at $`N\in\{4,6,8,10,12,16,20\}`$, and the dynamic test contains four 60-cycle phases.
+The continuous composite residual family $`\mathcal{E}(\eta)`$ uses $`\eta\in[0,1]`$ to increase late-ray activation and excess delay, persistent-NLOS entry and duration, receiver-common timing variation, and slow drift. Geometry, packet size, data rate, target SNR, and the packet-error law remain fixed as $`\eta`$ changes; in particular, residual severity does not reduce received SNR. Four mechanism-isolation conditions are also used: Common-Mode, Gaussian, Late-Multipath, and Persistent-NLOS. The first isolates receiver-common timing error, the second is a light-tail reference, and the latter two use Bellhop-spread-scaled late arrivals and persistent excess delays. Table <a href="#tab:parameters" data-reference-type="ref" data-reference="tab:parameters">1</a> lists the principal settings.
 
-<div id="tab:conditions">
+<div id="tab:parameters">
 
-| Case | Mechanism  | Physical construction                |
-|:----:|:-----------|:-------------------------------------|
-|  E1  | Stable     | Weak stationary mismatch             |
-|  E2  | Common     | Shared receiver-side error           |
-|  E3  | Gaussian   | Independent Gaussian residual        |
-|  E4  | Late path  | Bellhop spread and Markov switching  |
-|  E5  | Slow drift | Delay/window-dependent drift         |
-|  E6  | NLOS burst | Link NLOS and receiver-common bursts |
+| Parameter                          | Value                      |
+|:-----------------------------------|:---------------------------|
+| Packet size / rate                 | 256 byte / 2 kbit/s        |
+| Packet / switching time            | 1.024 s / 12 ms            |
+| Target SNR                         | 20 dB                      |
+| Residual history / minimum samples | 192 / 24 cycles            |
+| Main node counts                   | 5, 10, 15, 20, 25, 30      |
+| Residual severity $`\eta`$         | 0, 0.2, 0.4, 0.6, 0.8, 1.0 |
+| Independent realizations           | 10 per condition           |
+| Selected empirical $`\alpha`$      | 0.10                       |
 
-Propagation-residual conditions
-
-</div>
-
-## Baselines and Tail-Parameter Calibration
-
-Fixed-TDMA uses equal deterministic slots and a fixed order. AB-MAC (adapted) derives deterministic propagation-aware intervals and a cyclic order from nominal delays and Bellhop windows. Gaussian-Differential shares the RDVS transition definition, causal history, solver, sparse-history reserve, and control model but uses <a href="#eq:gaussian" data-reference-type="eqref" data-reference="eq:gaussian">[eq:gaussian]</a>. RDVS-MAC uses <a href="#eq:empirical" data-reference-type="eqref" data-reference="eq:empirical">[eq:empirical]</a>. The original NSPP formulation addresses sensor-to-sink scheduling under position uncertainty; changing its transaction and optimizer to direct all-member broadcast would not provide a faithful protocol comparison.
-
-The tail parameter is selected on independent calibration traces. For each candidate, the transition indicator $`\mathbb{1}\{Y_{ij}>c_{ij}(\alpha)\}`$ is averaged within every propagation realization. The calibration statistic uses a block-bootstrap upper bound over the largest condition–edge mean among all $`N(N-1)`$ directed transitions. Gaussian-Differential and RDVS-MAC use the same target $`\tau_{cal}=0.10`$ and 10,000 resamples. The selected value is
-``` math
-\begin{equation}
-\alpha^*=\arg\min_{\alpha}\ \overline T_{cyc}(\alpha)
-\quad\mathrm{s.t.}\quad U_{\max,0.95}(\alpha)\le\tau_{cal}.
-\label{eq:calibration}
-\end{equation}
-```
-Calibration traces select $`\alpha`$; separate evaluation traces quantify the resulting schedule. We report both the all-edge statistic for the complete directed matrix and the scheduled-edge statistic for the $`N`$ transitions executed by the final cyclic order.
-
-<div id="tab:metrics">
-
-| Metric | Definition |
-|:---|:---|
-| Complete cycle | $`F+T_{ctrl}`$ |
-| Scheduling loss | Collision or half-duplex losses / intended receptions |
-| PDR | Successful / intended receptions |
-| Aggregate goodput | Delivered receiver-copy bits / total cycle time |
-| Transition violation | $`Y_{ij}>c_{ij}(\alpha)`$ |
-| Observation ratio | Observable residuals / directed links |
-| Information age | Time since the last decoded source update |
-
-Principal evaluation metrics
+Principal experimental parameters
 
 </div>
 
-# Results and Analysis
+## External Protocols and Standard Metrics
 
-## Reliability–Cycle Calibration
-
-Fig. <a href="#fig:calibration" data-reference-type="ref" data-reference="fig:calibration">2</a> shows the simultaneous all-edge calibration statistic and mean cycle. Gaussian-Differential selects $`\alpha=0.005`$, with a 30.197-s cycle and a 9.83% calibration statistic. RDVS-MAC selects $`\alpha=0.03`$, with a 29.557-s cycle and a 9.17% statistic. The corresponding scheduled-edge values are 10.83% and 8.67%, respectively. The parameters are fixed before all subsequent evaluation.
-
-<figure id="fig:calibration" data-latex-placement="t">
-<embed src="fig2_tail_parameter_calibration.pdf" style="width:86.0%" />
-<figcaption>Reliability–cycle calibration of the tail parameter. Open markers identify the shortest-cycle candidates meeting the common calibration target.</figcaption>
-</figure>
-
-<div id="tab:calibration">
-
-| Model | $`\alpha^*`$ | All-edge statistic (%) | Scheduled-edge statistic (%) | Cycle (s) |
-|:---|---:|---:|---:|---:|
-| Gaussian-Differential | 0.005 | 9.83 | 10.83 | 30.20 |
-| RDVS-MAC | 0.03 | 9.17 | 8.67 | 29.56 |
-
-Selected tail parameters
-
-</div>
-
-## Complete-Method Comparison
-
-Fig. <a href="#fig:complete" data-reference-type="ref" data-reference="fig:complete">3</a> compares four complete methods. AB-MAC (adapted) retains a 19.919-s deterministic cycle but incurs 10.14% and 19.24% scheduling loss in E4 and E6. In E4, RDVS-MAC uses a 29.417-s cycle, reaches 85.13% PDR and 5.334 kbit/s goodput, and limits scheduling loss to 0.50%. Its cycle is 1.95% shorter than Gaussian-Differential. In E6, its 48.834-s cycle is 3.10% shorter, with 52.05% PDR and 0.41% scheduling loss.
-
-<figure id="fig:complete" data-latex-placement="t">
-<embed src="fig3_full_algorithm_comparison.pdf" style="width:88.0%" />
-<figcaption>Complete-method comparison. Bars are realization means and error bars are 95% bootstrap confidence intervals.</figcaption>
-</figure>
+All external methods execute the same periodic direct-broadcast transaction: each source offers one packet per attempt cycle and every other member is an intended receiver. Aloha uses an unslotted contention timeline. Fixed-TDMA uses a fixed node-ID order and equal deterministic slots. The AST-TDMA and AB-MAC references reproduce their scheduling cores rather than claiming the complete original control protocols. AST-TDMA scheduling core uses a fixed order and predecessor-triggered deterministic variable intervals. AB-MAC scheduling core optimizes a geometry/Bellhop-based deterministic cyclic order and signals the resulting schedule. Neither reference receives RDVS residual reports, residual costs, or residual-aware order. Table <a href="#tab:baselines" data-reference-type="ref" data-reference="tab:baselines">[tab:baselines]</a> records the adaptations.
 
 <div class="table*">
 
-| Case | Method | Cycle (s) | Sched. loss (%) | PDR (%) | Scheduled edge (%) |
-|:---|---:|---:|---:|---:|---:|
-| E4 | Fixed-TDMA | 29.89 | 1.19 | 84.72 | 60.83 |
-| E6 | Fixed-TDMA | 29.89 | 5.67 | 51.90 | 85.00 |
-| E4 | AB-MAC (adapted) | 19.92 | 10.14 | 76.84 | 84.17 |
-| E6 | AB-MAC (adapted) | 19.92 | 19.24 | 46.36 | 96.50 |
-| E4 | Gaussian-Differential | 30.00 | 0.38 | 85.16 | 7.67 |
-| E6 | Gaussian-Differential | 50.40 | 0.31 | 52.05 | 6.17 |
-| E4 | RDVS-MAC | 29.42 | 0.50 | 85.13 | 10.17 |
-| E6 | RDVS-MAC | 48.83 | 0.41 | 52.05 | 9.00 |
+| Method | Implementation in the common broadcast transaction |
+|:---|:---|
+| Aloha | One unslotted attempt per source and attempt period; no centralized order or RDVS interval is shared. |
+| Fixed-TDMA | Fixed node-ID order and one equal slot sized by the largest deterministic transition. |
+| AST-TDMA scheduling core | Fixed node-ID order with predecessor-triggered deterministic variable intervals. |
+| AB-MAC scheduling core | Geometry/Bellhop-based deterministic intervals with an optimized cyclic order and schedule signaling. |
+| RDVS-MAC | Empirical residual-differential intervals, residual-aware order, and residual-report signaling. |
 
 </div>
 
-Table <a href="#tab:transition-statistics" data-reference-type="ref" data-reference="tab:transition-statistics">[tab:transition-statistics]</a> reports the statistic of the actually executed cycle. In E4, scheduled-edge upper values are 7.67% for Gaussian-Differential and 10.17% for RDVS-MAC; in E6 they are 6.17% and 9.00%. These held-out values describe the selected schedules and are not used to revise $`\alpha`$.
+Let $`N_s`$ be the number of successfully received packet copies during elapsed time $`T`$. Following broadcast-MAC practice, network throughput is
+``` math
+\begin{equation}
+S=\frac{N_s}{TN}\quad \text{packet/s/node}.
+\label{eq:throughput}
+\end{equation}
+```
+If $`t_{ij}^{(k)}`$ is the $`k`$th successful reception time at destination $`i`$ from source $`j`$, the pair update interval is the mean of $`t_{ij}^{(k)}-t_{ij}^{(k-1)}`$ and the reported value averages all ordered pairs and realizations. Collision rate counts only half-duplex and failed-capture outcomes divided by all expected receptions; low-SINR, stochastic-PER, and no-arrival outcomes are excluded from its numerator. Packet delivery ratio (PDR) is successful expected receptions divided by all expected receptions.
 
-## Residual Modeling and Directed Order
+Every condition uses ten independent realizations and 95% bootstrap confidence intervals. Calibration and evaluation seeds are disjoint. The tail scan fixes $`N=20`$ and $`\eta=0.6`$, evaluates $`\alpha\in\{0.005,0.01,0.02,0.03,0.05,0.08,0.10\}`$, and selects the smallest mean update interval; candidates within 1% are resolved by lower collision. The external scale sweep uses $`N\in\{5,10,15,20,25,30\}`$ at $`\eta=0.6`$, and the severity sweep fixes $`N=20`$. The interval ablation holds the residual-aware order fixed while comparing deterministic, marginal-quantile, Gaussian-differential, and empirical-differential intervals. The order ablation holds empirical differential costs fixed while comparing random, fixed-ID, AB-MAC geometry, and RDVS residual-aware orders.
 
-At a common-mode ratio of 0.95, Fig. <a href="#fig:data-driven" data-reference-type="ref" data-reference="fig:data-driven">4</a>(a) gives a 4.66-ms empirical differential margin, compared with 33.50 ms for separate marginal protection, a reduction of 86.10%. Panels (b)–(c) use the same held-out traces at each compound-tail severity and the $`\alpha`$ selected on corresponding calibration traces. At severity 0.8, RDVS-MAC uses a 32.259-s cycle, 2.02% shorter than Gaussian-Differential, while their mean per-realization scheduled-edge maxima are 10.50% and 9.33%. At severity 1.0, RDVS-MAC uses a 38.813-s cycle and reduces the scheduled-edge maximum from 11.50% to 10.67%. Empirical and Gaussian tails therefore select different reliability–cycle points as the propagation tail changes.
+# Results and Analysis
 
-<figure id="fig:data-driven" data-latex-placement="t">
-<embed src="fig4_data_driven_residual_validation.pdf" style="width:88.0%" />
-<figcaption>Residual-model evidence: common-receiver cancellation, held-out cycle time, and held-out scheduled-edge transition violation under compound-tail severity. Bands are 95% confidence intervals across propagation realizations.</figcaption>
+## Tail-Parameter Sweep
+
+Fig. <a href="#fig:alpha" data-reference-type="ref" data-reference="fig:alpha">2</a> shows that the mean update interval decreases monotonically over the prespecified $`\alpha`$ range, while collision increases. The selection rule therefore places both Gaussian and empirical differential estimators at $`\alpha=0.10`$, the update-interval boundary of the tested range. On held-out traces, empirical differential scheduling gives a 50.21-s update interval, 0.66% collision, and 99.29% PDR; the Gaussian reference gives 50.05 s, 0.67%, and 99.28%, respectively. The scan is an operating-point calibration rather than a reliability guarantee.
+
+<figure id="fig:alpha" data-latex-placement="t">
+<embed src="codex_runs/2026-07-16_rdvs_broadcast_abmac_experiment_redesign/figures/fig2_tail_parameter_sweep.pdf" style="width:90.0%" />
+<figcaption>Tail-parameter sweep at <span class="math inline"><em>N</em> = 20</span> and <span class="math inline"><em>η</em> = 0.6</span>: (a) average update interval and (b) collision rate. Error bars are 95% confidence intervals across independent calibration realizations.</figcaption>
 </figure>
 
-Fig. <a href="#fig:ablation" data-reference-type="ref" data-reference="fig:ablation">5</a> separates interval and order effects. V0 uses deterministic intervals and a fixed order; V1 uses empirical intervals with that fixed order; V2 optimizes the deterministic order; and V3 jointly uses empirical intervals and the residual-aware order. Residual-driven order gain is nearly zero in E2–E3, rises to 3.92% in E4, and reaches 13.62% in E6. Table <a href="#tab:asymmetry" data-reference-type="ref" data-reference="tab:asymmetry">4</a> shows the corresponding increase in directed cost asymmetry.
+## External Protocol Scaling
 
-<figure id="fig:ablation" data-latex-placement="t">
-<embed src="fig5_joint_slot_order_ablation.pdf" style="width:88.0%" />
-<figcaption>Joint interval–order ablation. Panel (d) reports geometry-driven and residual-driven order gains with seed-level 95% confidence intervals.</figcaption>
-</figure>
+Fig. <a href="#fig:scale" data-reference-type="ref" data-reference="fig:scale">3</a> separates channel use from reliability as formation size grows. At $`N=20`$, AB-MAC and AST-TDMA scheduling cores reach 0.474–0.476 packet/s/node with 43.3–43.4-s updates, while their collision rates are 5.88% and 6.17% and their PDRs are 93.97% and 93.71%. RDVS-MAC occupies a reliability-oriented operating point: 0.379 packet/s/node, a 50.18-s update interval, 0.60% collision, and 99.35% PDR. Fixed-TDMA is still more conservative in time, with a 59.79-s update interval, whereas Aloha becomes collision limited as $`N`$ grows.
 
-<div id="tab:asymmetry">
-
-| Condition |          $`A_C`$ (95% CI) | Residual order gain (%, 95% CI) |
-|:----------|--------------------------:|--------------------------------:|
-| E2        | 0.0003 \[0.0002, 0.0003\] |          0.004 \[0.001, 0.008\] |
-| E3        | 0.0003 \[0.0003, 0.0003\] |          0.008 \[0.000, 0.021\] |
-| E4        | 0.0094 \[0.0087, 0.0100\] |          3.917 \[3.579, 4.297\] |
-| E6        | 0.0522 \[0.0488, 0.0558\] |       13.621 \[12.913, 14.294\] |
-
-Directed cost asymmetry and residual-order gain
-
-</div>
-
-## Scale and Online Adaptation
-
-Fig. <a href="#fig:scale" data-reference-type="ref" data-reference="fig:scale">6</a> evaluates $`N=4`$ to 20. Exact Held–Karp solutions are used through ten members and directed local search thereafter. Cycle time grows approximately linearly with formation size. Runtime exposes the exponential exact-solver region and the bounded heuristic region, while the measured control-overhead ratio remains below 2% at 20 members.
+Across $`N=10`$–30, the deterministic variable-slot cores retain higher throughput and shorter updates than RDVS-MAC, while RDVS keeps collision below 1% and PDR above 98.9%. Thus the scale evidence supports robust residual protection and exposes its cycle-time cost; it does not motivate a throughput-dominance claim.
 
 <figure id="fig:scale" data-latex-placement="t">
-<embed src="fig6_scale_runtime_control.pdf" style="width:88.0%" />
-<figcaption>Formation-size scaling of cycle time, scheduler runtime, and control-overhead ratio.</figcaption>
+<embed src="codex_runs/2026-07-16_rdvs_broadcast_abmac_experiment_redesign/figures/fig3_protocol_scale_sweep.pdf" style="width:94.0%" />
+<figcaption>External full-protocol comparison versus node number: (a) network throughput, (b) average update interval, (c) collision rate, and (d) PDR. Error bars are 95% confidence intervals.</figcaption>
 </figure>
 
-Fig. <a href="#fig:dynamic" data-reference-type="ref" data-reference="fig:dynamic">7</a> follows E1–E4–E6–E1. The initial E1 phase establishes stable residual history. E4 introduces link-specific late-arrival tails while residual observations remain largely available. E6 combines persistent NLOS and receiver-common disturbances, causing substantial observation loss. The final E1 phase measures history reconstruction and schedule recovery. E2, E3, and E5 are evaluated under stationary conditions; the dynamic trace focuses on distribution change, observation loss, and recovery.
+## Continuous Residual Severity
 
-RDVS-MAC (frozen history) uses the same initial history as RDVS-MAC but appends no subsequent residual observations. In E6, online updating raises mean PDR from 46.87% to 48.11%, reduces mean state-information age from 46.67 s to 45.31 s, and raises the observation ratio from 65.69% to 66.93%. On return to E1, online RDVS-MAC reaches 99.48% PDR and a 99.60% observation ratio. Curves use a five-cycle trailing causal mean within each realization and 95% confidence bands across realizations.
+Fig. <a href="#fig:severity" data-reference-type="ref" data-reference="fig:severity">4</a> shows how the operating points move when timing residuals become heavier without changing SNR. At $`\eta=0`$, RDVS-MAC combines 0.493 packet/s/node, a 38.57-s update interval, 0.53% collision, and 99.43% PDR. At $`\eta=1`$, it maintains 0.61% collision and 99.31% PDR. AB-MAC scheduling core at the same endpoint has 21.63% collision and 77.91% PDR. The empirical tail response protects reception by expanding the RDVS update interval to 75.31 s and reducing throughput to 0.252 packet/s/node; AB-MAC remains faster at 57.39 s and 0.393 packet/s/node. Fixed-TDMA becomes a competing reliability-oriented reference at high severity, with 3.81% collision, 96.03% PDR, and a 62.73-s update interval.
 
-<figure id="fig:dynamic" data-latex-placement="t">
-<embed src="fig7_dynamic_observable_adaptation.pdf" style="width:88.0%" />
-<figcaption>Online adaptation under E1–E4–E6–E1. RDVS-MAC is compared with adapted AB-MAC and RDVS-MAC using frozen residual history.</figcaption>
+These results identify the useful boundary of residual-tail scheduling: it converts increasing residual severity primarily into interval expansion rather than packet loss. The conversion is effective for PDR and collision, but becomes overly conservative for throughput and update interval at large $`\eta`$.
+
+<figure id="fig:severity" data-latex-placement="t">
+<embed src="codex_runs/2026-07-16_rdvs_broadcast_abmac_experiment_redesign/figures/fig4_residual_severity_sweep.pdf" style="width:94.0%" />
+<figcaption>External full-protocol comparison versus residual severity <span class="math inline"><em>η</em></span>: (a) network throughput, (b) average update interval, (c) collision rate, and (d) PDR. SNR and the packet-error law are fixed.</figcaption>
 </figure>
+
+## Interval and Order Mechanisms
+
+Fig. <a href="#fig:ablation" data-reference-type="ref" data-reference="fig:ablation">5</a>(a)–(b) holds the cyclic order fixed. In Persistent-NLOS, the deterministic interval uses a 53.16-s frame but incurs 11.61% collision. Empirical differential intervals extend the frame to 93.99 s and reduce collision to 0.61%. Gaussian Differential is still more conservative at 98.59 s and 0.48% collision, so the empirical estimator recovers 4.60 s at a small reliability tradeoff. Late-Multipath produces a smaller separation among the three statistical estimators. Under Common-Mode, marginal and empirical differential results are nearly identical because the next-transmitter half-duplex term, which does not cancel, controls the maximum transition. Receiver-common differencing therefore remains part of the physical transition model, but it does not provide an independent protocol-level gain in this experiment.
+
+Panels (c)–(d) hold empirical differential costs fixed. In Late-Multipath, the residual-aware order reduces mean frame length from 60.52 s for AB-MAC Geometry Order to 56.39 s, a 6.82% reduction. In Persistent-NLOS, it reduces 109.37 s to 93.99 s, a 14.06% reduction. Gains are negligible under Common-Mode and Gaussian residuals. The order mechanism is consequently useful when residual tails create heterogeneous directed costs, while geometry order is already adequate in nearly symmetric conditions.
+
+<figure id="fig:ablation" data-latex-placement="t">
+<embed src="codex_runs/2026-07-16_rdvs_broadcast_abmac_experiment_redesign/figures/fig5_interval_order_ablation.pdf" style="width:94.0%" />
+<figcaption>Mechanism isolation across Common-Mode, Gaussian, Late-Multipath, and Persistent-NLOS conditions: (a) interval-estimator collision rate, (b) interval-estimator update interval, (c) order-dependent frame length, and (d) order-dependent update interval. Categorical conditions are not connected by lines.</figcaption>
+</figure>
+
+## Experimental Scope
+
+The packet-level evidence supports two distinct effects: empirical residual-tail intervals preserve PDR by suppressing timing conflicts, and residual-aware ordering recovers cycle time when the resulting directed costs are heterogeneous. It also identifies a design limitation: the selected quantile policy spends too much cycle time on severe tails to maximize traditional throughput or update rate. Online history updates improve PDR and collision during Persistent-NLOS but not during Late-Multipath under paired confidence intervals, so that result and the solver, control-period, PHY, and all-destination-success checks are reported only in the supplementary material.
 
 # Conclusion
 
-RDVS-MAC converts aligned link-residual differences into nonuniform directed intervals for periodic state broadcast in mobile UUV formations. Common-receiver differencing reduces the mean protection margin from 33.50 ms to 4.66 ms at a 0.95 common-mode ratio. Empirical upper quantiles retain non-Gaussian transition tails, while fixed-order optimality reduces joint interval and cyclic-order design to a directed cyclic-cost search. WOA–Bellhop packet-level experiments limit scheduling loss to 0.50% in E4 and 0.41% in E6, with cycles 1.95% and 3.10% shorter than Gaussian-Differential. Residual-aware ordering recovers 13.62% in E6. Scale tests keep measured control overhead below 2% at 20 members, and online updates improve E6 PDR by 1.24 percentage points relative to frozen history. The present study focuses on direct periodic all-member broadcast without routing or spatial reuse.
+RDVS-MAC converts aligned link-residual differences into nonuniform directed intervals and a residual-aware cyclic order for periodic direct broadcast in mobile UUV formations. WOA–Bellhop packet-level experiments show that the design keeps collision below 0.7% and PDR near 99.3% across the tested continuous residual-severity range. At $`N=20`$ and $`\eta=0.6`$, it reduces collision from 5.88% for AB-MAC scheduling core to 0.60% and raises PDR from 93.97% to 99.35%. This protection increases the update interval from 43.42 to 50.18 s and reduces throughput from 0.474 to 0.379 packet/s/node, exposing a conservative reliability–efficiency tradeoff. With empirical costs held fixed, residual-aware ordering shortens the frame by 6.82% in Late-Multipath and 14.06% in Persistent-NLOS relative to geometry order. Future interval policies should reduce severe-tail conservatism while retaining the directed-order gain demonstrated here.
 
 # Fixed-Order Optimality
 
@@ -376,92 +328,6 @@ F\ge\sum_{m=1}^{N}c_{\pi_m\pi_{m+1}}.
 \end{equation}
 ```
 Set every $`x_m`$ equal to its lower bound. Starts constructed recursively from $`s_{\pi_1}=0`$ are nondecreasing, remain below their sum $`F`$, and satisfy each adjacent constraint with equality. The wrap constraint also holds with equality. The lower bound is attainable and is therefore the fixed-order optimum.
-
-# Calibration, Missing Samples, and Solvers
-
-## Simultaneous Transition Statistic
-
-For each candidate $`\alpha`$, complete propagation realizations form bootstrap blocks. Within a bootstrap replicate, the frame-averaged violation rate is computed for every calibration condition and directed edge, followed by the maximum across those columns. The one-sided 95th percentile of 10,000 replicate maxima gives $`U_{\max,0.95}(\alpha)`$. Resampling complete realizations retains dependence among conditions and directed edges. Calibration and evaluation use separate propagation traces.
-
-The all-edge statistic contains the complete $`N(N-1)`$ transition matrix. The scheduled-edge statistic contains the $`N`$ transitions executed by the optimized cyclic order. Because the selected order may change among propagation realizations, the scheduled statistic is formed from schedule positions and is reported separately from the fixed-edge matrix statistic.
-
-<div class="table*">
-
-| Condition |                Method | Sample max (%) | Upper statistic (%) |
-|:----------|----------------------:|---------------:|--------------------:|
-| E1        |            Fixed-TDMA |          50.83 |               54.33 |
-| E2        |            Fixed-TDMA |          51.33 |               55.00 |
-| E3        |            Fixed-TDMA |          54.50 |               56.83 |
-| E4        |            Fixed-TDMA |          66.17 |               70.33 |
-| E5        |            Fixed-TDMA |          58.67 |               62.33 |
-| E6        |            Fixed-TDMA |          87.00 |               89.00 |
-| E1        |      AB-MAC (adapted) |          57.00 |               60.33 |
-| E2        |      AB-MAC (adapted) |          54.83 |               58.33 |
-| E3        |      AB-MAC (adapted) |          55.33 |               58.50 |
-| E4        |      AB-MAC (adapted) |          82.00 |               85.17 |
-| E5        |      AB-MAC (adapted) |          59.33 |               63.33 |
-| E6        |      AB-MAC (adapted) |          95.17 |               97.33 |
-| E1        | Gaussian-Differential |           1.33 |                2.50 |
-| E2        | Gaussian-Differential |           1.00 |                2.00 |
-| E3        | Gaussian-Differential |           1.33 |                2.67 |
-| E4        | Gaussian-Differential |           6.17 |               11.50 |
-| E5        | Gaussian-Differential |           1.17 |                2.33 |
-| E6        | Gaussian-Differential |           4.50 |                6.33 |
-| E1        |              RDVS-MAC |           4.83 |                7.33 |
-| E2        |              RDVS-MAC |           4.83 |                6.67 |
-| E3        |              RDVS-MAC |           6.00 |                8.17 |
-| E4        |              RDVS-MAC |           7.17 |               11.00 |
-| E5        |              RDVS-MAC |           6.17 |                9.00 |
-| E6        |              RDVS-MAC |           5.00 |                8.50 |
-
-</div>
-
-## Residual History and Tail-Severity Mapping
-
-The implementation uses a linear empirical quantile on finite aligned samples. Median centering separates persistent link bias from the transition tail while retaining the corrected nominal propagation delay. An observation enters history after successful decoding or when the nominal received signal exceeds the preamble-detection threshold without a half-duplex conflict. A transition sample requires every term in <a href="#eq:transition" data-reference-type="eqref" data-reference="eq:transition">[eq:transition]</a> to be finite at the same history index. Below $`H_{min}`$, <a href="#eq:reserve" data-reference-type="eqref" data-reference="eq:reserve">[eq:reserve]</a> combines the deterministic edge cost with the pooled empirical upper tail.
-
-Compound-tail severity controls linked late-ray, NLOS, receiver-common burst, and slow-drift components. Table <a href="#tab:tail-mapping" data-reference-type="ref" data-reference="tab:tail-mapping">[tab:tail-mapping]</a> records the Markov entry and exit probabilities and common-burst scale used in Fig. <a href="#fig:data-driven" data-reference-type="ref" data-reference="fig:data-driven">4</a>; late-ray lognormal scale, NLOS excess scale, and slow drift also grow continuously with severity as defined by the released experiment script.
-
-<div class="table*">
-
-| Severity | $`p_{L,+}`$ | $`p_{L,-}`$ | $`p_{N,+}`$ | $`p_{N,-}`$ | Common burst scale (s) | Injected compound component |
-|:---|---:|---:|---:|---:|---:|---:|
-| 0.0 | 0.020 | 0.360 | 0.010 | 0.400 | 0.003 | 0.0compound term |
-| 0.2 | 0.036 | 0.328 | 0.024 | 0.360 | 0.005 | 0.2compound term |
-| 0.4 | 0.052 | 0.296 | 0.038 | 0.320 | 0.007 | 0.4compound term |
-| 0.6 | 0.068 | 0.264 | 0.052 | 0.280 | 0.009 | 0.6compound term |
-| 0.8 | 0.084 | 0.232 | 0.066 | 0.240 | 0.011 | 0.8compound term |
-| 1.0 | 0.100 | 0.200 | 0.080 | 0.200 | 0.013 | 1.0compound term |
-
-</div>
-
-## Solver and Control Sensitivity
-
-Held–Karp fixes one node as the cyclic origin and stores the minimum directed path cost for each visited subset and terminal node. Closing each full path to the origin gives the exact ATSP cycle. The heuristic starts from directed nearest-neighbor tours, the nominal geometry order and its reversal, and row-statistic orders. Each candidate undergoes directed segment reversal, single-node relocation, and Or-opt moves until the round limit or no improvement.
-
-| $`N`$ | Mean gap (%) | Maximum gap (%) |
-|:-----:|:------------:|:---------------:|
-|   4   |      0       |        0        |
-|   6   |      0       |        0        |
-|   8   |      0       |        0        |
-|  10   |    0.0167    |     0.1669      |
-
-Heuristic gap against the exact solver
-
-| Period | Control (ms) | Control ratio (%) |
-|:------:|:------------:|:-----------------:|
-|   1    |    618.7     |       2.07        |
-|   2    |    309.3     |       1.05        |
-|   4    |    154.7     |       0.53        |
-|   8    |     77.3     |       0.26        |
-|   16   |     38.7     |       0.13        |
-
-Control-update-period sensitivity at $`N=10`$ in E4
-
-<figure id="fig:pipeline" data-latex-placement="t">
-<embed src="appendix_broadcast_evaluation_pipeline.pdf" style="width:94.0%" />
-<figcaption>Causal WOA–Bellhop and packet-level evaluation pipeline. Only observable past residuals update a subsequent schedule.</figcaption>
-</figure>
 
 <div id="refs" class="references csl-bib-body hanging-indent">
 

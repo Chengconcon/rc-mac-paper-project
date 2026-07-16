@@ -1,0 +1,8 @@
+\section{Fixed-Order Optimality}
+\label{app:proof}
+
+For a fixed order, define $x_m=s_{\pi_{m+1}}-s_{\pi_m}$ for $m<N$ and $x_N=F+s_{\pi_1}-s_{\pi_N}$. Every deterministic constraint in \eqref{prob:p1} is $x_m\ge c_{\pi_m\pi_{m+1}}$. Telescoping gives $\sum_{m=1}^{N}x_m=F$, hence
+\begin{equation}
+F\ge\sum_{m=1}^{N}c_{\pi_m\pi_{m+1}}.
+\end{equation}
+Set every $x_m$ equal to its lower bound. Starts constructed recursively from $s_{\pi_1}=0$ are nondecreasing, remain below their sum $F$, and satisfy each adjacent constraint with equality. The wrap constraint also holds with equality. The lower bound is attainable and is therefore the fixed-order optimum.

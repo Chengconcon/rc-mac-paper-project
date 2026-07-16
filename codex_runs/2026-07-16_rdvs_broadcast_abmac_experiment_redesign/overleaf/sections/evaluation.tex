@@ -1,0 +1,92 @@
+\section{Experimental Methodology}
+\label{sec:methodology}
+
+\subsection{Physical Cascade and Residual Conditions}
+
+The evaluation couples a World Ocean Atlas 2023 temperature--salinity profile, Bellhop ray arrivals, and a continuous-time packet-event layer. Bellhop supplies a directed first-arrival delay, received power, direct-ray status, arrival count, and multipath spread for every ordered node pair. The packet layer includes adjacent-cycle arrivals, half-duplex switching, SINR capture, multipath-extended receive windows, and stochastic packet errors. It assigns every expected reception exactly one outcome: success, half-duplex conflict, failed collision capture, low SINR, packet-error drop, or no arrival.
+
+The continuous composite residual family $\mathcal{E}(\eta)$ uses $\eta\in[0,1]$ to increase late-ray activation and excess delay, persistent-NLOS entry and duration, receiver-common timing variation, and slow drift. Geometry, packet size, data rate, target SNR, and the packet-error law remain fixed as $\eta$ changes; in particular, residual severity does not reduce received SNR. Four mechanism-isolation conditions are also used: Common-Mode, Gaussian, Late-Multipath, and Persistent-NLOS. The first isolates receiver-common timing error, the second is a light-tail reference, and the latter two use Bellhop-spread-scaled late arrivals and persistent excess delays. Table~\ref{tab:parameters} lists the principal settings.
+
+\begin{table}[t]
+\centering
+\caption{Principal experimental parameters}
+\label{tab:parameters}
+\input{tables/table_main_parameters.tex}
+\end{table}
+
+\subsection{External Protocols and Standard Metrics}
+
+All external methods execute the same periodic direct-broadcast transaction: each source offers one packet per attempt cycle and every other member is an intended receiver. Aloha uses an unslotted contention timeline. Fixed-TDMA uses a fixed node-ID order and equal deterministic slots. The AST-TDMA and AB-MAC references reproduce their scheduling cores rather than claiming the complete original control protocols. AST-TDMA scheduling core uses a fixed order and predecessor-triggered deterministic variable intervals. AB-MAC scheduling core optimizes a geometry/Bellhop-based deterministic cyclic order and signals the resulting schedule. Neither reference receives RDVS residual reports, residual costs, or residual-aware order. Table~\ref{tab:baselines} records the adaptations.
+
+\begin{table*}[t]
+\centering
+\caption{External protocol implementations in the common broadcast transaction}
+\label{tab:baselines}
+\input{tables/table_external_baselines.tex}
+\end{table*}
+
+Let $N_s$ be the number of successfully received packet copies during elapsed time $T$. Following broadcast-MAC practice, network throughput is
+\begin{equation}
+S=\frac{N_s}{TN}\quad \text{packet/s/node}.
+\label{eq:throughput}
+\end{equation}
+If $t_{ij}^{(k)}$ is the $k$th successful reception time at destination $i$ from source $j$, the pair update interval is the mean of $t_{ij}^{(k)}-t_{ij}^{(k-1)}$ and the reported value averages all ordered pairs and realizations. Collision rate counts only half-duplex and failed-capture outcomes divided by all expected receptions; low-SINR, stochastic-PER, and no-arrival outcomes are excluded from its numerator. Packet delivery ratio (PDR) is successful expected receptions divided by all expected receptions.
+
+Every condition uses ten independent realizations and 95\% bootstrap confidence intervals. Calibration and evaluation seeds are disjoint. The tail scan fixes $N=20$ and $\eta=0.6$, evaluates $\alpha\in\{0.005,0.01,0.02,0.03,0.05,0.08,0.10\}$, and selects the smallest mean update interval; candidates within 1\% are resolved by lower collision. The external scale sweep uses $N\in\{5,10,15,20,25,30\}$ at $\eta=0.6$, and the severity sweep fixes $N=20$. The interval ablation holds the residual-aware order fixed while comparing deterministic, marginal-quantile, Gaussian-differential, and empirical-differential intervals. The order ablation holds empirical differential costs fixed while comparing random, fixed-ID, AB-MAC geometry, and RDVS residual-aware orders.
+
+\section{Results and Analysis}
+\label{sec:results}
+
+\subsection{Tail-Parameter Sweep}
+
+Fig.~\ref{fig:alpha} shows that the mean update interval decreases monotonically over the prespecified $\alpha$ range, while collision increases. The selection rule therefore places both Gaussian and empirical differential estimators at $\alpha=0.10$, the update-interval boundary of the tested range. On held-out traces, empirical differential scheduling gives a 50.21-s update interval, 0.66\% collision, and 99.29\% PDR; the Gaussian reference gives 50.05 s, 0.67\%, and 99.28\%, respectively. The scan is an operating-point calibration rather than a reliability guarantee.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{fig2_tail_parameter_sweep.pdf}
+\caption{Tail-parameter sweep at $N=20$ and $\eta=0.6$: (a) average update interval and (b) collision rate. Error bars are 95\% confidence intervals across independent calibration realizations.}
+\label{fig:alpha}
+\end{figure*}
+
+\subsection{External Protocol Scaling}
+
+Fig.~\ref{fig:scale} separates channel use from reliability as formation size grows. At $N=20$, AB-MAC and AST-TDMA scheduling cores reach 0.474--0.476 packet/s/node with 43.3--43.4-s updates, while their collision rates are 5.88\% and 6.17\% and their PDRs are 93.97\% and 93.71\%. RDVS-MAC occupies a reliability-oriented operating point: 0.379 packet/s/node, a 50.18-s update interval, 0.60\% collision, and 99.35\% PDR. Fixed-TDMA is still more conservative in time, with a 59.79-s update interval, whereas Aloha becomes collision limited as $N$ grows.
+
+Across $N=10$--30, the deterministic variable-slot cores retain higher throughput and shorter updates than RDVS-MAC, while RDVS keeps collision below 1\% and PDR above 98.9\%. Thus the scale evidence supports robust residual protection and exposes its cycle-time cost; it does not motivate a throughput-dominance claim.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig3_protocol_scale_sweep.pdf}
+\caption{External full-protocol comparison versus node number: (a) network throughput, (b) average update interval, (c) collision rate, and (d) PDR. Error bars are 95\% confidence intervals.}
+\label{fig:scale}
+\end{figure*}
+
+\subsection{Continuous Residual Severity}
+
+Fig.~\ref{fig:severity} shows how the operating points move when timing residuals become heavier without changing SNR. At $\eta=0$, RDVS-MAC combines 0.493 packet/s/node, a 38.57-s update interval, 0.53\% collision, and 99.43\% PDR. At $\eta=1$, it maintains 0.61\% collision and 99.31\% PDR. AB-MAC scheduling core at the same endpoint has 21.63\% collision and 77.91\% PDR. The empirical tail response protects reception by expanding the RDVS update interval to 75.31 s and reducing throughput to 0.252 packet/s/node; AB-MAC remains faster at 57.39 s and 0.393 packet/s/node. Fixed-TDMA becomes a competing reliability-oriented reference at high severity, with 3.81\% collision, 96.03\% PDR, and a 62.73-s update interval.
+
+These results identify the useful boundary of residual-tail scheduling: it converts increasing residual severity primarily into interval expansion rather than packet loss. The conversion is effective for PDR and collision, but becomes overly conservative for throughput and update interval at large $\eta$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig4_residual_severity_sweep.pdf}
+\caption{External full-protocol comparison versus residual severity $\eta$: (a) network throughput, (b) average update interval, (c) collision rate, and (d) PDR. SNR and the packet-error law are fixed.}
+\label{fig:severity}
+\end{figure*}
+
+\subsection{Interval and Order Mechanisms}
+
+Fig.~\ref{fig:ablation}(a)--(b) holds the cyclic order fixed. In Persistent-NLOS, the deterministic interval uses a 53.16-s frame but incurs 11.61\% collision. Empirical differential intervals extend the frame to 93.99 s and reduce collision to 0.61\%. Gaussian Differential is still more conservative at 98.59 s and 0.48\% collision, so the empirical estimator recovers 4.60 s at a small reliability tradeoff. Late-Multipath produces a smaller separation among the three statistical estimators. Under Common-Mode, marginal and empirical differential results are nearly identical because the next-transmitter half-duplex term, which does not cancel, controls the maximum transition. Receiver-common differencing therefore remains part of the physical transition model, but it does not provide an independent protocol-level gain in this experiment.
+
+Panels (c)--(d) hold empirical differential costs fixed. In Late-Multipath, the residual-aware order reduces mean frame length from 60.52 s for AB-MAC Geometry Order to 56.39 s, a 6.82\% reduction. In Persistent-NLOS, it reduces 109.37 s to 93.99 s, a 14.06\% reduction. Gains are negligible under Common-Mode and Gaussian residuals. The order mechanism is consequently useful when residual tails create heterogeneous directed costs, while geometry order is already adequate in nearly symmetric conditions.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig5_interval_order_ablation.pdf}
+\caption{Mechanism isolation across Common-Mode, Gaussian, Late-Multipath, and Persistent-NLOS conditions: (a) interval-estimator collision rate, (b) interval-estimator update interval, (c) order-dependent frame length, and (d) order-dependent update interval. Categorical conditions are not connected by lines.}
+\label{fig:ablation}
+\end{figure*}
+
+\subsection{Experimental Scope}
+
+The packet-level evidence supports two distinct effects: empirical residual-tail intervals preserve PDR by suppressing timing conflicts, and residual-aware ordering recovers cycle time when the resulting directed costs are heterogeneous. It also identifies a design limitation: the selected quantile policy spends too much cycle time on severe tails to maximize traditional throughput or update rate. Online history updates improve PDR and collision during Persistent-NLOS but not during Late-Multipath under paired confidence intervals, so that result and the solver, control-period, PHY, and all-destination-success checks are reported only in the supplementary material.

@@ -1,0 +1,41 @@
+{
+  "run": "2026-07-16_rdvs_broadcast_abmac_experiment_redesign",
+  "model": "residual-differential periodic all-member broadcast",
+  "protocol": "RDVS-MAC",
+  "environment_taxonomy": {
+    "calibration_start": "Baseline",
+    "continuous_family": "Composite Residual Family E(eta), eta in [0,1]",
+    "mechanism_isolation": [
+      "Common-Mode",
+      "Gaussian",
+      "Late-Multipath",
+      "Persistent-NLOS"
+    ],
+    "dynamic_trace": "Baseline -> Late-Multipath -> Persistent-NLOS -> Baseline"
+  },
+  "selected_tail_parameters_alpha": {
+    "Gaussian Differential": 0.10,
+    "Empirical Differential / RDVS-MAC": 0.10
+  },
+  "external_methods": [
+    "Aloha",
+    "Fixed-TDMA",
+    "AST-TDMA scheduling core",
+    "AB-MAC scheduling core",
+    "RDVS-MAC"
+  ],
+  "main_metrics": [
+    "network_throughput_packets_per_s_per_node",
+    "average_update_interval_s",
+    "collision_rate",
+    "packet_delivery_ratio"
+  ],
+  "scale_node_counts": [5, 10, 15, 20, 25, 30],
+  "supplement_scale_node_counts": [40, 50],
+  "residual_severity_values": [0.0, 0.2, 0.4, 0.6, 0.8, 1.0],
+  "independent_realizations_per_condition": 10,
+  "seed_sets_are_disjoint": true,
+  "dynamic_main_figure_criterion_met": false,
+  "physical_cascade": "WOA profile + Bellhop arrivals + continuous-time packet evaluator",
+  "legacy_result_reuse": false
+}

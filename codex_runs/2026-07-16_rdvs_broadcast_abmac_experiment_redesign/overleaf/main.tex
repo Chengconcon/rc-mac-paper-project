@@ -1,0 +1,54 @@
+\documentclass[10pt,journal,compsoc]{IEEEtran}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+\graphicspath{{figures/}}
+\newcommand{\method}{RDVS-MAC}
+\newcommand{\E}{\mathbb{E}}
+\setcounter{dbltopnumber}{2}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\renewcommand{\textfraction}{0.05}
+\makeatletter
+\setlength{\@dblfptop}{0pt}
+\makeatother
+
+\title{Residual-Differential Variable-Slot MAC for Periodic State Broadcast in Mobile UUV Formations}
+
+\author{Anonymous Authors%
+\thanks{Manuscript submitted for review.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Periodic state broadcast in a mobile unmanned underwater vehicle (UUV) formation requires every member to deliver one fresh packet directly to all peers in each cycle. Deterministic propagation schedules are vulnerable to timing mismatch when multipath, non-line-of-sight propagation, and time-varying delay residuals coexist. This paper presents residual-differential variable-slot MAC (RDVS-MAC). Aligned residual observations define directed transition samples, empirical upper quantiles assign nonuniform intervals, and the resulting costs support joint cyclic-order and interval optimization. WOA--Bellhop evidence and continuous-time packet experiments compare RDVS-MAC with Aloha, Fixed-TDMA, and AST-TDMA and AB-MAC scheduling cores using standard MAC metrics. At 20 nodes and residual severity $\eta=0.6$, RDVS-MAC reduces collision from 5.88\% to 0.60\% and raises PDR from 93.97\% to 99.35\% relative to AB-MAC scheduling core, while its update interval increases from 43.42 to 50.18 s. Across the tested severity range, RDVS keeps collision below 0.7\% and PDR near 99.3\%; residual-aware order shortens empirical-cost frames by 6.82\% in Late-Multipath and 14.06\% in Persistent-NLOS relative to geometry order. The results establish a reliability-oriented operating point and quantify its conservative cycle-time cost.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Underwater acoustic networks, unmanned underwater vehicles, medium access control, broadcast scheduling, empirical quantiles, variable-slot scheduling.
+\end{IEEEkeywords}
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/system_model}
+\input{sections/method}
+\input{sections/evaluation}
+\clearpage
+\input{sections/conclusion}
+
+\appendices
+\input{appendices/proofs}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

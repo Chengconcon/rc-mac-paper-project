@@ -1,0 +1,57 @@
+\section{System Model and Problem Formulation}
+\label{sec:system}
+
+\subsection{Periodic Direct All-Member Broadcast}
+
+Consider a formation $\mathcal V=\{1,\ldots,N\}$. In each cycle, node $i$ generates one $L$-bit state packet and transmits it once. Every node $k\ne i$ is an intended receiver. Nodes are half duplex, and one acoustic transmission occupies $T_p=L/R$ seconds at data rate $R$. The switching allowance is $T_{sw}$. A schedule consists of a cyclic permutation $\boldsymbol\pi=(\pi_1,\ldots,\pi_N)$, transmission starts $\mathbf s=(s_1,\ldots,s_N)$, and frame length $F$. We set $s_{\pi_1}=0$ without loss of generality. A control stage of measured duration $T_{ctrl}$ follows the data frame, so the actual cycle duration is
+\begin{equation}
+T_{cyc}=F+T_{ctrl}.
+\label{eq:cycle}
+\end{equation}
+The control duration enters adjacent-cycle packet settlement and all time-normalized metrics. Because $T_{ctrl}$ is fixed for a given formation and update period, minimizing $F$ also minimizes $T_{cyc}$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig1_broadcast_scenario.pdf}
+\caption{Periodic direct all-member broadcast. Consecutive transmitters create common-receiver window-separation constraints and a half-duplex constraint at the next transmitter.}
+\label{fig:scenario}
+\end{figure*}
+
+\subsection{Directed Propagation and Reception Windows}
+
+Let $d_{ik}$ be the nominal first-arrival delay from $i$ to $k$, obtained from the current geometry and acoustic propagation model. Let $w_{ik}\ge0$ be the link-specific multipath extension. The realized delay in cycle $t$ is
+\begin{equation}
+\widetilde d_{ik,t}=d_{ik}+r_{ik,t},
+\label{eq:residual}
+\end{equation}
+where $r_{ik,t}$ is the directed residual. The reception interval at $k$ for node $i$ is
+\begin{equation}
+\mathcal I_{ik,t}=
+[s_i+\widetilde d_{ik,t},\;s_i+\widetilde d_{ik,t}+T_p+w_{ik}].
+\label{eq:window}
+\end{equation}
+
+For adjacent transmitters $i$ and $j$, define $\Delta_{ij}=s_j-s_i$ within the unwrapped cycle. At a common receiver $k\notin\{i,j\}$, placing $j$'s reception after $i$'s requires
+\begin{align}
+\Delta_{ij}&\ge T_p+w_{ik}+d_{ik}-d_{jk}
++r_{ik,t}-r_{jk,t}\nonumber\\
+&\triangleq Y^{(k)}_{ij,t}.
+\label{eq:common}
+\end{align}
+Node $j$ must also finish receiving node $i$'s packet before switching to transmission:
+\begin{equation}
+\Delta_{ij}\ge T_p+w_{ij}+d_{ij}+r_{ij,t}+T_{sw}
+\triangleq Y^{(hd)}_{ij,t}.
+\label{eq:hd}
+\end{equation}
+Hardware additionally imposes $\Delta_{ij}\ge T_p+T_{sw}$. The complete random transition requirement is
+\begin{equation}
+Y_{ij,t}=\max\!\left\{T_p+T_{sw},Y^{(hd)}_{ij,t},
+\max_{k\in\mathcal V\setminus\{i,j\}}Y^{(k)}_{ij,t}\right\}.
+\label{eq:transition}
+\end{equation}
+Equation~\eqref{eq:transition} preserves the dependence among all constraints associated with one transition. A receiver-common component in $r_{ik,t}$ and $r_{jk,t}$ cancels in \eqref{eq:common}; estimating the two links independently loses this cancellation.
+
+\subsection{Design Objective}
+
+The scheduler constructs one deterministic interval cost for each ordered pair from past samples of \eqref{eq:transition}. For a selected tail parameter $\alpha$, the design minimizes $F$ jointly over the cyclic order and starts while assigning every adjacent transition, including the wrap to the next cycle, at least its directed cost. Transition violations describe interval mismatch, whereas packet loss can additionally result from SINR, capture, multipath, and half-duplex reception. The packet-level evaluation reports these effects separately.
