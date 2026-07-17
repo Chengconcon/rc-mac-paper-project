@@ -1,0 +1,231 @@
+{
+  "stage_a": {
+    "NSPP-style Gaussian scheduler": {
+      "alpha": 0.12,
+      "feasible": true,
+      "calibration_means": {
+        "all_member_throughput_packets_per_s_per_node": 0.016050000000000002,
+        "average_aoi_s": 51.277716147862634,
+        "scheduling_conflict_rate": 0.009068527913014063,
+        "packet_delivery_ratio": 0.9923275309278203,
+        "control_overhead_s": 0.752
+      }
+    },
+    "RDVS-MAC": {
+      "alpha": 0.05,
+      "feasible": true,
+      "calibration_means": {
+        "all_member_throughput_packets_per_s_per_node": 0.015088888888888891,
+        "average_aoi_s": 53.64118447592589,
+        "scheduling_conflict_rate": 0.007620882484154835,
+        "packet_delivery_ratio": 0.9944895220391562,
+        "control_overhead_s": 0.752
+      }
+    }
+  },
+  "selection_rule": {
+    "pdr_min": 0.99,
+    "conflict_max": 0.01,
+    "primary": "maximize all-member throughput",
+    "tie": "within 1% throughput, minimize AoI then overhead"
+  },
+  "aloha": {
+    "backoff_window_s": 42.0,
+    "calibration_means": {
+      "all_member_throughput_packets_per_s_per_node": 0.0030722222222222223,
+      "average_aoi_s": 104.4440487941446,
+      "scheduling_conflict_rate": 0.6969342105263158,
+      "packet_delivery_ratio": 0.40800000000000003,
+      "control_overhead_s": 0.0
+    }
+  },
+  "rdvs_selected": {
+    "history_frames": 48,
+    "minimum_transition_samples": 12,
+    "schedule_update_period": 8,
+    "fallback_margin_s": 0.0,
+    "alpha": 0.04
+  },
+  "stage_b_records": [
+    {
+      "stage": 1,
+      "parameter": "history_frames",
+      "selected": 48,
+      "feasible": true,
+      "means": {
+        "all_member_throughput_packets_per_s_per_node": 0.015755555555555557,
+        "average_aoi_s": 51.94661505694582,
+        "scheduling_conflict_rate": 0.009353774923020506,
+        "packet_delivery_ratio": 0.9930323882559042,
+        "control_overhead_s": 0.752
+      }
+    },
+    {
+      "stage": 2,
+      "parameter": "minimum_transition_samples",
+      "selected": 12,
+      "feasible": true,
+      "means": {
+        "all_member_throughput_packets_per_s_per_node": 0.015755555555555557,
+        "average_aoi_s": 51.94661505694582,
+        "scheduling_conflict_rate": 0.009353774923020506,
+        "packet_delivery_ratio": 0.9930323882559042,
+        "control_overhead_s": 0.752
+      }
+    },
+    {
+      "stage": 3,
+      "parameter": "schedule_update_period",
+      "selected": 8,
+      "feasible": true,
+      "means": {
+        "all_member_throughput_packets_per_s_per_node": 0.015755555555555557,
+        "average_aoi_s": 51.94661505694577,
+        "scheduling_conflict_rate": 0.009353774923020506,
+        "packet_delivery_ratio": 0.9930323882559042,
+        "control_overhead_s": 0.49866666666666665
+      }
+    },
+    {
+      "stage": 4,
+      "parameter": "fallback_margin_s",
+      "selected": 0.0,
+      "feasible": true,
+      "means": {
+        "all_member_throughput_packets_per_s_per_node": 0.015755555555555557,
+        "average_aoi_s": 51.94661505694577,
+        "scheduling_conflict_rate": 0.009353774923020506,
+        "packet_delivery_ratio": 0.9930323882559042,
+        "control_overhead_s": 0.49866666666666665
+      }
+    },
+    {
+      "stage": 5,
+      "parameter": "alpha",
+      "selected": 0.03,
+      "feasible": true,
+      "means": {
+        "all_member_throughput_packets_per_s_per_node": 0.0149,
+        "average_aoi_s": 54.2041907402933,
+        "scheduling_conflict_rate": 0.006864571121265541,
+        "packet_delivery_ratio": 0.9947428927754958,
+        "control_overhead_s": 0.49866666666666665
+      }
+    }
+  ],
+  "nspp_selected": {
+    "history_frames": 192,
+    "minimum_transition_samples": 12,
+    "schedule_update_period": 8,
+    "fallback_margin_s": 0.0,
+    "alpha": 0.14
+  },
+  "nspp_stage_b_records": [
+    {
+      "stage": 1,
+      "parameter": "history_frames",
+      "selected": 192,
+      "feasible": true,
+      "means": {
+        "all_member_throughput_packets_per_s_per_node": 0.016,
+        "average_aoi_s": 51.263617300338716,
+        "scheduling_conflict_rate": 0.008815614094225436,
+        "packet_delivery_ratio": 0.9922774785560515,
+        "control_overhead_s": 0.752
+      }
+    },
+    {
+      "stage": 2,
+      "parameter": "minimum_transition_samples",
+      "selected": 12,
+      "feasible": true,
+      "means": {
+        "all_member_throughput_packets_per_s_per_node": 0.016,
+        "average_aoi_s": 51.263617300338716,
+        "scheduling_conflict_rate": 0.008815614094225436,
+        "packet_delivery_ratio": 0.9922774785560515,
+        "control_overhead_s": 0.752
+      }
+    },
+    {
+      "stage": 3,
+      "parameter": "schedule_update_period",
+      "selected": 8,
+      "feasible": true,
+      "means": {
+        "all_member_throughput_packets_per_s_per_node": 0.016,
+        "average_aoi_s": 51.26361730033866,
+        "scheduling_conflict_rate": 0.008815614094225436,
+        "packet_delivery_ratio": 0.9922774785560515,
+        "control_overhead_s": 0.49866666666666665
+      }
+    },
+    {
+      "stage": 4,
+      "parameter": "fallback_margin_s",
+      "selected": 0.0,
+      "feasible": true,
+      "means": {
+        "all_member_throughput_packets_per_s_per_node": 0.016,
+        "average_aoi_s": 51.26361730033866,
+        "scheduling_conflict_rate": 0.008815614094225436,
+        "packet_delivery_ratio": 0.9922774785560515,
+        "control_overhead_s": 0.49866666666666665
+      }
+    },
+    {
+      "stage": 5,
+      "parameter": "alpha",
+      "selected": 0.12,
+      "feasible": true,
+      "means": {
+        "all_member_throughput_packets_per_s_per_node": 0.016050000000000002,
+        "average_aoi_s": 51.27771614786258,
+        "scheduling_conflict_rate": 0.009068527913014063,
+        "packet_delivery_ratio": 0.9923275309278203,
+        "control_overhead_s": 0.49866666666666665
+      }
+    }
+  ],
+  "boundary_refinement": {
+    "RDVS-MAC": {
+      "alpha": 0.04,
+      "feasible": true,
+      "calibration_means": {
+        "all_member_throughput_packets_per_s_per_node": 0.0154,
+        "average_aoi_s": 52.71976454993471,
+        "scheduling_conflict_rate": 0.008340477551165244,
+        "packet_delivery_ratio": 0.9935976511547855,
+        "control_overhead_s": 0.49866666666666665
+      },
+      "candidate_grid": [
+        0.03,
+        0.035,
+        0.04,
+        0.045,
+        0.05,
+        0.055,
+        0.06
+      ]
+    },
+    "NSPP-style Gaussian scheduler": {
+      "alpha": 0.14,
+      "feasible": true,
+      "calibration_means": {
+        "all_member_throughput_packets_per_s_per_node": 0.016283333333333334,
+        "average_aoi_s": 50.748944828150265,
+        "scheduling_conflict_rate": 0.009278576575431593,
+        "packet_delivery_ratio": 0.9922226081439376,
+        "control_overhead_s": 0.49866666666666665
+      },
+      "candidate_grid": [
+        0.1,
+        0.11,
+        0.12,
+        0.13,
+        0.14,
+        0.15
+      ]
+    }
+  }
+}

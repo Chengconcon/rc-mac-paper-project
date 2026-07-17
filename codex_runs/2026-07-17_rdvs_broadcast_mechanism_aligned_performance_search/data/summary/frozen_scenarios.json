@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    "Gaussian Model-Matched",
+    "Common-Mode Dominant",
+    "Skewed Late-Multipath",
+    "Compound Persistent-NLOS"
+  ],
+  "all_seed_gates_pass": {
+    "Gaussian Model-Matched": true,
+    "Common-Mode Dominant": true,
+    "Skewed Late-Multipath": true,
+    "Compound Persistent-NLOS": true
+  },
+  "diagnostic_file": "data/summary/scenario_diagnostics_summary.csv",
+  "truth_factors_held_fixed": [
+    "WOA-Bellhop directed geometry and powers",
+    "packet size and data rate",
+    "target SNR and PER model",
+    "traffic generation process"
+  ]
+}

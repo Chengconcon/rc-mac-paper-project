@@ -1,0 +1,185 @@
+experiment,group_key,group_value,comparator,metric,mean_rdvs_minus_comparator,ci95_low,ci95_high,ci_excludes_zero,inference_unit,paired_seeds
+fig3_scale,node_count,5,AB-MAC scheduling core,all_member_throughput_packets_per_s_per_node,0.008911111111111121,0.008677777777777772,0.00912222222222226,True,seed,10
+fig3_scale,node_count,5,AB-MAC scheduling core,average_aoi_s,-8.904432256411082,-9.349287367385973,-8.403828755177638,True,seed,10
+fig3_scale,node_count,5,AB-MAC scheduling core,scheduling_conflict_rate,-0.10124999999999999,-0.10375000000000001,-0.0985,True,seed,10
+fig3_scale,node_count,5,AB-MAC scheduling core,packet_delivery_ratio,0.10200000000000001,0.09875000000000002,0.10475000000000004,True,seed,10
+fig3_scale,node_count,5,AST-TDMA scheduling core,all_member_throughput_packets_per_s_per_node,0.009077777777777782,0.0088,0.009366666666666681,True,seed,10
+fig3_scale,node_count,5,AST-TDMA scheduling core,average_aoi_s,-9.658966463846518,-11.160995512015242,-8.31568136667385,True,seed,10
+fig3_scale,node_count,5,AST-TDMA scheduling core,scheduling_conflict_rate,-0.10474999999999998,-0.10874999999999999,-0.1005,True,seed,10
+fig3_scale,node_count,5,AST-TDMA scheduling core,packet_delivery_ratio,0.10400000000000002,0.10037500000000002,0.10775000000000004,True,seed,10
+fig3_scale,node_count,5,Aloha,all_member_throughput_packets_per_s_per_node,0.0063333333333333314,0.005666666666666671,0.0069111111111110814,True,seed,10
+fig3_scale,node_count,5,Aloha,average_aoi_s,-23.7170382857236,-24.70187259529533,-22.814359519056424,True,seed,10
+fig3_scale,node_count,5,Aloha,scheduling_conflict_rate,-0.19787499999999997,-0.21525,-0.17825000000000002,True,seed,10
+fig3_scale,node_count,5,Aloha,packet_delivery_ratio,0.174375,0.157,0.19025,True,seed,10
+fig3_scale,node_count,5,Fixed-TDMA,all_member_throughput_packets_per_s_per_node,-0.0005555555555555397,-0.0008222222222221898,-0.0003222222222221901,True,seed,10
+fig3_scale,node_count,5,Fixed-TDMA,average_aoi_s,-0.8373959593374352,-1.0578123918921,-0.60705737863719,True,seed,10
+fig3_scale,node_count,5,Fixed-TDMA,scheduling_conflict_rate,0.00825,0.004625000000000001,0.012,True,seed,10
+fig3_scale,node_count,5,Fixed-TDMA,packet_delivery_ratio,-0.006374999999999987,-0.009250000000000003,-0.0037499999999999756,True,seed,10
+fig3_scale,node_count,5,NSPP-style Gaussian scheduler,all_member_throughput_packets_per_s_per_node,-0.00020000000000000017,-0.00042222222222222037,1.1111111111099941e-05,False,seed,10
+fig3_scale,node_count,5,NSPP-style Gaussian scheduler,average_aoi_s,0.08260153628528819,-0.17639429444220503,0.3566053959489953,False,seed,10
+fig3_scale,node_count,5,NSPP-style Gaussian scheduler,scheduling_conflict_rate,0.0022500000000000007,3.4694469519536144e-19,0.004625000000000001,True,seed,10
+fig3_scale,node_count,5,NSPP-style Gaussian scheduler,packet_delivery_ratio,-0.0020000000000000018,-0.0045000000000000265,0.0005000000000000115,False,seed,10
+fig3_scale,node_count,10,AB-MAC scheduling core,all_member_throughput_packets_per_s_per_node,0.01049444444444446,0.010288888888888922,0.010688888888888911,True,seed,10
+fig3_scale,node_count,10,AB-MAC scheduling core,average_aoi_s,-2.3903959743573515,-2.69245511928237,-2.079652260698851,True,seed,10
+fig3_scale,node_count,10,AB-MAC scheduling core,scheduling_conflict_rate,-0.06247222222222223,-0.06483333333333334,-0.059721527777777776,True,seed,10
+fig3_scale,node_count,10,AB-MAC scheduling core,packet_delivery_ratio,0.06080555555555554,0.05886111111111111,0.06238888888888886,True,seed,10
+fig3_scale,node_count,10,AST-TDMA scheduling core,all_member_throughput_packets_per_s_per_node,0.010500000000000032,0.01032222222222225,0.010694444444444461,True,seed,10
+fig3_scale,node_count,10,AST-TDMA scheduling core,average_aoi_s,-2.3805181283981987,-2.7795058882360166,-1.9399920443119507,True,seed,10
+fig3_scale,node_count,10,AST-TDMA scheduling core,scheduling_conflict_rate,-0.06325000000000001,-0.06469444444444447,-0.06180555555555557,True,seed,10
+fig3_scale,node_count,10,AST-TDMA scheduling core,packet_delivery_ratio,0.06097222222222225,0.05963888888888893,0.06233333333333334,True,seed,10
+fig3_scale,node_count,10,Aloha,all_member_throughput_packets_per_s_per_node,0.01147777777777779,0.011038888888888891,0.0119166666666667,True,seed,10
+fig3_scale,node_count,10,Aloha,average_aoi_s,-32.66332483580067,-33.92029615534375,-31.453655809786046,True,seed,10
+fig3_scale,node_count,10,Aloha,scheduling_conflict_rate,-0.4165,-0.43105625,-0.40330555555555553,True,seed,10
+fig3_scale,node_count,10,Aloha,packet_delivery_ratio,0.3543333333333333,0.34152708333333326,0.36863888888888885,True,seed,10
+fig3_scale,node_count,10,Fixed-TDMA,all_member_throughput_packets_per_s_per_node,-0.00094999999999998,-0.00107777777777778,-0.0008333333333332901,True,seed,10
+fig3_scale,node_count,10,Fixed-TDMA,average_aoi_s,-2.0937334098396305,-2.327758463556452,-1.8626936796986258,True,seed,10
+fig3_scale,node_count,10,Fixed-TDMA,scheduling_conflict_rate,0.007638888888888901,0.00622222222222223,0.00908333333333336,True,seed,10
+fig3_scale,node_count,10,Fixed-TDMA,packet_delivery_ratio,-0.005750000000000033,-0.006722222222222208,-0.004833333333333389,True,seed,10
+fig3_scale,node_count,10,NSPP-style Gaussian scheduler,all_member_throughput_packets_per_s_per_node,-8.333333333332e-05,-0.0002444444444444402,8.33333333333703e-05,False,seed,10
+fig3_scale,node_count,10,NSPP-style Gaussian scheduler,average_aoi_s,0.1601375386781861,-0.08877723298349856,0.41989189786069253,False,seed,10
+fig3_scale,node_count,10,NSPP-style Gaussian scheduler,scheduling_conflict_rate,0.00013888888888890003,-0.0011666666666666498,0.0014722222222222302,False,seed,10
+fig3_scale,node_count,10,NSPP-style Gaussian scheduler,packet_delivery_ratio,-2.7777777777804325e-05,-0.0011666666666666492,0.001194444444444398,False,seed,10
+fig3_scale,node_count,15,AB-MAC scheduling core,all_member_throughput_packets_per_s_per_node,0.01126666666666665,0.010937037037037028,0.01161481481481479,True,seed,10
+fig3_scale,node_count,15,AB-MAC scheduling core,average_aoi_s,1.805308791832195,1.3486497962218196,2.241569990343655,True,seed,10
+fig3_scale,node_count,15,AB-MAC scheduling core,scheduling_conflict_rate,-0.05154761904761903,-0.05329761904761905,-0.04971428571428571,True,seed,10
+fig3_scale,node_count,15,AB-MAC scheduling core,packet_delivery_ratio,0.04907142857142858,0.047500000000000056,0.050655059523809554,True,seed,10
+fig3_scale,node_count,15,AST-TDMA scheduling core,all_member_throughput_packets_per_s_per_node,0.01124814814814815,0.01095555555555556,0.01157037037037035,True,seed,10
+fig3_scale,node_count,15,AST-TDMA scheduling core,average_aoi_s,1.9236491765058403,1.604051452646136,2.2667704507360846,True,seed,10
+fig3_scale,node_count,15,AST-TDMA scheduling core,scheduling_conflict_rate,-0.05094047619047619,-0.0526190476190476,-0.04941666666666668,True,seed,10
+fig3_scale,node_count,15,AST-TDMA scheduling core,packet_delivery_ratio,0.04907142857142856,0.047523809523809565,0.050726190476190404,True,seed,10
+fig3_scale,node_count,15,Aloha,all_member_throughput_packets_per_s_per_node,0.014833333333333332,0.01451481481481481,0.015166666666666667,True,seed,10
+fig3_scale,node_count,15,Aloha,average_aoi_s,-41.11257040021367,-43.49492783584994,-38.73359530717337,True,seed,10
+fig3_scale,node_count,15,Aloha,scheduling_conflict_rate,-0.5638809523809524,-0.5745000000000001,-0.5524642857142859,True,seed,10
+fig3_scale,node_count,15,Aloha,packet_delivery_ratio,0.47528571428571426,0.46410595238095226,0.4855241071428572,True,seed,10
+fig3_scale,node_count,15,Fixed-TDMA,all_member_throughput_packets_per_s_per_node,-0.0002999999999999999,-0.0005999999999999891,-1.851851851852013e-05,True,seed,10
+fig3_scale,node_count,15,Fixed-TDMA,average_aoi_s,-1.4705766410164245,-1.7795339161739023,-1.175991336233869,True,seed,10
+fig3_scale,node_count,15,Fixed-TDMA,scheduling_conflict_rate,0.0030595238095238197,0.0018690476190476202,0.004286011904761924,True,seed,10
+fig3_scale,node_count,15,Fixed-TDMA,packet_delivery_ratio,-0.0016309523809523775,-0.0027261904761904264,-0.0005833333333333687,True,seed,10
+fig3_scale,node_count,15,NSPP-style Gaussian scheduler,all_member_throughput_packets_per_s_per_node,0.00012222222222221975,-6.29629629629605e-05,0.00030740740740739086,False,seed,10
+fig3_scale,node_count,15,NSPP-style Gaussian scheduler,average_aoi_s,1.0736181710659665,0.6659691283337082,1.420758624096296,True,seed,10
+fig3_scale,node_count,15,NSPP-style Gaussian scheduler,scheduling_conflict_rate,-0.0003809523809523702,-0.0015714285714285704,0.0009404761904762094,False,seed,10
+fig3_scale,node_count,15,NSPP-style Gaussian scheduler,packet_delivery_ratio,0.0010119047619047473,4.761904761899638e-05,0.001964285714285608,True,seed,10
+fig3_scale,node_count,20,AB-MAC scheduling core,all_member_throughput_packets_per_s_per_node,0.0069861111111111,0.00662222222222221,0.007377777777777758,True,seed,10
+fig3_scale,node_count,20,AB-MAC scheduling core,average_aoi_s,6.890683875675893,6.595355144653696,7.187572279981703,True,seed,10
+fig3_scale,node_count,20,AB-MAC scheduling core,scheduling_conflict_rate,-0.04362691248952367,-0.04532629017504624,-0.041511341420077966,True,seed,10
+fig3_scale,node_count,20,AB-MAC scheduling core,packet_delivery_ratio,0.04174119243638028,0.04009139268751023,0.04305549623689342,True,seed,10
+fig3_scale,node_count,20,AST-TDMA scheduling core,all_member_throughput_packets_per_s_per_node,0.007138888888888889,0.00679444444444445,0.007441666666666661,True,seed,10
+fig3_scale,node_count,20,AST-TDMA scheduling core,average_aoi_s,6.927064339590234,6.67845332037427,7.244765469100642,True,seed,10
+fig3_scale,node_count,20,AST-TDMA scheduling core,scheduling_conflict_rate,-0.04358743880531313,-0.04537339757574218,-0.041762255148003496,True,seed,10
+fig3_scale,node_count,20,AST-TDMA scheduling core,packet_delivery_ratio,0.04180698191006449,0.04045297372995339,0.04303812708052012,True,seed,10
+fig3_scale,node_count,20,Aloha,all_member_throughput_packets_per_s_per_node,0.01233333333333335,0.012169444444444469,0.012513888888888889,True,seed,10
+fig3_scale,node_count,20,Aloha,average_aoi_s,-55.48654401821651,-57.79179065066158,-53.21538163295077,True,seed,10
+fig3_scale,node_count,20,Aloha,scheduling_conflict_rate,-0.6876663861737343,-0.695105647103944,-0.6799517976195907,True,seed,10
+fig3_scale,node_count,20,Aloha,packet_delivery_ratio,0.5834780345416434,0.5755059787053077,0.5910243314752818,True,seed,10
+fig3_scale,node_count,20,Fixed-TDMA,all_member_throughput_packets_per_s_per_node,0.0004944444444444394,0.00027777777777778965,0.0006722222222221994,True,seed,10
+fig3_scale,node_count,20,Fixed-TDMA,average_aoi_s,-0.805424309543963,-1.0071457840611167,-0.5868185528753805,True,seed,10
+fig3_scale,node_count,20,Fixed-TDMA,scheduling_conflict_rate,0.0016972422682316301,0.0004839487199846253,0.0033877246013246003,True,seed,10
+fig3_scale,node_count,20,Fixed-TDMA,packet_delivery_ratio,7.937647262983294e-05,-0.0011382575945314802,0.0009117487986075109,False,seed,10
+fig3_scale,node_count,20,NSPP-style Gaussian scheduler,all_member_throughput_packets_per_s_per_node,-0.0007916666666666506,-0.0010249999999999606,-0.0005500000000000005,True,seed,10
+fig3_scale,node_count,20,NSPP-style Gaussian scheduler,average_aoi_s,1.9677600739302108,1.681019082203147,2.2622864023854516,True,seed,10
+fig3_scale,node_count,20,NSPP-style Gaussian scheduler,scheduling_conflict_rate,-0.00071340045367877,-0.002033248461218779,0.0007161798451355589,False,seed,10
+fig3_scale,node_count,20,NSPP-style Gaussian scheduler,packet_delivery_ratio,0.001863829255828142,0.0006550734368842618,0.002874986170455108,True,seed,10
+fig3_scale,node_count,25,AB-MAC scheduling core,all_member_throughput_packets_per_s_per_node,0.0037200000000000206,0.0035377777777778007,0.00390666666666671,True,seed,10
+fig3_scale,node_count,25,AB-MAC scheduling core,average_aoi_s,11.889139865189389,11.422564688595347,12.342136588734638,True,seed,10
+fig3_scale,node_count,25,AB-MAC scheduling core,scheduling_conflict_rate,-0.046830368976390466,-0.04755781069766211,-0.04608870547099237,True,seed,10
+fig3_scale,node_count,25,AB-MAC scheduling core,packet_delivery_ratio,0.04036539099009251,0.0395306668313827,0.04122299835021904,True,seed,10
+fig3_scale,node_count,25,AST-TDMA scheduling core,all_member_throughput_packets_per_s_per_node,0.0037200000000000206,0.0035400000000000305,0.00390888888888893,True,seed,10
+fig3_scale,node_count,25,AST-TDMA scheduling core,average_aoi_s,11.889139865189398,11.41154761267709,12.34052816335556,True,seed,10
+fig3_scale,node_count,25,AST-TDMA scheduling core,scheduling_conflict_rate,-0.046830368976390466,-0.047592900991940544,-0.04608686193150137,True,seed,10
+fig3_scale,node_count,25,AST-TDMA scheduling core,packet_delivery_ratio,0.04036539099009251,0.03953316070025786,0.04119473615996817,True,seed,10
+fig3_scale,node_count,25,Aloha,all_member_throughput_packets_per_s_per_node,0.0099,0.00975333333333331,0.010035555555555572,True,seed,10
+fig3_scale,node_count,25,Aloha,average_aoi_s,-73.99172629996298,-76.70200211158867,-71.30669534785157,True,seed,10
+fig3_scale,node_count,25,Aloha,scheduling_conflict_rate,-0.7724450798607443,-0.7780877321577004,-0.7668681677194568,True,seed,10
+fig3_scale,node_count,25,Aloha,packet_delivery_ratio,0.6625113093574395,0.6570097944534808,0.6683679809782284,True,seed,10
+fig3_scale,node_count,25,Fixed-TDMA,all_member_throughput_packets_per_s_per_node,-0.00031333333333331966,-0.0004711111111110998,-0.0001199999999999795,True,seed,10
+fig3_scale,node_count,25,Fixed-TDMA,average_aoi_s,1.2119271868942036,0.7016005682224272,1.6914049106112095,True,seed,10
+fig3_scale,node_count,25,Fixed-TDMA,scheduling_conflict_rate,0.00098156901719778,0.00020278829415876698,0.0017772134045415493,True,seed,10
+fig3_scale,node_count,25,Fixed-TDMA,packet_delivery_ratio,8.194427807434179e-05,-0.00046967494890961994,0.0006498217413856477,False,seed,10
+fig3_scale,node_count,25,NSPP-style Gaussian scheduler,all_member_throughput_packets_per_s_per_node,-0.0006933333333333196,-0.0008333333333333295,-0.0005533333333333096,True,seed,10
+fig3_scale,node_count,25,NSPP-style Gaussian scheduler,average_aoi_s,3.149846789905811,2.536091430333742,3.728822993576508,True,seed,10
+fig3_scale,node_count,25,NSPP-style Gaussian scheduler,scheduling_conflict_rate,-0.0024710690124189498,-0.0038614721442288336,-0.0011686077881553718,True,seed,10
+fig3_scale,node_count,25,NSPP-style Gaussian scheduler,packet_delivery_ratio,0.0026883279248366976,0.0018637562178418752,0.0035435809886503944,True,seed,10
+fig3_scale,node_count,30,AB-MAC scheduling core,all_member_throughput_packets_per_s_per_node,0.00201296296296295,0.0018999537037036845,0.002124074074074069,True,seed,10
+fig3_scale,node_count,30,AB-MAC scheduling core,average_aoi_s,16.24885963693909,16.010871041522144,16.507536383200023,True,seed,10
+fig3_scale,node_count,30,AB-MAC scheduling core,scheduling_conflict_rate,-0.04421982627186963,-0.04508177269891197,-0.043408224722171485,True,seed,10
+fig3_scale,node_count,30,AB-MAC scheduling core,packet_delivery_ratio,0.03546095119891786,0.03488939815513036,0.03612041451508527,True,seed,10
+fig3_scale,node_count,30,AST-TDMA scheduling core,all_member_throughput_packets_per_s_per_node,0.00201296296296295,0.0019000000000000002,0.0021259259259258606,True,seed,10
+fig3_scale,node_count,30,AST-TDMA scheduling core,average_aoi_s,16.24885963693909,16.010960550634938,16.50785510048782,True,seed,10
+fig3_scale,node_count,30,AST-TDMA scheduling core,scheduling_conflict_rate,-0.04421982627186963,-0.045062746743981606,-0.04341539417026151,True,seed,10
+fig3_scale,node_count,30,AST-TDMA scheduling core,packet_delivery_ratio,0.03546095119891786,0.03488081087244004,0.03612128042335882,True,seed,10
+fig3_scale,node_count,30,Aloha,all_member_throughput_packets_per_s_per_node,0.008446296296296289,0.00833148148148149,0.008553703703703699,True,seed,10
+fig3_scale,node_count,30,Aloha,average_aoi_s,-98.89645855608862,-101.94846277820537,-95.95853796176175,True,seed,10
+fig3_scale,node_count,30,Aloha,scheduling_conflict_rate,-0.8320930856391648,-0.8355452163344141,-0.8284836346914182,True,seed,10
+fig3_scale,node_count,30,Aloha,packet_delivery_ratio,0.7247659135213821,0.7212976468326243,0.7279222852721647,True,seed,10
+fig3_scale,node_count,30,Fixed-TDMA,all_member_throughput_packets_per_s_per_node,-0.00013703703703705025,-0.00031666666666667966,1.4814814814819757e-05,False,seed,10
+fig3_scale,node_count,30,Fixed-TDMA,average_aoi_s,0.5113340107022054,0.2594401449969949,0.7589414067002014,True,seed,10
+fig3_scale,node_count,30,Fixed-TDMA,scheduling_conflict_rate,-0.0004399261540155598,-0.0012385880907227098,0.0005545123914059217,False,seed,10
+fig3_scale,node_count,30,Fixed-TDMA,packet_delivery_ratio,0.0015370994758257873,0.0007822016426392328,0.0021671155506425344,True,seed,10
+fig3_scale,node_count,30,NSPP-style Gaussian scheduler,all_member_throughput_packets_per_s_per_node,-0.00042777777777777,-0.00054629629629631,-0.0003129629629629692,True,seed,10
+fig3_scale,node_count,30,NSPP-style Gaussian scheduler,average_aoi_s,3.8549056532746833,3.455879599762726,4.255375815113771,True,seed,10
+fig3_scale,node_count,30,NSPP-style Gaussian scheduler,scheduling_conflict_rate,-0.0023547805702615696,-0.003310281488329019,-0.0013372187873534978,True,seed,10
+fig3_scale,node_count,30,NSPP-style Gaussian scheduler,packet_delivery_ratio,0.0029955087183147653,0.002253438037801858,0.0036680144723659535,True,seed,10
+fig4_mechanism,condition,Common-Mode Dominant,AB-MAC scheduling core,all_member_throughput_packets_per_s_per_node,0.00933055555555555,0.009086041666666649,0.009588888888888852,True,seed,10
+fig4_mechanism,condition,Common-Mode Dominant,AB-MAC scheduling core,average_aoi_s,-1.1513823260231155,-1.262624146871487,-1.0375247848702533,True,seed,10
+fig4_mechanism,condition,Common-Mode Dominant,AB-MAC scheduling core,scheduling_conflict_rate,-0.022493421052631583,-0.02311200657894739,-0.02191447368421051,True,seed,10
+fig4_mechanism,condition,Common-Mode Dominant,AB-MAC scheduling core,packet_delivery_ratio,0.022250000000000037,0.021651315789473703,0.022901315789473697,True,seed,10
+fig4_mechanism,condition,Common-Mode Dominant,AST-TDMA scheduling core,all_member_throughput_packets_per_s_per_node,0.009347222222222222,0.009100000000000021,0.009613958333333334,True,seed,10
+fig4_mechanism,condition,Common-Mode Dominant,AST-TDMA scheduling core,average_aoi_s,-1.186945506961242,-1.2780115060858919,-1.0911559788830143,True,seed,10
+fig4_mechanism,condition,Common-Mode Dominant,AST-TDMA scheduling core,scheduling_conflict_rate,-0.02240131578947368,-0.02302631578947369,-0.02183536184210524,True,seed,10
+fig4_mechanism,condition,Common-Mode Dominant,AST-TDMA scheduling core,packet_delivery_ratio,0.02228289473684212,0.021697368421052653,0.022901315789473665,True,seed,10
+fig4_mechanism,condition,Common-Mode Dominant,Fixed-TDMA,all_member_throughput_packets_per_s_per_node,0.004163888888888891,0.00406388888888889,0.004269444444444432,True,seed,10
+fig4_mechanism,condition,Common-Mode Dominant,Fixed-TDMA,average_aoi_s,-9.951569830331442,-10.012146666082344,-9.896556651820053,True,seed,10
+fig4_mechanism,condition,Common-Mode Dominant,Fixed-TDMA,scheduling_conflict_rate,0.00290789473684206,0.00266447368421048,0.003118421052631521,True,seed,10
+fig4_mechanism,condition,Common-Mode Dominant,Fixed-TDMA,packet_delivery_ratio,-0.0029672359707215044,-0.003195748736493567,-0.0027216800278842762,True,seed,10
+fig4_mechanism,condition,Common-Mode Dominant,NSPP-style Gaussian scheduler,all_member_throughput_packets_per_s_per_node,0.0018138888888888916,0.0015805555555555514,0.002052777777777772,True,seed,10
+fig4_mechanism,condition,Common-Mode Dominant,NSPP-style Gaussian scheduler,average_aoi_s,-0.006641594776405668,-0.12280222163980091,0.11852302456052592,False,seed,10
+fig4_mechanism,condition,Common-Mode Dominant,NSPP-style Gaussian scheduler,scheduling_conflict_rate,-0.00436842105263156,-0.00489473684210523,-0.0038486842105263,True,seed,10
+fig4_mechanism,condition,Common-Mode Dominant,NSPP-style Gaussian scheduler,packet_delivery_ratio,0.004328947368421055,0.003789473684210476,0.0048815789473683705,True,seed,10
+fig4_mechanism,condition,Compound Persistent-NLOS,AB-MAC scheduling core,all_member_throughput_packets_per_s_per_node,0.01277777777777779,0.0125166666666667,0.013058333333333342,True,seed,10
+fig4_mechanism,condition,Compound Persistent-NLOS,AB-MAC scheduling core,average_aoi_s,-3.043793104712063,-3.1960487297253075,-2.9175500686332616,True,seed,10
+fig4_mechanism,condition,Compound Persistent-NLOS,AB-MAC scheduling core,scheduling_conflict_rate,-0.030539473684210523,-0.03121052631578945,-0.02992105263157894,True,seed,10
+fig4_mechanism,condition,Compound Persistent-NLOS,AB-MAC scheduling core,packet_delivery_ratio,0.030480263157894726,0.029887993421052594,0.031151315789473655,True,seed,10
+fig4_mechanism,condition,Compound Persistent-NLOS,AST-TDMA scheduling core,all_member_throughput_packets_per_s_per_node,0.01313333333333333,0.01287222222222222,0.013400069444444444,True,seed,10
+fig4_mechanism,condition,Compound Persistent-NLOS,AST-TDMA scheduling core,average_aoi_s,-3.2296317853087757,-3.420428079619392,-3.0434021346838764,True,seed,10
+fig4_mechanism,condition,Compound Persistent-NLOS,AST-TDMA scheduling core,scheduling_conflict_rate,-0.031684210526315794,-0.03236842105263159,-0.031006578947368423,True,seed,10
+fig4_mechanism,condition,Compound Persistent-NLOS,AST-TDMA scheduling core,packet_delivery_ratio,0.031374999999999986,0.030671052631578922,0.03205263157894735,True,seed,10
+fig4_mechanism,condition,Compound Persistent-NLOS,Fixed-TDMA,all_member_throughput_packets_per_s_per_node,0.00406944444444445,0.003888819444444447,0.004230555555555571,True,seed,10
+fig4_mechanism,condition,Compound Persistent-NLOS,Fixed-TDMA,average_aoi_s,-10.007971303712456,-10.023138167972098,-9.994817606769145,True,seed,10
+fig4_mechanism,condition,Compound Persistent-NLOS,Fixed-TDMA,scheduling_conflict_rate,0.00313157894736837,0.00271052631578942,0.00360526315789468,True,seed,10
+fig4_mechanism,condition,Compound Persistent-NLOS,Fixed-TDMA,packet_delivery_ratio,-0.0031974991286162547,-0.0036297936998954785,-0.0028073806204252467,True,seed,10
+fig4_mechanism,condition,Compound Persistent-NLOS,NSPP-style Gaussian scheduler,all_member_throughput_packets_per_s_per_node,0.001363888888888881,0.001102777777777781,0.0016222222222222115,True,seed,10
+fig4_mechanism,condition,Compound Persistent-NLOS,NSPP-style Gaussian scheduler,average_aoi_s,0.037805580802276494,0.004193779279739828,0.07405906486185322,True,seed,10
+fig4_mechanism,condition,Compound Persistent-NLOS,NSPP-style Gaussian scheduler,scheduling_conflict_rate,-0.00330263157894735,-0.003914473684210501,-0.0026710526315789304,True,seed,10
+fig4_mechanism,condition,Compound Persistent-NLOS,NSPP-style Gaussian scheduler,packet_delivery_ratio,0.0032631578947368125,0.0026315789473683737,0.0038749999999999505,True,seed,10
+fig4_mechanism,condition,Gaussian Model-Matched,AB-MAC scheduling core,all_member_throughput_packets_per_s_per_node,0.009408333333333352,0.009175000000000011,0.009633333333333351,True,seed,10
+fig4_mechanism,condition,Gaussian Model-Matched,AB-MAC scheduling core,average_aoi_s,-1.8248413343168017,-1.9515197062517018,-1.7018181847064695,True,seed,10
+fig4_mechanism,condition,Gaussian Model-Matched,AB-MAC scheduling core,scheduling_conflict_rate,-0.02238815789473684,-0.022907894736842134,-0.02185526315789472,True,seed,10
+fig4_mechanism,condition,Gaussian Model-Matched,AB-MAC scheduling core,packet_delivery_ratio,0.02238815789473687,0.021809210526315827,0.022927631578947415,True,seed,10
+fig4_mechanism,condition,Gaussian Model-Matched,AST-TDMA scheduling core,all_member_throughput_packets_per_s_per_node,0.009186111111111112,0.00898888888888889,0.009388958333333343,True,seed,10
+fig4_mechanism,condition,Gaussian Model-Matched,AST-TDMA scheduling core,average_aoi_s,-1.7810896781624543,-1.8712097813332411,-1.6865176254031558,True,seed,10
+fig4_mechanism,condition,Gaussian Model-Matched,AST-TDMA scheduling core,scheduling_conflict_rate,-0.02188815789473686,-0.02236184210526319,-0.0214276315789474,True,seed,10
+fig4_mechanism,condition,Gaussian Model-Matched,AST-TDMA scheduling core,packet_delivery_ratio,0.02190131578947365,0.02146710526315786,0.022368421052631503,True,seed,10
+fig4_mechanism,condition,Gaussian Model-Matched,Fixed-TDMA,all_member_throughput_packets_per_s_per_node,0.004136111111111121,0.004008333333333331,0.0042527777777778,True,seed,10
+fig4_mechanism,condition,Gaussian Model-Matched,Fixed-TDMA,average_aoi_s,-10.587264492289787,-10.621687789144827,-10.54715576047106,True,seed,10
+fig4_mechanism,condition,Gaussian Model-Matched,Fixed-TDMA,scheduling_conflict_rate,0.0030131578947367897,0.0027368421052630996,0.0033355263157894303,True,seed,10
+fig4_mechanism,condition,Gaussian Model-Matched,Fixed-TDMA,packet_delivery_ratio,-0.003046183339142561,-0.0033447194144300978,-0.002778407110491465,True,seed,10
+fig4_mechanism,condition,Gaussian Model-Matched,NSPP-style Gaussian scheduler,all_member_throughput_packets_per_s_per_node,0.0018305555555555616,0.0015472222222222315,0.002133333333333312,True,seed,10
+fig4_mechanism,condition,Gaussian Model-Matched,NSPP-style Gaussian scheduler,average_aoi_s,-0.10133437754166649,-0.1435888803788665,-0.06659828710648065,True,seed,10
+fig4_mechanism,condition,Gaussian Model-Matched,NSPP-style Gaussian scheduler,scheduling_conflict_rate,-0.004348684210526309,-0.005078947368421049,-0.0036776315789473603,True,seed,10
+fig4_mechanism,condition,Gaussian Model-Matched,NSPP-style Gaussian scheduler,packet_delivery_ratio,0.004342105263157925,0.0036906249999999453,0.00504605263157899,True,seed,10
+fig4_mechanism,condition,Skewed Late-Multipath,AB-MAC scheduling core,all_member_throughput_packets_per_s_per_node,0.009641666666666661,0.00945000000000002,0.00983055555555553,True,seed,10
+fig4_mechanism,condition,Skewed Late-Multipath,AB-MAC scheduling core,average_aoi_s,12.585343560623278,12.303778073626296,12.883238935490418,True,seed,10
+fig4_mechanism,condition,Skewed Late-Multipath,AB-MAC scheduling core,scheduling_conflict_rate,-0.1240196680354192,-0.12641026280479248,-0.12145989117682562,True,seed,10
+fig4_mechanism,condition,Skewed Late-Multipath,AB-MAC scheduling core,packet_delivery_ratio,0.10551158525325746,0.1030528231540192,0.10789402153854664,True,seed,10
+fig4_mechanism,condition,Skewed Late-Multipath,AST-TDMA scheduling core,all_member_throughput_packets_per_s_per_node,0.00973333333333334,0.009483333333333349,0.00998055555555558,True,seed,10
+fig4_mechanism,condition,Skewed Late-Multipath,AST-TDMA scheduling core,average_aoi_s,12.449099039590982,12.114632969801091,12.767331052581556,True,seed,10
+fig4_mechanism,condition,Skewed Late-Multipath,AST-TDMA scheduling core,scheduling_conflict_rate,-0.12576308908805076,-0.1279373417619857,-0.12355123277538804,True,seed,10
+fig4_mechanism,condition,Skewed Late-Multipath,AST-TDMA scheduling core,packet_delivery_ratio,0.10686026946378377,0.10480895787623552,0.10880222263195502,True,seed,10
+fig4_mechanism,condition,Skewed Late-Multipath,Fixed-TDMA,all_member_throughput_packets_per_s_per_node,0.00081944444444444,0.0005499999999999996,0.0010861111111111204,True,seed,10
+fig4_mechanism,condition,Skewed Late-Multipath,Fixed-TDMA,average_aoi_s,7.074588931500965,6.765088571829241,7.389108229368459,True,seed,10
+fig4_mechanism,condition,Skewed Late-Multipath,Fixed-TDMA,scheduling_conflict_rate,-0.01954454604169312,-0.02116944729813429,-0.018262305344575267,True,seed,10
+fig4_mechanism,condition,Skewed Late-Multipath,Fixed-TDMA,packet_delivery_ratio,0.0164736364906224,0.015540539528557528,0.01760267659648395,True,seed,10
+fig4_mechanism,condition,Skewed Late-Multipath,NSPP-style Gaussian scheduler,all_member_throughput_packets_per_s_per_node,-0.0003472222222222404,-0.0005305555555555806,-0.00015000000000003032,True,seed,10
+fig4_mechanism,condition,Skewed Late-Multipath,NSPP-style Gaussian scheduler,average_aoi_s,2.6057057035455147,2.338570553954327,2.902929868703216,True,seed,10
+fig4_mechanism,condition,Skewed Late-Multipath,NSPP-style Gaussian scheduler,scheduling_conflict_rate,-0.00348845414390348,-0.004464427745052656,-0.0025240222653743006,True,seed,10
+fig4_mechanism,condition,Skewed Late-Multipath,NSPP-style Gaussian scheduler,packet_delivery_ratio,0.0022306661519098546,0.0015609423969784701,0.00295304339624486,True,seed,10

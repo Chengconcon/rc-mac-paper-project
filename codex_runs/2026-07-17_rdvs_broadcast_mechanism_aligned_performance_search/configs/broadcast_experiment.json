@@ -1,0 +1,95 @@
+{
+  "packet_size_bytes": 256,
+  "data_rate_bps": 2000.0,
+  "packet_duration_s": 1.024,
+  "switch_time_s": 0.012,
+  "target_snr_db": 20.0,
+  "history_frames": 192,
+  "minimum_transition_samples": 24,
+  "fallback_margin_s": 0.01,
+  "alpha_values": [0.005, 0.01, 0.02, 0.03, 0.05, 0.08, 0.1, 0.12, 0.15, 0.18, 0.2, 0.25, 0.3],
+  "history_frame_candidates": [48, 96, 192, 384],
+  "minimum_sample_candidates": [12, 24, 48],
+  "schedule_update_period_candidates": [1, 2, 4, 8],
+  "fallback_margin_candidates_s": [0.0, 0.005, 0.01, 0.02],
+  "reliability_pdr_threshold": 0.99,
+  "reliability_conflict_threshold": 0.01,
+  "reliability_sensitivity_thresholds": [0.985, 0.99, 0.995],
+  "traffic_generation_period_s": 45.0,
+  "traffic_load_periods_s": {"low": 90.0, "medium": 45.0, "high": 25.0},
+  "evaluation_duration_s": 1800.0,
+  "alpha_node_count": 20,
+  "alpha_severity": 0.6,
+  "alpha_frames": 40,
+  "scale_node_counts": [5, 10, 15, 20, 25, 30],
+  "scale_supplement_node_counts": [40, 50],
+  "scale_severity": 0.6,
+  "scale_frames": 36,
+  "severity_node_count": 20,
+  "severity_values": [0.0, 0.2, 0.4, 0.6, 0.8, 1.0],
+  "severity_frames": 36,
+  "mechanism_conditions": [
+    "Gaussian Model-Matched",
+    "Common-Mode Dominant",
+    "Skewed Late-Multipath",
+    "Compound Persistent-NLOS"
+  ],
+  "ablation_node_count": 20,
+  "ablation_frames": 40,
+  "dynamic_node_count": 20,
+  "dynamic_phase_conditions": [
+    "Baseline",
+    "Late-Multipath",
+    "Persistent-NLOS",
+    "Baseline"
+  ],
+  "dynamic_phase_cycles": 40,
+  "schedule_update_period": 4,
+  "external_methods": [
+    "Aloha",
+    "Fixed-TDMA",
+    "AST-TDMA scheduling core",
+    "AB-MAC scheduling core",
+    "NSPP-style Gaussian scheduler",
+    "RDVS-MAC"
+  ],
+  "interval_estimators": [
+    "Deterministic Interval",
+    "Marginal Quantile",
+    "Gaussian Differential",
+    "Empirical Differential"
+  ],
+  "order_variants": [
+    "Random Order",
+    "Fixed-ID Order",
+    "AB-MAC Geometry Order",
+    "RDVS Residual-Aware Order"
+  ],
+  "calibration_seeds": [
+    2026071801, 2026071802, 2026071803, 2026071804, 2026071805,
+    2026071806, 2026071807, 2026071808, 2026071809, 2026071810
+  ],
+  "evaluation_seeds": [
+    2026071901, 2026071902, 2026071903, 2026071904, 2026071905,
+    2026071906, 2026071907, 2026071908, 2026071909, 2026071910
+  ],
+  "dynamic_seeds": [
+    2026072001, 2026072002, 2026072003, 2026072004, 2026072005,
+    2026072006, 2026072007, 2026072008, 2026072009, 2026072010
+  ],
+  "aloha_attempt_period_s": 45.0,
+  "aloha_backoff_window_s": 42.0,
+  "aloha_backoff_candidates_s": [12.0, 18.0, 24.0, 30.0, 36.0, 42.0],
+  "control_header_bytes": 24,
+  "schedule_item_bytes": 8,
+  "residual_report_bytes": 4,
+  "control_rate_bps": 6000.0,
+  "exact_solver_max_nodes": 10,
+  "heuristic_candidate_limit": 24,
+  "heuristic_local_rounds": 4,
+  "bootstrap_resamples": 10000,
+  "supplement_runtime_node_counts": [4, 6, 8, 10, 12, 16, 20, 30, 40, 50],
+  "supplement_control_periods": [1, 2, 4, 8, 16],
+  "supplement_snr_offsets_db": [-2.0, 0.0, 2.0],
+  "supplement_per_widths_db": [1.0, 1.35, 1.7]
+}

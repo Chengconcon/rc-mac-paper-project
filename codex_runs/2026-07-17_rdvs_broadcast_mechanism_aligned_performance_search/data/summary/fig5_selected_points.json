@@ -1,0 +1,54 @@
+{
+  "selection_constraint": {
+    "pdr_min": 0.99,
+    "conflict_max": 0.01
+  },
+  "selected_alphas": [
+    {
+      "condition": "Common-Mode Dominant",
+      "method": "Empirical differential",
+      "alpha": 0.18
+    },
+    {
+      "condition": "Common-Mode Dominant",
+      "method": "Gaussian differential",
+      "alpha": 0.18
+    },
+    {
+      "condition": "Common-Mode Dominant",
+      "method": "Marginal",
+      "alpha": 0.18
+    },
+    {
+      "condition": "Compound Persistent-NLOS",
+      "method": "Empirical differential",
+      "alpha": 0.2
+    },
+    {
+      "condition": "Compound Persistent-NLOS",
+      "method": "Gaussian differential",
+      "alpha": 0.2
+    },
+    {
+      "condition": "Gaussian Model-Matched",
+      "method": "Empirical differential",
+      "alpha": 0.18
+    },
+    {
+      "condition": "Gaussian Model-Matched",
+      "method": "Gaussian differential",
+      "alpha": 0.18
+    },
+    {
+      "condition": "Skewed Late-Multipath",
+      "method": "Empirical differential",
+      "alpha": 0.08
+    },
+    {
+      "condition": "Skewed Late-Multipath",
+      "method": "Gaussian differential",
+      "alpha": 0.1
+    }
+  ],
+  "order_alpha": 0.04
+}

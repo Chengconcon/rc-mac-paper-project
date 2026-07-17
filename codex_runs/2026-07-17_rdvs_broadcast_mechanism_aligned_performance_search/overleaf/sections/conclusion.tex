@@ -1,0 +1,6 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper studied periodic direct state broadcast in mobile UUV formations and presented RDVS-MAC, a variable-slot scheduler constructed from aligned directed propagation residuals. Empirical transition quantiles protect common-receiver windows and the next transmitter's half-duplex state without imposing a fixed residual law. Candidate deterministic orders are evaluated with the same costs, while a control-aware wrap condition prevents inter-cycle protection from being counted twice.
+
+WOA--Bellhop-informed packet experiments show that RDVS-MAC primarily adds a delivery and conflict margin under non-Gaussian timing disturbances. Gaussian residuals favor simpler model-based protection, late multipath exposes a freshness cost, and persistent NLOS can convert the reliability margin into higher completed-broadcast throughput. Common-mode cancellation and order selection were not material standalone gains in the tested formation. Future work should add distribution-change detection and adaptive history forgetting so protection can expand rapidly under adverse propagation and contract without recovery hysteresis.

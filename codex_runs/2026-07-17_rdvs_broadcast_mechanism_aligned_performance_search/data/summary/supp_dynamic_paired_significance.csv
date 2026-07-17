@@ -1,0 +1,17 @@
+phase,condition,metric,mean_online_minus_frozen,ci95_low,ci95_high,ci_excludes_zero,inference_unit
+1,Gaussian Model-Matched,all_member_throughput_packets_per_s_per_node,-0.0004282592139032329,-0.0005555767215665605,-0.00031156266715116535,True,seed
+1,Gaussian Model-Matched,mean_aoi_at_cycle_end_s,0.020365566856887795,0.010423112472758475,0.030722352411008014,True,seed
+1,Gaussian Model-Matched,scheduling_conflict_rate,0.0008947368421052629,0.0006578947368421054,0.0011403508771929826,True,seed
+1,Gaussian Model-Matched,packet_delivery_ratio,-0.000894736842105237,-0.0011403508771929527,-0.0006491228070175436,True,seed
+2,Skewed Late-Multipath,all_member_throughput_packets_per_s_per_node,0.004098097525291821,0.0038806288205833197,0.004300113835903726,True,seed
+2,Skewed Late-Multipath,mean_aoi_at_cycle_end_s,12.653721551627658,11.998105522552297,13.381744266325375,True,seed
+2,Skewed Late-Multipath,scheduling_conflict_rate,-0.05284210526315789,-0.054552850877192985,-0.05128070175438596,True,seed
+2,Skewed Late-Multipath,packet_delivery_ratio,0.044982456140350825,0.04400877192982444,0.046043859649122755,True,seed
+3,Compound Persistent-NLOS,all_member_throughput_packets_per_s_per_node,0.002637183655210258,0.0021085379591912036,0.003220895595283177,True,seed
+3,Compound Persistent-NLOS,mean_aoi_at_cycle_end_s,27.057802960759158,26.14943217599369,27.87369392576612,True,seed
+3,Compound Persistent-NLOS,scheduling_conflict_rate,-0.029026315789473685,-0.030236842105263152,-0.027885964912280698,True,seed
+3,Compound Persistent-NLOS,packet_delivery_ratio,0.02899999999999997,0.027824561403508717,0.03016666666666661,True,seed
+4,Gaussian Model-Matched,all_member_throughput_packets_per_s_per_node,-0.004012088744724047,-0.004311343720881179,-0.0036931895907156365,True,seed
+4,Gaussian Model-Matched,mean_aoi_at_cycle_end_s,11.867198453952481,11.311427008587641,12.328366097103956,True,seed
+4,Gaussian Model-Matched,scheduling_conflict_rate,-0.003087719298245614,-0.0035614035087719294,-0.002710526315789473,True,seed
+4,Gaussian Model-Matched,packet_delivery_ratio,0.0030877192982456505,0.00271052631578953,0.003561403508771988,True,seed

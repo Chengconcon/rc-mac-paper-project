@@ -1,0 +1,61 @@
+{
+  "run": "2026-07-17_rdvs_broadcast_mechanism_aligned_performance_search",
+  "protocol": "RDVS-MAC",
+  "transaction": "periodic one-hop direct all-member state broadcast",
+  "physical_cascade": "WOA 2023 profile + Bellhop directed arrivals + continuous-time packet evaluator",
+  "main_metrics": [
+    "all_member_throughput_packets_per_s_per_node",
+    "average_aoi_s",
+    "scheduling_conflict_rate",
+    "packet_delivery_ratio"
+  ],
+  "external_methods": [
+    "Aloha",
+    "Fixed-TDMA",
+    "AST-TDMA scheduling core",
+    "AB-MAC scheduling core",
+    "NSPP-style Gaussian scheduler",
+    "RDVS-MAC"
+  ],
+  "frozen_conditions": [
+    "Gaussian Model-Matched",
+    "Common-Mode Dominant",
+    "Skewed Late-Multipath",
+    "Compound Persistent-NLOS"
+  ],
+  "traffic_generation_period_s": 45.0,
+  "evaluation_duration_s": 1800.0,
+  "scale_node_counts": [5, 10, 15, 20, 25, 30],
+  "calibration_realizations": 10,
+  "evaluation_realizations": 10,
+  "dynamic_realizations": 10,
+  "seed_sets_are_pairwise_disjoint": true,
+  "selected_operating_points": {
+    "RDVS-MAC": {
+      "alpha": 0.04,
+      "history_frames": 48,
+      "minimum_transition_samples": 12,
+      "schedule_update_period": 8,
+      "fallback_margin_s": 0.0
+    },
+    "NSPP-style Gaussian scheduler": {
+      "alpha": 0.14,
+      "history_frames": 192,
+      "minimum_transition_samples": 12,
+      "schedule_update_period": 8,
+      "fallback_margin_s": 0.0
+    },
+    "Aloha": {
+      "backoff_window_s": 42.0
+    }
+  },
+  "main_figures": {
+    "Fig.1": "broadcast transaction and control-aware cycle",
+    "Fig.2": "AoI-conflict Pareto operating points",
+    "Fig.3": "formation-size transaction metrics",
+    "Fig.4": "mechanism-specific frozen residual conditions",
+    "Fig.5": "equal-reliability mechanism ablations"
+  },
+  "legacy_result_reuse": false,
+  "formal_numbers_from_independent_evaluation_csv": true
+}
