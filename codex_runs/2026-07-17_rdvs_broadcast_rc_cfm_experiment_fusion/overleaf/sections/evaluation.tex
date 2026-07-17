@@ -1,0 +1,136 @@
+\section{Experimental Methodology}
+\label{sec:methodology}
+
+\subsection{Physical Cascade and Packet Events}
+
+The experiment couples a World Ocean Atlas 2023 temperature--salinity profile, Bellhop ray arrivals, and a continuous-time packet-event evaluator. For every directed link, Bellhop supplies first-arrival delay, received power, direct-ray status, ray count, and multipath spread. The event layer settles adjacent-cycle arrivals, half-duplex conflicts, overlapping receiver windows, SINR capture, multipath-extended reception, low-SINR loss, stochastic packet error, and no-arrival loss. Each intended reception receives exactly one outcome. Fig.~\ref{fig:platform} summarizes the causal chain and Table~\ref{tab:parameters} gives the principal settings.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig2_woa_bellhop_broadcast_platform.pdf}
+\caption{Reproducible physical-to-packet experiment chain. Only settled reception reports enter subsequent schedule updates.}
+\label{fig:platform}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Principal experiment settings}
+\label{tab:parameters}
+\input{tables/table_main_parameters.tex}
+\end{table}
+
+Six frozen conditions isolate physically interpretable residual signatures on the same WOA--Bellhop link matrix: E1 is stable residual propagation; E2 introduces receiver-common hydrological mismatch; E3 adds independent Gaussian link residuals; E4 produces skewed late-multipath arrivals; E5 combines slow stratification and geometry drift; and E6 introduces compound persistent NLOS. E3 is Gaussian at the directed-link level, but the maximum transition in (5) need not be Gaussian. Scenario gates for skewness, persistence, common-mode share, and tail runs are checked on calibration seeds before evaluation.
+
+\subsection{Traffic, Baselines, and Metrics}
+
+Every node generates a packet every 45~s for a 1800-s run. All methods see the same generation times and truth trace for a given seed. Latest-state replacement is identical across scheduled methods; Aloha uses the same generation period and a native random backoff calibrated to 42~s. Table~\ref{tab:baselines} summarizes the external adaptations. AST-TDMA and AB-MAC labels denote their transferable scheduling cores. The NSPP-style scheduler transfers its Gaussian guard concept to the present all-member transaction and uses the same directed history interface as RDVS.
+
+\begin{table*}[t]
+\centering
+\caption{External methods in the common all-member broadcast transaction}
+\label{tab:baselines}
+\input{tables/table_external_baselines.tex}
+\end{table*}
+
+Let $B_{all}$ be the number of source packets received by all $N-1$ peers during duration $T$. Completed all-member throughput is
+\begin{equation}
+S_{all}=\frac{B_{all}}{TN}\quad\text{broadcast packet/s/node}.
+\label{eq:throughput}
+\end{equation}
+Packet interruption is one minus intended-copy PDR. Scheduling-conflict rate counts receiver-window and half-duplex failures over all intended copies. For ordered pair $(i,k)$, $u_{ik}(t)$ is the generation time of its freshest delivered packet and $A_{ik}(t)=t-u_{ik}(t)$. The reported full-pair freshness is
+\begin{equation}
+\overline A=\frac{1}{TN(N-1)}\sum_{i\ne k}\int_0^T A_{ik}(t)\,dt.
+\label{eq:aoi}
+\end{equation}
+Every pair remains in the integral, including pairs without a successful update \cite{kaul2012aoi,yates2021aoi}.
+
+\subsection{Calibration and Statistics}
+
+Ten calibration seeds select scenarios and operating points; ten disjoint evaluation seeds produce every formal result. The tail scan spans 0.005--0.30. A feasible point must achieve at least 99\% PDR and at most 1\% scheduling conflict, after which completed throughput and AoI select the point. RDVS uses tail parameter 0.06, a 192-frame history, 12 minimum samples, and an eight-cycle update period. NSPP uses 0.13 with the same history interface. The causal experiment uses 48 frames and updates every four cycles to measure tracking behavior. Confidence intervals use 10,000 seed-level bootstrap resamples.
+
+\section{Results and Analysis}
+\label{sec:results}
+
+\subsection{Reliability--Freshness Operating Point}
+
+Fig.~\ref{fig:pareto} shows all independently evaluated tail parameters in the AoI--conflict plane. Stars identify the frozen points selected by the common feasibility rule. Increasing the allowed tail probability shortens protection but eventually increases receiver-window conflicts, so the plot records the operating tradeoff rather than optimizing either axis alone.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig3_risk_operating_point.pdf}
+\caption{Risk-operating-point calibration. Stars mark the frozen parameters used in subsequent experiments.}
+\label{fig:pareto}
+\end{figure}
+
+\subsection{Formation-Size Scaling}
+
+Figs.~\ref{fig:scale-throughput}--\ref{fig:scale-interruption} vary the formation from 5 to 30 nodes under E4. This increases the directed reception set from 20 to 870 copies per round. Fixed-TDMA has the highest throughput at 5 and 10 nodes, where its conservative equal slot remains affordable. RDVS becomes best at $N\ge15$. At 20 nodes, its throughput is 0.01590 broadcast packet/s/node, 8.24\% above NSPP and 9.42\% above Fixed-TDMA. Its conflict rate is 0.567\%, compared with 1.471\% for NSPP, while AoI is 53.34~s versus 52.38~s. The completed-throughput gain therefore comes from reliable all-member transactions, with a small freshness cost.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{fig4_network_scale_all_member_throughput_packets_per_s_per_node.pdf}
+\caption{All-member throughput versus formation size under E4.}\label{fig:scale-throughput}
+\end{figure}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{fig5_network_scale_scheduling_conflict_rate.pdf}
+\caption{Scheduling-conflict rate versus formation size under E4.}\label{fig:scale-conflict}
+\end{figure}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{fig6_network_scale_average_aoi_s.pdf}
+\caption{Average full-pair AoI versus formation size under E4.}\label{fig:scale-aoi}
+\end{figure}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{fig7_network_scale_interruption_rate.pdf}
+\caption{Packet interruption rate versus formation size under E4.}\label{fig:scale-interruption}
+\end{figure}
+
+\subsection{Mechanism-Specific Residual Conditions}
+
+Figs.~\ref{fig:env-throughput}--\ref{fig:env-interruption} hold $N=20$ and change only the residual process. In E1--E5, RDVS throughput exceeds NSPP by 6.83--8.24\%, while maintaining lower conflict and interruption. E3 remains a Gaussian link-residual condition rather than an exact Gaussian model match for the maximum transition. In E6, RDVS retains lower conflict and interruption, while its longer protection reduces throughput by 5.21\% relative to NSPP. This is the efficiency boundary of the selected reliability point. AST-TDMA and AB-MAC deteriorate most strongly under E4 and E6 because their deterministic intervals do not track the changing tail.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{fig8_environment_all_member_throughput_packets_per_s_per_node.pdf}
+\caption{All-member throughput in six residual conditions at 20 nodes.}\label{fig:env-throughput}
+\end{figure}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{fig9_environment_scheduling_conflict_rate.pdf}
+\caption{Scheduling-conflict rate in six residual conditions.}\label{fig:env-conflict}
+\end{figure}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{fig10_environment_average_aoi_s.pdf}
+\caption{Average full-pair AoI in six residual conditions.}\label{fig:env-aoi}
+\end{figure}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{fig11_environment_interruption_rate.pdf}
+\caption{Packet interruption rate in six residual conditions.}\label{fig:env-interruption}
+\end{figure}
+
+\subsection{Module and Computational Boundaries}
+
+Fig.~\ref{fig:ablation} removes four implemented modules under E4 and E6. Removing variable slots lengthens the frame by 9.30\% and 17.88\%, respectively; its lower interruption reflects the longer conservative frame. Removing the multipath receive window shortens the nominal frame, but increases interruption from 0.44\% to 2.43\% in E4 and from 0.45\% to 0.62\% in E6. Removing the empirical tail has a smaller effect, showing that physical window construction and variable spacing carry most of the general protection.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.96\textwidth]{fig12_module_ablation.pdf}
+\caption{Module ablation in E4 and E6. ET, VS, RO, and RW denote empirical tail, variable slot, residual-aware order, and multipath receive window.}\label{fig:ablation}
+\end{figure*}
+
+Fig.~\ref{fig:order} isolates the order contribution. Geometry order increases frame length by 9.43\% in E4 and 18.21\% in E6, equivalent to residual-order reductions of 8.6\% and 15.4\%. Its effect is nearly zero in E1, E2, and E5, so order evaluation is tied to directed transition asymmetry. For $N=5$--8, bounded search matches the exact solution in every evaluated case. Mean runtime grows from 1.61~ms at five nodes to 2.85~s at 30 nodes, below the multi-cycle update interval.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.96\textwidth]{fig13_order_value_and_runtime.pdf}
+\caption{Directed-order value and computational boundary: frame penalty relative to residual-aware order and bounded-search runtime with exact optimality check.}\label{fig:order}
+\end{figure*}
+
+\subsection{Causal Condition Changes}
+
+Fig.~\ref{fig:dynamic} applies E1--E6 sequentially for 20 cycles each. The vertical boundaries are the actual condition changes. RDVS updates from settled prior receptions. Its frame expands in E4 and E6 and reduces interruption after the estimator accumulates evidence, while AoI records the freshness cost. Delayed response and incomplete contraction expose the finite-history tracking cost.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.96\textwidth]{fig14_dynamic_e1_e6_adaptation.pdf}
+\caption{Causal response to sequential E1--E6 conditions: interruption, full-pair AoI, and selected frame length. Curves are five-cycle centered means for visualization.}\label{fig:dynamic}
+\end{figure*}
+
+\subsection{Discussion}
+
+The evidence closes the broadcast design at four levels. The receiver-window equation defines what must not overlap; empirical transition costs convert observations into variable slots; bounded order evaluation exploits directed asymmetry when it exists; and completed throughput, AoI, conflict, and interruption reveal reliability gain and freshness cost. Small formations retain a Fixed-TDMA advantage, E6 can favor less conservative Gaussian protection in completed throughput, and online quantiles react after sufficient settled observations. These boundaries identify the operating region of receiver-window-calibrated variable-slot broadcast with condition-dependent cyclic-order evaluation.
+
+\FloatBarrier

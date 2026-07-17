@@ -1,0 +1,67 @@
+\section{RDVS-MAC Scheduling}
+\label{sec:method}
+
+\subsection{Causal Residual Histories}
+
+A decoded packet, or a packet with a detectable preamble, provides a timestamp residual for its directed link. At update epoch $u$, only observations settled before that update are eligible. The implementation masks unavailable link observations and delays residual reporting by one cycle, preventing the current truth realization from constructing its own schedule. Each link history is median-centered, while the median updates its nominal delay. Residuals with a common observation index are then substituted into \eqref{eq:transition}. The main stationary experiments use an independently acquired history before evaluation; a causal E1--E6 experiment evaluates online updates.
+
+\subsection{Empirical Transition Cost}
+
+Let $\mathcal Y_{ij}^{(u)}$ be the latest $H$ observable transition samples for ordered pair $(i,j)$. RDVS-MAC assigns
+\begin{equation}
+c^E_{ij}(\alpha)=\max\!\left\{c^{det}_{ij},\widehat Q_{1-\alpha}\!\left(\mathcal Y_{ij}^{(u)}\right)\right\},
+\label{eq:empirical}
+\end{equation}
+where $c^{det}_{ij}$ is the nominal physical lower bound and $\widehat Q$ is the plain empirical quantile. The tail parameter $\alpha$ controls the efficiency--conflict operating point; it is calibrated rather than interpreted as a finite-sample guarantee. If fewer than $H_{min}$ aligned samples exist, a pooled empirical reserve and the deterministic lower bound are used until the edge history matures.
+
+The controlled Gaussian reference forms the same transition samples but uses
+\begin{equation}
+c^G_{ij}(\alpha)=\max\{c^{det}_{ij},\widehat\mu_{ij}+z_{1-\alpha}\widehat\sigma_{ij}\}.
+\label{eq:gaussian}
+\end{equation}
+Thus, the empirical and Gaussian schedulers differ in tail estimation and their independently calibrated operating points, not in traffic, packet reception, or available history.
+
+\subsection{Candidate-Order Evaluation and Slots}
+
+Let $\Omega$ be a configured set of deterministic cyclic orders generated from node ID, nominal geometry, and bounded directed local-search proposals. For $\boldsymbol\pi\in\Omega$, starts satisfy
+\begin{align}
+s_{\pi_{m+1}}-s_{\pi_m}&\ge c_{\pi_m\pi_{m+1}},\quad m<N, \label{eq:nonwrap}\\
+F+T_{ctrl}+s_{\pi_1}-s_{\pi_N}&\ge c_{\pi_N\pi_1}. \label{eq:wrap}
+\end{align}
+The second inequality is the control-aware wrap condition. Omitting $T_{ctrl}$ would double-count protection already supplied between cycles.
+
+\textbf{Proposition 1.} For a fixed order, the minimum data-frame length is
+\begin{equation}
+F^*(\boldsymbol\pi)=\sum_{m=1}^{N-1}c_{\pi_m\pi_{m+1}}+
+\max\{0,c_{\pi_N\pi_1}-T_{ctrl}\}.
+\label{eq:fixedopt}
+\end{equation}
+\emph{Proof:} Summing the $N-1$ inequalities in \eqref{eq:nonwrap} gives
+$s_{\pi_N}-s_{\pi_1}\ge\sum_{m=1}^{N-1}c_{\pi_m\pi_{m+1}}$.
+Substitution into \eqref{eq:wrap} yields the lower bound in \eqref{eq:fixedopt}.
+Set $s_{\pi_1}=0$ and make each non-wrap inequality tight. Choosing the final
+term in \eqref{eq:fixedopt} then satisfies the wrap inequality with equality
+when extra wrap time is needed, and otherwise the control stage alone satisfies
+it. Hence the lower bound is attainable. \hfill$\square$
+
+RDVS-MAC evaluates $F^*(\boldsymbol\pi)$ for the candidate set and uses its minimizer. The order step is deliberately bounded: the ablation in Section~\ref{sec:results} determines whether it contributes materially beyond interval calibration.
+
+\subsection{Schedule Update}
+
+\begin{algorithm}[t]
+\caption{RDVS-MAC schedule update}
+\label{alg:rdvs}
+\begin{algorithmic}[1]
+\REQUIRE Nominal directed links and settled residual reports
+\STATE Retain the latest $H$ observable samples and mask missing links.
+\STATE Median-correct each nominal delay.
+\FOR{each ordered transmitter pair}
+\STATE Form aligned samples using \eqref{eq:transition}.
+\STATE Assign \eqref{eq:empirical}, or the sparse-history reserve.
+\ENDFOR
+\STATE Evaluate candidate orders using \eqref{eq:fixedopt}.
+\STATE Disseminate the selected order and starts for the next update period.
+\end{algorithmic}
+\end{algorithm}
+
+For small candidate sets, cost construction is dominated by transition formation over receivers and history. The implementation records exact and bounded-search runtime and tests order value separately across symmetric and directionally asymmetric residual conditions.

@@ -1,344 +1,434 @@
-# Residual-Differential Variable-Slot MAC for Periodic State Collection in Mobile UUV Formations
+# Residual-Differential Variable-Slot MAC for Periodic All-Member Broadcast in Mobile UUV Formations
 
 ## Abstract
 
-Periodic state collection in a mobile unmanned underwater vehicle (UUV) formation requires every member to deliver one fresh packet to a temporary coordinator within a short acoustic frame. Nominal propagation-delay scheduling can compress such a frame, but residual delay caused by sound-speed mismatch, mobility, timestamp error, and multipath can make nominally separated receptions overlap. This paper develops a residual-calibrated collection-frame model (RC-CFM) and a residual-differential variable-slot medium access protocol (RDVS-MAC). RC-CFM models each packet as a receiver-side arrival interval and sizes every ordered guard from the empirical quantile of the residual difference between two consecutive members. RDVS-MAC jointly selects a transmission order and nonuniform slot starts, while explicitly accounting for Bellhop-derived receive-window extension. A WOA-Bellhop-NS-3 cascade evaluates random access, fixed TDMA, an AB-MAC-style deterministic variable-slot baseline, NSPP-MAC, and RDVS-MAC using common packet-level SINR, capture, PER, and half-duplex settlement. Calibration selects a risk budget of 0.05. Across six physically motivated residual conditions, RDVS-MAC keeps mean pairwise overlap between 0.33% and 1.22% and achieves the highest mean reliable throughput, exceeding the strongest competing mean by 1.4% to 7.2%. From 5 to 50 members, its mean throughput gain over NSPP-MAC is 2.4% to 4.4%. Exact small-network enumeration and causal dynamic experiments further verify the sequence heuristic and short-term freshness behavior.
+Periodic state exchange in a mobile unmanned underwater vehicle formation requires every source packet to reach all peers despite long, unequal, and time-varying acoustic propagation. Geometry-only schedules cannot represent skewed late arrivals or persistent non-line-of-sight delay, whereas uniformly enlarged guards waste broadcast time. This paper presents residual-differential variable-slot MAC (RDVS-MAC). It constructs receiver-window transition samples from aligned directed delay residuals, assigns empirical upper-quantile separations without a fixed residual distribution, and evaluates a bounded set of cyclic broadcast orders under the resulting directed costs. A World Ocean Atlas--Bellhop-informed continuous-time packet platform evaluates six residual conditions, formation sizes from 5 to 30 nodes, four mechanism ablations, exact-solver gaps, and causal condition changes. Under skewed late multipath, RDVS-MAC provides the highest completed all-member throughput from 15 nodes onward and exceeds the strongest external scheduler by 8.24% at 20 nodes. Residual-aware order evaluation reduces the frame by 8.6% and 15.4% relative to geometry order under late multipath and persistent NLOS, respectively, while its effect is negligible in symmetric conditions. The results identify variable-slot protection as the general mechanism and directed order as a condition-dependent mechanism for reliable all-member broadcast.
 
-## IEEE Keywords
+::: IEEEkeywords
+Underwater acoustic networks, unmanned underwater vehicles, medium access control, broadcast scheduling, age of information, empirical quantiles.
+:::
 
-Underwater acoustic networks, UUV formation, medium access control, variable-slot TDMA, propagation-delay residual, state collection, Bellhop.
+# Introduction {#sec:introduction}
 
-## I. Introduction
+Mobile unmanned underwater vehicle (UUV) formations depend on repeated state exchange for coordinated sensing, motion, and safety functions (Yang et al. 2021; Connor et al. 2021; Qiu et al. 2020; Paull et al. 2014). This paper considers periodic one-hop all-member broadcast: every vehicle produces an equal-length state packet and sends it directly to every peer. A source transaction is useful only when all intended members receive the packet. The access protocol must therefore control several reception windows created by one acoustic transmission, rather than only a transmitter-side channel state.
 
-Mobile UUV formations rely on repeated exchange of navigation state, local measurements, and control summaries [1]-[3]. Acoustic communication makes this exchange difficult: propagation is slow, bandwidth is limited, carrier sensing is unreliable, and multipath can extend a packet's effective reception window [4]-[10]. For periodic formation control, a communication cycle is useful only when the current member states reach the coordinating vehicle quickly enough to remain fresh. The MAC layer must therefore balance receiver-side collision exposure against the duration of the complete collection frame.
+Underwater acoustic links combine long propagation delay with direction-dependent geometry, multipath spread, motion, and environmental mismatch (Kilfoyle and Baggeroer 2000; Sozer et al. 2000; Stojanovic and Preisig 2009; Chitre et al. 2008). A nominally safe spacing can fail when a late arrival extends one receiver window or when a persistent non-line-of-sight (NLOS) state shifts several consecutive packets. Uniformly increasing every slot protects these cases at the cost of a longer broadcast cycle. A useful scheduler must instead spend protection where measured transition behavior requires it and expose the resulting reliability--freshness tradeoff.
 
-This paper studies a concrete formation transaction. At each collection epoch, one temporary coordinator broadcasts a control message, and every other formation member transmits one fresh state packet directly to that coordinator. The member set and coordinator are known for the current epoch. The coordinator computes and disseminates a transmission sequence and slot starts, then opens receiver windows for the scheduled packets. This one-hop many-to-one transaction is common in formation-state aggregation and cooperative control, and it matches the deterministic frame organization used by formation-oriented scheduled MAC protocols such as AB-MAC [19].
+Contention protocols avoid maintaining a schedule, but long propagation weakens carrier sensing and makes retransmission expensive (Abramson 1970; Chirdchoo et al. 2007; Molins and Stojanovic 2006; Peleato and Stojanovic 2007). Propagation-aware TDMA and formation-broadcast protocols use nominal delay to compress deterministic schedules (Lmai et al. 2017; Diamant and Lampe 2011; Burrowes et al. 2013; Liu et al. 2023). Robust schedulers further protect uncertain positions or delays (Diamant et al. 2014; Yu et al. 2026). These designs motivate variable spacing, but a fixed light-tail uncertainty model does not directly retain the skewness and persistence observed in late-multipath and NLOS residuals.
 
-Nominal propagation delay creates an opportunity to use nonuniform slots. If a distant member transmits earlier and a near member transmits later, their arrivals can be tightly packed at the coordinator. The difficulty is that the realized delay is not nominal. Localization drift, sound-speed-profile mismatch, timestamp uncertainty, modem timing, and late multipath arrivals produce a residual that varies across members and frames [7], [8], [29]-[36]. A common fixed guard is robust but lengthens every slot. A deterministic propagation-aware schedule is efficient in stable water but cannot react to residual tails. A Gaussian position-perturbation model, represented here by NSPP-MAC [28], is well matched to approximately Gaussian uncertainty but does not directly represent correlated common-mode error, ray switching, stratified drift, or bursty non-line-of-sight (NLOS) delay.
+RDVS-MAC builds each required transmitter separation from aligned residual observations at the affected receivers. The physical transition includes both common-receiver window separation and the half-duplex state of the next transmitter. Its empirical upper quantile becomes a directed variable-slot cost. This construction does not presume a Gaussian residual law and allows a compact set of cyclic orders to be scored under the same receiver-window model. Calibration, scenario definition, and independent evaluation use disjoint random seeds, so the reported operating point is not selected from the final test traces.
 
-The collision event is governed by a relative quantity. When member \(i\) is scheduled before member \(j\), the coordinator needs the end of \(i\)'s receive window to precede the start of \(j\)'s receive window. The required guard depends on the ordered differential \(r_i-r_j\), not on two independent single-link margins. Shared delay error cancels in this difference, whereas asymmetric multipath or NLOS delay enlarges one directional tail. The order of the members and the guard estimator are consequently coupled.
+The contributions are threefold. First, a broadcast transition model combines every common-receiver window with the next transmitter's half-duplex constraint, and its empirical tail produces link-specific variable slots without imposing a Gaussian residual law. Second, the same directed transition costs evaluate a bounded candidate-order set; this mechanism is shown to be valuable specifically when directional late arrivals or persistent NLOS create transition asymmetry. Third, a reproducible WOA--Bellhop packet experiment closes parameter calibration, network-scale comparison, six-condition comparison, mechanism ablation, solver validation, and causal adaptation under the all-member transaction.
 
-To address this problem, this paper develops RC-CFM and RDVS-MAC. RC-CFM is tailored to one-hop periodic state collection and connects nominal acoustic delay, receiver-side residual history, multipath window extension, member order, variable slot starts, control overhead, and collection completion in one frame-level formulation. RDVS-MAC uses this model to construct a causal schedule from a finite residual history.
+The rest of the paper reviews related acoustic MAC work, defines the broadcast transaction, presents RDVS-MAC, and evaluates its operating point and limitations.
 
-The contributions are threefold.
+# Related Work {#sec:related}
 
-First, an ordered receiver-side residual-differential guard is derived for chance-constrained separation of consecutive reception windows. The formulation captures common-mode cancellation and directional heavy tails without imposing a Gaussian distribution.
+## Formation Communication and Acoustic Evidence
 
-Second, RC-CFM and RDVS-MAC jointly construct a variable-slot collection frame. A bounded candidate-sequence heuristic uses the ordered guard matrix to reduce completion time and remains within 0.802% of exact enumeration in the tested five- to seven-member cases.
+UUV formation surveys identify communication delay, intermittent connectivity, and state freshness as constraints on distributed coordination (Yang et al. 2021; Connor et al. 2021; Paull et al. 2014). Underwater-network architectures extend these concerns to sensing and ocean-observation applications (Akyildiz et al. 2005; Heidemann et al. 2012; Qiu et al. 2020). Acoustic telemetry studies describe bandwidth limitation, path loss, multipath, and Doppler effects (Kilfoyle and Baggeroer 2000; Sozer et al. 2000; Chitre et al. 2008). Statistical channel reviews further show that environmental and geometric changes produce time-varying arrivals that are not captured by a single propagation delay (Domingo 2008; Stojanovic and Preisig 2009). We use World Ocean Atlas temperature and salinity fields and Bellhop ray arrivals to ground the nominal link matrix and multipath scale (NOAA National Centers for Environmental Information 2024; [Mishonov et al.]{.nocase} 2024; [Boyer et al.]{.nocase} 2024; Porter and Bucker 1987).
 
-Third, a repeatable WOA-Bellhop-NS-3 evaluation closes the chain from environmental evidence to packet events. The experiment matrix separates risk calibration, node-number scaling, complete external comparison, module ablation, sequence complexity, and causal dynamic behavior. Every MAC is settled by the same receive-window, cross-link interference, EESM-SINR, capture, length-scaled PER, and half-duplex rules.
+## Contention and Synchronization
 
-The remainder of the paper is organized as follows. Section II reviews underwater MAC and uncertainty-aware scheduling. Section III defines the formation collection frame and RC-CFM. Section IV derives the residual-differential guard. Section V presents RDVS-MAC and its sequence heuristic. Section VI reports the evaluation. Section VII concludes the paper.
+Pure and slotted Aloha establish a contention reference without schedule maintenance (Abramson 1970). Underwater-network and MAC surveys organize the resulting delay, topology, and handshake tradeoffs (Partan et al. 2007; Casari and Zorzi 2011; Jiang 2018). Underwater adaptations reduce avoidable overlap or add propagation-aware handshakes, including Aloha collision avoidance, Slotted FAMA, DACAP, MACA-U, and DOTS (Chirdchoo et al. 2007; Molins and Stojanovic 2006; Peleato and Stojanovic 2007; Ng et al. 2008; Noh et al. 2014). Their flexibility is useful at low load, but long feedback delay and repeated attempts become costly as the formation grows. Acoustic-clock synchronization and joint synchronization/localization methods reduce timestamp error (Syed and Heidemann 2006; Liu et al. 2016); residual delay nevertheless remains after nominal alignment and is the observable input considered here.
 
-## II. Related Work
+## Scheduled and Propagation-Aware Access
 
-Contention-based underwater MAC protocols avoid global schedules and remain useful for sparse or irregular traffic. Aloha variants, MACA-U, and Slotted FAMA establish important collision-avoidance and handshake mechanisms [11]-[13]. In a periodic formation collection, however, every member is active in each epoch, and long propagation delay makes repeated contention and control exchange expensive. A scheduled frame is therefore a natural operating point.
+Scheduled protocols avoid contention by reserving transmissions. Super-TDMA, graph scheduling, packet-level slot scheduling, and spatial reuse exploit propagation differences or conflict graphs (Lmai et al. 2017; Zhang et al. 2018; Liu et al. 2021; Diamant and Lampe 2011). AST-TDMA and AB-MAC address formation broadcast with geometry-dependent intervals and, for AB-MAC, broadcast-order adaptation (Burrowes et al. 2013; Liu et al. 2023). AS-MAC studies end-to-end delay in AUV-assisted networks rather than the direct all-member transaction used here (Guo et al. 2025). We therefore compare only the transferable AST-TDMA and AB-MAC scheduling cores and state their omitted control and recovery mechanisms explicitly.
 
-Propagation-aware underwater scheduling exploits known delay to pack transmissions more tightly. DOTS, Super-TDMA, AST-TDMA, broadcast scheduling, packet-level slot scheduling, and graph-based TDMA demonstrate that acoustic propagation can be treated as a scheduling resource [14]-[26]. AS-MAC further relates packet order and service timing to end-to-end delay in an AUV-assisted collection process [27]. These studies motivate explicit timing models, but their deterministic timing states do not by themselves resolve a time-varying receiver-side residual distribution.
+## Uncertainty, Freshness, and Evaluation
 
-AB-MAC targets broadcast communication in an AUV formation and uses deterministic propagation information to organize variable transmission opportunities [19]. Its frame logic is the closest structural reference for the present one-hop collection transaction. For a fair external comparison, this paper adapts that deterministic logic to the same many-to-one interface and labels it Det-VS. The short name is used because the full phrase, deterministic propagation-aware variable-slot MAC, is descriptive rather than a distinct contribution. Det-VS uses nominal delays and a common receive-window allowance; it does not use residual samples.
+Robust spatial-reuse scheduling and node-position-perturbation scheduling add deterministic or Gaussian protection to propagation constraints (Diamant et al. 2014; Yu et al. 2026). RDVS-MAC differs in estimating the tail of the receiver-window transition directly from aligned residual history. The Gaussian scheduler in our experiments uses the same broadcast transaction and history interface, isolating distributional modeling rather than protocol plumbing. Age of information (AoI) measures freshness over time and retains failed source--destination pairs that successful-update intervals can omit (Kaul et al. 2012; Yates et al. 2021). The continuous-time event layer also uses explicit SINR/PER outcomes instead of treating every geometric overlap as a successful capture; the link-to-system abstraction follows established effective-SINR practice (Brueninghaus et al. 2005). This layered review positions RDVS-MAC as measurement-calibrated uncertainty protection for direct formation broadcast.
 
-Uncertainty-aware scheduled MAC adds protection against imperfect timing. Fixed guards are simple but can waste a large fraction of a frame. Robust spatial-reuse methods protect uncertain interference relations [25]. NSPP-MAC models node-position perturbation and converts its Gaussian uncertainty into scheduling protection [28]. This is a strong comparison for E3, where independent Gaussian residuals dominate. The present method instead observes the realized delay residual at the coordinator and estimates an ordered empirical differential. It can therefore use correlation when common environmental error cancels and preserve asymmetric tails when late-ray or NLOS events affect members differently.
+# System Model and Problem Formulation {#sec:system}
 
-WOA products provide temperature and salinity fields from which sound-speed profiles can be formed [34]-[36]. Bellhop then supplies nominal travel time, path loss, and multipath arrivals. The contribution here is the MAC interface that turns those arrivals and observed timing residuals into receiver-window guards and packet schedules.
+## Periodic All-Member Broadcast
 
-## III. Residual-Calibrated Collection-Frame Model
+Let $\mathcal V=\{1,\ldots,N\}$ denote a mobile UUV formation. Node $i$ generates one $L$-bit state packet every $T_g$ seconds, and every $k\ne i$ is an intended receiver. Each node keeps only its newest unsent state, so a newly generated sample replaces an older queued sample. A transmission lasts $T_p=L/R$ at acoustic data rate $R$. Nodes are half duplex and require switching allowance $T_{sw}$.
 
-### A. One-Hop Formation Collection Transaction
+A schedule contains a cyclic order $\boldsymbol\pi=(\pi_1,\ldots,\pi_N)$, data-frame starts $\mathbf s$, and data-frame length $F$. A control stage of duration $T_{ctrl}$ follows the data frame. The complete cycle is $$\begin{equation}
+T_{cyc}=F+T_{ctrl}.
+\label{eq:cycle}
+\end{equation}$$ The control stage disseminates the next schedule and also provides propagation time before the first transmission of the following cycle.
 
-Consider a formation containing one temporary coordinator \(c\) and a member set \(\mathcal V=\{1,\ldots,N\}\) during collection epoch \(k\). Each member generates one \(B\)-bit state packet at the beginning of the epoch. The coordinator sends a synchronization and schedule message, after which members transmit directly according to the announced order and start times. The formation geometry is quasi-static over one frame and can be refreshed before the next epoch.
+<figure id="fig:transaction" data-latex-placement="t">
+<embed src="inferpaper/image/fig1.pdf" style="width:96.0%" />
+<figcaption>All-member broadcast transaction and one variable-slot cycle. Each source transmission is intended for all peers; adjacent transmitters must separate common-receiver windows and respect the next transmitter's half-duplex state. The control stage contributes to settlement of the wrap transition.</figcaption>
+</figure>
 
-Fig. 1(a) shows this transaction. Solid arrows denote member state packets received by \(c\); dashed arrows denote the control message that establishes a common frame origin and disseminates the schedule. Fig. 1(b) shows the corresponding variable-slot frame and the nonuniform receive windows at the coordinator. The coordinator role can move with the formation task, while each modeled epoch remains one fully specified collection frame.
+## Receiver-Window Transition
 
-Let \(\tau_i\) be the nominal propagation delay from member \(i\) to \(c\), obtained from the current acoustic geometry. Let \(s_i\geq 0\) be the member's transmission start relative to the data phase, \(T_p\) the packet airtime, and \(r_i[k]\) the realized delay residual in frame \(k\). The start of the packet at the receiver is
+Let $d_{ik}$ be the nominal first-arrival delay, $w_{ik}$ the multipath-window extension, and $r_{ik,t}$ the directed residual in observation epoch $t$. The realized reception window of source $i$ at receiver $k$ is $$\begin{equation}
+\mathcal I_{ik,t}=[s_i+d_{ik}+r_{ik,t},\ s_i+d_{ik}+r_{ik,t}+T_p+w_{ik}].
+\label{eq:window}
+\end{equation}$$ If $i$ precedes $j$, placing $j$ after $i$ at a common receiver $k\notin\{i,j\}$ requires $$\begin{equation}
+C^{(k)}_{ij,t}=T_p+w_{ik}+d_{ik}-d_{jk}+r_{ik,t}-r_{jk,t}.
+\label{eq:common}
+\end{equation}$$ The next transmitter $j$ must also finish receiving $i$ and switch before it transmits: $$\begin{equation}
+H_{ij,t}=T_p+w_{ij}+d_{ij}+r_{ij,t}+T_{sw}.
+\label{eq:halfduplex}
+\end{equation}$$ The transition observation is therefore $$\begin{equation}
+Y_{ij,t}=\max\!\left\{T_p+T_{sw},\ H_{ij,t},\ \max_{k\notin\{i,j\}}C^{(k)}_{ij,t}\right\}.
+\label{eq:transition}
+\end{equation}$$ Equation [\[eq:common\]](#eq:common){reference-type="eqref" reference="eq:common"} retains the aligned difference at a common receiver, whereas [\[eq:halfduplex\]](#eq:halfduplex){reference-type="eqref" reference="eq:halfduplex"} remains a marginal link term. This maximum is evaluated before any statistical interval model is chosen.
 
-$$
-a_i[k]=s_i+\tau_i+r_i[k].
-$$
+## Design Objective
 
-Bellhop may produce several arrivals for one transmission. Let \(w_i\geq 0\) denote the controlled extension of member \(i\)'s effective receive window beyond the common packet airtime. The occupied receiver interval is
+For a candidate cyclic order, RDVS-MAC seeks the shortest data frame whose adjacent separations protect an empirically selected upper tail of [\[eq:transition\]](#eq:transition){reference-type="eqref" reference="eq:transition"}. The performance objective is not frame length alone: calibration chooses a point that satisfies packet-delivery and scheduling-conflict criteria and then maximizes completed all-member transactions. This separates physical interval construction from the operating-point decision.
 
-$$
-\mathcal I_i[k]=[a_i[k],\,a_i[k]+T_p+w_i].
-$$
+# RDVS-MAC Scheduling {#sec:method}
 
-The window extension ties the timing model to multipath evidence instead of representing a packet as a point arrival.
+## Causal Residual Histories
 
-### B. Collection Frame and Performance Quantities
+A decoded packet, or a packet with a detectable preamble, provides a timestamp residual for its directed link. At update epoch $u$, only observations settled before that update are eligible. The implementation masks unavailable link observations and delays residual reporting by one cycle, preventing the current truth realization from constructing its own schedule. Each link history is median-centered, while the median updates its nominal delay. Residuals with a common observation index are then substituted into [\[eq:transition\]](#eq:transition){reference-type="eqref" reference="eq:transition"}. The main stationary experiments use an independently acquired history before evaluation; causal online updates are examined separately in the supplementary experiment.
 
-A schedule is \(\mathcal S=(\boldsymbol\pi,\mathbf s)\), where \(\boldsymbol\pi=(\pi_1,\ldots,\pi_N)\) is a permutation of the members and \(\mathbf s=(s_1,\ldots,s_N)\) contains their starts. The data-phase completion in residual realization \(\mathbf r[k]\) is
+## Empirical Transition Cost
 
-$$
-C(\mathcal S,\mathbf r[k])=\max_{i\in\mathcal V}\{s_i+\tau_i+r_i[k]+T_p+w_i\}.
-$$
+Let $\mathcal Y_{ij}^{(u)}$ be the latest $H$ observable transition samples for ordered pair $(i,j)$. RDVS-MAC assigns $$\begin{equation}
+c^E_{ij}(\alpha)=\max\!\left\{c^{det}_{ij},\widehat Q_{1-\alpha}\!\left(\mathcal Y_{ij}^{(u)}\right)\right\},
+\label{eq:empirical}
+\end{equation}$$ where $c^{det}_{ij}$ is the nominal physical lower bound and $\widehat Q$ is the plain empirical quantile. The tail parameter $\alpha$ controls the efficiency--conflict operating point; it is calibrated rather than interpreted as a finite-sample guarantee. If fewer than $H_{min}$ aligned samples exist, a pooled empirical reserve and the deterministic lower bound are used until the edge history matures.
 
-With control time \(T_{\mathrm{ctrl}}(N)\), the collection interval is
+The controlled Gaussian reference forms the same transition samples but uses $$\begin{equation}
+c^G_{ij}(\alpha)=\max\{c^{det}_{ij},\widehat\mu_{ij}+z_{1-\alpha}\widehat\sigma_{ij}\}.
+\label{eq:gaussian}
+\end{equation}$$ Thus, the empirical and Gaussian schedulers differ in tail estimation and their independently calibrated operating points, not in traffic, packet reception, or available history.
 
-$$
-U(\mathcal S)=T_{\mathrm{ctrl}}(N)+\mathbb E[C(\mathcal S,\mathbf r)].
-$$
+## Candidate-Order Evaluation and Slots
 
-The implemented control accounting uses a 24-byte synchronization message for ALOHA and a \(32+8N\)-byte schedule for scheduled methods, both at 6 kb/s. These costs are included in every reported interval and throughput result.
+Let $\Omega$ be a configured set of deterministic cyclic orders generated from node ID, nominal geometry, and bounded directed local-search proposals. For $\boldsymbol\pi\in\Omega$, starts satisfy $$\begin{align}
+s_{\pi_{m+1}}-s_{\pi_m}&\ge c_{\pi_m\pi_{m+1}},\quad m<N, \label{eq:nonwrap}\\
+F+T_{ctrl}+s_{\pi_1}-s_{\pi_N}&\ge c_{\pi_N\pi_1}. \label{eq:wrap}
+\end{align}$$ The second inequality is the control-aware wrap condition. Omitting $T_{ctrl}$ would double-count protection already supplied between cycles.
 
-Two packets overlap when their receiver intervals intersect. For a held-out trace of \(K\) frames, the mean pairwise overlap probability is
+**Proposition 1.** For a fixed order, the minimum data-frame length is $$\begin{equation}
+F^*(\boldsymbol\pi)=\sum_{m=1}^{N-1}c_{\pi_m\pi_{m+1}}+
+\max\{0,c_{\pi_N\pi_1}-T_{ctrl}\}.
+\label{eq:fixedopt}
+\end{equation}$$ *Proof:* Summing the $N-1$ inequalities in [\[eq:nonwrap\]](#eq:nonwrap){reference-type="eqref" reference="eq:nonwrap"} gives $s_{\pi_N}-s_{\pi_1}\ge\sum_{m=1}^{N-1}c_{\pi_m\pi_{m+1}}$. Substitution into [\[eq:wrap\]](#eq:wrap){reference-type="eqref" reference="eq:wrap"} yields the lower bound in [\[eq:fixedopt\]](#eq:fixedopt){reference-type="eqref" reference="eq:fixedopt"}. Set $s_{\pi_1}=0$ and make each non-wrap inequality tight. Choosing the final term in [\[eq:fixedopt\]](#eq:fixedopt){reference-type="eqref" reference="eq:fixedopt"} then satisfies the wrap inequality with equality when extra wrap time is needed, and otherwise the control stage alone satisfies it. Hence the lower bound is attainable. $\square$
 
-$$
-\bar P_{\mathrm{ov}}=\frac{2}{KN(N-1)}
-\sum_{k=1}^{K}\sum_{i<j}\mathbf 1\{\mathcal I_i[k]\cap\mathcal I_j[k]\neq\emptyset\}.
-$$
+RDVS-MAC evaluates $F^*(\boldsymbol\pi)$ for the candidate set and uses its minimizer. The order step is deliberately bounded: the ablation in Section [6](#sec:results){reference-type="ref" reference="sec:results"} determines whether it contributes materially beyond interval calibration.
 
-Packet delivery is then settled by interference, EESM-SINR, capture, packet error, and half-duplex rules. If \(n_{\mathrm{ok}}\) of the \(KN\) generated packets are delivered, packet interruption is \(1-n_{\mathrm{ok}}/(KN)\), and reliable throughput is
+## Schedule Update
 
-$$
-R_{\mathrm{rel}}=\frac{B\,n_{\mathrm{ok}}}{\sum_{k=1}^{K} U_k}.
-$$
+:::: algorithm
+::: algorithmic
+Nominal directed links and settled residual reports Retain the latest $H$ observable samples and mask missing links. Median-correct each nominal delay. Form aligned samples using [\[eq:transition\]](#eq:transition){reference-type="eqref" reference="eq:transition"}. Assign [\[eq:empirical\]](#eq:empirical){reference-type="eqref" reference="eq:empirical"}, or the sparse-history reserve. Evaluate candidate orders using [\[eq:fixedopt\]](#eq:fixedopt){reference-type="eqref" reference="eq:fixedopt"}. Disseminate the selected order and starts for the next update period.
+:::
+::::
 
-These definitions distinguish timing exposure from final packet delivery. A long conservative frame can have very low overlap but still lower reliable throughput because it spends more time collecting the same payload.
+For small candidate sets, cost construction is dominated by transition formation over receivers and history. The implementation records exact and bounded-search runtime and tests the order value separately across symmetric and directionally asymmetric residual conditions.
 
-### C. Residual State and Causal Interface
+# Experimental Methodology {#sec:methodology}
 
-The coordinator maintains a history matrix \(\mathbf H_k\in\mathbb R^{H\times N}\), where column \(i\) stores the most recent receiver-side residual observations for member \(i\). The experiments use \(H=48\). RDVS-MAC updates the schedule every four frames. When a packet is received, its measured residual enters the history. When a packet is unavailable, the last observation can be retained; Section VI-G evaluates the resulting causal dynamics separately from the stationary main matrix.
+## Physical Cascade and Packet Events
 
-RC-CFM maps
+The experiment couples a World Ocean Atlas 2023 temperature--salinity profile, Bellhop ray arrivals, and a continuous-time packet-event evaluator. For every directed link, Bellhop supplies first-arrival delay, received power, direct-ray status, ray count, and multipath spread. The event layer settles adjacent-cycle arrivals, half-duplex conflicts, overlapping receiver windows, SINR capture, multipath-extended reception, low-SINR loss, stochastic packet error, and no-arrival loss. Each intended reception receives exactly one outcome, preventing collision and half-duplex failures from being counted twice. Table [1](#tab:parameters){reference-type="ref" reference="tab:parameters"} gives the principal settings.
 
-$$
-(\boldsymbol\tau,\mathbf H_k,\mathbf w,T_p,\epsilon)
-\longmapsto (\boldsymbol\pi_k,\mathbf s_k,U_k),
-$$
+<figure id="fig:platform" data-latex-placement="t">
+<embed src="inferpaper/image/fig2.pdf" style="width:96.0%" />
+<figcaption>Reproducible physical-to-packet experiment chain. Bellhop directed arrivals parameterize the receiver-window event evaluator; only settled reception reports enter subsequent schedule updates.</figcaption>
+</figure>
 
-where \(\epsilon\) is the ordered pairwise risk budget. This is the complete model interface used by the proposed scheduler.
+::: {#tab:parameters}
+  Setting                          Value
+  -------------------------------- -----------------------
+  Packet size / acoustic rate      256 byte / 2 kbit/s
+  Packet / switching duration      1.024 s / 12 ms
+  State-generation period / run    45 s / 1800 s
+  Target SNR                       20 dB
+  Formation sizes                  5, 10, 15, 20, 25, 30
+  Calibration / evaluation seeds   10 / 10, disjoint
+  Bootstrap resamples              10,000
+  RDVS tail / history              0.06 / 192 samples
+  RDVS minimum samples / update    12 / 8 cycles
+  NSPP-style tail / history        0.13 / 192 samples
+  Control header / rate            24 byte / 6 kbit/s
 
-## IV. Ordered Residual-Differential Guard
+  : Principal experiment settings
+:::
 
-### A. Chance-Constrained Receiver Separation
+Six frozen conditions isolate physically interpretable residual signatures on the same WOA--Bellhop link matrix: E1 is a stable residual condition; E2 introduces receiver-common hydrological mismatch; E3 adds independent Gaussian link residuals; E4 produces skewed late-multipath arrivals; E5 combines slow stratification and geometry drift; and E6 introduces compound persistent NLOS. E3 is Gaussian at the directed-link residual level, but the maximum across common-receiver and half-duplex terms in [\[eq:transition\]](#eq:transition){reference-type="eqref" reference="eq:transition"} need not be Gaussian. Scenario gates for skewness, persistence, common-mode share, and tail runs were checked on calibration seeds before evaluation. Geometry, received powers, traffic, target SNR, and the PER law remain unchanged across methods within each condition.
 
-Suppose member \(i\) immediately precedes member \(j\) in the selected order. Their reception windows are separated when
+## Traffic, Baselines, and Fairness
 
-$$
-s_j+\tau_j+r_j \geq s_i+\tau_i+r_i+T_p+w_i.
-$$
+Every node generates a packet every 45 s for a 1800-s run. All methods see the same generation times and truth trace for a given seed. Latest-state replacement is identical across scheduled methods; Aloha uses the same generation period and a native random backoff. Its 42-s backoff window was selected on calibration seeds by all-member throughput. The external adaptations are summarized in Table [\[tab:baselines\]](#tab:baselines){reference-type="ref" reference="tab:baselines"}. AST-TDMA and AB-MAC labels explicitly denote scheduling cores because their original trigger-chain, controller rotation, recovery, and signaling protocols are not reproduced. The NSPP-style scheduler transfers its Gaussian guard concept to the present all-member transaction; it is not a reproduction of the original protocol.
 
-Define the ordered residual-window differential
+::: table*
+  Method          Access      Interval model                                       Order model                  Residual data      Fidelity note
+  --------------- ----------- ---------------------------------------------------- ---------------------------- ------------------ -----------------------------------------------------------------------------------------------
+  Aloha           Unslotted   Native random backoff                                None                         None               Complete contention abstraction; backoff calibrated under the common generation process.
+  Fixed-TDMA      Scheduled   Largest equal deterministic slot                     Node ID                      None               Complete fixed-order reference in the present broadcast transaction.
+  AST-TDMA core   Scheduled   Predecessor-triggered deterministic variable slots   Node ID                      None               Scheduling core only; original packet-error trigger chain and recovery are not reproduced.
+  AB-MAC core     Scheduled   Geometry/Bellhop deterministic slots                 Geometry candidates          None               Scheduling core only; rotating controller, improved GA, and loss recovery are not reproduced.
+  NSPP-style      Scheduled   Gaussian transition guard                            Same candidate interface     Directed history   Gaussian robust concept adapted from its original transaction; not full NSPP-MAC.
+  RDVS-MAC        Scheduled   Empirical transition quantile                        Directed candidate scoring   Directed history   Proposed all-member broadcast scheduler with periodic schedule signaling.
+:::
 
-$$
-Z_{ij}=r_i+w_i-r_j.
-$$
+Let $B_{all}$ be the number of source packets received successfully by all $N-1$ peers during duration $T$. The main throughput is $$\begin{equation}
+S_{all}=\frac{B_{all}}{TN}\quad\text{broadcast packet/s/node}.
+\label{eq:throughput}
+\end{equation}$$ Per-reception PDR divides successful intended copies by all intended copies. Scheduling-conflict rate divides receiver-window and half-duplex failures by all intended copies; capture does not erase the fact that a scheduling overlap occurred.
 
-The separation condition is equivalent to
+For ordered source--destination pair $(i,k)$, let $u_{ik}(t)$ be the generation time of its freshest successfully received packet. Pair AoI is $A_{ik}(t)=t-u_{ik}(t)$ and resets to actual generation-to-reception delay. The reported freshness metric is $$\begin{equation}
+\overline A=\frac{1}{TN(N-1)}\sum_{i\ne k}\int_0^T A_{ik}(t)\,dt.
+\label{eq:aoi}
+\end{equation}$$ Every pair remains in the integral for the full run, including pairs with no successful update. This removes the survivor bias of averaging only observed inter-update intervals (Kaul et al. 2012; Yates et al. 2021). Receiver-copy throughput, control overhead, and frame length are supplementary or diagnostic metrics.
 
-$$
-s_j-s_i\geq T_p+\tau_i-\tau_j+Z_{ij}.
-$$
+## Calibration, Freeze, and Statistics
 
-Let \(Q_q(Z)\) be the \(q\)-quantile. The empirical guard is
+Ten calibration seeds select scenarios and tunable operating points; ten disjoint evaluation seeds produce every formal result. Dynamic tests use a third disjoint set. The tail scan spans 13 values from 0.005 to 0.30. A candidate must achieve at least 99% PDR and at most 1% scheduling conflict on calibration data; feasible candidates maximize all-member throughput, then use AoI and control overhead as ties. The frozen RDVS point uses tail parameter 0.06, a 192-sample history, 12 minimum samples, an eight-cycle update period, and zero fallback margin. The independently calibrated NSPP-style point uses 0.13 with the same history interface. The causal-change experiment shortens the history to 48 frames and updates every four cycles so that it measures tracking behavior rather than the stationary estimator alone.
 
-$$
-g_{ij}(\epsilon)=\left[Q_{1-\epsilon}(Z_{ij})\right]^+,
-$$
+Confidence intervals use 10,000 bootstrap resamples with seed as the independent unit. Paired comparisons first difference methods within each common truth seed. Calibration values never enter the reported independent-test means.
 
-where \([x]^+=\max(0,x)\). With this guard,
+# Results and Analysis {#sec:results}
 
-$$
-\Pr\!\left(s_j+\tau_j+r_j\geq s_i+\tau_i+r_i+T_p+w_i\right)\geq 1-\epsilon
-$$
+## Reliability--Freshness Operating Point
 
-under the residual distribution represented by the history. The guarantee is directional because \(Z_{ij}\) and \(Z_{ji}\) have different upper tails.
+Fig. [3](#fig:pareto){reference-type="ref" reference="fig:pareto"} shows every independently evaluated tail parameter in the AoI--conflict plane. Stars identify the frozen operating points selected by the common feasibility rule. Increasing the allowed tail probability generally shortens the schedule but eventually increases receiver-window conflicts; the curve therefore records the design tradeoff rather than treating conflict or AoI alone as the objective. The selected parameters, 0.06 for RDVS and 0.13 for the Gaussian scheduler, are fixed in all stationary comparisons.
 
-### B. Common-Mode Cancellation
+<figure id="fig:pareto" data-latex-placement="t">
+<embed src="inferpaper/image/fig3.pdf" />
+<figcaption>Risk-operating-point calibration. Curves contain all independently evaluated tail parameters; stars mark the frozen points used in subsequent experiments.</figcaption>
+</figure>
 
-Assume the residual contains a shared term \(b\) and a member-specific term \(u_i\), so \(r_i=b+u_i\). Then
+## Formation-Size Scaling
 
-$$
-Z_{ij}=u_i-u_j+w_i.
-$$
+Figs. [4](#fig:scale-throughput){reference-type="ref" reference="fig:scale-throughput"}--[7](#fig:scale-interruption){reference-type="ref" reference="fig:scale-interruption"} vary the formation from 5 to 30 nodes under E4. Because each source has $N-1$ intended receivers, this range increases the directed reception set from 20 to 870 copies per broadcast round. Fixed-TDMA has the highest throughput at 5 and 10 nodes, where its conservative equal slot remains affordable. RDVS becomes best at $N\ge15$. At 20 nodes, its throughput is 0.01590 broadcast packet/s/node, 8.24% above NSPP-style scheduling and 9.42% above Fixed-TDMA. Its conflict rate is 0.567%, compared with 1.471% for NSPP, while its average AoI is 53.34 s versus 52.38 s. Thus, the throughput gain comes from completing more all-member transactions under E4, while the longer empirical protection retains a small freshness cost.
 
-The common term cancels exactly. A guard constructed from two independent marginal tails cannot use this cancellation and is unnecessarily long in correlated conditions such as E2. Conversely, if member \(i\) enters a late-ray or NLOS state while \(j\) does not, the positive tail of \(Z_{ij}\) grows and the empirical guard expands. The same estimator therefore handles both cancellation and amplification.
+<figure id="fig:scale-throughput" data-latex-placement="t">
+<embed src="inferpaper/image/fig4.pdf" />
+<figcaption>All-member broadcast throughput versus formation size under skewed late multipath (E4). Error bars are 95% seed-level intervals.</figcaption>
+</figure>
 
-### C. Relation to Marginal and Gaussian Guards
+<figure id="fig:scale-conflict" data-latex-placement="t">
+<embed src="inferpaper/image/fig5.pdf" />
+<figcaption>Scheduling-conflict rate versus formation size under E4.</figcaption>
+</figure>
 
-A marginal construction can use
+<figure id="fig:scale-aoi" data-latex-placement="t">
+<embed src="inferpaper/image/fig6.pdf" />
+<figcaption>Average full-pair AoI versus formation size under E4.</figcaption>
+</figure>
 
-$$
-g^{\mathrm{marg}}_{ij}=\left[
-Q_{1-\epsilon/2}(r_i+w_i)-Q_{\epsilon/2}(r_j)
-\right]^+.
-$$
+<figure id="fig:scale-interruption" data-latex-placement="t">
+<embed src="inferpaper/image/fig7.pdf" />
+<figcaption>Packet interruption rate versus formation size under E4.</figcaption>
+</figure>
 
-By the union bound, the two marginal events jointly hold with probability at least \(1-\epsilon\), so this is a sufficient separation guard. It does not preserve covariance and is conservative when residuals share a common mode. This variant is used as the No DR ablation.
+## Mechanism-Specific Residual Conditions
 
-NSPP-MAC is represented by a Gaussian differential fit,
+Figs. [8](#fig:env-throughput){reference-type="ref" reference="fig:env-throughput"}--[11](#fig:env-interruption){reference-type="ref" reference="fig:env-interruption"} hold $N=20$ and change only the residual process. In E1--E5, RDVS throughput exceeds NSPP by 6.83--8.24%, while maintaining lower conflict and interruption. E3 should be read as a Gaussian directed-link residual condition, not an exact Gaussian model match for the maximum transition variable. In E6, RDVS lowers conflict and interruption but its longer protection reduces throughput by 5.21% relative to NSPP. The E6 result is the efficiency boundary of the chosen reliability point: persistent NLOS can make additional protection too expensive even when it improves individual-copy reliability. AST-TDMA and AB-MAC deteriorate most strongly under E4 and E6 because their deterministic intervals do not track the changing tail.
 
-$$
-g^{\mathrm{G}}_{ij}=\left[
-\mu_{ij}+\Phi^{-1}(1-\epsilon)\sigma_{ij}+\bar w
-\right]^+,
-$$
+<figure id="fig:env-throughput" data-latex-placement="t">
+<embed src="inferpaper/image/fig8.pdf" />
+<figcaption>All-member broadcast throughput in six residual conditions at 20 nodes.</figcaption>
+</figure>
 
-where \(\mu_{ij}\) and \(\sigma_{ij}\) are the sample mean and standard deviation of \(r_i-r_j\), \(\Phi^{-1}\) is the standard-normal quantile, and \(\bar w\) is a common receive-window allowance. This approximation is effective in Gaussian conditions but does not retain the empirical shape of a mixture or burst tail.
+<figure id="fig:env-conflict" data-latex-placement="t">
+<embed src="inferpaper/image/fig9.pdf" />
+<figcaption>Scheduling-conflict rate in six residual conditions.</figcaption>
+</figure>
 
-### D. Order-Dependent Variable Slots
+<figure id="fig:env-aoi" data-latex-placement="t">
+<embed src="inferpaper/image/fig10.pdf" />
+<figcaption>Average full-pair AoI in six residual conditions.</figcaption>
+</figure>
 
-For a candidate order \(\boldsymbol\pi\), RDVS-MAC sets \(s_{\pi_1}=0\) and recursively computes
+<figure id="fig:env-interruption" data-latex-placement="t">
+<embed src="inferpaper/image/fig11.pdf" />
+<figcaption>Packet interruption rate in six residual conditions. Bars show 95% seed-level intervals.</figcaption>
+</figure>
 
-$$
-s_{\pi_{\ell+1}}=s_{\pi_\ell}+\max\left\{\delta_{\min},
-T_p+\tau_{\pi_\ell}-\tau_{\pi_{\ell+1}}
-+g_{\pi_\ell\pi_{\ell+1}}(\epsilon)\right\},
-$$
+## Module Ablation and Directed-Order Boundary
 
-where \(\delta_{\min}=12\) ms prevents coincident transmitter starts. The expression naturally creates nonuniform slots: a large decrease in nominal propagation delay permits a small transmission-start separation, whereas a large positive residual tail increases it.
+Fig. [12](#fig:ablation){reference-type="ref" reference="fig:ablation"} removes four implemented modules under E4 and E6. Removing variable slots lengthens the frame by 9.30% and 17.88%, respectively; its lower interruption rate reflects the longer conservative frame rather than a better efficiency point. Removing the explicit multipath receive window shortens the nominal frame, but increases interruption from 0.44% to 2.43% in E4 and from 0.45% to 0.62% in E6. Removing the empirical tail has a smaller effect, showing that physical window construction and variable spacing carry most of the general benefit.
 
-Because \(g_{ij}\neq g_{ji}\) in general, two orders containing the same members can have different completion times. The RC-CFM objective is
+<figure id="fig:ablation" data-latex-placement="t">
+<embed src="inferpaper/image/fig12.pdf" style="width:96.0%" />
+<figcaption>Module ablation in E4 and E6. ET, VS, RO, and RW denote empirical tail, variable slot, residual-aware order, and multipath receive window, respectively.</figcaption>
+</figure>
 
-$$
-\boldsymbol\pi^\star=\arg\min_{\boldsymbol\pi\in\Pi_N}
-\mathbb E[C(\mathcal S(\boldsymbol\pi),\mathbf r)],
-$$
+Fig. [13](#fig:order){reference-type="ref" reference="fig:order"} isolates the candidate-order contribution. Replacing residual-aware order with geometry order increases frame length by 9.43% in E4 and 18.21% in E6, equivalent to reductions of 8.6% and 15.4% when residual order is the denominator. The penalty is nearly zero in E1, E2, and E5, so order evaluation is a condition-dependent contribution tied to directed transition asymmetry. For $N=5$--8, the bounded search matches the exact solution in every evaluated case. Its mean runtime grows from 1.61 ms at five nodes to 2.85 s at 30 nodes, remaining far below the multi-cycle schedule-update interval.
 
-where \(\Pi_N\) is the set of all permutations. Exact enumeration is used only to validate small cases; RDVS-MAC uses the bounded heuristic in Section V.
+<figure id="fig:order" data-latex-placement="t">
+<embed src="inferpaper/image/fig13.pdf" style="width:96.0%" />
+<figcaption>Directed-order value and computational boundary: (a) frame penalty of geometry and fixed-ID orders relative to residual-aware order; (b) bounded-search runtime and exact optimality check.</figcaption>
+</figure>
 
-## V. RDVS-MAC Protocol
+## Causal Condition Changes
 
-### A. Frame Operation
+Fig. [14](#fig:dynamic){reference-type="ref" reference="fig:dynamic"} applies E1--E6 sequentially for 20 cycles each. The vertical boundaries are the actual condition changes, not post hoc annotations. RDVS updates from settled prior receptions with a 48-frame window and a four-cycle update period. Its frame expands sharply in E4 and E6, reducing interruption after the estimator accumulates new evidence, while AoI records the corresponding freshness cost. The delayed response and incomplete contraction after a change are finite-history effects. This experiment therefore verifies causal adaptation and exposes tracking cost; it is not used to claim instantaneous dominance.
 
-Each collection epoch has three operations. First, the coordinator establishes the frame origin and updates the nominal delays and receive-window extensions from the current acoustic state. Second, it builds the ordered differential guard matrix from the latest residual history, evaluates candidate member sequences, and broadcasts the selected order and starts. Third, members transmit one fresh state packet in their assigned variable slots, and the coordinator records packet outcomes and available residual observations for a later schedule refresh.
+<figure id="fig:dynamic" data-latex-placement="t">
+<embed src="inferpaper/image/fig14.pdf" style="width:96.0%" />
+<figcaption>Causal response to sequential E1--E6 residual conditions: packet interruption, full-pair AoI, and selected data-frame length. Curves are five-cycle centered means for visualization.</figcaption>
+</figure>
 
-The schedule is causal: only history available before the data frame is used. A newly realized residual affects packet settlement in the current frame and can affect scheduling only after it has been observed.
+## Discussion
 
-### B. Candidate-Sequence Heuristic
+The evidence closes the broadcast design at four levels. The receiver-window equation defines what must not overlap; empirical transition costs convert observations into variable slots; bounded order evaluation exploits directed asymmetry when it exists; and completed-transaction, AoI, conflict, and interruption metrics reveal both reliability gain and freshness cost. The scale and six-condition matrices establish external behavior, while ablation and exact-solver checks assign the observed gains to specific modules.
 
-RDVS-MAC first computes all \(N(N-1)\) ordered empirical guards. It then constructs greedy sequences from several starting members, where the next member minimizes the outgoing guard cost. For \(N\leq 12\), every member is used as a start; for larger formations, six starts distributed across the index set are used. Nominal-delay ascending and descending orders, residual-mean and residual-quantile orders, and up to eight adjacent swaps of the best greedy seed complete the candidate pool. Duplicate sequences are removed and at most 24 candidates are evaluated.
+The limits are equally explicit. Small formations do not justify the additional adaptation cost, E6 can favor a less conservative Gaussian scheduler in completed throughput, and online quantiles react only after sufficient settled observations. These boundaries motivate change detection and adaptive forgetting, but they do not alter the present contribution: receiver-window-calibrated variable-slot broadcast with condition-dependent cyclic-order evaluation.
 
-Each candidate is converted to starts by the recursion in Section IV-D and scored by predicted collection completion on the history. The candidate with minimum completion is selected, with total guard as a tie breaker. Computing the guard matrix costs \(O(HN^2)\); evaluating a bounded pool of \(K\leq24\) candidates costs \(O(KN)\) after that matrix is available. This bounded structure is what makes frame refresh practical at formation scale.
+# Conclusion {#sec:conclusion}
 
-### C. Comparison Interfaces
+This paper studied periodic one-hop all-member broadcast in mobile UUV formations and presented RDVS-MAC. Its empirical receiver-window transition costs allocate variable slots without a fixed residual law, and the same directed costs evaluate a bounded set of cyclic orders with a control-aware wrap condition.
 
-All compared methods generate one schedule for the same member set, nominal delays, packet duration, and physical receive windows.
+WOA--Bellhop-informed packet experiments show that RDVS provides the strongest completed-broadcast throughput from 15 to 30 nodes under skewed late multipath while maintaining low conflict and interruption. Variable slots and receive-window modeling provide the general protection; residual-aware order produces material frame reduction only in directionally asymmetric E4 and E6 conditions. The E6 throughput boundary and the dynamic tracking lag delimit the useful operating region and motivate adaptive memory control in subsequent work.
 
-ALOHA draws starts from a node-dependent contention window and represents unscheduled random access. Fixed-TDMA uses equal slots containing the nominal delay span, the largest current receive-window allowance, and a fixed 10-ms guard. Det-VS is the AB-MAC-style deterministic variable-slot adaptation: it optimizes using nominal propagation delays and a common receive-window allowance only. NSPP-MAC estimates a Gaussian differential guard from the shared observation history. RDVS-MAC uses the empirical ordered differential, member-specific receive-window extension, and residual-aware candidate sequence. Thus each algorithm retains its own timing assumption while sharing the physical packet evaluator.
+::::::::::::::::::::::::::::::::::::::::: {#refs .references .csl-bib-body .hanging-indent}
+::: {#ref-abramson1970aloha .csl-entry}
+Abramson, Norman. 1970. "The ALOHA System---Another Alternative for Computer Communications." *Proc. Fall Joint Computer Conference*, 281--85. <https://doi.org/10.1145/1478462.1478502>.
+:::
 
-## VI. Performance Evaluation
+::: {#ref-akyildiz2005challenges .csl-entry}
+Akyildiz, Ian F., Dario Pompili, and Tommaso Melodia. 2005. "Underwater Acoustic Sensor Networks: Research Challenges." *Ad Hoc Networks* 3 (3): 257--79. <https://doi.org/10.1016/j.adhoc.2005.01.004>.
+:::
 
-### A. Cascaded Platform and Experimental Design
+::: {#ref-boyer2024salinity .csl-entry}
+[Boyer, Timothy P. et al.]{.nocase} 2024. *World Ocean Atlas 2023, Volume 2: Salinity*. NOAA Atlas NESDIS 90. <https://doi.org/10.25921/z356-n111>.
+:::
 
-Fig. 2 summarizes the executable platform. WOA23 temperature, salinity, and depth at the April 18 degrees N, 150 degrees E profile form the environmental input. Bellhop arrivals provide nominal delay, receive power, and late-ray spread. The packet adapter converts each schedule into NS-3/NS3Factory packet events and applies cross-link interference, EESM-SINR, capture, length-scaled PER, and half-duplex exclusion. The two immutable Bellhop input artifacts are recorded with SHA-256 hashes in the run manifest.
+::: {#ref-brueninghaus2005link .csl-entry}
+Brueninghaus, K., D. Astely, T. Salzer, et al. 2005. "Link Performance Models for System Level Simulations of Broadband Radio Access Systems." *Proc. IEEE PIMRC* 4: 2306--11. <https://doi.org/10.1109/PIMRC.2005.1651855>.
+:::
 
-Packets contain 256 bytes and use a 2-kb/s data rate, giving \(T_p=1.024\) s before multipath extension. Five independent seeds are used. Risk calibration uses 48 held-out frames per condition. The node-scale matrix uses 24 frames for each node-count, condition, method, and seed, while the fixed-size comparison and ablation use 60 frames at \(N=12\). Error bars are 95% confidence intervals across the five seeds. The stationary matrices expose packet loss in their current-frame delivery metrics but use fresh residual observations for the next schedule, isolating the MAC timing and receiver mechanisms. The dynamic experiment separately enables causal loss-to-state feedback.
+::: {#ref-burrowes2013adaptive .csl-entry}
+Burrowes, Graham E., Jeremy Brown, and Jamil Y. Khan. 2013. "Adaptive Space Time-Time Division Multiple Access Protocol for an Underwater Swarm of AUVs." *Proc. MTS/IEEE OCEANS Bergen*, 1--10. <https://doi.org/10.1109/OCEANS-Bergen.2013.6608031>.
+:::
 
-The six residual conditions are declared before evaluation. E1 is stable propagation with small common error. E2 is correlated Gaussian common-mode mismatch. E3 is independent Gaussian member error and is the condition most closely aligned with NSPP-MAC's assumption. E4 is a Markov late-ray switching mixture whose offsets scale with Bellhop arrival spread. E5 combines spatially stratified bias, sinusoidal environmental drift, and slow member-dependent drift. E6 combines persistent NLOS states, exponential excess delay, and common bursts. These conditions represent stable water, shared profile error, independent navigation error, multipath branch switching, stratified time variation, and bursty obstruction rather than arbitrary difficulty levels.
+::: {#ref-casari2011protocol .csl-entry}
+Casari, Paolo, and Michele Zorzi. 2011. "Protocol Design Issues in Underwater Acoustic Networks." *Computer Communications* 34 (17): 2013--25. <https://doi.org/10.1016/j.comcom.2011.06.008>.
+:::
 
-### B. Risk-Budget Calibration
+::: {#ref-chirdchoo2007aloha .csl-entry}
+Chirdchoo, N., W.-S. Soh, and K. C. Chua. 2007. "Aloha-Based MAC Protocols with Collision Avoidance for Underwater Acoustic Networks." *Proc. IEEE INFOCOM*, 2271--75. <https://doi.org/10.1109/INFCOM.2007.263>.
+:::
 
-Fig. 3 plots the average collection interval against the worst E1-E6 mean pairwise overlap for \(\epsilon\in\{0.005,0.01,0.02,0.03,0.05,0.08,0.10\}\). The selection rule first retains candidates whose worst-case overlap does not exceed 2%, then selects the shortest mean interval. The point \(\epsilon=0.08\) reaches 2.001%, while \(\epsilon=0.05\) yields 1.673% at 20.439 s. Therefore all subsequent experiments use \(\epsilon^\star=0.05\). The 2% design criterion is not drawn as a subjective line on the figure.
+::: {#ref-chitre2008advances .csl-entry}
+Chitre, Mandar, Shiraz Shahabudeen, and Milica Stojanovic. 2008. "Underwater Acoustic Communications and Networking: Recent Advances and Future Challenges." *Marine Technology Society Journal* 42 (1): 103--16. <https://doi.org/10.4031/002533208786861263>.
+:::
 
-### C. Node-Number Scaling
+::: {#ref-connor2021swarm .csl-entry}
+Connor, James, Benjamin Champion, and Matthew A. Joordens. 2021. "Current Algorithms, Communication Methods and Designs for Underwater Swarm Robotics: A Review." *IEEE Sensors Journal* 21 (1): 153--69. <https://doi.org/10.1109/JSEN.2020.3013265>.
+:::
 
-Fig. 4 reports reliable throughput for \(N=5,10,\ldots,50\), averaged equally over E1-E6. RDVS-MAC remains the highest-mean method at every size. Its throughput is 1.110 kb/s at \(N=5\) and 1.145 kb/s at \(N=50\); the corresponding gains over NSPP-MAC are 4.35% and 3.61%, with a 2.36%-4.35% range over the complete sweep. ALOHA throughput falls as its contention window and interruptions grow.
+::: {#ref-diamant2011spatial .csl-entry}
+Diamant, Roee, and Lutz Lampe. 2011. "Spatial Reuse Time-Division Multiple Access for Broadcast Ad Hoc Underwater Acoustic Communication Networks." *IEEE Journal of Oceanic Engineering* 36 (2): 172--85. <https://doi.org/10.1109/JOE.2011.2107950>.
+:::
 
-Fig. 5 reports mean pairwise overlap probability. RDVS-MAC decreases from 2.07% at \(N=5\) to 0.17% at \(N=50\) under the pair-averaged definition. Fixed-TDMA is often lower because it reserves the full nominal delay span in every equal slot. Fig. 6 explains the cost: at \(N=50\), Fixed-TDMA requires 94.53 s per collection, whereas RDVS-MAC requires 83.39 s. Fig. 7 shows that RDVS-MAC keeps packet interruption near 7%-8% over the sweep, while the deterministic and Gaussian methods expose different condition-dependent losses. Together, these four figures show that RDVS-MAC's throughput gain comes from preserving low overlap without paying the longest frame time.
+::: {#ref-diamant2014robust .csl-entry}
+Diamant, Roee, Gholam N. Shirazi, and Lutz Lampe. 2014. "Robust Spatial Reuse Scheduling in Underwater Acoustic Communication Networks." *IEEE Journal of Oceanic Engineering* 39 (1): 32--46. <https://doi.org/10.1109/JOE.2013.2239812>.
+:::
 
-### D. Mechanism-Specific Complete Comparison
+::: {#ref-domingo2008models .csl-entry}
+Domingo, Mari Carmen. 2008. "Overview of Channel Models for Underwater Wireless Communication Networks." *Physical Communication* 1 (3): 163--82. <https://doi.org/10.1016/j.phycom.2008.09.001>.
+:::
 
-Fig. 8 compares reliable throughput at \(N=12\). RDVS-MAC achieves 1.245, 1.240, 1.199, 1.061, 1.213, and 0.743 kb/s in E1-E6, respectively. Its mean exceeds the strongest competing mean in each condition by 1.4%-7.2%. Det-VS is close in stable E1 but loses efficiency in E4 and E6 because nominal timing does not follow ray switching or NLOS tails. NSPP-MAC becomes the strongest scheduled competitor in E2, E3, E4, E5, and E6, consistent with the value of statistical protection and its particularly suitable Gaussian model in E3.
+::: {#ref-guo2025asmac .csl-entry}
+Guo, Jian, Song Song, J. Liu, M. Pan, Jun-Hong Cui, and Guangjie Han. 2025. "AS-MAC: An Adaptive Scheduling MAC Protocol for Reducing the End-to-End Delay in AUV-Assisted Underwater Acoustic Networks." *IEEE Transactions on Mobile Computing* 24 (2): 1197--211. <https://doi.org/10.1109/TMC.2024.3475428>.
+:::
 
-Fig. 9 shows the corresponding mean pairwise overlap. RDVS-MAC remains between 0.33% and 1.22%. Det-VS rises to 5.99% in E4 and 4.93% in E6. NSPP-MAC reduces those values to 1.64% and 1.71%, while RDVS-MAC retains the empirical mixture and burst tails and reaches 1.17% and 1.22%. Fixed-TDMA reaches still lower overlap in several conditions by construction.
+::: {#ref-heidemann2012advances .csl-entry}
+Heidemann, John, Milica Stojanovic, and Michele Zorzi. 2012. "Underwater Sensor Networks: Applications, Advances and Challenges." *Philosophical Transactions of the Royal Society A* 370 (1958): 158--75. <https://doi.org/10.1098/rsta.2011.0214>.
+:::
 
-Fig. 10 supplies the necessary efficiency context. Fixed-TDMA uses 22.79-23.49 s, whereas RDVS-MAC uses 19.64-21.80 s. The empirical schedule expands in E4 and E6 instead of keeping a falsely short nominal frame. Fig. 11 shows packet interruption: RDVS-MAC ranges from 0.50% in E1 to 34.14% in E6. E6 affects every method through low SINR, PER, and NLOS delay, so the residual-aware schedule reduces but cannot remove physical channel loss. The four complete-comparison figures jointly support the intended claim: RDVS-MAC selects a favorable collision-duration operating point and consequently yields the highest reliable throughput, rather than minimizing each metric independently.
+::: {#ref-jiang2018survey .csl-entry}
+Jiang, Shouyi. 2018. "State-of-the-Art Medium Access Control (MAC) Protocols for Underwater Acoustic Networks: A Survey Based on a MAC Reference Model." *IEEE Communications Surveys & Tutorials* 20 (1): 96--131. <https://doi.org/10.1109/COMST.2017.2768802>.
+:::
 
-### E. Module Ablation
+::: {#ref-kaul2012aoi .csl-entry}
+Kaul, Sanjit, Roy Yates, and Marco Gruteser. 2012. "Real-Time Status: How Often Should One Update?" *Proc. IEEE INFOCOM*, 2731--35. <https://doi.org/10.1109/INFCOM.2012.6195689>.
+:::
 
-Fig. 12 removes four RC-CFM components from the full method. No DR replaces the ordered differential with two marginal tails. It retains only 0.118 times the full overlap but lengthens the collection interval by 1.95% and lowers throughput by 0.66%; the differential model therefore recovers time that marginal protection spends on common-mode uncertainty while remaining below the calibrated risk criterion. No VS replaces variable starts with a global equal slot. It drives measured overlap to zero but lengthens the interval by 18.13% and lowers throughput by 13.71%. No RO fixes the nominal-delay order, increasing interval by 0.26%; ordering is a smaller refinement than guard and slot sizing in this one-hop formation. No RW removes Bellhop-derived receive-window extension. It shortens the planned interval by 1.29%, but actual overlap grows by a factor of 8.62 and throughput falls by 8.00%. These four effects map directly to differential calibration, variable slots, sequence selection, and multipath-aware reception.
+::: {#ref-kilfoyle2000telemetry .csl-entry}
+Kilfoyle, Daniel B., and Arthur B. Baggeroer. 2000. "The State of the Art in Underwater Acoustic Telemetry." *IEEE Journal of Oceanic Engineering* 25 (1): 4--27. <https://doi.org/10.1109/48.820733>.
+:::
 
-### F. Sequence Optimality and Runtime
+::: {#ref-liu2016localization .csl-entry}
+Liu, J., Z. Wang, Jun-Hong Cui, S. Zhou, and B. Yang. 2016. "A Joint Time Synchronization and Localization Design for Mobile Underwater Sensor Networks." *IEEE Transactions on Mobile Computing* 15 (3): 530--43. <https://doi.org/10.1109/TMC.2015.2410777>.
+:::
 
-Fig. 13(a) compares the bounded candidate heuristic with exact enumeration for \(N=5,6,7\). Across three seeds, the maximum completion-time gap is 0.802%, and the mean gaps remain below 0.27%. Fig. 13(b) shows why enumeration is unsuitable beyond small cases: its mean runtime grows from 3.74 ms at \(N=5\) to 103.07 ms at \(N=7\), whereas the heuristic takes 4.96 ms at \(N=7\), 33.55 ms at \(N=20\), and 149.94 ms at \(N=50\). This experiment verifies that the candidate pool is a near-exact small-case approximation with bounded formation-scale cost.
+::: {#ref-liu2021packet .csl-entry}
+Liu, Meng, Xiang Zhuo, Yiyin Wei, Y. Wu, and Fengzhong Qu. 2021. "Packet-Level Slot Scheduling MAC Protocol in Underwater Acoustic Sensor Networks." *IEEE Internet of Things Journal* 8 (11): 8990--9004. <https://doi.org/10.1109/JIOT.2021.3056052>.
+:::
 
-### G. Causal Dynamic Behavior
+::: {#ref-liu2023abmac .csl-entry}
+Liu, Meng, Xiang Zhuo, Yifan Yuan, et al. 2023. "Adaptive Scheduling MAC Protocol in Underwater Acoustic Broadcast Communications for AUV Formation." *IEEE Internet of Things Journal* 10 (8): 6887--901. <https://doi.org/10.1109/JIOT.2022.3227265>.
+:::
 
-Fig. 14 concatenates E1-E6 into a 72-frame sequence and carries residual history, last observations, and packet-loss state continuously across all five condition boundaries. Its first panel reports five-frame rolling interruption. Its second panel reports mean state age in seconds, so a long conservative collection frame does not receive an artificial advantage from frame-count normalization. Its third panel reports the CCDF of interruption-burst duration in seconds.
+::: {#ref-lmai2017supertdma .csl-entry}
+Lmai, Salma, Mandar Chitre, Christophe Laot, and Sebastien Houcke. 2017. "Throughput-Efficient Super-TDMA MAC Transmission Schedules in Ad Hoc Linear Underwater Acoustic Networks." *IEEE Journal of Oceanic Engineering* 42 (1): 156--74. <https://doi.org/10.1109/JOE.2016.2537659>.
+:::
 
-RDVS-MAC obtains 11.2% mean interruption over the transition sequence, compared with 17.2% for Det-VS and 14.8% for NSPP-MAC. Its mean state age is 25.50 s, compared with 27.63 s for Det-VS, 25.90 s for NSPP-MAC, and 26.37 s for Fixed-TDMA. The 95th-percentile interruption-burst duration is 251.69 s for RDVS-MAC and 254.37 s for NSPP-MAC; the maximum is 266.93 s for RDVS-MAC, 426.43 s for NSPP-MAC, and 722.78 s for Det-VS. The trajectory therefore adds temporal persistence and freshness evidence to the stationary means in Fig. 4 through Fig. 11.
+::: {#ref-mishonov2024temperature .csl-entry}
+[Mishonov, Alexey V. et al.]{.nocase} 2024. *World Ocean Atlas 2023, Volume 1: Temperature*. NOAA Atlas NESDIS 89. <https://doi.org/10.25921/54bh-1613>.
+:::
 
-### H. Validity and Claim Boundary
+::: {#ref-molins2006fama .csl-entry}
+Molins, Marcal, and Milica Stojanovic. 2006. "Slotted FAMA: A MAC Protocol for Underwater Acoustic Networks." *Proc. OCEANS Asia Pacific*, 1--7. <https://doi.org/10.1109/OCEANSAP.2006.4393832>.
+:::
 
-The environment cases are controlled mechanisms around one persisted WOA/Bellhop field, not frequency estimates of how often each ocean condition occurs. Their purpose is to test model response under interpretable residual structures. The main matrix also separates current-frame packet physics from later state aging. A supporting E5 control-state blackout test changes mean interruption by no more than 0.255 percentage points over 60 frames; under the tested slowly varying history, the calibrated guards absorb this short-horizon staleness. Accordingly, the paper's quantitative claims are based on the main physical comparison and the causal E1-E6 transition, not on an amplified blackout effect.
+::: {#ref-ng2008macau .csl-entry}
+Ng, Hai-Heng, Wee-Seng Soh, and Mehul Motani. 2008. "MACA-U: A Media Access Protocol for Underwater Acoustic Networks." *Proc. IEEE GLOBECOM*, 1--5. <https://doi.org/10.1109/GLOCOM.2008.ECP.165>.
+:::
 
-## VII. Conclusion
+::: {#ref-noaa2024woa .csl-entry}
+NOAA National Centers for Environmental Information. 2024. *World Ocean Atlas 2023*. [Https://www.ncei.noaa.gov/products/world-ocean-atlas](https://www.ncei.noaa.gov/products/world-ocean-atlas){.uri}.
+:::
 
-This paper presents RC-CFM and RDVS-MAC for one-hop periodic state collection in mobile UUV formations. The model protects ordered receiver-side arrival intervals using empirical residual differentials and Bellhop-derived window extension. The protocol converts those guards into a nonuniform collection frame and uses a bounded candidate-sequence heuristic.
+::: {#ref-noh2014dots .csl-entry}
+Noh, Youngtae, Uichin Lee, Paul Wang, Brian S. C. Choi, and Mario Gerla. 2014. "DOTS: A Propagation Delay-Aware Opportunistic MAC Protocol for Mobile Underwater Networks." *IEEE Transactions on Mobile Computing* 13 (4): 766--82. <https://doi.org/10.1109/TMC.2013.2297703>.
+:::
 
-The evidence forms a closed chain. Risk calibration selects \(\epsilon=0.05\); node scaling verifies behavior from 5 to 50 members; six complete comparisons distinguish stable, Gaussian, multipath-mixture, drift, and NLOS-burst conditions; four ablations isolate the timing components; exact enumeration validates the sequence heuristic; and a causal transition experiment measures interruption persistence and state age in seconds. RDVS-MAC achieves the highest mean reliable throughput in every evaluated condition while keeping online pairwise overlap below 1.22% at \(N=12\). The results support residual-differential frame construction as a practical extension of deterministic variable-slot formation scheduling.
+::: {#ref-partan2007survey .csl-entry}
+Partan, Jim, Jim Kurose, and Brian Neil Levine. 2007. "A Survey of Practical Issues in Underwater Networks." *ACM SIGMOBILE Mobile Computing and Communications Review* 11 (4): 23--33. <https://doi.org/10.1145/1347364.1347370>.
+:::
 
-## References
+::: {#ref-paull2014navigation .csl-entry}
+Paull, Liam, Sajad Saeedi, Mae Seto, and Howard Li. 2014. "AUV Navigation and Localization: A Review." *IEEE Journal of Oceanic Engineering* 39 (1): 131--49. <https://doi.org/10.1109/JOE.2013.2278891>.
+:::
 
-[1] Y. Yang, Y. Xiao, and T. Li, "A Survey of Autonomous Underwater Vehicle Formation: Performance, Formation Control, and Communication Capability," *IEEE Communications Surveys & Tutorials*, vol. 23, no. 2, pp. 815-841, 2021, doi: 10.1109/COMST.2021.3059998.
+::: {#ref-peleato2007dacap .csl-entry}
+Peleato, Borja, and Milica Stojanovic. 2007. "Distance Aware Collision Avoidance Protocol for Ad-Hoc Underwater Acoustic Sensor Networks." *IEEE Communications Letters* 11 (12): 1025--27. <https://doi.org/10.1109/LCOMM.2007.071160>.
+:::
 
-[2] J. Connor, B. Champion, and M. A. Joordens, "Current Algorithms, Communication Methods and Designs for Underwater Swarm Robotics: A Review," *IEEE Sensors Journal*, vol. 21, no. 1, pp. 153-169, Jan. 2021, doi: 10.1109/JSEN.2020.3013265.
+::: {#ref-porter1987bellhop .csl-entry}
+Porter, Michael B., and Homer P. Bucker. 1987. "Gaussian Beam Tracing for Computing Ocean Acoustic Fields." *The Journal of the Acoustical Society of America* 82 (4): 1349--59. <https://doi.org/10.1121/1.395269>.
+:::
 
-[3] T. Qiu, Z. Zhao, T. Zhang, C. Chen, and C. L. P. Chen, "Underwater Internet of Things in Smart Ocean: System Architecture and Open Issues," *IEEE Transactions on Industrial Informatics*, vol. 16, no. 7, pp. 4297-4307, Jul. 2020, doi: 10.1109/TII.2019.2946618.
+::: {#ref-qiu2020uiot .csl-entry}
+Qiu, Tie, Zhaolong Zhao, Tao Zhang, Chen Chen, and C. L. Philip Chen. 2020. "Underwater Internet of Things in Smart Ocean: System Architecture and Open Issues." *IEEE Transactions on Industrial Informatics* 16 (7): 4297--307. <https://doi.org/10.1109/TII.2019.2946618>.
+:::
 
-[4] I. F. Akyildiz, D. Pompili, and T. Melodia, "Underwater Acoustic Sensor Networks: Research Challenges," *Ad Hoc Networks*, vol. 3, no. 3, pp. 257-279, May 2005, doi: 10.1016/j.adhoc.2005.01.004.
+::: {#ref-sozer2000underwater .csl-entry}
+Sozer, Ethem M., Milica Stojanovic, and John G. Proakis. 2000. "Underwater Acoustic Networks." *IEEE Journal of Oceanic Engineering* 25 (1): 72--83. <https://doi.org/10.1109/48.820738>.
+:::
 
-[5] J. Heidemann, M. Stojanovic, and M. Zorzi, "Underwater Sensor Networks: Applications, Advances and Challenges," *Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences*, vol. 370, no. 1958, pp. 158-175, Jan. 2012, doi: 10.1098/rsta.2011.0214.
+::: {#ref-stojanovic2009channels .csl-entry}
+Stojanovic, Milica, and James Preisig. 2009. "Underwater Acoustic Communication Channels: Propagation Models and Statistical Characterization." *IEEE Communications Magazine* 47 (1): 84--89. <https://doi.org/10.1109/MCOM.2009.4752682>.
+:::
 
-[6] D. B. Kilfoyle and A. B. Baggeroer, "The State of the Art in Underwater Acoustic Telemetry," *IEEE Journal of Oceanic Engineering*, vol. 25, no. 1, pp. 4-27, Jan. 2000, doi: 10.1109/48.820733.
+::: {#ref-syed2006sync .csl-entry}
+Syed, Affan A., and John Heidemann. 2006. "Time Synchronization for High Latency Acoustic Networks." *Proc. IEEE INFOCOM*, 1--12. <https://doi.org/10.1109/INFOCOM.2006.161>.
+:::
 
-[7] M. Stojanovic and J. Preisig, "Underwater Acoustic Communication Channels: Propagation Models and Statistical Characterization," *IEEE Communications Magazine*, vol. 47, no. 1, pp. 84-89, Jan. 2009, doi: 10.1109/MCOM.2009.4752682.
+::: {#ref-yang2021formation .csl-entry}
+Yang, Yan, Yiming Xiao, and Tiangao Li. 2021. "A Survey of Autonomous Underwater Vehicle Formation: Performance, Formation Control, and Communication Capability." *IEEE Communications Surveys & Tutorials* 23 (2): 815--41. <https://doi.org/10.1109/COMST.2021.3059998>.
+:::
 
-[8] M. C. Domingo, "Overview of Channel Models for Underwater Wireless Communication Networks," *Physical Communication*, vol. 1, no. 3, pp. 163-182, Sep. 2008, doi: 10.1016/j.phycom.2008.09.001.
+::: {#ref-yates2021aoi .csl-entry}
+Yates, Roy D., Yin Sun, D. Richard Brown, Sanjit K. Kaul, Eytan Modiano, and Sennur Ulukus. 2021. "Age of Information: An Introduction and Survey." *IEEE Journal on Selected Areas in Communications* 39 (5): 1183--210. <https://doi.org/10.1109/JSAC.2021.3065072>.
+:::
 
-[9] S. Jiang, "State-of-the-Art Medium Access Control (MAC) Protocols for Underwater Acoustic Networks: A Survey Based on a MAC Reference Model," *IEEE Communications Surveys & Tutorials*, vol. 20, no. 1, pp. 96-131, First Quarter 2018, doi: 10.1109/COMST.2017.2768802.
+::: {#ref-yu2026nspp .csl-entry}
+Yu, Mengqi, Yong Jin, Qian Wei, Chengbing He, and Jing Han. 2026. "A Robust Underwater Scheduled MAC Protocol Against Node Position Perturbation." *IEEE Wireless Communications Letters* 15: 3333--37. <https://doi.org/10.1109/LWC.2026.3697758>.
+:::
 
-[10] Y. Zhu, Z. Peng, J.-H. Cui, and H. Chen, "Toward Practical MAC Design for Underwater Acoustic Networks," *IEEE Transactions on Mobile Computing*, vol. 14, no. 4, pp. 872-886, Apr. 2015, doi: 10.1109/TMC.2014.2330299.
+::: {#ref-zhang2018graph .csl-entry}
+Zhang, Rui, Xiuzhen Cheng, X. Cheng, and L. Yang. 2018. "Interference-Free Graph Based TDMA Protocol for Underwater Acoustic Sensor Networks." *IEEE Transactions on Vehicular Technology* 67 (5): 4008--19. <https://doi.org/10.1109/TVT.2017.2778752>.
+:::
+:::::::::::::::::::::::::::::::::::::::::
 
-[11] N. Chirdchoo, W.-S. Soh, and K. C. Chua, "Aloha-Based MAC Protocols With Collision Avoidance for Underwater Acoustic Networks," in *Proc. IEEE INFOCOM*, 2007, pp. 2271-2275, doi: 10.1109/INFCOM.2007.263.
-
-[12] H.-H. Ng, W.-S. Soh, and M. Motani, "MACA-U: A Media Access Protocol for Underwater Acoustic Networks," in *Proc. IEEE GLOBECOM*, 2008, pp. 1-5, doi: 10.1109/GLOCOM.2008.ECP.165.
-
-[13] M. Molins and M. Stojanovic, "Slotted FAMA: A MAC Protocol for Underwater Acoustic Networks," in *Proc. OCEANS 2006 - Asia Pacific*, 2006, pp. 1-7, doi: 10.1109/OCEANSAP.2006.4393832.
-
-[14] Y. Noh et al., "DOTS: A Propagation Delay-Aware Opportunistic MAC Protocol for Mobile Underwater Networks," *IEEE Transactions on Mobile Computing*, vol. 13, no. 4, pp. 766-782, Apr. 2014, doi: 10.1109/TMC.2013.2297703.
-
-[15] S. Lmai, M. Chitre, C. Laot, and S. Houcke, "Throughput-Efficient Super-TDMA MAC Transmission Schedules in Ad Hoc Linear Underwater Acoustic Networks," *IEEE Journal of Oceanic Engineering*, vol. 42, no. 1, pp. 156-174, Jan. 2017, doi: 10.1109/JOE.2016.2537659.
-
-[16] G. E. Burrowes, J. Brown, and J. Y. Khan, "Adaptive Space Time - Time Division Multiple Access (AST-TDMA) Protocol for an Underwater Swarm of AUV's," in *Proc. MTS/IEEE OCEANS - Bergen*, 2013, pp. 1-10, doi: 10.1109/OCEANS-Bergen.2013.6608031.
-
-[17] H. Mo, Z. Peng, Z. Zhou, and J.-H. Cui, "A Two-Phase Broadcast Scheme for Underwater Acoustic Networks," in *Proc. IEEE GLOBECOM*, 2014, pp. 289-294, doi: 10.1109/GLOCOM.2014.7036822.
-
-[18] T. Qiu, Y. Li, and X. Feng, "Optimal Broadcast Scheduling Algorithm for a Multi-AUV Acoustic Communication Network," *IEEE/ACM Transactions on Networking*, vol. 31, no. 5, pp. 2058-2069, Oct. 2023, doi: 10.1109/TNET.2022.3232956.
-
-[19] M. Liu, X. Zhuo, Y. Yuan, Y. Lu, Y. Wei, X. Tu, and F. Qu, "Adaptive Scheduling MAC Protocol in Underwater Acoustic Broadcast Communications for AUV Formation," *IEEE Internet of Things Journal*, vol. 10, no. 8, pp. 6887-6901, Apr. 2023, doi: 10.1109/JIOT.2022.3227265.
-
-[20] R. Zhang, X. Cheng, X. Cheng, and L. Yang, "Interference-Free Graph Based TDMA Protocol for Underwater Acoustic Sensor Networks," *IEEE Transactions on Vehicular Technology*, vol. 67, no. 5, pp. 4008-4019, May 2018, doi: 10.1109/TVT.2017.2778752.
-
-[21] W. Chen, Q. Guan, H. Yu, F. Ji, and F. Chen, "Medium Access Control Under Space-Time Coupling in Underwater Acoustic Networks," *IEEE Internet of Things Journal*, vol. 8, no. 15, pp. 12398-12409, Aug. 2021, doi: 10.1109/JIOT.2021.3063462.
-
-[22] M. Liu, X. Zhuo, Y. Wei, Y. Wu, and F. Qu, "Packet-Level Slot Scheduling MAC Protocol in Underwater Acoustic Sensor Networks," *IEEE Internet of Things Journal*, vol. 8, no. 11, pp. 8990-9004, Jun. 2021, doi: 10.1109/JIOT.2021.3056052.
-
-[23] R. Diamant and L. Lampe, "Spatial Reuse Time-Division Multiple Access for Broadcast Ad Hoc Underwater Acoustic Communication Networks," *IEEE Journal of Oceanic Engineering*, vol. 36, no. 2, pp. 172-185, Apr. 2011, doi: 10.1109/JOE.2011.2107950.
-
-[24] R. Diamant, P. Casari, F. Campagnaro, and M. Zorzi, "Leveraging the Near-Far Effect for Improved Spatial-Reuse Scheduling in Underwater Acoustic Networks," *IEEE Transactions on Wireless Communications*, vol. 16, no. 3, pp. 1480-1493, Mar. 2017, doi: 10.1109/TWC.2016.2646682.
-
-[25] R. Diamant, G. N. Shirazi, and L. Lampe, "Robust Spatial Reuse Scheduling in Underwater Acoustic Communication Networks," *IEEE Journal of Oceanic Engineering*, vol. 39, no. 1, pp. 32-46, Jan. 2014, doi: 10.1109/JOE.2013.2239812.
-
-[26] J. Jiang, W. Tian, G. Han, and F. Zhang, "A Medium Access Control Protocol Based on Parity Group-Graph Coloring for Underwater AUV-Aided Data Collection," *IEEE Internet of Things Journal*, vol. 11, no. 4, pp. 5967-5979, Feb. 2024, doi: 10.1109/JIOT.2023.3309251.
-
-[27] J. Guo, S. Song, J. Liu, M. Pan, J.-H. Cui, and G. Han, "AS-MAC: An Adaptive Scheduling MAC Protocol for Reducing the End-to-End Delay in AUV-Assisted Underwater Acoustic Networks," *IEEE Transactions on Mobile Computing*, vol. 24, no. 2, pp. 1197-1211, Feb. 2025, doi: 10.1109/TMC.2024.3475428.
-
-[28] M. Yu, Y. Jin, Q. Wei, C. He, and J. Han, "A Robust Underwater Scheduled MAC Protocol Against Node Position Perturbation," *IEEE Wireless Communications Letters*, vol. 15, pp. 3333-3337, 2026, doi: 10.1109/LWC.2026.3697758.
-
-[29] A. A. Syed and J. Heidemann, "Time Synchronization for High Latency Acoustic Networks," in *Proc. IEEE INFOCOM*, 2006, pp. 1-12, doi: 10.1109/INFOCOM.2006.161.
-
-[30] J. Liu, Z. Wang, J.-H. Cui, S. Zhou, and B. Yang, "A Joint Time Synchronization and Localization Design for Mobile Underwater Sensor Networks," *IEEE Transactions on Mobile Computing*, vol. 15, no. 3, pp. 530-543, Mar. 2016, doi: 10.1109/TMC.2015.2410777.
-
-[31] L. Paull, S. Saeedi, M. Seto, and H. Li, "AUV Navigation and Localization: A Review," *IEEE Journal of Oceanic Engineering*, vol. 39, no. 1, pp. 131-149, Jan. 2014, doi: 10.1109/JOE.2013.2278891.
-
-[32] H.-P. Tan, R. Diamant, W. K. G. Seah, and M. Waldmeyer, "A Survey of Techniques and Challenges in Underwater Localization," *Ocean Engineering*, vol. 38, no. 14-15, pp. 1663-1676, Oct. 2011, doi: 10.1016/j.oceaneng.2011.07.017.
-
-[33] G. Cario, A. Casavola, V. Djapic, P. Gjanci, M. Lupia, C. Petrioli, and D. Spaccini, "Clock Synchronization and Ranging Estimation for Control and Cooperation of Multiple UUVs," in *Proc. OCEANS 2016 - Shanghai*, 2016, pp. 1-9, doi: 10.1109/OCEANSAP.2016.7485481.
-
-[34] NOAA National Centers for Environmental Information, "World Ocean Atlas 2023," 2024. [Online]. Available: https://www.ncei.noaa.gov/products/world-ocean-atlas. Accessed: Jun. 17, 2026.
-
-[35] A. V. Mishonov, T. P. Boyer, O. K. Baranova, C. Coleman, H. E. Garcia, A. Grodsky, R. A. Locarnini, C. R. Paver, J. R. Reagan, D. Seidov, K. Weathers, and M. M. Zweng, *World Ocean Atlas 2023, Volume 1: Temperature*. NOAA Atlas NESDIS 89, 2024, doi: 10.25921/54bh-1613.
-
-[36] T. P. Boyer, A. V. Mishonov, O. K. Baranova, C. Coleman, H. E. Garcia, A. Grodsky, R. A. Locarnini, C. R. Paver, J. R. Reagan, D. Seidov, K. Weathers, and M. M. Zweng, *World Ocean Atlas 2023, Volume 2: Salinity*. NOAA Atlas NESDIS 90, 2024, doi: 10.25921/z356-n111.
+[^1]: Manuscript submitted for review.

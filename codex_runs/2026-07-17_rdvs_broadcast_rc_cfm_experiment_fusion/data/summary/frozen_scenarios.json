@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+  ],
+  "all_seed_gates_pass": {
+    "E1": true,
+    "E2": true,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": true
+  },
+  "diagnostic_file": "data/summary/scenario_diagnostics_summary.csv",
+  "truth_factors_held_fixed": [
+    "WOA-Bellhop directed geometry and powers",
+    "packet size and data rate",
+    "target SNR and PER model",
+    "traffic generation process"
+  ]
+}

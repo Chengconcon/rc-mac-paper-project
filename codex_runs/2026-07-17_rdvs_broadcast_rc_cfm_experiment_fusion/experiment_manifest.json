@@ -1,0 +1,20 @@
+{
+  "run_id": "2026-07-17_rdvs_broadcast_rc_cfm_experiment_fusion",
+  "transaction": "one-hop periodic all-member broadcast",
+  "formal_scale_condition": "E4",
+  "node_counts": [5, 10, 15, 20, 25, 30],
+  "residual_conditions": ["E1", "E2", "E3", "E4", "E5", "E6"],
+  "evaluation_seeds_per_cell": 10,
+  "formal_scale_rows": 360,
+  "environment_rows": 360,
+  "dynamic_rows": 4800,
+  "selected_operating_points": {
+    "RDVS-MAC": {"alpha": 0.06, "history_frames": 192, "update_cycles": 8},
+    "NSPP-style Gaussian scheduler": {"alpha": 0.13, "history_frames": 192, "update_cycles": 8}
+  },
+  "dynamic_operating_point": {"history_frames": 48, "update_cycles": 4},
+  "tests": {"passed": 31, "failed": 0},
+  "formal_figures": 14,
+  "manuscript_pdf_pages": 11,
+  "excluded_archive": "data/raw/archive_composite_overwrite"
+}

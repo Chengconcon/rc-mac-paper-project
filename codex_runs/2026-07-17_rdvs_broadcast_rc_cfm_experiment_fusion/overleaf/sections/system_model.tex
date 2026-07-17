@@ -1,0 +1,48 @@
+\section{System Model and Problem Formulation}
+\label{sec:system}
+
+\subsection{Periodic All-Member Broadcast}
+
+Let $\mathcal V=\{1,\ldots,N\}$ denote a mobile UUV formation. Node $i$ generates one $L$-bit state packet every $T_g$ seconds, and every $k\ne i$ is an intended receiver. Each node keeps only its newest unsent state, so a newly generated sample replaces an older queued sample. A transmission lasts $T_p=L/R$ at acoustic data rate $R$. Nodes are half duplex and require switching allowance $T_{sw}$.
+
+A schedule contains a cyclic order $\boldsymbol\pi=(\pi_1,\ldots,\pi_N)$, data-frame starts $\mathbf s$, and data-frame length $F$. A control stage of duration $T_{ctrl}$ follows the data frame. The complete cycle is
+\begin{equation}
+T_{cyc}=F+T_{ctrl}.
+\label{eq:cycle}
+\end{equation}
+The control stage disseminates the next schedule and also provides propagation time before the first transmission of the following cycle.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig1_broadcast_transaction_model.pdf}
+\caption{All-member broadcast transaction and one variable-slot cycle. Each source transmission is intended for all peers; adjacent transmitters must separate common-receiver windows and respect the next transmitter's half-duplex state. The control stage contributes to settlement of the wrap transition.}
+\label{fig:transaction}
+\end{figure*}
+
+\subsection{Receiver-Window Transition}
+
+Let $d_{ik}$ be the nominal first-arrival delay, $w_{ik}$ the multipath-window extension, and $r_{ik,t}$ the directed residual in observation epoch $t$. The realized reception window of source $i$ at receiver $k$ is
+\begin{equation}
+\mathcal I_{ik,t}=[s_i+d_{ik}+r_{ik,t},\ s_i+d_{ik}+r_{ik,t}+T_p+w_{ik}].
+\label{eq:window}
+\end{equation}
+If $i$ precedes $j$, placing $j$ after $i$ at a common receiver $k\notin\{i,j\}$ requires
+\begin{equation}
+C^{(k)}_{ij,t}=T_p+w_{ik}+d_{ik}-d_{jk}+r_{ik,t}-r_{jk,t}.
+\label{eq:common}
+\end{equation}
+The next transmitter $j$ must also finish receiving $i$ and switch before it transmits:
+\begin{equation}
+H_{ij,t}=T_p+w_{ij}+d_{ij}+r_{ij,t}+T_{sw}.
+\label{eq:halfduplex}
+\end{equation}
+The transition observation is therefore
+\begin{equation}
+Y_{ij,t}=\max\!\left\{T_p+T_{sw},\ H_{ij,t},\ \max_{k\notin\{i,j\}}C^{(k)}_{ij,t}\right\}.
+\label{eq:transition}
+\end{equation}
+Equation~\eqref{eq:common} retains the aligned difference at a common receiver, whereas \eqref{eq:halfduplex} remains a marginal link term. This maximum is evaluated before any statistical interval model is chosen.
+
+\subsection{Design Objective}
+
+For a candidate cyclic order, RDVS-MAC seeks the shortest data frame whose adjacent separations protect an empirically selected upper tail of \eqref{eq:transition}. The performance objective is not frame length alone: calibration chooses a point that satisfies packet-delivery and scheduling-conflict criteria and then maximizes completed all-member transactions. This separates physical interval construction from the operating-point decision.

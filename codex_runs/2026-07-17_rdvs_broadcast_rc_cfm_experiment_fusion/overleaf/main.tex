@@ -1,0 +1,48 @@
+\documentclass[10pt,journal,compsoc]{IEEEtran}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{placeins}
+
+\graphicspath{{figures/}}
+\newcommand{\method}{RDVS-MAC}
+\newcommand{\E}{\mathbb{E}}
+\setcounter{dbltopnumber}{2}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\renewcommand{\textfraction}{0.05}
+
+\title{Residual-Differential Variable-Slot MAC for Periodic All-Member Broadcast in Mobile UUV Formations}
+
+\author{Anonymous Authors%
+\thanks{Manuscript submitted for review.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Periodic state exchange in a mobile unmanned underwater vehicle formation requires every source packet to reach all peers despite long, unequal, and time-varying acoustic propagation. Geometry-only schedules cannot represent skewed late arrivals or persistent non-line-of-sight delay, whereas uniformly enlarged guards waste broadcast time. This paper presents residual-differential variable-slot MAC (RDVS-MAC). It constructs receiver-window transition samples from aligned directed delay residuals, assigns empirical upper-quantile separations without a fixed residual distribution, and evaluates a bounded set of cyclic broadcast orders under the resulting directed costs. A World Ocean Atlas--Bellhop-informed continuous-time packet platform evaluates six residual conditions, formation sizes from 5 to 30 nodes, four mechanism ablations, exact-solver gaps, and causal condition changes. Under skewed late multipath, RDVS-MAC provides the highest completed all-member throughput from 15 nodes onward and exceeds the strongest external scheduler by 8.24\% at 20 nodes. Residual-aware order evaluation reduces the frame by 8.6\% and 15.4\% relative to geometry order under late multipath and persistent NLOS, respectively. The results identify variable-slot protection as the general mechanism and directed order as a condition-dependent mechanism for reliable all-member broadcast.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Underwater acoustic networks, unmanned underwater vehicles, medium access control, broadcast scheduling, age of information, empirical quantiles.
+\end{IEEEkeywords}
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/system_model}
+\input{sections/method}
+\input{sections/evaluation}
+\input{sections/conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
