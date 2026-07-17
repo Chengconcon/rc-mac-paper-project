@@ -101,6 +101,8 @@ def method_control_overhead_s(
         "RDVS Residual-Aware Order",
         "NSPP-style Gaussian scheduler",
         "Gaussian Differential",
+        "Gaussian-Differential",
+        "Marginal-Guard",
     }:
         schedule_bytes += (
             node_count

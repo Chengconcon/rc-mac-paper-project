@@ -4,11 +4,11 @@
 \toprule
 Method & Access & Interval model & Order model & Residual data & Fidelity note \\
 \midrule
-Aloha & Unslotted & Native random backoff & None & None & Complete contention abstraction; backoff calibrated under the common generation process. \\
 Fixed-TDMA & Scheduled & Largest equal deterministic slot & Node ID & None & Complete fixed-order reference in the present broadcast transaction. \\
 AST-TDMA core & Scheduled & Predecessor-triggered deterministic variable slots & Node ID & None & Scheduling core only; original packet-error trigger chain and recovery are not reproduced. \\
 AB-MAC core & Scheduled & Geometry/Bellhop deterministic slots & Geometry candidates & None & Scheduling core only; rotating controller, improved GA, and loss recovery are not reproduced. \\
-NSPP-style & Scheduled & Gaussian transition guard & Same candidate interface & Directed history & Gaussian robust concept adapted from its original transaction; not full NSPP-MAC. \\
+Marginal-Guard & Scheduled & Independent link-tail guards & Same candidate interface & Directed history & Controlled model reference; paired transition differences are not estimated directly. \\
+Gaussian-Diff. & Scheduled & Gaussian transition guard & Same candidate interface & Directed history & Controlled model reference derived from Gaussian robust scheduling, not a full NSPP-MAC reproduction. \\
 RDVS-MAC & Scheduled & Empirical transition quantile & Directed candidate scoring & Directed history & Proposed all-member broadcast scheduler with periodic schedule signaling. \\
 \bottomrule
 \end{tabular}

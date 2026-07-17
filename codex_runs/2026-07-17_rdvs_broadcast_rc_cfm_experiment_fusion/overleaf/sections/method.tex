@@ -3,7 +3,7 @@
 
 \subsection{Causal Residual Histories}
 
-A decoded packet, or a packet with a detectable preamble, provides a timestamp residual for its directed link. At update epoch $u$, only observations settled before that update are eligible. The implementation masks unavailable link observations and delays residual reporting by one cycle, preventing the current truth realization from constructing its own schedule. Each link history is median-centered, while the median updates its nominal delay. Residuals with a common observation index are then substituted into \eqref{eq:transition}. The main stationary experiments use an independently acquired history before evaluation; a causal E1--E6 experiment evaluates online updates.
+A decoded packet, or a packet with a detectable preamble, provides a timestamp residual for its directed link. At update epoch $u$, only observations settled before that update are eligible. The implementation masks unavailable link observations and delays residual reporting by one cycle, preventing the current truth realization from constructing its own schedule. Each link history is median-centered, while the median updates its nominal delay. Residuals with a common observation index are then substituted into \eqref{eq:transition}. The experiments use an independently acquired history before evaluation, so no truth realization constructs the schedule used to evaluate itself.
 
 \subsection{Empirical Transition Cost}
 
@@ -64,4 +64,4 @@ RDVS-MAC evaluates $F^*(\boldsymbol\pi)$ for the candidate set and uses its mini
 \end{algorithmic}
 \end{algorithm}
 
-For small candidate sets, cost construction is dominated by transition formation over receivers and history. The implementation records exact and bounded-search runtime and tests order value separately across symmetric and directionally asymmetric residual conditions.
+For a bounded candidate set, cost construction is dominated by transition formation over receivers and history. The implementation records bounded-search runtime and compares it with exact cyclic optimization for small formations.

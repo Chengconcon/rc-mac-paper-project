@@ -32,7 +32,7 @@
   "condition_descriptions": {
     "E1": "WOA-Bellhop stable residual",
     "E2": "receiver-common hydrological mismatch",
-    "E3": "independent Gaussian timing uncertainty",
+    "E3": "stationary model-matched Gaussian timing uncertainty",
     "E4": "skewed late-multipath arrivals",
     "E5": "slow stratification and geometry drift",
     "E6": "compound persistent NLOS"
@@ -48,11 +48,11 @@
   "dynamic_schedule_update_period": 4,
   "schedule_update_period": 4,
   "external_methods": [
-    "Aloha",
     "Fixed-TDMA",
     "AST-TDMA scheduling core",
     "AB-MAC scheduling core",
-    "NSPP-style Gaussian scheduler",
+    "Marginal-Guard",
+    "Gaussian-Differential",
     "RDVS-MAC"
   ],
   "interval_estimators": [

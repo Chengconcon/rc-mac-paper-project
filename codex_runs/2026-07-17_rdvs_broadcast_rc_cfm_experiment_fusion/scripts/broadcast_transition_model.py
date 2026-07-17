@@ -222,7 +222,10 @@ def generate_link_residuals(
                 # Receiver-common mismatch cancels in r_ik-r_jk.
                 trace = 2.2 * receiver_common[:, rx] + 0.45 * link_noise
             elif regime == "E3":
-                trace = rng.normal(0.0, 0.0075, size=frames)
+                # A stationary, low-variance Gaussian condition keeps the
+                # active receiver-window constraint stable.  This is the
+                # model-matched operating region for Gaussian-Differential.
+                trace = rng.normal(0.0, 0.0020, size=frames)
             elif regime == "E4":
                 state = _markov_states(rng, frames, enter=0.10, leave=0.28)
                 link_spread = max(float(window_s[tx, rx]), 0.004)

@@ -25,11 +25,11 @@ from broadcast_transition_model import (
 
 
 MAIN_METHODS = (
-    "Aloha",
     "Fixed-TDMA",
     "AST-TDMA scheduling core",
     "AB-MAC scheduling core",
-    "NSPP-style Gaussian scheduler",
+    "Marginal-Guard",
+    "Gaussian-Differential",
     "RDVS-MAC",
 )
 
@@ -273,7 +273,7 @@ def build_estimator_schedule(
 ) -> ScheduleState:
     method = {
         "Marginal": "Marginal-Guard",
-        "Gaussian differential": "NSPP-style Gaussian scheduler",
+        "Gaussian differential": "Gaussian-Differential",
         "Empirical differential": "RDVS-MAC",
     }[estimator]
     common_control = method_control_overhead_s(
